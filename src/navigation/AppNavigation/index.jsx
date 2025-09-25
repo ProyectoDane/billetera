@@ -13,7 +13,7 @@ import NewWish from '../../screens/NewWish';
 import WishesHome from '../../screens/WishesHome';
 import ProfileButton from '../../components/ProfileButton';
 import Survey from '../../screens/Survey/Survey';
-import About from '../../screens/About/About';
+import About from '../../screens/WalletLearning/About/About';
 import Information from '../../screens/Information';
 import HowToUseApp from '../../screens/HowToUseApp';
 import SignLanguage from '../../screens/SignLanguage';

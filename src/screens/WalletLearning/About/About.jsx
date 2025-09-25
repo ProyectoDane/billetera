@@ -2,16 +2,16 @@ import React from 'react';
 import {Image, Linking, Text, TouchableOpacity, useWindowDimensions, View} from 'react-native';
 import {ScrollView} from 'react-native-gesture-handler';
 
-import daneLogo from '../../../assets/dane_logo.png';
-import tincLogo from '../../../assets/tinc_logo.png';
-import intiveLogo from '../../../assets/intive_logo_blue.png';
+import daneLogo from '../../../../assets/dane_logo.png';
+import tincLogo from '../../../../assets/tinc_logo.png';
+import intiveLogo from '../../../../assets/intive_logo_blue.png';
 
-import {colors, labels} from '../../constants';
+import {colors, labels} from '../../../constants';
 import {styles} from './styles';
 import {MarkedList} from "@jsamr/react-native-li";
 import {disc} from "@jsamr/counter-style/presets";
 import {FontAwesome5} from "@expo/vector-icons";
-import TextUppercase from "../../components/TextUppercase";
+import TextUppercase from "../../../components/TextUppercase";
 
 const About = () => {
   const width = useWindowDimensions().width - 50;
