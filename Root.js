@@ -5,7 +5,7 @@ import * as SplashScreen from 'expo-splash-screen';
 
 import AppNavigation from './src/navigation/AppNavigation';
 import {initialization} from './src/db/queries';
-import {AddRemoveContext} from './src/screens/AddRemove/AddRemoveContext';
+import {AddRemoveContext} from './src/screens/WalletLearning/AddRemove/AddRemoveContext';
 import getMoney from './src/utils/functions/loadMoneyToContext';
 import {getUser} from './src/dataAccess/User';
 

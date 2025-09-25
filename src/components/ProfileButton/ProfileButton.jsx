@@ -4,7 +4,7 @@ import { useNavigation, useRoute } from '@react-navigation/native';
 import { FontAwesome5 } from '@expo/vector-icons';
 
 import { colors, SCREEN_NAME } from '../../constants';
-import { AddRemoveContext } from '../../screens/AddRemove/AddRemoveContext';
+import { AddRemoveContext } from '../../screens/WalletLearning/AddRemove/AddRemoveContext';
 
 const ProfileButton = ({ sizeIcon = 24, colorIcon = 'white' }) => {
   const navigation = useNavigation();

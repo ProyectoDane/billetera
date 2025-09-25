@@ -2,30 +2,30 @@ import React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
 import { NavigationContainer } from '@react-navigation/native';
 
-import HomeScreen from '../../screens/HomeScreen';
-import Calculator from '../../screens/Calculator';
-import MyWallet from '../../screens/MyWallet';
-import MyWishes from '../../screens/MyWishes';
-import MySavings from '../../screens/MySavings';
-import Profile from '../../screens/Profile';
-import SwitchUser from "../../screens/SwitchUser";
-import NewWish from '../../screens/NewWish';
-import WishesHome from '../../screens/WishesHome';
+import HomeScreen from '../../screens/WalletLearning/HomeScreen';
+import Calculator from '../../screens/WalletLearning/Calculator';
+import MyWallet from '../../screens/WalletLearning/MyWallet';
+import MyWishes from '../../screens/WalletLearning/MyWishes';
+import MySavings from '../../screens/WalletLearning/MySavings';
+import Profile from '../../screens/WalletLearning/Profile';
+import SwitchUser from "../../screens/WalletLearning/SwitchUser";
+import NewWish from '../../screens/WalletLearning/NewWish';
+import WishesHome from '../../screens/WalletLearning/WishesHome';
 import ProfileButton from '../../components/ProfileButton';
-import Survey from '../../screens/Survey/Survey';
+import Survey from '../../screens/WalletLearning/Survey/Survey';
 import About from '../../screens/WalletLearning/About/About';
-import Information from '../../screens/Information';
-import HowToUseApp from '../../screens/HowToUseApp';
-import SignLanguage from '../../screens/SignLanguage';
-import WishesFulfilled from '../../screens/WishesFulfilled';
+import Information from '../../screens/WalletLearning/Information';
+import HowToUseApp from '../../screens/WalletLearning/HowToUseApp';
+import SignLanguage from '../../screens/WalletLearning/SignLanguage';
+import WishesFulfilled from '../../screens/WalletLearning/WishesFulfilled';
 import NavTitle from '../../components/NavTitle';
-import WalletBuy from '../../screens/Buy/WalletBuy';
-import SavingsBuy from '../../screens/Buy/SavingsBuy';
-import SavingsManualPayment from '../../screens/AddRemove/SavingsManualPayment';
-import { AddRemoveWallet, AddRemoveSavings } from '../../screens/AddRemove/AddRemoveMoneyV2';
-import WalletManualPayment from '../../screens/AddRemove/WalletManualPayment/WalletManualPayment'
-import Onboarding from '../../screens/Onboarding'
-import LoadingScreen from '../../screens/HomeScreen/LoadingScreen';
+import WalletBuy from '../../screens/WalletLearning/Buy/WalletBuy';
+import SavingsBuy from '../../screens/WalletLearning/Buy/SavingsBuy';
+import SavingsManualPayment from '../../screens/WalletLearning/AddRemove/SavingsManualPayment';
+import { AddRemoveWallet, AddRemoveSavings } from '../../screens/WalletLearning/AddRemove/AddRemoveMoneyV2';
+import WalletManualPayment from '../../screens/WalletLearning/AddRemove/WalletManualPayment/WalletManualPayment'
+import Onboarding from '../../screens/WalletLearning/Onboarding'
+import LoadingScreen from '../../screens/WalletLearning/HomeScreen/LoadingScreen';
 
 import SvgChevron from '../../components/CustomButton/SvgChevron';
 import { colors, NAVIGATION_TITLE, SCREEN_NAME } from '../../constants';

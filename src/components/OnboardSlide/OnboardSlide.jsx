@@ -9,7 +9,7 @@ import { SCREEN_NAME } from '../../constants';
 
 import styles from './styles';
 import {updateTourDone} from "../../dataAccess/User";
-import {AddRemoveContext} from "../../screens/AddRemove/AddRemoveContext";
+import {AddRemoveContext} from "../../screens/WalletLearning/AddRemove/AddRemoveContext";
 
 const OnboardSlide = ({ slides = [], onDone, navigation }) => {
   const { currentUser } = useContext(AddRemoveContext);

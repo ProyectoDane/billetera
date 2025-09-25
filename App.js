@@ -1,8 +1,8 @@
 import React from 'react';
 import Root from './Root';
 
-import {AddRemoveProvider} from './src/screens/AddRemove/AddRemoveContext';
-import {ManualPaymentProvider} from './src/screens/AddRemove/ManualPaymentContext';
+import {AddRemoveProvider} from './src/screens/WalletLearning/AddRemove/AddRemoveContext';
+import {ManualPaymentProvider} from './src/screens/WalletLearning/AddRemove/ManualPaymentContext';
 import ErrorBoundary from './src/components/ErrorBoundary/ErrorBoundary';
 //import * as ErrorRecovery from "expo-error-recovery";
 // import * as Sentry from 'sentry-expo';
