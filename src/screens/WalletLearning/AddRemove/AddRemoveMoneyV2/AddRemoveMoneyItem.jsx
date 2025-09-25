@@ -28,7 +28,7 @@ export const AddRemoveMoneyItem = React.memo(
           <View style={{flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center'}}>
             <TouchableOpacity style={{marginRight: 0}} disabled={disabledSub} onPress={handleSub}>
               <AntDesign
-                name="minuscircle"
+                name="minus-circle"
                 size={BUTTON_FONT_SIZE}
                 color={disabledSub ? colors.softCyan : colors.skyBlue}
               />
@@ -38,7 +38,7 @@ export const AddRemoveMoneyItem = React.memo(
             </Text>
             <TouchableOpacity disabled={disabledAdd} onPress={handleAdd}>
               <AntDesign
-                name="pluscircle"
+                name="plus-circle"
                 size={BUTTON_FONT_SIZE}
                 color={disabledAdd ? colors.softCyan : colors.skyBlue}
               />
