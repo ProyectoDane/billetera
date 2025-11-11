@@ -2,6 +2,7 @@ import React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
 import { NavigationContainer } from '@react-navigation/native';
 
+import Home from '../../screens/Home';
 import HomeScreen from '../../screens/WalletLearning/HomeScreen';
 import Calculator from '../../screens/WalletLearning/Calculator';
 import MyWallet from '../../screens/WalletLearning/MyWallet';
@@ -61,9 +62,17 @@ const HomeNavigation = () => {
       })}>
       <HomeStack.Screen
         name={SCREEN_NAME.HOME}
+        component={Home}
+        options={{
+            headerShown: false, // Ocultar header del stack navigator
+            cardStyleInterpolator: forFade,
+        }}
+      />
+      <HomeStack.Screen
+        name={SCREEN_NAME.WALLET_LEARNING_HOME}
         component={HomeScreen}
         options={{
-            // headerTitle: ' ',
+            headerTitle: 'APRENDÉ A USAR TU DINERO',
             cardStyleInterpolator: forFade,
         }}
       />

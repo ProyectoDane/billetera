@@ -1,7 +1,9 @@
 // Screens
 export const SCREEN_NAME = {
   LOADING: 'LoadingScreen',
-  HOME: 'HomeScreen',
+  HOME: 'Home',
+  LEARNING_HOME: 'Home',
+  WALLET_LEARNING_HOME: 'WalletLearningHome',
   CALCULATOR: 'Calculator',
   MY_WALLET: 'MyWallet',
   MY_WISHES: 'MyWishes',
