@@ -1,0 +1,71 @@
+import React from 'react';
+import { View, Text, TouchableOpacity } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import HomeIcon from '../../../assets/v2-raw/home-icon.svg';
+import { styles } from './styles';
+
+/**
+ * Header reutilizable para pantallas de módulos de aprendizaje
+ * 
+ * Props:
+ * - title: Título del header (ej: "PAGO DIGITAL", "MI BILLETERA")
+ * - showBackButton: Muestra el botón de volver (default: true)
+ * - showHomeButton: Muestra el botón de home (default: true)
+ * - onBackPress: Callback personalizado para el botón volver (default: navigation.goBack())
+ * - onHomePress: Callback personalizado para el botón home (default: navigation.navigate('Home'))
+ */
+const Header = ({ 
+  title = 'TÍTULO', 
+  showBackButton = true,
+  showHomeButton = true,
+  onBackPress,
+  onHomePress
+}) => {
+  const navigation = useNavigation();
+
+  const handleBackPress = () => {
+    if (onBackPress) {
+      onBackPress();
+    } else {
+      navigation.goBack();
+    }
+  };
+
+  const handleHomePress = () => {
+    if (onHomePress) {
+      onHomePress();
+    } else {
+      navigation.navigate('Home');
+    }
+  };
+
+  return (
+    <View style={styles.header}>
+      <View style={styles.headerContent}>
+        {showBackButton && (
+          <TouchableOpacity 
+            onPress={handleBackPress} 
+            style={styles.backButton}
+            activeOpacity={0.7}
+          >
+            <Text style={styles.backIcon}>‹</Text>
+          </TouchableOpacity>
+        )}
+        
+        <Text style={styles.headerTitle}>{title}</Text>
+        
+        {showHomeButton && (
+          <TouchableOpacity 
+            onPress={handleHomePress} 
+            style={styles.homeButton}
+            activeOpacity={0.7}
+          >
+            <HomeIcon width={18} height={18} />
+          </TouchableOpacity>
+        )}
+      </View>
+    </View>
+  );
+};
+
+export default Header;
