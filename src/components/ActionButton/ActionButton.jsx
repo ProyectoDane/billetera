@@ -1,0 +1,62 @@
+import React from 'react';
+import { TouchableOpacity, Text, View } from 'react-native';
+import { styles } from './styles';
+
+/**
+ * Botón reutilizable para acciones en toda la aplicación
+ * 
+ * Variantes disponibles:
+ * - 'primary': Fondo blanco, texto azul (COMENZAR con chevron)
+ * - 'success': Fondo verde, texto blanco (COMENZAR con chevron)
+ * - 'primary-full': Fondo azul, texto blanco (ENTENDIDO)
+ * - 'help': Fondo azul, texto blanco (AYUDA con ícono check)
+ * - 'outline': Borde azul, fondo blanco, texto azul (VOLVER AL PASO ANTERIOR)
+ * - 'continue': Fondo azul, texto blanco (CONTINUAR con chevron)
+ * - 'tertiary': Fondo gris claro, texto azul (nueva variante)
+ * 
+ * Props:
+ * - variant: Variante del botón
+ * - text: Texto del botón
+ * - onPress: Función a ejecutar al presionar
+ * - disabled: Estado deshabilitado
+ * - iconLeft: Componente de ícono a la izquierda del texto
+ * - iconRight: Componente de ícono a la derecha del texto
+ * - fullWidth: Si true, ocupa todo el ancho disponible; si false, ancho mínimo de 169px
+ */
+const ActionButton = ({ 
+  variant = 'primary', 
+  text = 'COMENZAR',
+  onPress,
+  disabled = false,
+  iconLeft = null,
+  iconRight = null,
+  fullWidth = false,
+}) => {
+  const buttonStyle = [
+    styles.button,
+    styles[`button_${variant}`],
+    fullWidth ? styles.buttonFullWidth : styles.buttonMinWidth,
+    disabled && styles.buttonDisabled
+  ];
+
+  const textStyle = [
+    styles.text,
+    styles[`text_${variant}`],
+    disabled && styles.textDisabled
+  ];
+
+  return (
+    <TouchableOpacity
+      style={buttonStyle}
+      onPress={onPress}
+      disabled={disabled}
+      activeOpacity={0.7}
+    >
+      {iconLeft && <View style={styles.iconLeft}>{iconLeft}</View>}
+      <Text style={textStyle}>{text}</Text>
+      {iconRight && <View style={styles.iconRight}>{iconRight}</View>}
+    </TouchableOpacity>
+  );
+};
+
+export default ActionButton;
