@@ -3,6 +3,7 @@ export const SCREEN_NAME = {
   LOADING: 'LoadingScreen',
   HOME: 'Home',
   LEARNING_HOME: 'Home',
+  DIGITAL_PAYMENT: 'DigitalPayment',
   WALLET_LEARNING_HOME: 'WalletLearningHome',
   CALCULATOR: 'Calculator',
   MY_WALLET: 'MyWallet',

@@ -3,6 +3,13 @@ import { createStackNavigator } from '@react-navigation/stack';
 import { NavigationContainer } from '@react-navigation/native';
 
 import Home from '../../screens/Home';
+import ModeSelection from '../../screens/DigitalPayment/ModeSelection';
+import MethodSelection from '../../screens/DigitalPayment/MethodSelection';
+import MethodInfo from '../../screens/DigitalPayment/MethodInfo';
+import PinEntry from '../../screens/DigitalPayment/PinEntry';
+import PatternEntry from '../../screens/DigitalPayment/PatternEntry';
+import FingerprintEntry from '../../screens/DigitalPayment/FingerprintEntry';
+import FaceEntry from '../../screens/DigitalPayment/FaceEntry';
 import HomeScreen from '../../screens/WalletLearning/HomeScreen';
 import Calculator from '../../screens/WalletLearning/Calculator';
 import MyWallet from '../../screens/WalletLearning/MyWallet';
@@ -64,10 +71,66 @@ const HomeNavigation = () => {
         name={SCREEN_NAME.HOME}
         component={Home}
         options={{
-            headerShown: false, // Ocultar header del stack navigator
+            headerShown: false,
             cardStyleInterpolator: forFade,
         }}
       />
+      <HomeStack.Screen
+        name={SCREEN_NAME.DIGITAL_PAYMENT}
+        component={ModeSelection}
+        options={{
+            headerShown: false,
+            cardStyleInterpolator: forFade,
+        }}
+      />
+      <HomeStack.Screen
+        name="MethodSelection"
+        component={MethodSelection}
+        options={{
+            headerShown: false,
+            cardStyleInterpolator: forFade,
+        }}
+      />
+      <HomeStack.Screen
+        name="MethodInfo"
+        component={MethodInfo}
+        options={{
+            headerShown: false,
+            cardStyleInterpolator: forFade,
+        }}
+      />
+      <HomeStack.Screen
+        name="PinEntry"
+        component={PinEntry}
+        options={{
+            headerShown: false,
+            cardStyleInterpolator: forFade,
+        }}
+      />
+        <HomeStack.Screen
+          name="PatternEntry"
+          component={PatternEntry}
+          options={{
+              headerShown: false,
+              cardStyleInterpolator: forFade,
+          }}
+        />
+        <HomeStack.Screen
+          name="FingerprintEntry"
+          component={FingerprintEntry}
+          options={{
+              headerShown: false,
+              cardStyleInterpolator: forFade,
+          }}
+        />
+        <HomeStack.Screen
+          name="FaceEntry"
+          component={FaceEntry}
+          options={{
+              headerShown: false,
+              cardStyleInterpolator: forFade,
+          }}
+        />
       <HomeStack.Screen
         name={SCREEN_NAME.WALLET_LEARNING_HOME}
         component={HomeScreen}

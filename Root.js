@@ -4,6 +4,7 @@ import FlashMessage from 'react-native-flash-message';
 import * as SplashScreen from 'expo-splash-screen';
 
 import AppNavigation from './src/navigation/AppNavigation';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import {initialization} from './src/db/queries';
 import {AddRemoveContext} from './src/screens/WalletLearning/AddRemove/AddRemoveContext';
 import getMoney from './src/utils/functions/loadMoneyToContext';
@@ -23,7 +24,7 @@ const Root = () => {
     if (currentUserId) {
       getMoney(context).then(()=>{ console.log("Get money from db done!"); });
     }
-  }, [currentUserId, forceRefresh]);
+  }, [context, currentUserId, forceRefresh]);
 
   useEffect(() => {
     async function firstLoad() {
@@ -51,7 +52,9 @@ const Root = () => {
   if (!appIsReady) return null;
   return (
     <View style={{ flex: 1 }} onLayout={onLayoutRootView}>
-        <AppNavigation />
+        <GestureHandlerRootView style={{ flex: 1 }}>
+          <AppNavigation />
+        </GestureHandlerRootView>
         <FlashMessage position="top" />
     </View>
   );
