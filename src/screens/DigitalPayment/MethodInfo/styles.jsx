@@ -1,0 +1,155 @@
+import { StyleSheet } from 'react-native';
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#ffffff',
+  },
+  contentContainer: {
+    flexGrow: 1,
+    paddingBottom: 20,
+  },
+  filtersContainer: {
+    backgroundColor: '#1f4183',
+    paddingVertical: 0,
+    paddingBottom: 15,
+  },
+  filtersContent: {
+    paddingHorizontal: 20,
+    paddingVertical: 0,
+    gap: 10,
+  },
+  filterChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#ffffff',
+    borderRadius: 90,
+    paddingVertical: 5,
+    paddingHorizontal: 15,
+    gap: 6,
+    height: 28,
+  },
+  filterChipSelected: {
+    backgroundColor: '#d4f0e6',
+    borderWidth: 1,
+    borderColor: '#26d496',
+  },
+  filterIcon: {
+    width: 18,
+    height: 18,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  filterText: {
+    fontFamily: 'Roboto',
+    fontSize: 12,
+    fontWeight: '400',
+    color: '#1f4183',
+    lineHeight: 14.0625,
+  },
+  filterTextSelected: {
+    fontWeight: '700',
+  },
+  textSection: {
+    paddingHorizontal: 22,
+    paddingTop: 25,
+    gap: 0,
+  },
+  title: {
+    fontFamily: 'Roboto',
+    fontSize: 14,
+    fontWeight: '700',
+    lineHeight: 24,
+    color: '#0c0c0c',
+  },
+  description: {
+    fontFamily: 'Roboto',
+    fontSize: 14,
+    fontWeight: '400',
+    lineHeight: 24,
+    color: '#0c0c0c',
+  },
+  illustrationAndHelpWrapper: {
+    marginHorizontal: 22,
+    marginTop: 25,
+    position: 'relative',
+    alignItems: 'center',
+  },
+  greenBackground: {
+    position: 'absolute',
+    bottom: 0,
+    width: 316,
+    height: '80%',
+    backgroundColor: '#d4f0e6',
+    zIndex: -1,
+  },
+  illustrationAndHelpContent: {
+    width: 316,
+  },
+  illustrationSection: {
+    width: '100%',
+    height: 333,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  illustrationImage: {
+    width: '100%',
+    height: '100%',
+  },
+  illustrationPlaceholder: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  illustrationPlaceholderText: {
+    fontFamily: 'Roboto',
+    fontSize: 14,
+    fontWeight: '400',
+    color: '#1f4183',
+    textAlign: 'center',
+  },
+  helpSection: {
+    width: 316,
+    paddingVertical: 15,
+    paddingHorizontal: 15,
+    paddingBottom: 35,
+    alignItems: 'center',
+    gap: 10,
+    backgroundColor: '#d4f0e6',
+  },
+  helpText: {
+    fontFamily: 'Roboto',
+    fontSize: 14,
+    fontWeight: '700',
+    lineHeight: 21,
+    color: '#1f4183',
+    textAlign: 'center',
+    maxWidth: '100%',
+  },
+  helpButton: {
+    backgroundColor: '#1f4183',
+    borderRadius: 57.59,
+    paddingVertical: 10,
+    paddingHorizontal: 20,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    height: 48,
+    minWidth: 286,
+    justifyContent: 'center',
+  },
+  helpButtonText: {
+    fontFamily: 'Roboto',
+    fontSize: 14,
+    fontWeight: '500',
+    lineHeight: 27.64,
+    color: '#ffffff',
+  },
+  buttonWrapper: {
+    marginTop: 30,
+    paddingHorizontal: 22,
+    alignItems: 'center',
+  },
+});
+
+export default styles;
