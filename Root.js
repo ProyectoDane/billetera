@@ -15,16 +15,63 @@ SplashScreen.preventAutoHideAsync();
 const INIT_USER_ID = 1;
 
 const Root = () => {
-  const context = useContext(AddRemoveContext);
+  const {
+    currentUser,
+    appRefresh,
+    setCurrentUser,
+    setInitialBillsMoneyWallet,
+    setActualBillsMoneyWallet,
+    setInitialCoinsMoneyWallet,
+    setActualCoinsMoneyWallet,
+    setTotalMoneyWallet,
+    setActualMoneyWallet,
+    setActualBills,
+    setActualCoins,
+    setInitialBillsMoneySavings,
+    setActualBillsMoneySavings,
+    setInitialCoinsMoneySavings,
+    setActualCoinsMoneySavings,
+    setTotalMoneySavings,
+    setActualMoneySavings,
+    setActualBillsSavings,
+    setActualCoinsSavings
+  } = useContext(AddRemoveContext);
   const [appIsReady, setAppIsReady] = useState(false);
-  const currentUserId = context.currentUser?.id;
-  const forceRefresh = context.appRefresh;
+  const currentUserId = currentUser?.id;
+  const forceRefresh = appRefresh;
 
   useEffect(() => {
-    if (currentUserId) {
-      getMoney(context).then(()=>{ console.log("Get money from db done!"); });
+    if (currentUser?.id) {
+      getMoney(currentUser.id).then(({
+        totalBilletesWallet,
+        totalCoinsWallet,
+        totalWallet,
+        totalBilletesSavings,
+        totalCoinsSavings,
+        totalSavings
+      })=> {
+        // Wallet
+        setInitialBillsMoneyWallet(totalBilletesWallet); //El ultimo estado recuperado de la BD
+        setActualBillsMoneyWallet(totalBilletesWallet); //Sujeto a cambios por la UI
+        setInitialCoinsMoneyWallet(totalCoinsWallet); //El ultimo estado recuperado de la BD
+        setActualCoinsMoneyWallet(totalCoinsWallet); //Sujeto a cambios por la UI
+        setTotalMoneyWallet(totalWallet);
+        setActualMoneyWallet(totalWallet);
+        setActualBills(totalBilletesWallet); //copia para usar en la UI
+        setActualCoins(totalCoinsWallet); //copia para usar en la UI
+        // Savings
+        setInitialBillsMoneySavings(totalBilletesSavings); //El ultimo estado recuperado de la BD
+        setActualBillsMoneySavings(totalBilletesSavings); //Sujeto a cambios por la UI
+        setInitialCoinsMoneySavings(totalCoinsSavings); //El ultimo estado recuperado de la BD
+        setActualCoinsMoneySavings(totalCoinsSavings); //Sujeto a cambios por la UI
+        setTotalMoneySavings(totalSavings);
+        setActualMoneySavings(totalSavings);
+        setActualBillsSavings(totalBilletesSavings); //copia para usar en la UI
+        setActualCoinsSavings(totalCoinsSavings); //copia para usar en la UI
+
+       });
     }
-  }, [context, currentUserId, forceRefresh]);
+  }, [currentUser, currentUserId, forceRefresh]);
 
   useEffect(() => {
     async function firstLoad() {
@@ -32,7 +79,7 @@ const Root = () => {
         await initialization();
         const user = await getUser(INIT_USER_ID);
         console.log(`load user to context ${user.name}`);
-        context.setCurrentUser(user);
+        setCurrentUser(user);
       } catch (e) {
         console.warn(e);
       } finally {
@@ -42,7 +89,6 @@ const Root = () => {
 
     firstLoad().then();
   }, []);
-
 
 
   const onLayoutRootView = useCallback(() => {

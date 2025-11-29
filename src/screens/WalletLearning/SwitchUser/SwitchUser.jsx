@@ -38,7 +38,7 @@ const SwitchUser = ({ navigation }) => {
         const selectedUser = users.find(u => u.id === userId);
         context.setCurrentUser(selectedUser);
         console.log(`Switched user name: ${selectedUser.name}`);
-        if (selectedUser.name == "") {
+        if (!selectedUser.name) {
             navigation.navigate(SCREEN_NAME.PROFILE);
         } else {
             navigation.navigate(SCREEN_NAME.HOME);

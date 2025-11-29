@@ -11,7 +11,7 @@ export default function WalletCarrousel({ moneyType, dataCarrousel }) {
   const [item, setItem] = useState(dataCarrousel ? dataCarrousel[step] : []);
 
   const lastStep =
-    dataCarrousel && dataCarrousel.length == 1 ? 1 : dataCarrousel.length > 0 ? dataCarrousel.length - 1 : 0;
+    dataCarrousel && dataCarrousel.length === 1 ? 1 : dataCarrousel.length > 0 ? dataCarrousel.length - 1 : 0;
 
   const firstStep = 0;
 

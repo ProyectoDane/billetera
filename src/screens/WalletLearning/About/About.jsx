@@ -20,12 +20,12 @@ const About = () => {
     const openLink = () => (url?Linking.openURL(url):dummy);
     return (
         <TouchableOpacity onPress={openLink}>
-          <View style={{...styles.imageContainer,}}>
+          <View style={{...styles.imageContainer}}>
             <Image source={img} style={{width, height}} resizeMode="contain"/>
           </View>
         </TouchableOpacity>
     );
-  }
+  };
 
   const members = [
     {"name": "Leandro Favre", "url":"https://www.linkedin.com/in/leandro-f-7a06a8171/"},

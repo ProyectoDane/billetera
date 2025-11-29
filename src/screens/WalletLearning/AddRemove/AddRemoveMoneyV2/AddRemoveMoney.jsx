@@ -41,7 +41,7 @@ const AddRemoveMoney = ({money, setActual, setTotal, isPayment = false, kind = '
     [setActual, setTotal],
   );
 
-  const kindAsText = kind == 'bills' ? 'BILLETES' : 'MONEDAS';
+  const kindAsText = kind === 'bills' ? 'BILLETES' : 'MONEDAS';
 
   return (
     <View>
@@ -60,7 +60,7 @@ const AddRemoveMoney = ({money, setActual, setTotal, isPayment = false, kind = '
             />
           );
         })}
-        {moneyItems.length == 0 ? (
+        {moneyItems.length === 0 ? (
           <View style={{marginTop: 20}}>
             <Text style={{width: '100%', textAlign: 'center', color: colors.newBlack}}>NO TENES {kindAsText}</Text>
           </View>

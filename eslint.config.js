@@ -1,10 +1,51 @@
 // https://docs.expo.dev/guides/using-eslint/
-const { defineConfig } = require('eslint/config');
+const {defineConfig} = require('eslint/config');
 const expoConfig = require('eslint-config-expo/flat');
+const globals = require('globals');
 
 module.exports = defineConfig([
   expoConfig,
   {
     ignores: ['dist/*'],
   },
+  {
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: 'module',
+      parserOptions: {
+        ecmaFeatures: {
+          jsx: true,
+        },
+      },
+      globals: {
+        ...globals.browser,
+        ...globals.node,
+        ...globals.es2021,
+        ...globals.jest,
+      },
+    },
+    rules: {
+      'react/prop-types': 0,
+      'import/no-unresolved': 0,
+      'import/prefer-default-export': 0,
+      'react/jsx-props-no-spreading': 0,
+      'react/display-name': 'off',
+      'no-multiple-empty-lines': ['warn', {max: 2, maxEOF: 1}],
+      'object-curly-spacing': 'off',
+      'array-bracket-spacing': 'off',
+      'react/jsx-closing-bracket-location': 'off',
+      'react/jsx-wrap-multilines': 'off',
+      'no-unused-vars': 'warn',
+      'react-hooks/rules-of-hooks': 'warn',
+      'react-hooks/exhaustive-deps': 'off',
+      'react/jsx-no-undef': 'off',
+      // indent: ['warn', 2, {SwitchCase: 1}],
+      // semi: ['warn', 'always'],
+      // quotes: ['warn', 'single', {avoidEscape: true, allowTemplateLiterals: true}],
+      // 'no-trailing-spaces': 'warn',
+      // 'eol-last': ['warn', 'always'],
+      // 'comma-dangle': ['warn', 'only-multiline'],
+    },
+  },
 ]);
+

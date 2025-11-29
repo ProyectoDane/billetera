@@ -39,14 +39,12 @@ async function getTotalSavings(userId) {
  * @param context
  * @returns {Promise<void>}
  */
-async function getMoney(context) {
+async function getMoney(userId) {
   const start = new Date();
 
-  // let userId = context.currentUser?.id || 1;
-  let userId = context.currentUser?.id;
   console.log(`getMoney for user ${userId}`);
 
-  let user =  await getUser(userId);
+  let user =  await getUser(userId); //TODO: get user from context
   let billetes = await getBills(); //Maestro de billetes
   let monedas = await getCoins(); //Maestro de monedas
 
@@ -95,45 +93,18 @@ async function getMoney(context) {
     return auxEl;
   });
 
-  //// USER
-  // context.setCurrentUser(user);
-
-  /////// WALLET
-
-  context.setInitialBillsMoneyWallet(totalBilletesWallet); //El ultimo estado recuperado de la BD
-  context.setActualBillsMoneyWallet(totalBilletesWallet); //Sujeto a cambios por la UI
-
-  context.setInitialCoinsMoneyWallet(totalCoinsWallet); //El ultimo estado recuperado de la BD
-  context.setActualCoinsMoneyWallet(totalCoinsWallet); //Sujeto a cambios por la UI
-  context.setTotalMoneyWallet(totalWallet);
-  context.setActualMoneyWallet(totalWallet);
-
-  context.setActualBills(cloneFlatArray(totalBilletesWallet)); //copia para usar en la UI
-  context.setActualCoins(cloneFlatArray(totalCoinsWallet)); //copia para usar en la UI
-  //
-  // context.setActualBills(JSON.parse(JSON.stringify(totalBilletesWallet))); //copia para usar en la UI
-  // context.setActualCoins(JSON.parse(JSON.stringify(totalCoinsWallet))); //copia para usar en la UI
-
-  /////// SAVINGS
-
-  context.setInitialBillsMoneySavings(totalBilletesSavings); //El ultimo estado recuperado de la BD
-  context.setActualBillsMoneySavings(totalBilletesSavings); //Sujeto a cambios por la UI
-
-  context.setInitialCoinsMoneySavings(totalCoinsSavings); //El ultimo estado recuperado de la BD
-  context.setActualCoinsMoneySavings(totalCoinsSavings); //Sujeto a cambios por la UI
-  context.setTotalMoneySavings(totalSavings);
-  context.setActualMoneySavings(totalSavings);
-
-  context.setActualBillsSavings(cloneFlatArray(totalBilletesSavings)); //copia para usar en la UI
-  context.setActualCoinsSavings(cloneFlatArray(totalCoinsSavings)); //copia para usar en la UI
-
   const end = new Date();
   const time = end - start;
   console.log(`getMoney took ${time} ms`);
-}
 
-function cloneFlatArray(array) {
-  return array.map(({...el}) => el);
+  return {
+    totalBilletesWallet,
+    totalCoinsWallet,
+    totalBilletesSavings,
+    totalCoinsSavings,
+    totalWallet,
+    totalSavings,
+  };
 }
 
 export default getMoney;

@@ -91,9 +91,9 @@ const BuyBaseScreen = ({
     setCantidadPagar(resultado.totales.amount);
 
     for (let e of primeraOpcion) {
-      let especie = e.quantity == 1 ? 'BILLETE' : 'BILLETES';
+      let especie = e.quantity === 1 ? 'BILLETE' : 'BILLETES';
       if (e.quantity > 0 && e.amount <= 10 && e.isCoins === 1) {
-        especie = e.quantity == 1 ? 'MONEDA' : 'MONEDAS';
+        especie = e.quantity === 1 ? 'MONEDA' : 'MONEDAS';
       }
       optionsBills.push(e.quantity + ' ' + especie + ' DE ' + formatAmount(e.amount));
     }

@@ -12,23 +12,7 @@ import Pic03 from './assets/pic03.svg';
 import {FontAwesome5} from "@expo/vector-icons";
 
 const Onboarding = (props) => {
-
   const screenWidth = useWindowDimensions().width * 0.66;
-
-  const text2Style = {
-    ...styles.subtitle2,
-    flex: 10,
-    // backgroundColor: "blue"
-  }
-
-  const slideTextRowStyle = {
-    marginBottom: 5,
-    width: "90%",
-    backgroundColor: "green",
-    display: "flex",
-    flexDirection: "row",
-    alignContent: "center"
-  };
 
   const slides = [
     {
@@ -56,11 +40,12 @@ const Onboarding = (props) => {
       img: <Pic03  width={screenWidth}  height={screenWidth} />,
     },
   ];
+
   return (
-        <SafeAreaView style={styles.container}>
-          <StatusBar hidden />
-           <OnboardSlide slides={slides} {...props} />
-        </SafeAreaView>
+    <SafeAreaView style={styles.container}>
+      <StatusBar hidden />
+        <OnboardSlide slides={slides} {...props} />
+    </SafeAreaView>
   );
 };
 

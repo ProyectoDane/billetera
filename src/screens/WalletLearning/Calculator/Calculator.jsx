@@ -141,7 +141,7 @@ const Calculator = () => {
                 <CalcBtn
                     key="="
                     button="="
-                    style={{flex: 1,  backgroundColor: colors.primary, color: colors.white,}}
+                    style={{flex: 1,  backgroundColor: colors.primary, color: colors.white}}
                     styleText={{color: colors.white}}
                     onPress={() => handleInput("=")}
                 />

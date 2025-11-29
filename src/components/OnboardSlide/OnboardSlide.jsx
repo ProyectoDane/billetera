@@ -13,12 +13,11 @@ import {AddRemoveContext} from "../../screens/WalletLearning/AddRemove/AddRemove
 
 const OnboardSlide = ({ slides = [], onDone, navigation }) => {
   const { currentUser } = useContext(AddRemoveContext);
-
-  if (!slides || !slides.length) return null;
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
   const flatListRef = useRef();
 
   const goToSurvey = () => navigation.navigate(SCREEN_NAME.SURVEY, {fromTour: true});
+
   const goApp = async () => {
     await updateTourDone(currentUser.id);
     navigation.navigate(SCREEN_NAME.HOME);
@@ -37,6 +36,9 @@ const OnboardSlide = ({ slides = [], onDone, navigation }) => {
     if (currentSlideIndex >= slides.length - 1) return;
     flatListRef.current.scrollToIndex({ index: currentSlideIndex + 1 });
   };
+
+  
+  if (!slides || !slides.length) return null;
 
   return (
     <>

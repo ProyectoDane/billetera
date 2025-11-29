@@ -1,4 +1,3 @@
-/* eslint-disable react/jsx-no-undef */
 import React, { useContext } from 'react';
 import { ScrollView, View } from 'react-native';
 // import { useNavigation } from '@react-navigation/native';
