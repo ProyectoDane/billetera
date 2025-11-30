@@ -4,8 +4,8 @@ import PasswordIcon from '../../../../assets/v2-raw/fi-rs-password.svg';
 import PatternIcon from '../../../../assets/v2-raw/pattern-icon.svg';
 import FingerprintIcon from '../../../../assets/v2-raw/huella-digital.svg';
 import FaceIcon from '../../../../assets/v2-raw/fi-rs-smile.svg';
-import QuickTipIcon from '../../../../assets/v2-raw/quick-tip.svg';
 import Header from '../../../components/Header';
+import TipMessage from '../../../components/TipMessage';
 import styles from './styles';
 
 const MethodSelection = ({ navigation }) => {
@@ -55,20 +55,11 @@ const MethodSelection = ({ navigation }) => {
           ))}
         </View>
 
-        {/* Ayuda */}
-        <View style={styles.helpSection}>
-          <Text style={styles.helpTitle}>¿NECESITAS AYUDA?</Text>
-          <View style={styles.helpCard}>
-            <View style={styles.helpContent}>
-              <View style={styles.tipIconContainer}>
-                <QuickTipIcon width={37} height={35} />
-              </View>
-              <Text style={styles.helpText}>
-                RECUERDA EL MÉTODO DE INGRESO QUE ELEGISTE AL DAR DE ALTA EL USUARIO.
-              </Text>
-            </View>
-          </View>
-        </View>
+        <TipMessage 
+          title="¿NECESITAS AYUDA?"
+          message="RECUERDA EL MÉTODO DE INGRESO QUE ELEGISTE AL DAR DE ALTA EL USUARIO."
+          containerStyle={{ paddingHorizontal: 22, marginTop: 25, marginBottom: 30 }}
+        />
       </ScrollView>
     </View>
   );

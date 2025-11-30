@@ -10,6 +10,14 @@ import PinEntry from '../../screens/DigitalPayment/PinEntry';
 import PatternEntry from '../../screens/DigitalPayment/PatternEntry';
 import FingerprintEntry from '../../screens/DigitalPayment/FingerprintEntry';
 import FaceEntry from '../../screens/DigitalPayment/FaceEntry';
+import PaymentMethodSelection from '../../screens/DigitalPayment/PaymentMethodSelection';
+import QRPaymentStep1 from '../../screens/DigitalPayment/QRPaymentStep1';
+import QRPaymentStep2 from '../../screens/DigitalPayment/QRPaymentStep2';
+import QRPaymentStep3 from '../../screens/DigitalPayment/QRPaymentStep3';
+import TransferPaymentStep1 from '../../screens/DigitalPayment/TransferPaymentStep1';
+import TransferPaymentStep2 from '../../screens/DigitalPayment/TransferPaymentStep2';
+import TransferPaymentStep3 from '../../screens/DigitalPayment/TransferPaymentStep3';
+import TransferPaymentStep4 from '../../screens/DigitalPayment/TransferPaymentStep4';
 import HomeScreen from '../../screens/WalletLearning/HomeScreen';
 import Calculator from '../../screens/WalletLearning/Calculator';
 import MyWallet from '../../screens/WalletLearning/MyWallet';
@@ -126,6 +134,70 @@ const HomeNavigation = () => {
         <HomeStack.Screen
           name="FaceEntry"
           component={FaceEntry}
+          options={{
+              headerShown: false,
+              cardStyleInterpolator: forFade,
+          }}
+        />
+        <HomeStack.Screen
+          name="PaymentMethodSelection"
+          component={PaymentMethodSelection}
+          options={{
+              headerShown: false,
+              cardStyleInterpolator: forFade,
+          }}
+        />
+        <HomeStack.Screen
+          name="QRPaymentStep1"
+          component={QRPaymentStep1}
+          options={{
+              headerShown: false,
+              cardStyleInterpolator: forFade,
+          }}
+        />
+        <HomeStack.Screen
+          name="QRPaymentStep2"
+          component={QRPaymentStep2}
+          options={{
+              headerShown: false,
+              cardStyleInterpolator: forFade,
+          }}
+        />
+        <HomeStack.Screen
+          name="QRPaymentStep3"
+          component={QRPaymentStep3}
+          options={{
+              headerShown: false,
+              cardStyleInterpolator: forFade,
+          }}
+        />
+        <HomeStack.Screen
+          name="TransferPaymentStep1"
+          component={TransferPaymentStep1}
+          options={{
+              headerShown: false,
+              cardStyleInterpolator: forFade,
+          }}
+        />
+        <HomeStack.Screen
+          name="TransferPaymentStep2"
+          component={TransferPaymentStep2}
+          options={{
+              headerShown: false,
+              cardStyleInterpolator: forFade,
+          }}
+        />
+        <HomeStack.Screen
+          name="TransferPaymentStep3"
+          component={TransferPaymentStep3}
+          options={{
+              headerShown: false,
+              cardStyleInterpolator: forFade,
+          }}
+        />
+        <HomeStack.Screen
+          name="TransferPaymentStep4"
+          component={TransferPaymentStep4}
           options={{
               headerShown: false,
               cardStyleInterpolator: forFade,

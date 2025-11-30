@@ -26,7 +26,7 @@ const ModeSelection = ({ navigation }) => {
     if (stepId === 'sign-in') {
       navigation.navigate('MethodSelection');
     } else if (stepId === 'pay') {
-      console.log('Navegar a pantalla de pago');
+      navigation.navigate('PaymentMethodSelection');
     }
   };
   const handleCloseModal = () => {
