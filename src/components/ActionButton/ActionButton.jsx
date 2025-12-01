@@ -22,6 +22,8 @@ import { styles } from './styles';
  * - iconLeft: Componente de ícono a la izquierda del texto
  * - iconRight: Componente de ícono a la derecha del texto
  * - fullWidth: Si true, ocupa todo el ancho disponible; si false, ancho mínimo de 169px
+ * - style: Estilos personalizados para el botón
+ * - textStyle: Estilos personalizados para el texto
  */
 const ActionButton = ({ 
   variant = 'primary', 
@@ -31,18 +33,22 @@ const ActionButton = ({
   iconLeft = null,
   iconRight = null,
   fullWidth = false,
+  style,
+  textStyle,
 }) => {
   const buttonStyle = [
     styles.button,
     styles[`button_${variant}`],
     fullWidth ? styles.buttonFullWidth : styles.buttonMinWidth,
-    disabled && styles.buttonDisabled
+    disabled && styles.buttonDisabled,
+    style,  // Custom styles last to override
   ];
 
-  const textStyle = [
+  const textStyles = [
     styles.text,
     styles[`text_${variant}`],
-    disabled && styles.textDisabled
+    disabled && styles.textDisabled,
+    textStyle,  // Custom text styles last to override
   ];
 
   return (
@@ -53,7 +59,7 @@ const ActionButton = ({
       activeOpacity={0.7}
     >
       {iconLeft && <View style={styles.iconLeft}>{iconLeft}</View>}
-      <Text style={textStyle}>{text}</Text>
+      <Text style={textStyles}>{text}</Text>
       {iconRight && <View style={styles.iconRight}>{iconRight}</View>}
     </TouchableOpacity>
   );

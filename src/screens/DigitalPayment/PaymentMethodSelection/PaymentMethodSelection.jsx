@@ -11,11 +11,11 @@ import TipMessage from '../../../components/TipMessage';
 
 const PaymentMethodSelection = ({ navigation }) => {
   const handleQRPayment = () => {
-    navigation.navigate('QRPaymentStep1');
+    navigation.navigate('QRPaymentFlow');
   };
 
   const handleTransferPayment = () => {
-    navigation.navigate('TransferPaymentStep1');
+    navigation.navigate('TransferPaymentFlow');
   };
 
   return (
