@@ -32,13 +32,26 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  line: {
+  stepItem: {
+    zIndex: 2,
+  },
+  lineContainer: {
     flex: 1,
+    height: 2,
+    position: 'relative',
+    overflow: 'hidden',
+  },
+  lineBackground: {
+    position: 'absolute',
+    width: '100%',
     height: 2,
     backgroundColor: '#CED4DA',
   },
-  lineCompleted: {
+  lineProgress: {
+    position: 'absolute',
+    height: 2,
     backgroundColor: '#10b981',
+    zIndex: 1,
   },
   labelContainer: {
     justifyContent: 'center',

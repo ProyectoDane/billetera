@@ -1,12 +1,49 @@
-import React from 'react';
-import { View, Text } from 'react-native';
+import React, { useEffect, useRef } from 'react';
+import { View, Text, Animated } from 'react-native';
 import styles from './styles';
 import CheckmarkIcon from './CheckmarkIcon';
 
 /**
- * Stepper line component
+ * Stepper line component with smooth animations
  */
 const StepperLine = ({ steps = [], currentStep = 1 }) => {
+  // Animation values for each line
+  const lineAnimations = useRef(
+    steps.map(() => new Animated.Value(0))
+  ).current;
+
+  // Animation values for circles
+  const circleScales = useRef(
+    steps.map(() => new Animated.Value(1))
+  ).current;
+
+  useEffect(() => {
+    // Animate lines
+    steps.forEach((_, index) => {
+      const stepNumber = index + 1;
+      const isPastStep = stepNumber < currentStep;
+      
+      Animated.timing(lineAnimations[index], {
+        toValue: isPastStep ? 1 : 0,
+        duration: 130,
+        useNativeDriver: false,
+      }).start();
+    });
+
+    // Animate circles with subtle scale
+    steps.forEach((_, index) => {
+      const stepNumber = index + 1;
+      const isActive = stepNumber === currentStep;
+      
+      Animated.spring(circleScales[index], {
+        toValue: isActive ? 1.1 : 1,
+        friction: 8,
+        tension: 40,
+        useNativeDriver: true,
+      }).start();
+    });
+  }, [currentStep]);
+
   return (
     <View style={styles.container}>
       <Text style={styles.title}>SEGUÍ LOS SIGUIENTES PASOS:</Text>
@@ -34,16 +71,18 @@ const StepperLine = ({ steps = [], currentStep = 1 }) => {
           const isActive = stepNumber === currentStep;
           const isPastStep = stepNumber < currentStep;
           const isLast = index === steps.length - 1;
+          
           return (
-            <>
-              <View key={index} style={styles.stepItem}>
-                {/* Circle */}
-                <View style={[
+            <React.Fragment key={index}>
+              <View style={styles.stepItem}>
+                {/* Circle with scale animation */}
+                <Animated.View style={[
                   styles.circle,
                   isActive && styles.circleActive,
                   isPastStep && styles.circleCompleted,
+                  { transform: [{ scale: circleScales[index] }] }
                 ]}>
-                  {/* Inner dot - only for active and future */}
+                  {/* Inner dot */}
                   <View style={[
                     styles.innerDot,
                     isActive && styles.innerDotActive,
@@ -55,16 +94,26 @@ const StepperLine = ({ steps = [], currentStep = 1 }) => {
                       </View>
                     )}
                   </View>
-                </View>
+                </Animated.View>
               </View>
-              {/* Connector line - after item */}
+              {/* Connector line with progress animation */}
               {!isLast && (
-                <View key={`line-${index}`} style={[
-                  styles.line,
-                  isPastStep && styles.lineCompleted,
-                ]} />
+                <View style={styles.lineContainer}>
+                  <View style={styles.lineBackground} />
+                  <Animated.View 
+                    style={[
+                      styles.lineProgress,
+                      {
+                        width: lineAnimations[index].interpolate({
+                          inputRange: [0, 1],
+                          outputRange: ['0%', '100%']
+                        })
+                      }
+                    ]} 
+                  />
+                </View>
               )}
-            </>
+            </React.Fragment>
           );
         })}
       </View>
