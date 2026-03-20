@@ -114,6 +114,8 @@ export default function AddRemove({
               renderIcon={getTabBarIcon}
               tabStyle={commonStyles.tabStyle}
               labelStyle={commonStyles.tabLabel}
+              activeColor={colors.newBlack}
+              inactiveColor={colors.newBlack}
             />
           )}
         />
