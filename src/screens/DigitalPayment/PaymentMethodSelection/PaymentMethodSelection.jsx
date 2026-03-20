@@ -21,22 +21,22 @@ const PaymentMethodSelection = ({ navigation }) => {
   return (
     <View style={{ flex: 1 }}>
       <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
-      <Header 
-        title="PAGO DIGITAL" 
+      <Header
+        title="PAGO DIGITAL"
         showBackButton={true}
         onBackPress={() => navigation.goBack()}
       />
-      
+
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
-        <Text style={styles.title}>PODÉS PAGAR A TRAVÉS DE:</Text>      
+        <Text style={styles.title}>PODÉS PAGAR A TRAVÉS DE:</Text>
         <View style={styles.optionsContainer}>
-          <Pressable 
-            android_ripple={{ 
+          <Pressable
+            android_ripple={{
               color: '#1f418333',
               borderless: false,
-              foreground: true 
-            }} 
-            onPress={handleQRPayment} 
+              foreground: true
+            }}
+            onPress={handleQRPayment}
             style={({ pressed }) => [
               styles.optionCard,
               pressed && styles.optionCardPressed
@@ -48,19 +48,19 @@ const PaymentMethodSelection = ({ navigation }) => {
             </View>
           </Pressable>
 
-          <Pressable 
-            android_ripple={{ 
+          <Pressable
+            android_ripple={{
               color: '#1f418333',
               borderless: false,
-              foreground: true 
-            }} 
-            onPress={handleTransferPayment} 
+              foreground: true
+            }}
+            onPress={handleTransferPayment}
             style={({ pressed }) => [
               styles.optionCard,
               pressed && styles.optionCardPressed
             ]}
           >
-            <View style={styles.option}>  
+            <View style={styles.option}>
               <TransferIcon width={60} height={60} />
               <Text style={styles.optionTitle}>TRANSFERENCIA</Text>
             </View>
@@ -68,7 +68,7 @@ const PaymentMethodSelection = ({ navigation }) => {
         </View>
         <TipMessage
           title="¿NECESITAS AYUDA?"
-          message="PARA PAGAR VAS A NECESITAR TENER DINERO INGRESADO EN TU CUENTA O TENER CARGADAS EN LA APLICACIÓN TUS TARJETAS DE CRÉDITO O DÉBIDO."
+          message="PARA PAGAR VAS A NECESITAR TENER DINERO INGRESADO EN TU CUENTA O TENER CARGADAS EN LA APLICACIÓN TUS TARJETAS DE CRÉDITO O DÉBITO."
           containerStyle={{ marginBottom: 25 }}
           textStyle={{ fontSize: 12, lineHeight: 18 }}
         />
