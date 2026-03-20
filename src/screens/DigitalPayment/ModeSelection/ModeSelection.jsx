@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, ScrollView, StatusBar } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import LearnIcon from '../../../../assets/v2-raw/Frame 124.svg';
 import PracticeIcon from '../../../../assets/v2-raw/Frame 125.svg';
@@ -33,7 +34,7 @@ const ModeSelection = ({ navigation }) => {
     setModalVisible(false);
   };
   return (
-    <View style={{ flex: 1 }}>
+    <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
       <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
       <Header title="PAGO DIGITAL" />
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
@@ -93,7 +94,7 @@ const ModeSelection = ({ navigation }) => {
         steps={learnSteps}
         description="TE ENSEÑAMOS COMO PAGAR A TRAVÉS DE UNA APLICACIÓN EN TU CELULAR."
       />
-    </View>
+    </SafeAreaView>
   );
 };
 export default ModeSelection;

@@ -1,5 +1,6 @@
 import React from 'react';
 import { FlatList, Text, View, ActivityIndicator } from 'react-native';
+import {SafeAreaView} from 'react-native-safe-area-context';
 
 import ItemWish from '../MyWishes/components/ItemWish';
 
@@ -13,7 +14,7 @@ const WishesFulfilled = () => {
   const handleChange = () => doRefresh(Date.now());
 
   return !loading ? (
-    <View style={styles.list}>
+    <SafeAreaView style={styles.list} edges={['bottom', 'left', 'right']}>
       {wishesFulfilled.length > 0 ? (
         <FlatList
           data={wishesFulfilled}
@@ -37,7 +38,7 @@ const WishesFulfilled = () => {
           <Text>AUN NO TIENES DESEOS CUMPLIDOS!</Text>
         </View>
       )}
-    </View>
+    </SafeAreaView>
   ) : (
     <ActivityIndicator style={styles.spinner} size="large" color={colors.miBilletera} />
   );

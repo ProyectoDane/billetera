@@ -1,5 +1,6 @@
 import React, {useEffect, useState, useRef, useCallback} from 'react';
 import {View, Text, StatusBar, Animated, Easing, Pressable} from 'react-native';
+import {SafeAreaView} from 'react-native-safe-area-context';
 import Header from '../../../components/Header';
 import * as LocalAuthentication from 'expo-local-authentication';
 import ActionButton from '../../../components/ActionButton';
@@ -154,7 +155,7 @@ const FingerprintEntry = ({navigation}) => {
   };
 
   return (
-    <View style={{flex: 1}}>
+    <SafeAreaView style={{flex: 1}} edges={['bottom', 'left', 'right']}>
       <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
       <Header title="INGRESAR CON HUELLA" showBackButton onBackPress={() => navigation.goBack()} />
       <View style={styles.container}>
@@ -197,7 +198,7 @@ const FingerprintEntry = ({navigation}) => {
           />
         </View>
       </View>
-    </View>
+    </SafeAreaView>
   );
 };
 

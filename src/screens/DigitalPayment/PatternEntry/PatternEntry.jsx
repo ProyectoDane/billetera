@@ -1,5 +1,6 @@
 import React, {useRef, useState} from 'react';
 import {View, Text, StatusBar, Dimensions} from 'react-native';
+import {SafeAreaView} from 'react-native-safe-area-context';
 import {Gesture, GestureDetector} from 'react-native-gesture-handler';
 import {useSharedValue, runOnJS} from 'react-native-reanimated';
 import Svg, {Circle, Line} from 'react-native-svg';
@@ -213,7 +214,7 @@ const PatternEntry = ({navigation}) => {
     setHoverAllowed(true);
   };
   return (
-    <View style={{flex: 1}}>
+    <SafeAreaView style={{flex: 1}} edges={['bottom', 'left', 'right']}>
       <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
       <Header title="INGRESAR PATRÓN" showBackButton={true} onBackPress={() => navigation.goBack()} />
       <View style={styles.container}>
@@ -322,7 +323,7 @@ const PatternEntry = ({navigation}) => {
           />
         </View>
       </View>
-    </View>
+    </SafeAreaView>
   );
 };
 export default PatternEntry;

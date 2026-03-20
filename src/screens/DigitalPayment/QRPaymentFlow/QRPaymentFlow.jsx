@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, StatusBar } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import Header from '../../../components/Header';
 import Stepper from './Stepper';
 import QRStep1SVG from '../../../../assets/v2-raw/qr-step1.svg';
@@ -48,7 +49,7 @@ const QRStep3 = () => (
  */
 const QRPaymentFlow = ({ navigation }) => {
   return (
-    <View style={styles.screenContainer}>
+    <SafeAreaView style={styles.screenContainer} edges={['bottom', 'left', 'right']}>
       <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
       <Header title="PAGAR CON QR" showBackButton onBackPress={() => navigation.goBack()} />
       <Stepper
@@ -60,7 +61,7 @@ const QRPaymentFlow = ({ navigation }) => {
         onComplete={() => navigation.navigate('DigitalPayment')}
         onCancel={() => navigation.goBack()}
       />
-    </View>
+    </SafeAreaView>
   );
 };
 

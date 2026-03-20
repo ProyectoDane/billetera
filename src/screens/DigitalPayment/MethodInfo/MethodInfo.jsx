@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, ScrollView, StatusBar, TouchableOpacity, Image } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import Header from '../../../components/Header';
 import ActionButton from '../../../components/ActionButton';
 import PasswordIcon from '../../../../assets/v2-raw/fi-rs-password.svg';
@@ -92,7 +93,7 @@ const MethodInfo = ({ navigation, route }) => {
   };
 
   return (
-    <View style={{ flex: 1 }}>
+    <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
       <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
       <Header 
         title="INGRESAR A LA APP" 
@@ -207,7 +208,7 @@ const MethodInfo = ({ navigation, route }) => {
           />
         </View>
       </ScrollView>
-    </View>
+    </SafeAreaView>
   );
 };
 

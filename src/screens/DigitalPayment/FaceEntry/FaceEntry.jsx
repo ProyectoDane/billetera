@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useRef, useMemo } from 'react';
 import { View, Text, StatusBar, Animated, Easing, Pressable } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import * as CameraModule from 'expo-camera';
 import { useCameraPermissions } from 'expo-camera';
 import Header from '../../../components/Header';
@@ -231,7 +232,7 @@ const FaceEntry = ({ navigation }) => {
     };
   }, [cameraPermission, cameraAvailable, success, navigation, pulseAnim]);
   return (
-    <View style={{ flex: 1 }}>
+    <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
       <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
       <Header title="INGRESAR CON RECONOCIMIENTO FACIAL" showBackButton onBackPress={() => navigation.goBack()} />
       <View style={styles.container}>
@@ -302,7 +303,7 @@ const FaceEntry = ({ navigation }) => {
           <ActionButton variant="outline" text="CANCELAR" onPress={handleCancel} fullWidth={false} />
         </View>
       </View>
-    </View>
+    </SafeAreaView>
   );
 };
 export default FaceEntry;

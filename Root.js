@@ -2,6 +2,7 @@ import React, {useCallback, useContext, useEffect, useState} from 'react';
 import {View} from 'react-native';
 import FlashMessage from 'react-native-flash-message';
 import * as SplashScreen from 'expo-splash-screen';
+import {SafeAreaProvider} from 'react-native-safe-area-context';
 
 import AppNavigation from './src/navigation/AppNavigation';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
@@ -97,12 +98,14 @@ const Root = () => {
 
   if (!appIsReady) return null;
   return (
-    <View style={{ flex: 1 }} onLayout={onLayoutRootView}>
+    <SafeAreaProvider>
+      <View style={{ flex: 1 }} onLayout={onLayoutRootView}>
         <GestureHandlerRootView style={{ flex: 1 }}>
           <AppNavigation />
         </GestureHandlerRootView>
         <FlashMessage position="top" />
-    </View>
+      </View>
+    </SafeAreaProvider>
   );
 };
 

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, ScrollView, StatusBar, TouchableOpacity } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import Header from '../../../components/Header';
 import ActionButton from '../../../components/ActionButton';
 import LockIcon from '../../../../assets/v2-raw/fi-rs-lock.svg';
@@ -28,7 +29,7 @@ const PinEntry = ({ navigation }) => {
     ['', '0', 'delete']
   ];
   return (
-    <View style={{ flex: 1 }}>
+    <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
       <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
       <Header 
         title="INGRESAR PIN" 
@@ -112,7 +113,7 @@ const PinEntry = ({ navigation }) => {
           />
         </View>
       </ScrollView>
-    </View>
+    </SafeAreaView>
   );
 };
 export default PinEntry;

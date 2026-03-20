@@ -2,6 +2,7 @@ import React, {useEffect, useMemo, useState} from 'react';
 import {colors} from '../../../../constants';
 import SvgPiggyBank from '../../HomeScreen/SvgPiggyBank';
 import {Alert, View} from 'react-native';
+import {SafeAreaView} from 'react-native-safe-area-context';
 import {SceneMap, TabBar, TabView} from 'react-native-tab-view';
 import AddRemoveMoney from './AddRemoveMoney';
 import SingleButton from '../../../../components/SingleButton';
@@ -90,7 +91,7 @@ export default function AddRemove({
   );
 
   return (
-    <View style={{flex: 1, justifyContent: 'center', flexBasis: 60}}>
+    <SafeAreaView style={{flex: 1, justifyContent: 'center', flexBasis: 60}} edges={['bottom', 'left', 'right']}>
       <Card containerStyle={{flex: 2, maxHeight: 100}}>
         <CardSection>
           <View style={flexrow}>
@@ -131,7 +132,7 @@ export default function AddRemove({
           style={{...WishesStyles.container, width: '100%', marginBottom: 10}}
         />
       </View>
-    </View>
+    </SafeAreaView>
   );
 }
 

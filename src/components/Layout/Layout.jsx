@@ -1,20 +1,19 @@
 import React from 'react';
-import {StatusBar, View} from 'react-native';
+import {StatusBar} from 'react-native';
+import {SafeAreaView} from 'react-native-safe-area-context';
 
 import {colors} from '../../constants';
 import {styles as layoutStyles} from './styles';
 
-const Layout = ({children}, style={}) => {
+const Layout = ({children, style = {}}) => {
     return (
-        // <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
-        //SafeAreaView ???
-        <View style={{...layoutStyles.container, ...(style)}}
-              edges={['top', 'left', 'right']}>
+        <SafeAreaView
+            style={{...layoutStyles.container, ...style}}
+            edges={['bottom', 'left', 'right']}>
             <StatusBar barStyle="dark-content"
                        backgroundColor={colors.white}/>
             {children}
-        </View>
-        // </TouchableWithoutFeedback>
+        </SafeAreaView>
     );
 };
 

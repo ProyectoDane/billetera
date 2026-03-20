@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, StatusBar } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import Header from '../../../components/Header';
 import Stepper from '../QRPaymentFlow/Stepper';
 import TransferStep1SVG from '../../../../assets/v2-raw/transfer-step1.svg';
@@ -54,7 +55,7 @@ const TransferStep4 = () => (
  */
 const TransferPaymentFlow = ({ navigation }) => {
   return (
-    <View style={styles.screenContainer}>
+    <SafeAreaView style={styles.screenContainer} edges={['bottom', 'left', 'right']}>
       <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
       <Header title="TRANSFERIR DINERO" showBackButton={true} onBackPress={() => navigation.goBack()} />
       <Stepper
@@ -67,7 +68,7 @@ const TransferPaymentFlow = ({ navigation }) => {
         onComplete={() => navigation.navigate('DigitalPayment')}
         onCancel={() => navigation.goBack()}
       />
-    </View>
+    </SafeAreaView>
   );
 };
 

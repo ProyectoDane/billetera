@@ -9,6 +9,7 @@ import {styles as itemWishStyles} from '../../MyWishes/components/ItemWish/style
 import {bottomButtonContainer, shadow} from '../../../../constants/styles';
 import SingleButton from '../../../../components/SingleButton';
 import {View, Text, useWindowDimensions} from 'react-native';
+import {SafeAreaView} from 'react-native-safe-area-context';
 import SvgCash from "../../MyWallet/SvgCash";
 import SvgBills from "../../MyWallet/SvgBills";
 
@@ -83,7 +84,7 @@ export default function ManualPayment({
   );
 
   return (
-    <View style={{flex: 1}}>
+    <SafeAreaView style={{flex: 1}} edges={['bottom', 'left', 'right']}>
       <View
         style={{
           ...cardStyles.card,
@@ -162,6 +163,6 @@ export default function ManualPayment({
           onPress={() => navigation.goBack()}
         />
       </View>
-    </View>
+    </SafeAreaView>
   );
 }

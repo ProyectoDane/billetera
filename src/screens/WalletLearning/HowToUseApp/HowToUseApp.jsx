@@ -1,12 +1,13 @@
 import React from 'react';
-import { Text, View } from 'react-native';
+import { Text } from 'react-native';
+import {SafeAreaView} from 'react-native-safe-area-context';
 
 const HowToUseApp = () => {
   return (
-    <View style={{ flex: 1, justifyContent: 'center' }}>
+    <SafeAreaView style={{ flex: 1, justifyContent: 'center' }} edges={['bottom', 'left', 'right']}>
       <Text style={{ textAlign: 'center' }}>¿ COMO USAR LA APP ?</Text>
       <Text style={{ textAlign: 'center' }}>PROXIMAMENTE</Text>
-    </View>
+    </SafeAreaView>
   );
 };
 

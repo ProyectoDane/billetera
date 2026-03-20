@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import HomeIcon from '../../../assets/v2-raw/home-icon.svg';
 import { styles } from './styles';
 
@@ -22,6 +23,7 @@ const Header = ({
   onHomePress
 }) => {
   const navigation = useNavigation();
+  const insets = useSafeAreaInsets();
 
   const handleBackPress = () => {
     if (onBackPress) {
@@ -40,7 +42,7 @@ const Header = ({
   };
 
   return (
-    <View style={styles.header}>
+    <View style={[styles.header, { paddingTop: insets.top + 20 }]}>
       <View style={styles.headerContent}>
         {showBackButton && (
           <TouchableOpacity 

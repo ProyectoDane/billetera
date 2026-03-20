@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, ScrollView, StatusBar, TouchableOpacity } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import PasswordIcon from '../../../../assets/v2-raw/fi-rs-password.svg';
 import PatternIcon from '../../../../assets/v2-raw/pattern-icon.svg';
 import FingerprintIcon from '../../../../assets/v2-raw/huella-digital.svg';
@@ -23,7 +24,7 @@ const MethodSelection = ({ navigation }) => {
   ];
 
   return (
-    <View style={{ flex: 1 }}>
+    <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
       <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
       <Header 
         title="INGRESAR A LA APP" 
@@ -61,7 +62,7 @@ const MethodSelection = ({ navigation }) => {
           containerStyle={{ paddingHorizontal: 22, marginTop: 25, marginBottom: 30 }}
         />
       </ScrollView>
-    </View>
+    </SafeAreaView>
   );
 };
 

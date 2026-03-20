@@ -5,7 +5,6 @@ export const styles = StyleSheet.create({
     backgroundColor: '#1f4183',
     paddingHorizontal: 22,
     paddingVertical: 20,
-    paddingTop: 48,
   },
   headerContent: {
     flexDirection: 'row',

@@ -1,5 +1,6 @@
 import React, {useContext, useEffect} from 'react';
 import {ScrollView, Text, TouchableOpacity, View} from 'react-native';
+import {SafeAreaView} from 'react-native-safe-area-context';
 
 import {AddRemoveContext} from '../AddRemove/AddRemoveContext';
 
@@ -62,6 +63,7 @@ const HomeScreen = ({ navigation }) => {
     let cardTextStyle = {fontSize: 10};
     let bottomIconsStyles = {marginBottom: 15};
     return (
+    <SafeAreaView style={{flex: 1}} edges={['bottom', 'left', 'right']}>
     <ScrollView hideTextFooter>
       <View style={{ overflow: 'hidden' }}>
         <View style={styles.headerContainer}>
@@ -156,6 +158,7 @@ const HomeScreen = ({ navigation }) => {
         </View>
         {/*<Button title="Press me" onPress={() => { throw new Error('Hello, again, Sentry!'); }}/>*/}
     </ScrollView>
+    </SafeAreaView>
   );
 };
 

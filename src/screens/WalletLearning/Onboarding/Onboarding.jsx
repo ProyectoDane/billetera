@@ -1,5 +1,6 @@
 import React from 'react';
-import {SafeAreaView, StatusBar, Text, useWindowDimensions} from 'react-native';
+import {StatusBar, Text, useWindowDimensions} from 'react-native';
+import {SafeAreaView} from 'react-native-safe-area-context';
 
 import OnboardSlide from '../../../components/OnboardSlide';
 
@@ -42,7 +43,7 @@ const Onboarding = (props) => {
   ];
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['top', 'bottom', 'left', 'right']}>
       <StatusBar hidden />
         <OnboardSlide slides={slides} {...props} />
     </SafeAreaView>

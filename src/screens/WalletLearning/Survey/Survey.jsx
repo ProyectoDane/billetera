@@ -1,6 +1,7 @@
 import React, {useRef, useState, useEffect, useContext} from 'react';
 import { View, ActivityIndicator, useWindowDimensions } from 'react-native';
 import { WebView } from 'react-native-webview';
+import {SafeAreaView} from 'react-native-safe-area-context';
 import { useIsFocused } from '@react-navigation/native';
 
 import Text from '../../../components/TextUppercase';
@@ -86,7 +87,7 @@ const Survey = ({ navigation, route }) => {
   );
 
   return (
-    <View style={firstTime ? styles.containerFistTime : styles.container}>
+    <SafeAreaView style={firstTime ? styles.containerFistTime : styles.container} edges={['bottom', 'left', 'right']}>
       {done ? (
         renderScreenAgain(
           labels.surveyScreen.complete,
@@ -114,7 +115,7 @@ const Survey = ({ navigation, route }) => {
           }}
         />
       )}
-    </View>
+    </SafeAreaView>
   );
 };
 

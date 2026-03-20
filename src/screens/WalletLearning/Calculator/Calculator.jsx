@@ -1,5 +1,6 @@
 import React from 'react';
 import {Text, View} from 'react-native';
+import {SafeAreaView} from 'react-native-safe-area-context';
 import {colors} from '../../../constants';
 import CalcBtn from './components';
 
@@ -11,6 +12,7 @@ const Calculator = () => {
   const { lastNumber, currentNumber, buttons, handleInput } = useCalculator();
 
   return (
+    <SafeAreaView style={{flex: 1}} edges={['bottom', 'left', 'right']}>
     <View>
       <View style={styles.results}>
         <Text style={styles.historyText}>{lastNumber}</Text>
@@ -148,6 +150,7 @@ const Calculator = () => {
             </View>
         </View>
     </View>
+    </SafeAreaView>
   );
 };
 

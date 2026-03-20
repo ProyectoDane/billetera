@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, ScrollView, StatusBar, Pressable } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import QRIcon from '../../../../assets/v2-raw/qr-code.svg';
 import TransferIcon from '../../../../assets/v2-raw/transfer.svg';
@@ -19,7 +20,7 @@ const PaymentMethodSelection = ({ navigation }) => {
   };
 
   return (
-    <View style={{ flex: 1 }}>
+    <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
       <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
       <Header
         title="PAGO DIGITAL"
@@ -73,7 +74,7 @@ const PaymentMethodSelection = ({ navigation }) => {
           textStyle={{ fontSize: 12, lineHeight: 18 }}
         />
       </ScrollView>
-    </View>
+    </SafeAreaView>
   );
 };
 

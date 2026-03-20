@@ -1,6 +1,7 @@
 import React from 'react';
 import {Image, Linking, Text, TouchableOpacity, useWindowDimensions, View} from 'react-native';
 import {ScrollView} from 'react-native-gesture-handler';
+import {SafeAreaView} from 'react-native-safe-area-context';
 
 import daneLogo from '../../../../assets/dane_logo.png';
 import tincLogo from '../../../../assets/tinc_logo.png';
@@ -56,6 +57,7 @@ const About = () => {
     marginVertical: 15
   }}></View>;
   return (
+    <SafeAreaView style={{flex: 1}} edges={['bottom', 'left', 'right']}>
     <ScrollView style={{}}>
       <View style={{...styles.container}}>
         <TextUppercase bold style={{...styles.title, marginBottom: 10}}>{labels.aboutScreen.dane}</TextUppercase>
@@ -96,6 +98,7 @@ const About = () => {
         </Text>
       </View>
     </ScrollView>
+    </SafeAreaView>
   );
 };
 
