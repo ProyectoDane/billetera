@@ -91,13 +91,13 @@ export default function AddRemove({
 
   return (
     <View style={{flex: 1, justifyContent: 'center', flexBasis: 60}}>
-      <Card containerStyle={{flex: 0.9, maxHeight: 100}}>
+      <Card containerStyle={{flex: 2, maxHeight: 100}}>
         <CardSection>
           <View style={flexrow}>
             {isWallet ? <SvgWallet style={svgicon} /> : <SvgPiggyBank style={svgicon} />}
             <CardText>{title}</CardText>
           </View>
-          <Amount>{actualTotal}</Amount>
+          <Amount align="flex-end">{actualTotal}</Amount>
         </CardSection>
       </Card>
       <View style={{...cardStyles.card, ...shadow, flex: 5, margin: 10, width: 'auto'}}>
@@ -139,7 +139,7 @@ export const promptAlert = (total, actual, onPress) => {
   return Alert.alert(
     'Hay cambios sin guardar'.toUpperCase(),
     `¿Deseas descartarlos y volver a la pantalla de inicio?
-     Saldo actual: ${total} 
+     Saldo actual: ${total}
      Saldo sin guardar: ${actual}`.toUpperCase(),
     [
       {text: 'Quedarme aquí'.toUpperCase(), style: 'cancel', onPress: () => {}},

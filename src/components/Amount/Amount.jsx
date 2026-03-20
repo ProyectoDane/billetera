@@ -3,13 +3,13 @@ import { Text, View } from 'react-native';
 import { colors } from '../../constants';
 import { formatAmount as formatAmount } from '../../utils/functions/formatNum';
 
-const Amount = ({ children, showDecimals = null }) => {
+const Amount = ({ children, showDecimals = null, align = 'center' }) => {
   let withDecimals = showDecimals !== null ? showDecimals : null;
   return (
     <View
       style={{
         flex: 1,
-        alignItems: 'center',
+        alignItems: align,
       }}>
       <Text
         style={{
