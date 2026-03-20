@@ -89,28 +89,26 @@ export default function ManualPayment({
           ...cardStyles.card,
           margin: 10,
           width: 'auto',
-          flex: 1,
-          flexBasis: 60,
+          minHeight: 60,
           paddingVertical: 10,
-          flexGrow: 0,
           ...shadow,
         }}
       >
-        <View style={{...itemWishStyles.itemTextRow}}>
+        <View style={{...itemWishStyles.itemTextRow, flex: undefined, flexGrow: 0, flexBasis: 'auto'}}>
           <Text style={{...itemWishStyles.itemLabel}}>TOTAL</Text>
           <Text style={{...itemWishStyles.valueItem}}>{formatNum(totalFreeze)}</Text>
         </View>
         {totalPayment > 0 ? (
-          <View style={{...itemWishStyles.itemTextRow}}>
+          <View style={{...itemWishStyles.itemTextRow, flex: undefined, flexGrow: 0, flexBasis: 'auto'}}>
             <Text style={{...itemWishStyles.itemLabel}}>TE FALTA PAGAR</Text>
             <Text style={{...itemWishStyles.valueItem}}>{formatNum(totalPayment)}</Text>
           </View>
         ) : totalPayment === 0 ? (
-          <View style={{...itemWishStyles.itemTextRow}}>
+          <View style={{...itemWishStyles.itemTextRow, flex: undefined, flexGrow: 0, flexBasis: 'auto'}}>
             <Text style={{...itemWishStyles.itemLabel}}>PAGASTE JUSTO</Text>
           </View>
         ) : (
-          <View style={{...itemWishStyles.itemTextRow}}>
+          <View style={{...itemWishStyles.itemTextRow, flex: undefined, flexGrow: 0, flexBasis: 'auto'}}>
             <Text style={{...itemWishStyles.itemLabel}}>TU VUELTO ES </Text>
             <Text style={{...itemWishStyles.valueItem, ...itemWishStyles.valueItemSpecial}}>
               {formatNum(Math.abs(totalPayment))}
@@ -132,6 +130,8 @@ export default function ManualPayment({
               renderIcon={getTabBarIcon}
               tabStyle={commonStyles.tabStyle}
               labelStyle={commonStyles.tabLabel}
+              activeColor={colors.newBlack}
+              inactiveColor={colors.newBlack}
             />
           )}
         />

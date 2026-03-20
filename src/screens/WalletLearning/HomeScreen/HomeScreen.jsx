@@ -95,7 +95,7 @@ const HomeScreen = ({ navigation }) => {
             <TouchableOpacity
               style={styles.modifyBtn}
               onPress={() => navigation.navigate(SCREEN_NAME.ADD_REMOVE, { from: 'wallet' })}>
-              <Text style={styles.btnText}>AGREGAR/QUITAR</Text>
+              <Text style={styles.btnText}>AGREGAR / QUITAR</Text>
             </TouchableOpacity>
             <TouchableOpacity
               style={styles.buyBtn}
@@ -117,7 +117,7 @@ const HomeScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={styles.modifyBtn}
                 onPress={() => navigation.navigate(SCREEN_NAME.ADD_REMOVE_SAVINGS, { from: 'savings' })}>
-                <Text style={styles.btnText}>AGREGAR/QUITAR</Text>
+                <Text style={styles.btnText}>AGREGAR / QUITAR</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 style={styles.buyBtn}

@@ -65,7 +65,7 @@ const CustomButton = ({ Icon, label, amount, onPress, isWallet, from }) => {
               from: from,
             })
           }>
-          <Text style={styles.btnText}>AGREGAR/QUITAR</Text>
+          <Text style={styles.btnText}>AGREGAR / QUITAR</Text>
         </TouchableOpacity>
         <TouchableOpacity
           style={styles.buyBtn}

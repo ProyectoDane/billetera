@@ -56,7 +56,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     borderRadius: 5,
     flex: 1,
-    height: 40,
+    minHeight: 40,
     backgroundColor: colors.misAhorros,
   },
   modifyBtn: {
@@ -65,7 +65,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     borderRadius: 5,
     flex: 1,
-    height: 40,
+    minHeight: 40,
     backgroundColor: colors.blueText,
     // ...shadow2,
   },
