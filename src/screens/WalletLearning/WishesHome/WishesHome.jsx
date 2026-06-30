@@ -30,11 +30,11 @@ const WishesHome = ({navigation, route}) => {
                         </View>
                     </View>
                 </View>
-                <View style={WalletStyles.container}>
-                    <Card containerStyle={{flex: 1,}}>
+                <View style={{...WalletStyles.container}}>
+                    <Card containerStyle={{flex: 1, flexGrow: 1}}>
                         <CardSection
                             onPress={() => navigation.navigate(NAVIGATION_TITLE.WISHES)}>
-                            <View style={flexrow}>
+                          <View style={{...flexrow, alignContent: 'stretch'}}>
                                 <View style={styles.icon}>
                                     <FontAwesome5
                                         name={'magic'}
@@ -42,7 +42,7 @@ const WishesHome = ({navigation, route}) => {
                                         color={colors.primary}
                                     />
                                 </View>
-                                <CardText>MIS DESEOS</CardText>
+                                <CardText style={{flexGrow: 1}}>MIS DESEOS</CardText>
                             </View>
                         </CardSection>
                     </Card>
@@ -51,7 +51,7 @@ const WishesHome = ({navigation, route}) => {
                     <Card containerStyle={{flex: 1,}}>
                         <CardSection
                             onPress={() => navigation.navigate(NAVIGATION_TITLE.WISHES_FULLFILLED)}>
-                            <View style={flexrow}>
+                            <View style={{...flexrow, flexGrow: 1, alignItems: 'stretch'}}>
                                 <View style={styles.icon}>
                                     <FontAwesome5
                                         name={'grin-stars'}
@@ -59,7 +59,8 @@ const WishesHome = ({navigation, route}) => {
                                         color={colors.primary}
                                     />
                                 </View>
-                                <CardText>MIS DESEOS CUMPLIDOS</CardText>
+                                <CardText style={{flexGrow: 1,  alignItems: 'center',
+                                  backgroundColor: 'red',}}>MIS DESEOS CUMPLIDOS</CardText>
                             </View>
                         </CardSection>
                     </Card>
