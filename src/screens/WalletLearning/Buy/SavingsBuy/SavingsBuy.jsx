@@ -1,5 +1,5 @@
 import React, {useContext} from 'react';
-import {useNavigation} from '@react-navigation/native';
+import {useNavigation} from 'expo-router/react-navigation';
 
 import {ManualPaymentContext} from '../../AddRemove/ManualPaymentContext';
 import {AddRemoveContext} from '../../AddRemove/AddRemoveContext';

@@ -1,6 +1,6 @@
 import React, { useContext, useState } from 'react';
 import { Alert, Text, TouchableOpacity, View } from 'react-native';
-import { CommonActions, useNavigation } from '@react-navigation/native';
+import { CommonActions, useNavigation } from 'expo-router/react-navigation';
 import { FontAwesome5 } from '@expo/vector-icons';
 import * as Progress from 'react-native-progress/';
 

@@ -1,6 +1,6 @@
 import React, { useContext } from 'react';
 import { Image, TouchableOpacity } from 'react-native';
-import { useNavigation, useRoute } from '@react-navigation/native';
+import { useNavigation, useRoute } from 'expo-router/react-navigation';
 import { FontAwesome5 } from '@expo/vector-icons';
 
 import { colors, SCREEN_NAME } from '../../constants';

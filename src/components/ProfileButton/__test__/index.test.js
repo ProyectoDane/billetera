@@ -5,7 +5,7 @@ import { SCREEN_NAME } from '../../../constants';
 
 const mockedNavigation = jest.fn();
 
-jest.mock('@react-navigation/native', () => {
+jest.mock('expo-router/react-navigation', () => {
   return {
     useRoute: jest.fn(() => ({ name: 'CALCULADORA' })),
     useNavigation: jest.fn(() => ({ navigate: mockedNavigation })),

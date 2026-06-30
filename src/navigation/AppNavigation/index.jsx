@@ -1,6 +1,6 @@
 import React from 'react';
-import { createStackNavigator } from '@react-navigation/stack';
-import { NavigationContainer } from '@react-navigation/native';
+import { createStackNavigator } from 'expo-router/build/react-navigation/stack';
+import { NavigationContainer } from 'expo-router/react-navigation';
 
 import Home from '../../screens/Home';
 import ModeSelection from '../../screens/DigitalPayment/ModeSelection';

@@ -1,5 +1,5 @@
 // Vendor
-import { NavigationContext } from '@react-navigation/core';
+import { NavigationContext } from 'expo-router/react-navigation';
 import React from 'react';
 
 // Internal

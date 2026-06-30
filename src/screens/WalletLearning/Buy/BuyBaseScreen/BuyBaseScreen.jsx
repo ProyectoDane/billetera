@@ -2,7 +2,7 @@ import React, {useContext, useEffect, useState} from 'react';
 import {Keyboard, ScrollView, Text, View} from 'react-native';
 import {FormProvider, useForm} from 'react-hook-form';
 import {yupResolver} from '@hookform/resolvers/yup';
-import {useNavigation} from '@react-navigation/native';
+import {useNavigation} from 'expo-router/react-navigation';
 
 import InputText from '../../../../components/InputText';
 import Layout from '../../../../components/Layout';

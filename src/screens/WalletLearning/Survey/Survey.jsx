@@ -2,7 +2,7 @@ import React, {useRef, useState, useEffect, useContext} from 'react';
 import { View, ActivityIndicator, useWindowDimensions } from 'react-native';
 import { WebView } from 'react-native-webview';
 import {SafeAreaView} from 'react-native-safe-area-context';
-import { useIsFocused } from '@react-navigation/native';
+import { useIsFocused } from 'expo-router/react-navigation';
 
 import Text from '../../../components/TextUppercase';
 import SingleButton from '../../../components/SingleButton';
