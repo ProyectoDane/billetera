@@ -2,7 +2,10 @@
 
 ## Project Overview
 
-React Native / Expo SDK 54 educational finance app ("Como Pago") targeting children and learners with disabilities. Fully offline — all data is stored in SQLite via `expo-sqlite`. The UI and all user-facing strings are in **Spanish**.
+React Native / Expo SDK 56 educational finance app ("Como Pago") targeting children and learners with disabilities. Fully offline — all data is stored in SQLite via `expo-sqlite`. The UI and all user-facing strings are in **Spanish**.
+
+- **New Architecture is enabled** (`newArchEnabled: true` in `app.json`)
+- **Hermes JS engine** on both iOS and Android
 
 ## Build, Lint & Test
 
@@ -116,9 +119,19 @@ SVGs are imported as React components via `react-native-svg-transformer` (config
 
 Toast messages use `react-native-flash-message` via helpers in `src/utils/functions/toastNotifcation.js`.
 
+### Multi-Step Flows
+
+`src/screens/DigitalPayment/QRPaymentFlow/` contains a reusable stepper pattern:
+- **`useStepper`** hook — manages current step, `goToNextStep`, `goToPreviousStep`, `isFirstStep`, `isLastStep`
+- **`Stepper`** component — accepts `steps={[{ label, component }]}`, `onComplete`, `onCancel`
+- **`StepActions`** component — navigation buttons
+
+Use `Stepper` for any sequential instructional or payment flow. Steps access shared state via closure over the parent component.
+
 ### Testing
 
 - Jest with `jest-expo` preset
-- Icon libraries are mocked in `jest-setup.js` (replaced with plain `View`)
-- Navigation test helpers in `src/utils/mockNavigation/`
+- Import `render` from `src/utils/test-utils` (not directly from `@testing-library/react-native`) — it wraps with mock navigation context via `src/utils/renderWithMockNavigation.jsx`
+- Icon libraries are mocked in `jest-setup.js` (replaced with plain `View`); `Alert.alert` is also spied on
+- Navigation test helpers in `src/utils/mockNavigation/`; the returned `navigation` mock is accessible from `render()` results
 - Coverage ignores: utils, constants, navigation, validations, mockData
