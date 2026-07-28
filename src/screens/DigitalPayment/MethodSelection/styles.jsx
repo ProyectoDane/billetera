@@ -31,6 +31,16 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
+  methodCardDisabled: {
+    opacity: 0.5,
+  },
+  comingSoonBadge: {
+    fontSize: 10,
+    fontFamily: 'Roboto',
+    fontWeight: '500',
+    color: '#7c7c7c',
+    letterSpacing: 0.3,
+  },
   methodContent: {
     alignItems: 'center',
     gap: 16,

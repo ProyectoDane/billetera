@@ -7,12 +7,25 @@ import FingerprintIcon from '../../../../assets/v2-raw/huella-digital.svg';
 import FaceIcon from '../../../../assets/v2-raw/fi-rs-smile.svg';
 import Header from '../../../components/Header';
 import TipMessage from '../../../components/TipMessage';
+import { toastNotification } from '../../../utils/functions/toastNotifcation';
 import styles from './styles';
 
-const MethodSelection = ({ navigation }) => {
+// Métodos aún no implementados en el flujo de práctica.
+const COMING_SOON_METHODS = ['fingerprint', 'face'];
+
+const MethodSelection = ({ navigation, route }) => {
+  const practiceMode = route?.params?.practiceMode === true;
 
   const handleMethodSelect = (method) => {
-    console.log('Método seleccionado:', method);
+    if (practiceMode) {
+      if (COMING_SOON_METHODS.includes(method)) {
+        toastNotification('Este método estará disponible próximamente.', 'info');
+        return;
+      }
+      const nextScreen = method === 'pattern' ? 'PatternEntry' : 'PinEntry';
+      navigation.navigate(nextScreen, { mode: 'define' });
+      return;
+    }
     navigation.navigate('MethodInfo', { selectedMethod: method });
   };
 
@@ -39,21 +52,27 @@ const MethodSelection = ({ navigation }) => {
 
         {/* Grid de métodos */}
         <View style={styles.methodsGrid}>
-          {methods.map((method) => (
-            <TouchableOpacity
-              key={method.id}
-              style={styles.methodCard}
-              onPress={() => handleMethodSelect(method.id)}
-              activeOpacity={0.7}
-            >
-              <View style={styles.methodContent}>
-                <View style={styles.iconContainer}>
-                  <method.icon {...method.iconSize} />
+          {methods.map((method) => {
+            const isComingSoon = practiceMode && COMING_SOON_METHODS.includes(method.id);
+            return (
+              <TouchableOpacity
+                key={method.id}
+                style={[styles.methodCard, isComingSoon && styles.methodCardDisabled]}
+                onPress={() => handleMethodSelect(method.id)}
+                activeOpacity={0.7}
+              >
+                <View style={styles.methodContent}>
+                  <View style={styles.iconContainer}>
+                    <method.icon {...method.iconSize} />
+                  </View>
+                  <Text style={styles.methodTitle}>{method.title}</Text>
+                  {isComingSoon && (
+                    <Text style={styles.comingSoonBadge}>PRÓXIMAMENTE</Text>
+                  )}
                 </View>
-                <Text style={styles.methodTitle}>{method.title}</Text>
-              </View>
-            </TouchableOpacity>
-          ))}
+              </TouchableOpacity>
+            );
+          })}
         </View>
 
         <TipMessage 

@@ -56,6 +56,19 @@ const styles = StyleSheet.create({
     textAlignVertical: 'center',
     textAlign: 'center',
   },
+  errorText: {
+    fontFamily: 'Roboto',
+    fontSize: 14,
+    fontWeight: '400',
+    color: '#e03c37',
+    textAlign: 'center',
+    marginTop: -25,
+    marginBottom: 25,
+  },
+  checkContainer: {
+    marginTop: 20,
+    marginBottom: 20,
+  },
   keyboard: {
     width: '100%',
     maxWidth: 300,

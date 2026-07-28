@@ -8,21 +8,26 @@ import ChevronRight from '../../../../assets/v2-raw/chevron-right-blue.svg';
 import Header from '../../../components/Header';
 import ActionButton from '../../../components/ActionButton';
 import StepsModal from '../../../components/StepsModal';
+import { toastNotification } from '../../../utils/functions/toastNotifcation';
 import styles from './styles';
 const ModeSelection = ({ navigation }) => {
   const [modalVisible, setModalVisible] = useState(false);
+  const [practiceModalVisible, setPracticeModalVisible] = useState(false);
   const learnSteps = [
     { id: 'sign-in', icon: 'sign-in', title: 'INGRESAR A LA APP' },
     { id: 'pay', icon: 'usd', title: 'PAGAR' },
+  ];
+  const practiceSteps = [
+    { id: 'sign-in', icon: 'sign-in', title: 'INGRESAR A LA APP' },
+    { id: 'pay', icon: 'usd', title: 'REALIZAR UN PAGO' },
   ];
   const handleLearn = () => {
     setModalVisible(true);
   };
   const handlePractice = () => {
-    console.log('Navegar a practicar');
+    setPracticeModalVisible(true);
   };
   const handleStepPress = (stepId) => {
-    console.log('Paso seleccionado:', stepId);
     setModalVisible(false);
     if (stepId === 'sign-in') {
       navigation.navigate('MethodSelection');
@@ -30,8 +35,19 @@ const ModeSelection = ({ navigation }) => {
       navigation.navigate('PaymentMethodSelection');
     }
   };
+  const handlePracticeStepPress = (stepId) => {
+    setPracticeModalVisible(false);
+    if (stepId === 'sign-in') {
+      navigation.navigate('PracticeNavigation');
+    } else if (stepId === 'pay') {
+      toastNotification('Esta opción estará disponible próximamente.', 'info');
+    }
+  };
   const handleCloseModal = () => {
     setModalVisible(false);
+  };
+  const handleClosePracticeModal = () => {
+    setPracticeModalVisible(false);
   };
   return (
     <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
@@ -93,6 +109,14 @@ const ModeSelection = ({ navigation }) => {
         onStepPress={handleStepPress}
         steps={learnSteps}
         description="TE ENSEÑAMOS COMO PAGAR A TRAVÉS DE UNA APLICACIÓN EN TU CELULAR."
+      />
+      {}
+      <StepsModal
+        visible={practiceModalVisible}
+        onClose={handleClosePracticeModal}
+        onStepPress={handlePracticeStepPress}
+        steps={practiceSteps}
+        description="ELEGÍ QUÉ QUERÉS SIMULAR."
       />
     </SafeAreaView>
   );

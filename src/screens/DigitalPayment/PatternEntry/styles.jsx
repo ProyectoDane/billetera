@@ -31,4 +31,15 @@ export default StyleSheet.create({
     justifyContent: 'space-around',
     marginTop: 16,
   },
+  errorText: {
+    fontFamily: 'Roboto',
+    fontSize: 14,
+    fontWeight: '400',
+    color: '#e03c37',
+    textAlign: 'center',
+    marginBottom: 8,
+  },
+  checkContainer: {
+    marginBottom: 20,
+  },
 });

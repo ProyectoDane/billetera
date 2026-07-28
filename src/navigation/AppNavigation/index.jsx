@@ -11,6 +11,7 @@ import PatternEntry from '../../screens/DigitalPayment/PatternEntry';
 import FingerprintEntry from '../../screens/DigitalPayment/FingerprintEntry';
 import FaceEntry from '../../screens/DigitalPayment/FaceEntry';
 import PaymentMethodSelection from '../../screens/DigitalPayment/PaymentMethodSelection';
+import PracticeNavigation from '../../screens/DigitalPayment/Practice';
 import QRPaymentFlow from '../../screens/DigitalPayment/QRPaymentFlow';
 import TransferPaymentFlow from '../../screens/DigitalPayment/TransferPaymentFlow';
 import HomeScreen from '../../screens/WalletLearning/HomeScreen';
@@ -137,6 +138,14 @@ const HomeNavigation = () => {
         <HomeStack.Screen
           name="PaymentMethodSelection"
           component={PaymentMethodSelection}
+          options={{
+              headerShown: false,
+              cardStyleInterpolator: forFade,
+          }}
+        />
+        <HomeStack.Screen
+          name="PracticeNavigation"
+          component={PracticeNavigation}
           options={{
               headerShown: false,
               cardStyleInterpolator: forFade,

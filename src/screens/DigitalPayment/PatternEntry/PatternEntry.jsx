@@ -1,4 +1,4 @@
-import React, {useRef, useState} from 'react';
+import React, {useContext, useEffect, useRef, useState} from 'react';
 import {View, Text, StatusBar, Dimensions} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {Gesture, GestureDetector} from 'react-native-gesture-handler';
@@ -6,7 +6,9 @@ import {useSharedValue, runOnJS} from 'react-native-reanimated';
 import Svg, {Circle, Line} from 'react-native-svg';
 import Header from '../../../components/Header';
 import ActionButton from '../../../components/ActionButton';
+import CheckAnimation from '../../../components/CheckAnimation';
 import LockIcon from '../../../../assets/v2-raw/fi-rs-lock.svg';
+import {PracticeContext} from '../Practice/PracticeContext';
 import styles from './styles';
 const gridSize = 3;
 const dotRadius = 24;
@@ -16,12 +18,25 @@ const enforceAdjacency = true;
 const screenWidth = Dimensions.get('window').width;
 const gridSizePx = Math.min(screenWidth - 64, 240);
 const spacing = Math.max((gridSizePx - dotRadius * 2 * gridSize) / (gridSize - 1), 8);
-const PatternEntry = ({navigation}) => {
+const MIN_PATTERN_LENGTH = 4;
+const MAX_ATTEMPTS = 3;
+
+const arraysEqual = (a, b) =>
+  Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((v, i) => v === b[i]);
+
+const PatternEntry = ({navigation, route}) => {
+  const mode = route?.params?.mode || 'learn';
+  const {pattern: storedPattern, setPattern: setStoredPattern} = useContext(PracticeContext);
+
   const [pattern, setPattern] = useState([]);
   const [isDrawing, setIsDrawing] = useState(false);
   const [lastTouch, setLastTouch] = useState(null);
   const [hoveredDot, setHoveredDot] = useState(-1);
   const [hoverAllowed, setHoverAllowed] = useState(true);
+  const [error, setError] = useState(false);
+  const [verified, setVerified] = useState(false);
+  const [showContinue, setShowContinue] = useState(false);
+  const attemptsRef = useRef(0);
   const maxPatternLength = 9;
   const dotPositions = Array.from({length: gridSize * gridSize}, (_, i) => {
     const row = Math.floor(i / gridSize);
@@ -39,9 +54,37 @@ const PatternEntry = ({navigation}) => {
   const lastSharedX = useSharedValue(-1);
   const lastSharedY = useSharedValue(-1);
   const moveCounter = useSharedValue(0);
-  const startPattern = (idx) => setPattern([idx]);
+  const startPattern = (idx) => {
+    setError(false);
+    setPattern([idx]);
+  };
   const pushDot = (idx) =>
     setPattern((prev) => (prev.includes(idx) || prev.length >= maxPatternLength ? prev : [...prev, idx]));
+
+  // Valida el patrón dibujado contra el guardado cuando el gesto termina (modo verify).
+  useEffect(() => {
+    if (mode !== 'verify' || isDrawing || verified || pattern.length === 0) return undefined;
+
+    const validationTimeout = setTimeout(() => {
+      if (arraysEqual(pattern, storedPattern)) {
+        setVerified(true);
+        return;
+      }
+      attemptsRef.current += 1;
+      if (attemptsRef.current >= MAX_ATTEMPTS) {
+        navigation.replace('PracticeResult', {method: 'pattern', outcome: 'locked'});
+      } else {
+        setError(true);
+        setTimeout(() => {
+          setPattern([]);
+          setLastTouch(null);
+        }, 700);
+      }
+    }, 0);
+
+    return () => clearTimeout(validationTimeout);
+  }, [mode, isDrawing, verified, pattern, storedPattern, navigation]);
+
   const gesture = Gesture.Pan()
     .minDistance(0)
     .onBegin((e) => {
@@ -199,10 +242,8 @@ const PatternEntry = ({navigation}) => {
         runOnJS(setHoverAllowed)(true);
       } catch (_e) {}
     });
-  const handleContinue = () => {
-    navigation.goBack();
-  };
   const handleReset = () => {
+    setError(false);
     setPattern([]);
     setIsDrawing(false);
     setLastTouch(null);
@@ -213,15 +254,60 @@ const PatternEntry = ({navigation}) => {
     setHoveredDot(-1);
     setHoverAllowed(true);
   };
+  const handleClose = () => {
+    navigation.goBack();
+  };
+  const handleContinueDefine = () => {
+    if (pattern.length < MIN_PATTERN_LENGTH) return;
+    setStoredPattern(pattern);
+    // `navigation.navigate` reutiliza esta misma instancia de pantalla al
+    // pasar a mode="verify" (ya está en el stack), así que limpiamos el
+    // patrón dibujado para que la pantalla de verificación arranque en blanco.
+    handleReset();
+    navigation.navigate('PatternEntry', {mode: 'verify'});
+  };
+  const handleCheckDone = () => setShowContinue(true);
+  const handleGoToResult = () => {
+    navigation.replace('PracticeResult', {method: 'pattern', outcome: 'success'});
+  };
+
+  const headerTitle = mode === 'define' ? 'CREAR PATRÓN' : 'INGRESAR PATRÓN';
+  const bodyTitle = mode === 'define' ? 'Dibujá tu patrón (mínimo 4 puntos)' : 'Dibuja tu patrón';
+
+  if (mode === 'verify' && verified) {
+    return (
+      <SafeAreaView style={{flex: 1}} edges={['bottom', 'left', 'right']}>
+        <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
+        <Header title={headerTitle} showBackButton={true} onBackPress={() => navigation.goBack()} />
+        <View style={styles.container}>
+          <View style={styles.checkContainer}>
+            <CheckAnimation onDone={handleCheckDone} />
+          </View>
+          <Text style={styles.title}>¡Patrón correcto!</Text>
+          {showContinue && (
+            <View style={styles.buttonWrapper}>
+              <ActionButton
+                variant="primaryFull"
+                text="CONTINUAR"
+                onPress={handleGoToResult}
+                fullWidth={false}
+              />
+            </View>
+          )}
+        </View>
+      </SafeAreaView>
+    );
+  }
+
   return (
     <SafeAreaView style={{flex: 1}} edges={['bottom', 'left', 'right']}>
       <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
-      <Header title="INGRESAR PATRÓN" showBackButton={true} onBackPress={() => navigation.goBack()} />
+      <Header title={headerTitle} showBackButton={true} onBackPress={() => navigation.goBack()} />
       <View style={styles.container}>
         <View style={styles.iconContainer}>
           <LockIcon width={48} height={48} />
         </View>
-        <Text style={styles.title}>Dibuja tu patrón</Text>
+        <Text style={styles.title}>{bodyTitle}</Text>
         <GestureDetector gesture={gesture}>
           <View
             style={{
@@ -256,7 +342,7 @@ const PatternEntry = ({navigation}) => {
                       y1={from.y}
                       x2={to.x}
                       y2={to.y}
-                      stroke="#1f4183"
+                      stroke={error ? '#e03c37' : '#1f4183'}
                       strokeWidth={5}
                       strokeLinecap="round"
                     />
@@ -299,14 +385,17 @@ const PatternEntry = ({navigation}) => {
                   cx={pos.x}
                   cy={pos.y}
                   r={dotRadius}
-                  fill={pattern.includes(idx) ? '#1f4183' : '#fff'}
-                  stroke="#1f4183"
+                  fill={pattern.includes(idx) ? (error ? '#e03c37' : '#1f4183') : '#fff'}
+                  stroke={error ? '#e03c37' : '#1f4183'}
                   strokeWidth={2}
                 />
               ))}
             </Svg>
           </View>
         </GestureDetector>
+        {mode === 'verify' && error && (
+          <Text style={styles.errorText}>Patrón incorrecto, intente otra vez</Text>
+        )}
         <View style={styles.buttonWrapper}>
           <ActionButton
             variant="outline"
@@ -315,12 +404,22 @@ const PatternEntry = ({navigation}) => {
             disabled={pattern.length === 0}
             fullWidth={false}
           />
-          <ActionButton
-            variant="tertiary"
-            text="CERRAR"
-            onPress={handleContinue}
-            fullWidth={false}
-          />
+          {mode === 'define' ? (
+            <ActionButton
+              variant="primaryFull"
+              text="SIGUIENTE"
+              onPress={handleContinueDefine}
+              disabled={pattern.length < MIN_PATTERN_LENGTH}
+              fullWidth={false}
+            />
+          ) : (
+            <ActionButton
+              variant="tertiary"
+              text="CERRAR"
+              onPress={handleClose}
+              fullWidth={false}
+            />
+          )}
         </View>
       </View>
     </SafeAreaView>
