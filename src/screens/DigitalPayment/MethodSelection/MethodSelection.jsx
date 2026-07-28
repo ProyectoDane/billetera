@@ -12,7 +12,7 @@ import { toastNotification } from '../../../utils/functions/toastNotifcation';
 import styles from './styles';
 
 // Métodos aún no implementados en el flujo de práctica.
-const COMING_SOON_METHODS = ['face'];
+const COMING_SOON_METHODS = [];
 
 const MethodSelection = ({ navigation, route }) => {
   const practiceMode = route?.params?.practiceMode === true;
@@ -37,6 +37,30 @@ const MethodSelection = ({ navigation, route }) => {
     }
   };
 
+  const handleFaceIdPractice = async () => {
+    try {
+      const hasHardware = await LocalAuthentication.hasHardwareAsync();
+      const isEnrolled = await LocalAuthentication.isEnrolledAsync();
+      const supportedTypes = await LocalAuthentication.supportedAuthenticationTypesAsync();
+      const hasFacialRecognition = supportedTypes.includes(
+        LocalAuthentication.AuthenticationType.FACIAL_RECOGNITION
+      );
+      if (!hasHardware || !isEnrolled || !hasFacialRecognition) {
+        toastNotification(
+          'Necesitas un dispositivo con reconocimiento facial para poder acceder',
+          'warning'
+        );
+        return;
+      }
+      navigation.navigate('FaceIdLogin');
+    } catch (_err) {
+      toastNotification(
+        'Necesitas un dispositivo con reconocimiento facial para poder acceder',
+        'warning'
+      );
+    }
+  };
+
   const handleMethodSelect = (method) => {
     if (practiceMode) {
       if (COMING_SOON_METHODS.includes(method)) {
@@ -45,6 +69,10 @@ const MethodSelection = ({ navigation, route }) => {
       }
       if (method === 'fingerprint') {
         handleFingerprintPractice();
+        return;
+      }
+      if (method === 'face') {
+        handleFaceIdPractice();
         return;
       }
       const nextScreen = method === 'pattern' ? 'PatternEntry' : 'PinEntry';

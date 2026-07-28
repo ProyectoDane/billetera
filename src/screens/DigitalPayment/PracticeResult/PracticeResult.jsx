@@ -11,26 +11,36 @@ const METHOD_LABEL = {
   pin: 'PIN',
   pattern: 'PATRÓN',
   fingerprint: 'HUELLA',
+  face: 'ROSTRO',
+};
+
+// Métodos biométricos: no tienen un paso de "definir" dentro de la app (usan
+// la huella/rostro real ya enrolado en el dispositivo), así que no tiene
+// sentido ofrecer "cambiarlo".
+const BIOMETRIC_METHODS = ['fingerprint', 'face'];
+
+const ENTRY_SCREEN_BY_METHOD = {
+  pattern: 'PatternEntry',
+  fingerprint: 'FingerprintLogin',
+  face: 'FaceIdLogin',
 };
 
 /**
- * Pantalla de resultado compartida entre PIN, Patrón y Huella para el flujo
- * "Quiero practicar" (Ingresar a la app).
+ * Pantalla de resultado compartida entre PIN, Patrón, Huella y Face ID para
+ * el flujo "Quiero practicar" (Ingresar a la app).
  *
- * route.params = { method: 'pin' | 'pattern' | 'fingerprint', outcome: 'success' | 'locked' }
+ * route.params = { method: 'pin' | 'pattern' | 'fingerprint' | 'face', outcome: 'success' | 'locked' }
  */
 const PracticeResult = ({ navigation, route }) => {
   const { method = 'pin', outcome = 'success' } = route?.params || {};
-  const entryScreen =
-    method === 'pattern' ? 'PatternEntry' : method === 'fingerprint' ? 'FingerprintLogin' : 'PinEntry';
+  const entryScreen = ENTRY_SCREEN_BY_METHOD[method] || 'PinEntry';
   const methodLabel = METHOD_LABEL[method] || METHOD_LABEL.pin;
   const isSuccess = outcome === 'success';
-  // La huella no tiene un paso de "definir" dentro de la app (es la huella
-  // real del dispositivo), así que no tiene sentido ofrecer "cambiarla".
-  const canChangeMethod = method !== 'fingerprint';
+  const isBiometric = BIOMETRIC_METHODS.includes(method);
+  const canChangeMethod = !isBiometric;
 
   const handleRetry = () => {
-    navigation.replace(entryScreen, method === 'fingerprint' ? undefined : { mode: 'verify' });
+    navigation.replace(entryScreen, isBiometric ? undefined : { mode: 'verify' });
   };
 
   const handleChange = () => {
