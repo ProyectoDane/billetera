@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, ScrollView, StatusBar, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import * as LocalAuthentication from 'expo-local-authentication';
 import PasswordIcon from '../../../../assets/v2-raw/fi-rs-password.svg';
 import PatternIcon from '../../../../assets/v2-raw/pattern-icon.svg';
 import FingerprintIcon from '../../../../assets/v2-raw/huella-digital.svg';
@@ -11,15 +12,39 @@ import { toastNotification } from '../../../utils/functions/toastNotifcation';
 import styles from './styles';
 
 // Métodos aún no implementados en el flujo de práctica.
-const COMING_SOON_METHODS = ['fingerprint', 'face'];
+const COMING_SOON_METHODS = ['face'];
 
 const MethodSelection = ({ navigation, route }) => {
   const practiceMode = route?.params?.practiceMode === true;
+
+  const handleFingerprintPractice = async () => {
+    try {
+      const hasHardware = await LocalAuthentication.hasHardwareAsync();
+      const isEnrolled = await LocalAuthentication.isEnrolledAsync();
+      if (!hasHardware || !isEnrolled) {
+        toastNotification(
+          'Necesitas un dispositivo con lector de huella digital para poder acceder',
+          'warning'
+        );
+        return;
+      }
+      navigation.navigate('FingerprintLogin');
+    } catch (_err) {
+      toastNotification(
+        'Necesitas un dispositivo con lector de huella digital para poder acceder',
+        'warning'
+      );
+    }
+  };
 
   const handleMethodSelect = (method) => {
     if (practiceMode) {
       if (COMING_SOON_METHODS.includes(method)) {
         toastNotification('Este método estará disponible próximamente.', 'info');
+        return;
+      }
+      if (method === 'fingerprint') {
+        handleFingerprintPractice();
         return;
       }
       const nextScreen = method === 'pattern' ? 'PatternEntry' : 'PinEntry';

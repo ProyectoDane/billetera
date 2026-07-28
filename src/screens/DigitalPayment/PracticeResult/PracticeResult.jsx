@@ -10,22 +10,27 @@ import styles from './styles';
 const METHOD_LABEL = {
   pin: 'PIN',
   pattern: 'PATRÓN',
+  fingerprint: 'HUELLA',
 };
 
 /**
- * Pantalla de resultado compartida entre PIN y Patrón para el flujo
+ * Pantalla de resultado compartida entre PIN, Patrón y Huella para el flujo
  * "Quiero practicar" (Ingresar a la app).
  *
- * route.params = { method: 'pin' | 'pattern', outcome: 'success' | 'locked' }
+ * route.params = { method: 'pin' | 'pattern' | 'fingerprint', outcome: 'success' | 'locked' }
  */
 const PracticeResult = ({ navigation, route }) => {
   const { method = 'pin', outcome = 'success' } = route?.params || {};
-  const entryScreen = method === 'pattern' ? 'PatternEntry' : 'PinEntry';
+  const entryScreen =
+    method === 'pattern' ? 'PatternEntry' : method === 'fingerprint' ? 'FingerprintLogin' : 'PinEntry';
   const methodLabel = METHOD_LABEL[method] || METHOD_LABEL.pin;
   const isSuccess = outcome === 'success';
+  // La huella no tiene un paso de "definir" dentro de la app (es la huella
+  // real del dispositivo), así que no tiene sentido ofrecer "cambiarla".
+  const canChangeMethod = method !== 'fingerprint';
 
   const handleRetry = () => {
-    navigation.replace(entryScreen, { mode: 'verify' });
+    navigation.replace(entryScreen, method === 'fingerprint' ? undefined : { mode: 'verify' });
   };
 
   const handleChange = () => {
@@ -65,12 +70,14 @@ const PracticeResult = ({ navigation, route }) => {
             onPress={handleRetry}
             fullWidth={true}
           />
-          <ActionButton
-            variant="outline"
-            text={`CAMBIAR EL ${methodLabel}`}
-            onPress={handleChange}
-            fullWidth={true}
-          />
+          {canChangeMethod && (
+            <ActionButton
+              variant="outline"
+              text={`CAMBIAR EL ${methodLabel}`}
+              onPress={handleChange}
+              fullWidth={true}
+            />
+          )}
           <ActionButton
             variant="tertiary"
             text="SALIR"

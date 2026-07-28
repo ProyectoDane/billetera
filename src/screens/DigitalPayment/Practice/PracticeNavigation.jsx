@@ -5,6 +5,7 @@ import { PracticeProvider } from './PracticeContext';
 import MethodSelection from '../MethodSelection';
 import PinEntry from '../PinEntry';
 import PatternEntry from '../PatternEntry';
+import FingerprintLogin from '../FingerprintLogin';
 import PracticeResult from '../PracticeResult';
 
 const PracticeStack = createStackNavigator();
@@ -38,6 +39,7 @@ const PracticeNavigation = () => (
       />
       <PracticeStack.Screen name="PinEntry" component={PinEntry} />
       <PracticeStack.Screen name="PatternEntry" component={PatternEntry} />
+      <PracticeStack.Screen name="FingerprintLogin" component={FingerprintLogin} />
       <PracticeStack.Screen name="PracticeResult" component={PracticeResult} />
     </PracticeStack.Navigator>
   </PracticeProvider>
