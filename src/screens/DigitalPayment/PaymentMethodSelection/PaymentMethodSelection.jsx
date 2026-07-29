@@ -10,13 +10,23 @@ import ActionButton from '../../../components/ActionButton';
 import styles from './styles';
 import TipMessage from '../../../components/TipMessage';
 
-const PaymentMethodSelection = ({ navigation }) => {
+const PaymentMethodSelection = ({ navigation, route }) => {
+  const practiceMode = route?.params?.practiceMode === true;
+
   const handleQRPayment = () => {
-    navigation.navigate('QRPaymentFlow');
+    if (practiceMode) {
+      navigation.navigate('QRPayFlowSelection');
+    } else {
+      navigation.navigate('QRPaymentFlow');
+    }
   };
 
   const handleTransferPayment = () => {
-    navigation.navigate('TransferPaymentFlow');
+    if (practiceMode) {
+      navigation.navigate('TransferAliasEntry');
+    } else {
+      navigation.navigate('TransferPaymentFlow');
+    }
   };
 
   return (

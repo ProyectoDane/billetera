@@ -3,7 +3,8 @@ import * as SQLite from 'expo-sqlite';
 import {
   queryCreateTables,
   queryInsertMoney,
-  queryInsertUser
+  queryInsertUser,
+  queryInsertTransferSettings
 } from '../constants/bdStructure';
 
 // export const db = SQLite.openDatabaseSync('db.DaneWallet');
@@ -65,6 +66,11 @@ export const initialization = async () => {
     await executeInitQuery(queryInsertUser);
   } catch (err) {
     console.log('Error queryInsertUser: ', err);
+  }
+  try {
+    await executeInitQuery(queryInsertTransferSettings);
+  } catch (err) {
+    console.log('Error queryInsertTransferSettings: ', err);
   }
   console.log("db initialization done!");
 };

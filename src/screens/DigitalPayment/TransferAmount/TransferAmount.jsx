@@ -1,0 +1,92 @@
+import React, { useMemo, useState } from 'react';
+import { View, Text, TextInput, ScrollView, StatusBar } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import Header from '../../../components/Header';
+import ActionButton from '../../../components/ActionButton';
+import TipMessage from '../../../components/TipMessage';
+import styles from './styles';
+
+/**
+ * Paso 3 del flujo de transferencia: el usuario ingresa el importe a
+ * transferir. La selección del origen de los fondos (cuenta/tarjeta/préstamo)
+ * y las cuotas se resuelven en la pantalla siguiente (TransferPaymentSource).
+ *
+ * route.params = { recipientCBU, recipientName, recipientCUIT,
+ *                   originAccountNumber, settings }
+ */
+const TransferAmount = ({ navigation, route }) => {
+  const { recipientCBU, recipientName, recipientCUIT, originAccountNumber, settings } =
+    route?.params || {};
+
+  const [amountText, setAmountText] = useState('');
+  const [touched, setTouched] = useState(false);
+
+  const amount = useMemo(() => {
+    const parsed = Number(amountText.replace(/[^0-9]/g, ''));
+    return Number.isFinite(parsed) ? parsed : 0;
+  }, [amountText]);
+
+  const isAmountValid = amount > 0;
+
+  const handleContinue = () => {
+    if (!isAmountValid) {
+      setTouched(true);
+      return;
+    }
+    navigation.navigate('TransferPaymentSource', {
+      recipientCBU,
+      recipientName,
+      recipientCUIT,
+      originAccountNumber,
+      settings,
+      amount,
+    });
+  };
+
+  return (
+    <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
+      <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
+      <Header title="TRANSFERIR DINERO" showBackButton onBackPress={() => navigation.goBack()} />
+      <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
+        <View style={styles.card}>
+          <Text style={styles.label}>MONTO A TRANSFERIR</Text>
+          <View style={styles.amountInputWrapper}>
+            <Text style={styles.amountPrefix}>$</Text>
+            <TextInput
+              style={styles.amountInput}
+              value={amountText}
+              onChangeText={setAmountText}
+              onBlur={() => setTouched(true)}
+              keyboardType="numeric"
+              placeholder="0"
+              placeholderTextColor="#bbb"
+              autoFocus
+            />
+          </View>
+          {touched && !isAmountValid && (
+            <Text style={styles.errorText}>INGRESÁ UN MONTO VÁLIDO</Text>
+          )}
+        </View>
+
+        <TipMessage
+          title="¿NECESITAS AYUDA?"
+          message="EN EL SIGUIENTE PASO ELEGÍS DESDE DÓNDE SALEN LOS FONDOS."
+          containerStyle={{ marginBottom: 25 }}
+          textStyle={{ fontSize: 12, lineHeight: 18 }}
+        />
+
+        <View style={styles.buttonWrapper}>
+          <ActionButton
+            variant="primaryFull"
+            text="SIGUIENTE"
+            onPress={handleContinue}
+            disabled={touched && !isAmountValid}
+            fullWidth={true}
+          />
+        </View>
+      </ScrollView>
+    </SafeAreaView>
+  );
+};
+
+export default TransferAmount;

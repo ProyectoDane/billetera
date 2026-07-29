@@ -1,0 +1,69 @@
+import React from 'react';
+import { View, Text, ScrollView, StatusBar } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import Header from '../../../components/Header';
+import ActionButton from '../../../components/ActionButton';
+import styles from './styles';
+
+/**
+ * Paso 2 del flujo de transferencia: muestra los datos del destinatario
+ * resueltos a partir del CBU/ALIAS ingresado (o los valores por defecto /
+ * configurados en TransferSimulationSettings).
+ *
+ * route.params = { cbuOrAlias, recipientCBU, recipientName, recipientCUIT,
+ *                   originAccountNumber, settings }
+ */
+const TransferRecipient = ({ navigation, route }) => {
+  const {
+    recipientCBU,
+    recipientName,
+    recipientCUIT,
+    originAccountNumber,
+    settings,
+  } = route?.params || {};
+
+  const handleContinue = () => {
+    navigation.navigate('TransferAmount', {
+      recipientCBU,
+      recipientName,
+      recipientCUIT,
+      originAccountNumber,
+      settings,
+    });
+  };
+
+  return (
+    <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
+      <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
+      <Header title="TRANSFERIR DINERO" showBackButton onBackPress={() => navigation.goBack()} />
+      <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
+        <View style={styles.card}>
+          <Text style={styles.rowLabel}>NOMBRE</Text>
+          <Text style={styles.rowValue}>{recipientName}</Text>
+
+          <Text style={styles.rowLabel}>CBU</Text>
+          <Text style={styles.rowValue}>{recipientCBU}</Text>
+
+          <Text style={styles.rowLabel}>ENTIDAD</Text>
+          <Text style={styles.rowValue}>Banco de la Nación Argentina</Text>
+
+          <View style={styles.divider} />
+
+          <Text style={styles.rowLabel}>CUIT</Text>
+          <Text style={styles.rowValue}>{recipientCUIT}</Text>
+        </View>
+
+        <View style={styles.buttonWrapper}>
+          <ActionButton
+            variant="primaryFull"
+            text="SIGUIENTE"
+            onPress={handleContinue}
+            fullWidth={true}
+          />
+        </View>
+      </ScrollView>
+    </SafeAreaView>
+  );
+};
+
+export default TransferRecipient;

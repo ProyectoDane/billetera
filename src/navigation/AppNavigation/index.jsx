@@ -14,6 +14,20 @@ import PaymentMethodSelection from '../../screens/DigitalPayment/PaymentMethodSe
 import PracticeNavigation from '../../screens/DigitalPayment/Practice';
 import QRPaymentFlow from '../../screens/DigitalPayment/QRPaymentFlow';
 import TransferPaymentFlow from '../../screens/DigitalPayment/TransferPaymentFlow';
+import QRPayFlowSelection from '../../screens/DigitalPayment/QRPayFlowSelection';
+import QRPayScan from '../../screens/DigitalPayment/QRPayScan';
+import QRPayMerchant from '../../screens/DigitalPayment/QRPayMerchant';
+import QRPayProcessing from '../../screens/DigitalPayment/QRPayProcessing';
+import QRPayConfirmation from '../../screens/DigitalPayment/QRPayConfirmation';
+import QRPaySuccess from '../../screens/DigitalPayment/QRPaySuccess';
+import TransferAliasEntry from '../../screens/DigitalPayment/TransferAliasEntry';
+import TransferRecipient from '../../screens/DigitalPayment/TransferRecipient';
+import TransferAmount from '../../screens/DigitalPayment/TransferAmount';
+import TransferPaymentSource from '../../screens/DigitalPayment/TransferPaymentSource';
+import TransferConfirmation from '../../screens/DigitalPayment/TransferConfirmation';
+import TransferProcessing from '../../screens/DigitalPayment/TransferProcessing';
+import TransferSuccess from '../../screens/DigitalPayment/TransferSuccess';
+import TransferSimulationSettings from '../../screens/DigitalPayment/TransferSimulationSettings';
 import HomeScreen from '../../screens/WalletLearning/HomeScreen';
 import Calculator from '../../screens/WalletLearning/Calculator';
 import MyWallet from '../../screens/WalletLearning/MyWallet';
@@ -162,6 +176,118 @@ const HomeNavigation = () => {
         <HomeStack.Screen
           name="TransferPaymentFlow"
           component={TransferPaymentFlow}
+          options={{
+              headerShown: false,
+              cardStyleInterpolator: forFade,
+          }}
+        />
+        <HomeStack.Screen
+          name="QRPayFlowSelection"
+          component={QRPayFlowSelection}
+          options={{
+              headerShown: false,
+              cardStyleInterpolator: forFade,
+          }}
+        />
+        <HomeStack.Screen
+          name="QRPayScan"
+          component={QRPayScan}
+          options={{
+              headerShown: false,
+              cardStyleInterpolator: forFade,
+          }}
+        />
+        <HomeStack.Screen
+          name="QRPayMerchant"
+          component={QRPayMerchant}
+          options={{
+              headerShown: false,
+              cardStyleInterpolator: forFade,
+          }}
+        />
+        <HomeStack.Screen
+          name="QRPayProcessing"
+          component={QRPayProcessing}
+          options={{
+              headerShown: false,
+              cardStyleInterpolator: forFade,
+          }}
+        />
+        <HomeStack.Screen
+          name="QRPayConfirmation"
+          component={QRPayConfirmation}
+          options={{
+              headerShown: false,
+              cardStyleInterpolator: forFade,
+          }}
+        />
+        <HomeStack.Screen
+          name="QRPaySuccess"
+          component={QRPaySuccess}
+          options={{
+              headerShown: false,
+              cardStyleInterpolator: forFade,
+          }}
+        />
+        <HomeStack.Screen
+          name="TransferAliasEntry"
+          component={TransferAliasEntry}
+          options={{
+              headerShown: false,
+              cardStyleInterpolator: forFade,
+          }}
+        />
+        <HomeStack.Screen
+          name="TransferRecipient"
+          component={TransferRecipient}
+          options={{
+              headerShown: false,
+              cardStyleInterpolator: forFade,
+          }}
+        />
+        <HomeStack.Screen
+          name="TransferAmount"
+          component={TransferAmount}
+          options={{
+              headerShown: false,
+              cardStyleInterpolator: forFade,
+          }}
+        />
+        <HomeStack.Screen
+          name="TransferPaymentSource"
+          component={TransferPaymentSource}
+          options={{
+              headerShown: false,
+              cardStyleInterpolator: forFade,
+          }}
+        />
+        <HomeStack.Screen
+          name="TransferConfirmation"
+          component={TransferConfirmation}
+          options={{
+              headerShown: false,
+              cardStyleInterpolator: forFade,
+          }}
+        />
+        <HomeStack.Screen
+          name="TransferProcessing"
+          component={TransferProcessing}
+          options={{
+              headerShown: false,
+              cardStyleInterpolator: forFade,
+          }}
+        />
+        <HomeStack.Screen
+          name="TransferSuccess"
+          component={TransferSuccess}
+          options={{
+              headerShown: false,
+              cardStyleInterpolator: forFade,
+          }}
+        />
+        <HomeStack.Screen
+          name="TransferSimulationSettings"
+          component={TransferSimulationSettings}
           options={{
               headerShown: false,
               cardStyleInterpolator: forFade,

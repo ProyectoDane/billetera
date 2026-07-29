@@ -24,6 +24,17 @@ export const styles = StyleSheet.create({
     lineHeight: 24,
     marginTop: -4,
   },
+  menuButton: {
+    padding: 5,
+    width: 32,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  menuIcon: {
+    color: '#ffffff',
+    fontSize: 22,
+    fontWeight: '700',
+  },
   headerTitle: {
     color: '#ffffff',
     fontSize: 14,
