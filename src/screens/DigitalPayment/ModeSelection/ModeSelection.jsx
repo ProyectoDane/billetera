@@ -8,7 +8,6 @@ import ChevronRight from '../../../../assets/v2-raw/chevron-right-blue.svg';
 import Header from '../../../components/Header';
 import ActionButton from '../../../components/ActionButton';
 import StepsModal from '../../../components/StepsModal';
-import { toastNotification } from '../../../utils/functions/toastNotifcation';
 import styles from './styles';
 const ModeSelection = ({ navigation }) => {
   const [modalVisible, setModalVisible] = useState(false);
@@ -40,7 +39,7 @@ const ModeSelection = ({ navigation }) => {
     if (stepId === 'sign-in') {
       navigation.navigate('PracticeNavigation');
     } else if (stepId === 'pay') {
-      toastNotification('Esta opción estará disponible próximamente.', 'info');
+      navigation.navigate('PaymentMethodSelection', { practiceMode: true });
     }
   };
   const handleCloseModal = () => {

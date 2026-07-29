@@ -2,7 +2,7 @@
   "expo": {
     "name": "Como Pago",
     "slug": "dane_billetera_JS",
-    "version": "2.1.0",
+    "version": "2.2.0",
     "orientation": "portrait",
     "icon": "./assets/favicon.png",
     "assetBundlePatterns": [
@@ -49,6 +49,9 @@
             "compileSdkVersion": 36,
             "targetSdkVersion": 36,
             "buildToolsVersion": "36.0.0"
+          },
+          "ios": {
+            "deploymentTarget": "16.4"
           }
         }
       ],
