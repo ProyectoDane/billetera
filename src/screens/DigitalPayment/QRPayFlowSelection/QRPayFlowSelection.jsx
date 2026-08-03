@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, ScrollView, StatusBar, Pressable } from 'react-native';
+import { View, Text, ScrollView, StatusBar, Pressable, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Header from '../../../components/Header';
 import QRIcon from '../../../../assets/v2-raw/qr-code.svg';
@@ -12,16 +12,35 @@ import styles from './styles';
  *
  * - "SALDO YA CARGADO": el comercio ya tiene un monto propio (random).
  * - "INGRESAR MONTO": el usuario escribe el monto a pagar.
+ *
+ * Primera pantalla del flujo QR: desde acá también se accede a la
+ * configuración de simulación (`PaymentSimulationSettings`), compartida con
+ * el flujo de Transferencia.
  */
 const QRPayFlowSelection = ({ navigation }) => {
   const handleSelect = (flowType) => {
     navigation.navigate('QRPayScan', { flowType });
   };
 
+  const handleMenuPress = () => {
+    Alert.alert('Opciones de la simulación', undefined, [
+      {
+        text: 'Configurar simulación',
+        onPress: () => navigation.navigate('PaymentSimulationSettings'),
+      },
+      { text: 'Cancelar', style: 'cancel' },
+    ]);
+  };
+
   return (
     <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
       <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
-      <Header title="PAGAR CON QR" showBackButton onBackPress={() => navigation.goBack()} />
+      <Header
+        title="PAGAR CON QR"
+        showBackButton
+        onBackPress={() => navigation.goBack()}
+        onMenuPress={handleMenuPress}
+      />
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
         <Text style={styles.title}>ELEGÍ CÓMO QUERÉS PRACTICAR</Text>
         <View style={styles.optionsContainer}>

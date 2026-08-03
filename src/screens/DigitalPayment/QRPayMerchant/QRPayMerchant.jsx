@@ -1,13 +1,15 @@
-import React, { useContext, useMemo, useState } from 'react';
+import React, { useContext, useEffect, useMemo, useState } from 'react';
 import { View, Text, TextInput, ScrollView, StatusBar } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Header from '../../../components/Header';
 import ActionButton from '../../../components/ActionButton';
 import { AddRemoveContext } from '../../WalletLearning/AddRemove/AddRemoveContext';
+import {
+  getPaymentSettings,
+  DEFAULT_PAYMENT_SETTINGS,
+} from '../../../dataAccess/PaymentSimulationSettings';
 import { formatNum } from '../../../utils/functions/formatNum';
 import styles from './styles';
-
-const MERCHANT_NAME = 'Supermercado Ramón';
 
 const randomAmount = () => {
   // Monto random entre $1.000 y $50.000, redondeado a la centena.
@@ -19,18 +21,29 @@ const randomAmount = () => {
 
 /**
  * Pasos 2 y 3 combinados del flujo de práctica "Pagar con QR": muestra el
- * comercio y el monto a pagar (fijo o a ingresar) junto con la única cuenta
- * origen disponible. No descuenta dinero real: la billetera se muestra solo
- * como referencia visual.
+ * comercio (según lo configurado en `PaymentSimulationSettings`, compartida
+ * con el flujo de Transferencia) y el monto a pagar (fijo o a ingresar). La
+ * elección del medio de pago se resuelve en la pantalla siguiente
+ * (`QRPayPaymentSource`).
  *
  * route.params = { flowType: 'fixed' | 'manual' }
  */
 const QRPayMerchant = ({ navigation, route }) => {
   const { flowType } = route?.params || {};
-  const { totalMoneyWallet } = useContext(AddRemoveContext);
+  const { currentUser } = useContext(AddRemoveContext);
+  const userId = currentUser?.id || 1;
+
+  const [settings, setSettings] = useState(DEFAULT_PAYMENT_SETTINGS);
   const [fixedAmount] = useState(randomAmount);
   const [amountText, setAmountText] = useState('');
   const [touched, setTouched] = useState(false);
+
+  useEffect(() => {
+    (async () => {
+      const loaded = await getPaymentSettings(userId);
+      setSettings(loaded);
+    })();
+  }, [userId]);
 
   const manualAmount = useMemo(() => {
     const parsed = Number(amountText.replace(/[^0-9]/g, ''));
@@ -45,7 +58,11 @@ const QRPayMerchant = ({ navigation, route }) => {
       setTouched(true);
       return;
     }
-    navigation.navigate('QRPayConfirmation', { merchant: MERCHANT_NAME, amount });
+    navigation.navigate('QRPayPaymentSource', {
+      merchant: settings.merchantName,
+      amount,
+      settings,
+    });
   };
 
   return (
@@ -55,7 +72,7 @@ const QRPayMerchant = ({ navigation, route }) => {
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
         <View style={styles.card}>
           <Text style={styles.merchantLabel}>LE VAS A PAGAR A:</Text>
-          <Text style={styles.merchantName}>{MERCHANT_NAME}</Text>
+          <Text style={styles.merchantName}>{settings.merchantName}</Text>
 
           <Text style={styles.amountLabel}>MONTO A PAGAR</Text>
           {flowType === 'manual' ? (
@@ -79,13 +96,6 @@ const QRPayMerchant = ({ navigation, route }) => {
           ) : (
             <Text style={styles.amountFixed}>{formatNum(fixedAmount)}</Text>
           )}
-
-          <Text style={styles.accountLabel}>CUENTA ORIGEN</Text>
-          <View style={styles.accountCard}>
-            <View style={styles.accountDot} />
-            <Text style={styles.accountName}>MI BILLETERA</Text>
-            <Text style={styles.accountBalance}>{formatNum(totalMoneyWallet || 0)}</Text>
-          </View>
         </View>
 
         <View style={styles.buttonWrapper}>

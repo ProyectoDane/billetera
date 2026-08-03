@@ -17,6 +17,7 @@ import TransferPaymentFlow from '../../screens/DigitalPayment/TransferPaymentFlo
 import QRPayFlowSelection from '../../screens/DigitalPayment/QRPayFlowSelection';
 import QRPayScan from '../../screens/DigitalPayment/QRPayScan';
 import QRPayMerchant from '../../screens/DigitalPayment/QRPayMerchant';
+import QRPayPaymentSource from '../../screens/DigitalPayment/QRPayPaymentSource';
 import QRPayProcessing from '../../screens/DigitalPayment/QRPayProcessing';
 import QRPayConfirmation from '../../screens/DigitalPayment/QRPayConfirmation';
 import QRPaySuccess from '../../screens/DigitalPayment/QRPaySuccess';
@@ -27,7 +28,7 @@ import TransferPaymentSource from '../../screens/DigitalPayment/TransferPaymentS
 import TransferConfirmation from '../../screens/DigitalPayment/TransferConfirmation';
 import TransferProcessing from '../../screens/DigitalPayment/TransferProcessing';
 import TransferSuccess from '../../screens/DigitalPayment/TransferSuccess';
-import TransferSimulationSettings from '../../screens/DigitalPayment/TransferSimulationSettings';
+import PaymentSimulationSettings from '../../screens/DigitalPayment/PaymentSimulationSettings';
 import HomeScreen from '../../screens/WalletLearning/HomeScreen';
 import Calculator from '../../screens/WalletLearning/Calculator';
 import MyWallet from '../../screens/WalletLearning/MyWallet';
@@ -206,6 +207,14 @@ const HomeNavigation = () => {
           }}
         />
         <HomeStack.Screen
+          name="QRPayPaymentSource"
+          component={QRPayPaymentSource}
+          options={{
+              headerShown: false,
+              cardStyleInterpolator: forFade,
+          }}
+        />
+        <HomeStack.Screen
           name="QRPayProcessing"
           component={QRPayProcessing}
           options={{
@@ -286,8 +295,8 @@ const HomeNavigation = () => {
           }}
         />
         <HomeStack.Screen
-          name="TransferSimulationSettings"
-          component={TransferSimulationSettings}
+          name="PaymentSimulationSettings"
+          component={PaymentSimulationSettings}
           options={{
               headerShown: false,
               cardStyleInterpolator: forFade,

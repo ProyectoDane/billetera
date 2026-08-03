@@ -4,14 +4,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import Header from '../../../components/Header';
 import ActionButton from '../../../components/ActionButton';
 import { formatNum } from '../../../utils/functions/formatNum';
+import { paymentMethodLabel } from '../PaymentSourceSelector';
 import styles from './styles';
-
-const paymentMethodLabel = (paymentMethod) => {
-  if (!paymentMethod) return 'MI BILLETERA';
-  if (paymentMethod.id === 'account') return 'CAJA DE AHORRO / DINERO EN CUENTA';
-  if (paymentMethod.brand) return `${paymentMethod.title} ${paymentMethod.brand}`;
-  return paymentMethod.title;
-};
 
 /**
  * Paso 4 del flujo de transferencia: revisar todos los datos antes de

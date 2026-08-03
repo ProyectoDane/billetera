@@ -4,7 +4,8 @@ import {
   queryCreateTables,
   queryInsertMoney,
   queryInsertUser,
-  queryInsertTransferSettings
+  queryInsertPaymentSettings,
+  queryMigrations
 } from '../constants/bdStructure';
 
 // export const db = SQLite.openDatabaseSync('db.DaneWallet');
@@ -34,6 +35,26 @@ export const executeInitQuery = async (queries) => {
     }
 };
 
+/**
+ * Ejecuta migraciones (p. ej. ALTER TABLE ... ADD COLUMN) una por una,
+ * ignorando errores individuales: son idempotentes solo la primera vez que
+ * corren (SQLite no soporta "ADD COLUMN IF NOT EXISTS"), por lo que en
+ * ejecuciones posteriores fallarán con "duplicate column name" y eso es
+ * esperado y no debe interrumpir el resto de la inicialización.
+ */
+export const executeMigrationQuery = async (queries) => {
+    if (db === null) { console.log('db is null'); }
+    queries = queries || [];
+    for (let i = 0; i < queries.length; i++) {
+        try {
+            await db.execAsync(queries[i]);
+        } catch (err) {
+            // Se espera si la columna/migración ya fue aplicada anteriormente.
+            console.log('Migration skipped (likely already applied): ', queries[i], err?.message);
+        }
+    }
+};
+
 export const executeSelectForSingle = async (query, params)=>
     // console.log(`executeSelectForSingle: ${query}, ${params}`) ||
     db.getFirstAsync(query, params);
@@ -58,6 +79,11 @@ export const initialization = async () => {
     console.log('Error queryCreateTables: ', err);
   }
   try {
+    await executeMigrationQuery(queryMigrations);
+  } catch (err) {
+    console.log('Error queryMigrations: ', err);
+  }
+  try {
     await executeInitQuery(queryInsertMoney);
   } catch (err) {
     console.log('Error queryInsertMoney: ', err);
@@ -68,9 +94,9 @@ export const initialization = async () => {
     console.log('Error queryInsertUser: ', err);
   }
   try {
-    await executeInitQuery(queryInsertTransferSettings);
+    await executeInitQuery(queryInsertPaymentSettings);
   } catch (err) {
-    console.log('Error queryInsertTransferSettings: ', err);
+    console.log('Error queryInsertPaymentSettings: ', err);
   }
   console.log("db initialization done!");
 };

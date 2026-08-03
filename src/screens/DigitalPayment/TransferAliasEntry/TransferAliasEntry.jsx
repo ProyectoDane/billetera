@@ -7,14 +7,14 @@ import Spinner from '../../../components/Spinner';
 import TipMessage from '../../../components/TipMessage';
 import { AddRemoveContext } from '../../WalletLearning/AddRemove/AddRemoveContext';
 import { isCBU, isValidCbuOrAlias } from '../../../utils/functions/cbuAliasValidation';
-import { getTransferSettings, DEFAULT_TRANSFER_SETTINGS } from '../../../dataAccess/TransferSimulationSettings';
+import { getPaymentSettings, DEFAULT_PAYMENT_SETTINGS } from '../../../dataAccess/PaymentSimulationSettings';
 import styles from './styles';
 
 /**
  * Paso 1 del flujo funcional de "Pagar con Transferencia" (modo práctica):
  * ingreso de CBU o ALIAS de la cuenta destino. Simula 2 segundos de
  * "procesamiento" y navega a TransferRecipient con los datos del destinatario
- * (según lo configurado en TransferSimulationSettings, con valores por
+ * (según lo configurado en PaymentSimulationSettings, con valores por
  * defecto si no hay configuración propia).
  */
 const TransferAliasEntry = ({ navigation }) => {
@@ -31,7 +31,7 @@ const TransferAliasEntry = ({ navigation }) => {
     Alert.alert('Opciones de la simulación', undefined, [
       {
         text: 'Configurar simulación',
-        onPress: () => navigation.navigate('TransferSimulationSettings'),
+        onPress: () => navigation.navigate('PaymentSimulationSettings'),
       },
       { text: 'Cancelar', style: 'cancel' },
     ]);
@@ -44,7 +44,7 @@ const TransferAliasEntry = ({ navigation }) => {
     }
 
     setProcessing(true);
-    const settings = (await getTransferSettings(userId)) || DEFAULT_TRANSFER_SETTINGS;
+    const settings = (await getPaymentSettings(userId)) || DEFAULT_PAYMENT_SETTINGS;
 
     setTimeout(() => {
       setProcessing(false);

@@ -5,15 +5,17 @@ import Header from '../../../components/Header';
 import ActionButton from '../../../components/ActionButton';
 import CheckAnimation from '../../../components/CheckAnimation';
 import { formatNum } from '../../../utils/functions/formatNum';
+import { paymentMethodLabel } from '../PaymentSourceSelector';
 import styles from './styles';
 
 /**
  * Paso 5 del flujo de práctica "Pagar con QR": éxito.
  *
- * route.params = { merchant, amount }
+ * route.params = { merchant, amount, paymentMethod, installments,
+ *                   totalAmount, installmentAmount, tea, cftea }
  */
 const QRPaySuccess = ({ navigation, route }) => {
-  const { merchant, amount } = route?.params || {};
+  const { merchant, amount, paymentMethod, installments, totalAmount } = route?.params || {};
 
   const handleRetry = () => {
     navigation.navigate('QRPayFlowSelection');
@@ -33,7 +35,8 @@ const QRPaySuccess = ({ navigation, route }) => {
         </View>
         <Text style={styles.title}>¡LO LOGRASTE!</Text>
         <Text style={styles.subtitle}>Le pagaste correctamente a {merchant}.</Text>
-        <Text style={styles.amount}>{formatNum(amount || 0)}</Text>
+        <Text style={styles.amount}>{formatNum((installments > 1 ? totalAmount : amount) || 0)}</Text>
+        <Text style={styles.paymentMethod}>{paymentMethodLabel(paymentMethod)}</Text>
         <View style={styles.buttonWrapper}>
           <ActionButton
             variant="primaryFull"

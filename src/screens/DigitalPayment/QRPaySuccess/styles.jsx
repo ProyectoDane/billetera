@@ -33,6 +33,14 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: '#1f4183',
     textAlign: 'center',
+    marginBottom: 8,
+  },
+  paymentMethod: {
+    fontFamily: 'Roboto',
+    fontSize: 13,
+    fontWeight: '400',
+    color: '#666',
+    textAlign: 'center',
     marginBottom: 40,
   },
   buttonWrapper: {

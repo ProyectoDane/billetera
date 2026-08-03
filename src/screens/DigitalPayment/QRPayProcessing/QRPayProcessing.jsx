@@ -1,25 +1,37 @@
-import React, { useEffect } from 'react';
+import React, { useContext, useEffect } from 'react';
 import { View, Text, StatusBar } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Spinner from '../../../components/Spinner';
+import { AddRemoveContext } from '../../WalletLearning/AddRemove/AddRemoveContext';
+import { deductAccountBalance } from '../../../dataAccess/PaymentSimulationSettings';
 import styles from './styles';
 
 /**
- * Simula el tiempo de "procesamiento" (3 a 4 segundos) entre elegir el monto
- * y la cuenta origen, y la pantalla de confirmación del pago.
+ * Simula el tiempo de "procesamiento" (3 a 4 segundos) entre confirmar el
+ * pago y la pantalla de éxito. Si el medio de pago elegido fue "Caja de
+ * ahorro / Dinero en cuenta", descuenta el monto pagado del "Saldo en
+ * cuenta" configurado en `PaymentSimulationSettings` antes de navegar a la
+ * pantalla de éxito (el flujo siempre resuelve en éxito).
  *
- * route.params = { merchant, amount }
+ * route.params ({ merchant, amount, paymentMethod, installments,
+ * totalAmount, installmentAmount, tea, cftea }) se reenvían tal cual a
+ * QRPaySuccess.
  */
 const QRPayProcessing = ({ navigation, route }) => {
-  const { merchant, amount } = route?.params || {};
+  const { currentUser } = useContext(AddRemoveContext);
+  const userId = currentUser?.id || 1;
 
   useEffect(() => {
     const delay = 3000 + Math.random() * 1000; // 3000-4000ms
-    const timeout = setTimeout(() => {
-      navigation.replace('QRPaySuccess', { merchant, amount });
+    const timeout = setTimeout(async () => {
+      const { paymentMethod, totalAmount, amount } = route.params || {};
+      if (paymentMethod?.id === 'account') {
+        await deductAccountBalance(userId, totalAmount || amount);
+      }
+      navigation.replace('QRPaySuccess', route.params);
     }, delay);
     return () => clearTimeout(timeout);
-  }, [navigation, merchant, amount]);
+  }, [navigation, route, userId]);
 
   return (
     <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>

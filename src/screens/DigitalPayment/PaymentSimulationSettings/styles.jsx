@@ -32,6 +32,16 @@ export default StyleSheet.create({
     color: '#999',
     marginTop: 4,
   },
+  inputError: {
+    borderColor: '#d63031',
+  },
+  errorText: {
+    fontSize: 11,
+    fontFamily: 'Roboto',
+    fontWeight: '700',
+    color: '#d63031',
+    marginTop: 4,
+  },
   switchRow: {
     flexDirection: 'row',
     alignItems: 'center',

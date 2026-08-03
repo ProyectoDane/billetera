@@ -4,19 +4,23 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import Header from '../../../components/Header';
 import ActionButton from '../../../components/ActionButton';
 import { formatNum } from '../../../utils/functions/formatNum';
+import { paymentMethodLabel } from '../PaymentSourceSelector';
 import styles from './styles';
 
 /**
- * Paso 4 del flujo de práctica "Pagar con QR": revisar los datos del pago
- * antes de confirmarlo. No hay descuento real de dinero.
+ * Paso 4 del flujo de práctica "Pagar con QR": revisar los datos del pago,
+ * incluido el medio de pago elegido en `QRPayPaymentSource`, antes de
+ * confirmarlo. No hay descuento real de dinero.
  *
- * route.params = { merchant, amount }
+ * route.params = { merchant, amount, paymentMethod, installments,
+ *                   totalAmount, installmentAmount, tea, cftea }
  */
 const QRPayConfirmation = ({ navigation, route }) => {
-  const { merchant, amount } = route?.params || {};
+  const { merchant, amount, paymentMethod, installments, totalAmount, installmentAmount } =
+    route?.params || {};
 
   const handleConfirm = () => {
-    navigation.replace('QRPayProcessing', { merchant, amount });
+    navigation.replace('QRPayProcessing', route.params);
   };
 
   return (
@@ -33,8 +37,20 @@ const QRPayConfirmation = ({ navigation, route }) => {
 
           <View style={styles.divider} />
 
-          <Text style={styles.rowLabel}>CUENTA ORIGEN</Text>
-          <Text style={styles.rowValue}>MI BILLETERA</Text>
+          <Text style={styles.rowLabel}>MEDIO DE PAGO</Text>
+          <Text style={styles.rowValue}>{paymentMethodLabel(paymentMethod)}</Text>
+
+          {installments > 1 && (
+            <>
+              <Text style={styles.rowLabel}>CUOTAS</Text>
+              <Text style={styles.rowValue}>
+                {installments} pagos de {formatNum(installmentAmount)}
+              </Text>
+
+              <Text style={styles.rowLabel}>TOTAL A PAGAR</Text>
+              <Text style={styles.rowValue}>{formatNum(totalAmount)}</Text>
+            </>
+          )}
         </View>
 
         <View style={styles.buttonWrapper}>

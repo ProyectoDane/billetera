@@ -4,7 +4,18 @@ export const queryCreateTables = [
   'CREATE TABLE IF NOT EXISTS Wish (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, value INTEGER, icon TEXT, done INTEGER, userId INTEGER REFERENCES User(id))',
   'CREATE TABLE IF NOT EXISTS Wallet (id INTEGER PRIMARY KEY AUTOINCREMENT, quantity INTEGER, moneyId INTEGER REFERENCES Money(id), userId INTEGER REFERENCES User(id))',
   'CREATE TABLE IF NOT EXISTS Saving (id INTEGER PRIMARY KEY AUTOINCREMENT, quantity INTEGER, moneyId INTEGER REFERENCES Money(id), userId INTEGER REFERENCES User(id))',
-  'CREATE TABLE IF NOT EXISTS TransferSimulationSettings (id INTEGER PRIMARY KEY AUTOINCREMENT, userId INTEGER REFERENCES User(id), merchantName TEXT, originAccountNumber TEXT, merchantCUIT TEXT, merchantAccountNumber TEXT, visaEnabled INTEGER, visaLast3 TEXT, masterEnabled INTEGER, masterLast3 TEXT, loanEnabled INTEGER)',
+  'CREATE TABLE IF NOT EXISTS PaymentSimulationSettings (id INTEGER PRIMARY KEY AUTOINCREMENT, userId INTEGER REFERENCES User(id), merchantName TEXT, originAccountNumber TEXT, merchantCUIT TEXT, merchantAccountNumber TEXT, visaEnabled INTEGER, visaLast3 TEXT, masterEnabled INTEGER, masterLast3 TEXT, loanEnabled INTEGER, accountBalance REAL)',
+];
+
+/**
+ * Migraciones para bases de datos ya existentes (creadas antes de agregar
+ * una columna nueva a una tabla ya existente). `ALTER TABLE ... ADD COLUMN`
+ * falla si la columna ya existe, por lo que cada sentencia se ejecuta de
+ * forma individual y tolerante a errores (ver `executeMigrationQuery` en
+ * `src/db/queries.js`).
+ */
+export const queryMigrations = [
+  'ALTER TABLE PaymentSimulationSettings ADD COLUMN accountBalance REAL',
 ];
 
 export const queryInsertMoney = [
@@ -40,13 +51,13 @@ export const queryInsertMoney = [
   'INSERT INTO Money (image, amount, isCoins) SELECT "50Centavos.png", 0.5, 1 WHERE NOT EXISTS(SELECT 1 FROM Money WHERE image = "50Centavos.png");',
 ];
 
-export const queryInsertTransferSettings = Array.from({ length: 10 }, (_, i) => i + 1).map(
-  (userId) => `INSERT INTO TransferSimulationSettings
+export const queryInsertPaymentSettings = Array.from({ length: 10 }, (_, i) => i + 1).map(
+  (userId) => `INSERT INTO PaymentSimulationSettings
       (userId, merchantName, originAccountNumber, merchantCUIT, merchantAccountNumber,
-       visaEnabled, visaLast3, masterEnabled, masterLast3, loanEnabled)
+       visaEnabled, visaLast3, masterEnabled, masterLast3, loanEnabled, accountBalance)
     SELECT ${userId}, "Supermercado Ramón", "2643000900010358135019", "20-27826151-5",
-      "2850590940090418135201", 0, "", 0, "", 0
-    WHERE NOT EXISTS(SELECT 1 FROM TransferSimulationSettings WHERE userId = ${userId});`
+      "2850590940090418135201", 0, "", 0, "", 0, 100000
+    WHERE NOT EXISTS(SELECT 1 FROM PaymentSimulationSettings WHERE userId = ${userId});`
 );
 
 export const queryInsertUser = [

@@ -58,6 +58,23 @@ export default StyleSheet.create({
     borderWidth: 3,
     borderColor: '#ffffff',
   },
+  cardDisabled: {
+    opacity: 0.45,
+  },
+  insufficientBadge: {
+    alignSelf: 'flex-start',
+    backgroundColor: '#ffffffe6',
+    borderRadius: 6,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    marginTop: 6,
+  },
+  insufficientBadgeText: {
+    fontSize: 11,
+    fontFamily: 'Roboto',
+    fontWeight: '700',
+    color: '#d63031',
+  },
   cardTopRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',

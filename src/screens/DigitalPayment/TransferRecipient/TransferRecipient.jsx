@@ -8,7 +8,7 @@ import styles from './styles';
 /**
  * Paso 2 del flujo de transferencia: muestra los datos del destinatario
  * resueltos a partir del CBU/ALIAS ingresado (o los valores por defecto /
- * configurados en TransferSimulationSettings).
+ * configurados en PaymentSimulationSettings).
  *
  * route.params = { cbuOrAlias, recipientCBU, recipientName, recipientCUIT,
  *                   originAccountNumber, settings }

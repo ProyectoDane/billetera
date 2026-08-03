@@ -1,23 +1,35 @@
-import React, { useEffect } from 'react';
+import React, { useContext, useEffect } from 'react';
 import { View, Text, StatusBar } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Spinner from '../../../components/Spinner';
+import { AddRemoveContext } from '../../WalletLearning/AddRemove/AddRemoveContext';
+import { deductAccountBalance } from '../../../dataAccess/PaymentSimulationSettings';
 import styles from './styles';
 
 /**
  * Simula el tiempo de "procesamiento" (~4 segundos) entre la confirmación de
- * la transferencia y la pantalla de éxito.
+ * la transferencia y la pantalla de éxito. Si el medio de pago elegido fue
+ * "Caja de ahorro / Dinero en cuenta", descuenta el monto transferido del
+ * "Saldo en cuenta" configurado en `PaymentSimulationSettings` antes de
+ * navegar a la pantalla de éxito (el flujo siempre resuelve en éxito).
  *
  * route.params se reenvían tal cual a TransferSuccess.
  */
 const TransferProcessing = ({ navigation, route }) => {
+  const { currentUser } = useContext(AddRemoveContext);
+  const userId = currentUser?.id || 1;
+
   useEffect(() => {
     const delay = 4000 + Math.random() * 500; // ~4000-4500ms
-    const timeout = setTimeout(() => {
+    const timeout = setTimeout(async () => {
+      const { paymentMethod, totalAmount, amount } = route.params || {};
+      if (paymentMethod?.id === 'account') {
+        await deductAccountBalance(userId, totalAmount || amount);
+      }
       navigation.replace('TransferSuccess', route.params);
     }, delay);
     return () => clearTimeout(timeout);
-  }, [navigation, route]);
+  }, [navigation, route, userId]);
 
   return (
     <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>

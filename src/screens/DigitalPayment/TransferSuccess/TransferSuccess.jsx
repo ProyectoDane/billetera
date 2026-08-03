@@ -6,14 +6,8 @@ import ActionButton from '../../../components/ActionButton';
 import CheckAnimation from '../../../components/CheckAnimation';
 import TransferReceiptModal from '../../../components/TransferReceiptModal';
 import { formatNum } from '../../../utils/functions/formatNum';
+import { paymentMethodLabel } from '../PaymentSourceSelector';
 import styles from './styles';
-
-const paymentMethodLabel = (paymentMethod) => {
-  if (!paymentMethod) return 'MI BILLETERA';
-  if (paymentMethod.id === 'account') return 'CAJA DE AHORRO / DINERO EN CUENTA';
-  if (paymentMethod.brand) return `${paymentMethod.title} ${paymentMethod.brand}`;
-  return paymentMethod.title;
-};
 
 const formatToday = () => {
   const now = new Date();
