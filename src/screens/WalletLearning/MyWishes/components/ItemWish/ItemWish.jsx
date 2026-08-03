@@ -80,7 +80,7 @@ const ItemWish = ({ name, value, wishId, testID, icon, done, onChange }) => {
   return (
     <>
       {!done ? (
-        <View style={{ ...styles.container, padding: 10 }}>
+        <View testID={testID} style={{ ...styles.container, padding: 10 }}>
           <View style={{ ...styles.item, flex: 1, padding: 10 }}>
             <View style={styles.itemTopSection}>
               <View style={{ flex: 0.2 }}>
@@ -122,7 +122,7 @@ const ItemWish = ({ name, value, wishId, testID, icon, done, onChange }) => {
             <View>
               <View style={{ ...styles.actionsContainer, ...(done ? { justifyContent: 'flex-end' } : {}) }}>
                 {!done ? (
-                  <TouchableOpacity onPress={handleAchieve}>
+                  <TouchableOpacity testID={`fulfill-wish-${wishId}`} onPress={handleAchieve}>
                     <Text style={{ ...styles.actionBtn, ...textColor }}>CUMPLIR</Text>
                   </TouchableOpacity>
                 ) : null}
@@ -139,7 +139,7 @@ const ItemWish = ({ name, value, wishId, testID, icon, done, onChange }) => {
           </View>
         </View>
       ) : (        
-        <ItemWishDone name={name} value={value} icon={icon} onDelete={handleDelete} />
+        <ItemWishDone testID={testID} name={name} value={value} icon={icon} onDelete={handleDelete} />
       )}
     </>
   );

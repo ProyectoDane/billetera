@@ -24,6 +24,7 @@ const MyWishes = ({ navigation }) => {
             <WishList />
             <View style={{...styles.bottomButtonContainer}}>
                 <SingleButton
+                    testID="add-wish-button"
                     // icon="plus-circle"
                     label="AGREGAR DESEO"
                     sizeIcon={24}

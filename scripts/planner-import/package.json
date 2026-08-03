@@ -1,0 +1,15 @@
+{
+  "name": "planner-import",
+  "version": "1.0.0",
+  "description": "Importa tareas de tareas.txt a Microsoft Planner via Graph API",
+  "main": "import-tasks.js",
+  "scripts": {
+    "start": "node import-tasks.js"
+  },
+  "dependencies": {
+    "playwright": "^1.58.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

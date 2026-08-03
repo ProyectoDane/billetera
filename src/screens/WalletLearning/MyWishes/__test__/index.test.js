@@ -1,89 +1,121 @@
-import { render, fireEvent } from '../../../../utils/test-utils';
+import { render, fireEvent, waitFor } from '../../../../utils/test-utils';
 import { Alert } from 'react-native';
 
 import MyWishes from '../index';
+import * as WishDataAccess from '../../../../dataAccess/Wish';
 
-const setup = () => render(MyWishes);
+const mockWishes = [
+  { id: 1, name: 'BICICLETA', value: 3000, icon: 'bicycle', done: 0, userId: 1 },
+  { id: 2, name: 'JUGUETE', value: 1000, icon: 'car', done: 0, userId: 1 },
+];
 
-//TODO: reemplazar testIds
+const setup = async () => {
+  const utils = render(MyWishes, undefined, undefined, undefined, { dispatch: jest.fn() });
+  await waitFor(() => expect(utils.getByText(/bicicleta/i)).toBeTruthy());
+  return utils;
+};
+
 describe('Should render MyWishes screen', () => {
-  describe('Generals', () => {
-    it('Should render button NewWish ', () => {
-      const { getByText } = setup();
+  beforeEach(() => {
+    jest.spyOn(WishDataAccess, 'getAllWish').mockResolvedValue(mockWishes);
+    jest.spyOn(WishDataAccess, 'fulfillWish').mockResolvedValue();
+    jest.spyOn(WishDataAccess, 'deleteWish').mockResolvedValue();
+  });
 
-      expect(getByText(/nuevo deseo/i)).toBeTruthy();
+  afterEach(() => {
+    WishDataAccess.getAllWish.mockRestore();
+    WishDataAccess.fulfillWish.mockRestore();
+    WishDataAccess.deleteWish.mockRestore();
+  });
+
+  describe('Generals', () => {
+    it('Should render button AGREGAR DESEO', async () => {
+      const { getByText } = await setup();
+
+      expect(getByText(/agregar deseo/i)).toBeTruthy();
     });
-    it('Should navigation to NewWish Screen ', () => {
-      const { getByText, navigation } = setup();
-      const button = getByText('NUEVO DESEO');
+    it('Should navigate to NewWish screen', async () => {
+      const { getByText, navigation } = await setup();
+      const button = getByText('AGREGAR DESEO');
 
       fireEvent.press(button);
       expect(navigation.navigate).toBeCalledWith('NewWish');
     });
-    it('Should render ItemWish', () => {
-      const { getAllByText } = setup();
+    it('Should render every wish from the list', async () => {
+      const { getByText } = await setup();
 
-      expect(getAllByText(/value/i)).toBeTruthy();
+      expect(getByText(/bicicleta/i)).toBeTruthy();
+      expect(getByText(/juguete/i)).toBeTruthy();
     });
   });
+
   describe('Component ItemWish', () => {
-    it('Should render ItemWish', () => {
-      const { getAllByText } = setup();
+    it('Should press the edit button and navigate to "NewWish"', async () => {
+      const { getAllByText, navigation } = await setup();
 
-      expect(getAllByText(/value/i)).toBeTruthy();
-    });
-    it('Should press the button and collapse details', () => {
-      const { getByTestId, getAllByText } = setup();
-
-      const button = getByTestId('testId-itemWish-1');
-      fireEvent.press(button);
-
-      expect(getAllByText(/ahorrado/i)).toBeTruthy();
-      expect(getAllByText(/faltan/i)).toBeTruthy();
-    });
-    it('Should press the edit button and navigate to screen "NewWish" ', () => {
-      const { getByText, getByTestId, navigation } = setup();
-
-      const button = getByTestId('testId-itemWish-1');
-      fireEvent.press(button);
-
-      const editBtn = getByText('EDITAR');
+      const editBtn = getAllByText('EDITAR')[0];
       fireEvent.press(editBtn);
 
       expect(navigation.navigate).toBeCalledWith('NewWish', {
-        icon: 'bicycle',
         name: 'BICICLETA',
         value: '3000',
+        icon: 'bicycle',
+        wishId: 1,
+        done: 0,
       });
     });
-    it('Should press the delete button and show an alert', () => {
-      const { getByText, getByTestId } = setup();
+    it('Should press the delete button and show a confirmation alert', async () => {
+      const { getAllByText } = await setup();
 
-      const button = getByTestId('testId-itemWish-1');
-      fireEvent.press(button);
-
-      const deleteBtn = getByText('ELIMINAR');
+      const deleteBtn = getAllByText('ELIMINAR')[0];
       fireEvent.press(deleteBtn);
 
       expect(Alert.alert).toBeCalledWith(
-        'Advertencia',
-        'Estas seguro que queres eliminar tu deseo?',
+        '',
+        'QUERES ELIMINAR EL DESEO?',
+        expect.any(Array),
       );
     });
-    it('Should press the achieve button and show an alert', () => {
-      const { getByText, getByTestId } = setup();
+    it('Should press the achieve button and show a confirmation alert', async () => {
+      const { getAllByText } = await setup();
 
-      const button = getByTestId('testId-itemWish-2');
-      fireEvent.press(button);
-
-      const achieveBtn = getByText('CUMPLIR');
+      const achieveBtn = getAllByText('CUMPLIR')[0];
       fireEvent.press(achieveBtn);
 
       expect(Alert.alert).toBeCalledWith(
-        'FELICIDADES! CUMPLISTE TU DESEO !! 🎉',
-        ` TUS AHORROS RESTANTES SON $500`,
-        [{ text: 'OK' }],
+        '¡FELICIDADES!',
+        'ACORDATE DE MODIFICAR EL SALDO DE "MIS AHORROS"',
+        expect.any(Array),
       );
+    });
+
+    it('Should fulfill the wish, refresh the list, and navigate when CONTINUAR is confirmed', async () => {
+      const { getAllByText, navigation } = await setup();
+
+      const achieveBtn = getAllByText('CUMPLIR')[0];
+      fireEvent.press(achieveBtn);
+
+      const lastCallButtons = Alert.alert.mock.calls[Alert.alert.mock.calls.length - 1][2];
+      const continuarButton = lastCallButtons.find((btn) => btn.text === 'CONTINUAR');
+
+      await continuarButton.onPress();
+
+      expect(WishDataAccess.fulfillWish).toBeCalledWith(1);
+      expect(navigation.dispatch).toBeCalled();
+    });
+
+    it('Should delete the wish and refresh the list when SI is confirmed', async () => {
+      const { getAllByText } = await setup();
+
+      const deleteBtn = getAllByText('ELIMINAR')[0];
+      fireEvent.press(deleteBtn);
+
+      const lastCallButtons = Alert.alert.mock.calls[Alert.alert.mock.calls.length - 1][2];
+      const siButton = lastCallButtons.find((btn) => btn.text === 'SI');
+
+      await siButton.onPress();
+
+      expect(WishDataAccess.deleteWish).toBeCalledWith(1);
     });
   });
 });

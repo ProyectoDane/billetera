@@ -53,6 +53,7 @@ const TransferAmount = ({ navigation, route }) => {
           <View style={styles.amountInputWrapper}>
             <Text style={styles.amountPrefix}>$</Text>
             <TextInput
+              testID="transfer-amount-input"
               style={styles.amountInput}
               value={amountText}
               onChangeText={setAmountText}
@@ -79,6 +80,7 @@ const TransferAmount = ({ navigation, route }) => {
           <ActionButton
             variant="primaryFull"
             text="SIGUIENTE"
+            testID="transfer-amount-next-button"
             onPress={handleContinue}
             disabled={touched && !isAmountValid}
             fullWidth={true}

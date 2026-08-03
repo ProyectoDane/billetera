@@ -10,7 +10,7 @@ const InputText = ({
   label,
   required,
   editable,
-  keyboardType, inputStyle,onSubmitEditing
+  keyboardType, inputStyle,onSubmitEditing, testID,
 }) => {
   return (
     <Controller
@@ -22,6 +22,7 @@ const InputText = ({
           <View style={styles.mainView}>
             <TextInput
               {...rest}
+              testID={testID}
               placeholder={placeholder}
               style={{...styles.input, ...inputStyle}}
               onChangeText={(e) => onChange(e)}

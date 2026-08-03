@@ -98,7 +98,7 @@ export default function AddRemove({
             {isWallet ? <SvgWallet style={svgicon} /> : <SvgPiggyBank style={svgicon} />}
             <CardText>{title}</CardText>
           </View>
-          <Amount align="flex-end">{actualTotal}</Amount>
+          <Amount testID="add-remove-actual-total" align="flex-end">{actualTotal}</Amount>
         </CardSection>
       </Card>
       <View style={{...cardStyles.card, ...shadow, flex: 5, margin: 10, width: 'auto'}}>
@@ -123,6 +123,7 @@ export default function AddRemove({
       </View>
       <View style={{...myWishesStyles.bottomButtonContainer, paddingVertical: 0}}>
         <SingleButton
+          testID="add-remove-save-button"
           icon="money-bill-wave"
           sizeIcon={22}
           label="GUARDAR"

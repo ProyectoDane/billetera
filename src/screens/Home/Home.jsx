@@ -74,7 +74,7 @@ const Home = () => {
               </View>
               <View style={styles.moduleContent}>
                 <Text style={styles.moduleTitle}>APRENDÉ A HACER {'\n'}PAGOS DIGITALES</Text>
-                <TouchableOpacity style={styles.moduleButton} onPress={handleDigitalPayment} activeOpacity={0.8}>
+                <TouchableOpacity testID="home-digital-payment-button" style={styles.moduleButton} onPress={handleDigitalPayment} activeOpacity={0.8}>
                   <Text style={styles.moduleButtonText}>COMENZAR</Text>
                   <View style={styles.arrowIcon}>
                     <ChevronRight width={11} height={20} />
@@ -100,7 +100,7 @@ const Home = () => {
               </View>
               <View style={styles.moduleContent}>
                 <Text style={styles.moduleTitle}>APRENDÉ A {'\n'}USAR TU DINERO</Text>
-                <TouchableOpacity style={styles.moduleButton} onPress={handleMoneyLearning} activeOpacity={0.8}>
+                <TouchableOpacity testID="home-money-learning-button" style={styles.moduleButton} onPress={handleMoneyLearning} activeOpacity={0.8}>
                   <Text style={styles.moduleButtonText}>COMENZAR</Text>
                   <View style={styles.arrowIcon}>
                     <ChevronRight width={11} height={20} />

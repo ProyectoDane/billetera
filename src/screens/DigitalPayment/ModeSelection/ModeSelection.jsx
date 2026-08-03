@@ -72,6 +72,7 @@ const ModeSelection = ({ navigation }) => {
               <ActionButton
                 variant="primary"
                 text="COMENZAR"
+                testID="mode-selection-learn-button"
                 onPress={handleLearn}
                 iconRight={<ChevronRight width={24} height={24} />}
                 fullWidth={true}
@@ -93,6 +94,7 @@ const ModeSelection = ({ navigation }) => {
               <ActionButton
                 variant="primary"
                 text="COMENZAR"
+                testID="mode-selection-practice-button"
                 onPress={handlePractice}
                 iconRight={<ChevronRight width={24} height={24} />}
                 fullWidth={true}

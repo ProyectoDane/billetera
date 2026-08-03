@@ -5,9 +5,9 @@ import { colors } from '../../../../../constants';
 import { shadow } from '../../../../../constants/styles';
 import { formatNum } from '../../../../../utils/functions/formatNum';
 
-const ItemWishDone = ({ name, value, icon, onDelete }) => {
+const ItemWishDone = ({ name, value, icon, onDelete, testID }) => {
   return (
-    <View style={styles.container}>
+    <View testID={testID} style={styles.container}>
       <View style={styles.iconAndProductContainer}>
         <IconContainer iconName={icon} />
         <Text style={styles.productText}>{name}</Text>

@@ -5,9 +5,9 @@ import { FontAwesome5 } from '@expo/vector-icons';
 import { colors } from '../../../constants';
 import styles from './styles';
 
-const Button = ({ title, icon, mode = 'contained', onPress }) => {
+const Button = ({ title, icon, mode = 'contained', onPress, testID }) => {
   return (
-    <TouchableOpacity activeOpacity={0.6} onPress={onPress}>
+    <TouchableOpacity testID={testID} activeOpacity={0.6} onPress={onPress}>
       <View
         style={[
           styles.viewContainer,

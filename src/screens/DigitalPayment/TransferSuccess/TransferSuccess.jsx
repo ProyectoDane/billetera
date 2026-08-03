@@ -46,7 +46,7 @@ const TransferSuccess = ({ navigation, route }) => {
         <View style={styles.iconContainer}>
           <CheckAnimation size={110} />
         </View>
-        <Text style={styles.title}>¡LO LOGRASTE!</Text>
+        <Text testID="transfer-success-title" style={styles.title}>¡LO LOGRASTE!</Text>
         <Text style={styles.subtitle}>Le transferiste correctamente a {recipientName}.</Text>
         <Text style={styles.amount}>{formatNum(amount || 0)}</Text>
 
@@ -54,18 +54,21 @@ const TransferSuccess = ({ navigation, route }) => {
           <ActionButton
             variant="primaryFull"
             text="COMPARTIR COMPROBANTE"
+            testID="transfer-success-share-receipt-button"
             onPress={() => setShowReceipt(true)}
             fullWidth={true}
           />
           <ActionButton
             variant="continue"
             text="HACER OTRA TRANSFERENCIA"
+            testID="transfer-success-retry-button"
             onPress={handleRetry}
             fullWidth={true}
           />
           <ActionButton
             variant="tertiary"
             text="VOLVER AL INICIO"
+            testID="transfer-success-exit-button"
             onPress={handleExit}
             fullWidth={true}
           />

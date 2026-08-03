@@ -57,6 +57,7 @@ const TransferRecipient = ({ navigation, route }) => {
           <ActionButton
             variant="primaryFull"
             text="SIGUIENTE"
+            testID="transfer-recipient-next-button"
             onPress={handleContinue}
             fullWidth={true}
           />

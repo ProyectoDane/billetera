@@ -33,6 +33,7 @@ const WishesHome = ({navigation, route}) => {
                 <View style={{...WalletStyles.container}}>
                     <Card containerStyle={{flex: 1, flexGrow: 1}}>
                         <CardSection
+                            testID="wishes-home-my-wishes-card"
                             onPress={() => navigation.navigate(NAVIGATION_TITLE.WISHES)}>
                           <View style={{...flexrow, alignContent: 'stretch'}}>
                                 <View style={styles.icon}>
@@ -50,6 +51,7 @@ const WishesHome = ({navigation, route}) => {
                 <View style={WalletStyles.container}>
                     <Card containerStyle={{flex: 1,}}>
                         <CardSection
+                            testID="wishes-home-fulfilled-card"
                             onPress={() => navigation.navigate(NAVIGATION_TITLE.WISHES_FULLFILLED)}>
                             <View style={{...flexrow, flexGrow: 1, alignItems: 'stretch'}}>
                                 <View style={styles.icon}>

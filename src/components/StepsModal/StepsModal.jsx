@@ -63,6 +63,7 @@ const StepsModal = ({
                 {steps.map((step, index) => (
                   <TouchableOpacity
                     key={step.id || index}
+                    testID={`steps-modal-step-${step.id}`}
                     style={styles.stepItem}
                     onPress={() => handleStepPress(step.id)}
                     activeOpacity={0.7}

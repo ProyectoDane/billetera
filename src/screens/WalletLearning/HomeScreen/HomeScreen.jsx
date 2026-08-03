@@ -86,20 +86,22 @@ const HomeScreen = ({ navigation }) => {
       </View>
       <View style={{...styles.cardGroup, flex: 1}}>
         <Card  style={{paddingVertical: 5}}>
-          <CardSection onPress={() => navigation.navigate(SCREEN_NAME.MY_WALLET)} style={{marginBottom: 5}}>
+          <CardSection testID="home-wallet-card" onPress={() => navigation.navigate(SCREEN_NAME.MY_WALLET)} style={{marginBottom: 5}}>
             <View style={flexRow}>
               <SvgWallet style={{ height: 58, aspectRatio: 1 / 1, marginRight: 12 }} />
               <CardText>Mi Billetera</CardText>
             </View>
-            <Amount>{totalMoneyWallet}</Amount>
+            <Amount testID="home-wallet-amount">{totalMoneyWallet}</Amount>
           </CardSection>
           <CardActions>
             <TouchableOpacity
+              testID="home-wallet-add-remove-button"
               style={styles.modifyBtn}
               onPress={() => navigation.navigate(SCREEN_NAME.ADD_REMOVE, { from: 'wallet' })}>
               <Text style={styles.btnText}>AGREGAR / QUITAR</Text>
             </TouchableOpacity>
             <TouchableOpacity
+              testID="home-wallet-buy-button"
               style={styles.buyBtn}
               onPress={() => navigation.navigate(SCREEN_NAME.WALLET_BUY, { isWallet: true })}>
               <Text style={styles.btnText}>COMPRAR</Text>
@@ -108,20 +110,22 @@ const HomeScreen = ({ navigation }) => {
         </Card>
         <Card style={{paddingVertical: 5}}>
           <CardContent>
-            <CardSection onPress={() => navigation.navigate(SCREEN_NAME.MY_SAVINGS)} style={{marginBottom: 5}}>
+            <CardSection testID="home-savings-card" onPress={() => navigation.navigate(SCREEN_NAME.MY_SAVINGS)} style={{marginBottom: 5}}>
               <View style={flexRow}>
                 <SvgPiggyBank style={{ width: 58, aspectRatio: 1 / 1, marginRight: 12 }} />
                 <CardText>Mis Ahorros</CardText>
               </View>
-              <Amount>{totalMoneySavings}</Amount>
+              <Amount testID="home-savings-amount">{totalMoneySavings}</Amount>
             </CardSection>
             <CardActions>
               <TouchableOpacity
+                testID="home-savings-add-remove-button"
                 style={styles.modifyBtn}
                 onPress={() => navigation.navigate(SCREEN_NAME.ADD_REMOVE_SAVINGS, { from: 'savings' })}>
                 <Text style={styles.btnText}>AGREGAR / QUITAR</Text>
               </TouchableOpacity>
               <TouchableOpacity
+                testID="home-savings-buy-button"
                 style={styles.buyBtn}
                 onPress={() => navigation.navigate(SCREEN_NAME.SAVINGS_BUY, { isWallet: false })}>
                 <Text style={styles.btnText}>COMPRAR</Text>
@@ -132,7 +136,7 @@ const HomeScreen = ({ navigation }) => {
       </View>
         <View style={{...styles.cardGroup, flex: 1, flexDirection: "row"}}>
             <Card style={{}}>
-                <CardSection onPress={() => navigation.navigate(SCREEN_NAME.WISHES_NAV)}>
+                <CardSection testID="home-wishes-card" onPress={() => navigation.navigate(SCREEN_NAME.WISHES_NAV)}>
                     <View style={flexCol}>
                         <SvgWishes style={bottomIconsStyles} />
                         <CardText style={cardTextStyle}>DESEOS</CardText>
@@ -140,7 +144,7 @@ const HomeScreen = ({ navigation }) => {
                 </CardSection>
             </Card>
             <Card style={{}}>
-                <CardSection onPress={() => navigation.navigate(SCREEN_NAME.CALCULATOR_NAV)}>
+                <CardSection testID="home-calculator-card" onPress={() => navigation.navigate(SCREEN_NAME.CALCULATOR_NAV)}>
                     <View style={flexCol}>
                         <SvgCalculator style={bottomIconsStyles} />
                         <CardText style={cardTextStyle}>CALCULADORA</CardText>
@@ -148,7 +152,7 @@ const HomeScreen = ({ navigation }) => {
                 </CardSection>
             </Card>
             <Card style={{}}>
-                <CardSection onPress={() => navigation.navigate(SCREEN_NAME.INFORMATION_NAV)}>
+                <CardSection testID="home-information-card" onPress={() => navigation.navigate(SCREEN_NAME.INFORMATION_NAV)}>
                     <View style={{...flexCol, paddingVertical: 15}}>
                         <SvgInformation style={bottomIconsStyles} />
                         <CardText style={cardTextStyle}>INFORMACION</CardText>

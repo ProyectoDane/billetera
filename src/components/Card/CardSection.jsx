@@ -5,7 +5,7 @@ import { ToggleContext } from './Card';
 import myStyles from './styles';
 import SvgChevron2 from './SvgChevron2';
 
-const CardSection = ({ children, style, onPress = null }) => {
+const CardSection = ({ children, style, onPress = null, testID }) => {
   const { expanded, expandable } = useContext(ToggleContext);
   const styles = StyleSheet.flatten([myStyles.cardSection, style]);
 
@@ -24,7 +24,7 @@ const CardSection = ({ children, style, onPress = null }) => {
   }
 
   return (
-    <TouchableOpacity onPress={onPress} style={styles}>
+    <TouchableOpacity testID={testID} onPress={onPress} style={styles}>
       <View style={myStyles.cardChevron}>
         {onPress && <SvgChevron style={StyleSheet.flatten([{ aspectRatio: 1 / 1 }])} />}
       </View>

@@ -66,15 +66,15 @@ const OnboardSlide = ({ slides = [], onDone, navigation }) => {
 
         <View style={{ marginTop: 10, paddingHorizontal: 11, }}>
           {currentSlideIndex < slides.length - 1 ? (
-            <Button title="CONTINUAR" icon="long-arrow-alt-right" mode="contained" onPress={handleNext} />
+            <Button testID="onboarding-continue-button" title="CONTINUAR" icon="long-arrow-alt-right" mode="contained" onPress={handleNext} />
           ) : (
-            <Button title="EMPECEMOS" icon="long-arrow-alt-right" mode="contained" onPress={goApp} />
+            <Button testID="onboarding-start-button" title="EMPECEMOS" icon="long-arrow-alt-right" mode="contained" onPress={goApp} />
           )}
           <View style={{ marginTop: 14 }} />
           {currentSlideIndex < slides.length - 1 ? (
-            <Button title="SALTAR" mode="outlined" onPress={handleSkip} />
+            <Button testID="onboarding-skip-button" title="SALTAR" mode="outlined" onPress={handleSkip} />
           ) : (
-            <Button title="IR A ENCUESTA" mode="outlined" onPress={goToSurvey} />
+            <Button testID="onboarding-go-to-survey-button" title="IR A ENCUESTA" mode="outlined" onPress={goToSurvey} />
           )}
         </View>
       </View>

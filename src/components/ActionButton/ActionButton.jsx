@@ -35,6 +35,7 @@ const ActionButton = ({
   fullWidth = false,
   style,
   textStyle,
+  testID,
 }) => {
   const buttonStyle = [
     styles.button,
@@ -53,6 +54,7 @@ const ActionButton = ({
 
   return (
     <TouchableOpacity
+      testID={testID}
       style={buttonStyle}
       onPress={onPress}
       disabled={disabled}

@@ -15,11 +15,13 @@ const SingleButton = ({
   onPress,
   disabled,
   isLoading,
+  testID,
 }) => {
 
   style = style || {};
   return (
     <TouchableOpacity
+      testID={testID}
       style={{ ...styles.baseBtn, ...style, ...(disabled && !isLoading? { opacity: 0.4 } : {}) }}
       onPress={onPress}
       disabled={disabled}>

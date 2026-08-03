@@ -42,6 +42,7 @@ const PaymentMethodSelection = ({ navigation, route }) => {
         <Text style={styles.title}>PODÉS PAGAR A TRAVÉS DE:</Text>
         <View style={styles.optionsContainer}>
           <Pressable
+            testID="payment-method-qr-option"
             android_ripple={{
               color: '#1f418333',
               borderless: false,
@@ -60,6 +61,7 @@ const PaymentMethodSelection = ({ navigation, route }) => {
           </Pressable>
 
           <Pressable
+            testID="payment-method-transfer-option"
             android_ripple={{
               color: '#1f418333',
               borderless: false,

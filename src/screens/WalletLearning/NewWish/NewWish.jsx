@@ -92,8 +92,9 @@ const NuevoDeseo = ({ navigation, route }) => {
               <FormProvider {...methods}>
                 <View style={styles.form}>
                   <IconCarousel icon={item.icon} onPrevStep={prevStep} onNextStep={nextStep} />
-                  <InputText name="name" label="NOMBRE" placeholder="INGRESE EL NOMBRE DEL DESEO" required />
+                  <InputText testID="new-wish-name-input" name="name" label="NOMBRE" placeholder="INGRESE EL NOMBRE DEL DESEO" required />
                   <InputText
+                    testID="new-wish-value-input"
                     name="value"
                     label="VALOR"
                     keyboardType={"numeric"}
@@ -110,6 +111,7 @@ const NuevoDeseo = ({ navigation, route }) => {
               <SingleButton
                 // icon="magic"
                 // sizeIcon={22}
+                testID="new-wish-submit-button"
                 style={{  width: "100%", marginBottom: 10 }}
                 label={route.params === undefined ? 'AGREGAR DESEO' : 'EDITAR DESEO'}
                 isLoading={isLoading}
@@ -119,6 +121,7 @@ const NuevoDeseo = ({ navigation, route }) => {
             <SingleButton
                 // icon="magic"
                 // sizeIcon={22}
+                testID="new-wish-cancel-button"
                 style={{  width: "100%", backgroundColor: colors.white, borderWidth: 2,
                   borderColor: colors.primary, color: colors.primary }}
                 label={"CANCELAR"}

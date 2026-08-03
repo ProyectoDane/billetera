@@ -3,15 +3,22 @@ module.exports = {
   transform: {
     '\\.(js|jsx)$': 'babel-jest',
   },
+  testPathIgnorePatterns: ['/node_modules/', '/e2e/'],
   transformIgnorePatterns: [
-    'node_modules/(?!(jest-)?react-native|react-clone-referenced-element|@react-native-community|expo(nent)?|@expo(nent)?/.*|react-navigation|@react-navigation/.*|@unimodules/.*|unimodules|sentry-expo|native-base|@sentry/.*)',
+    'node_modules/(?!(jest-)?react-native|@react-native/.*|react-clone-referenced-element|@react-native-community|expo(nent)?|@expo(nent)?/.*|react-navigation|@react-navigation/.*|@unimodules/.*|unimodules|sentry-expo|native-base|@sentry/.*)',
+  ],
+  collectCoverageFrom: [
+    'src/**/*.{js,jsx}',
+    '!src/**/index.{js,jsx}',
+    '!src/**/styles.{js,jsx}',
+    '!src/**/__test__/**',
   ],
   coveragePathIgnorePatterns: [
     'src/utils',
     'src/constants',
     'src/navigation',
     'src/validations',
-    'src/mockData/deseos.js',
+    'src/mockData',
     'src/screens/FulfillWish',
   ],
   setupFilesAfterEnv: ['<rootDir>/jest-setup.js'],
@@ -25,4 +32,9 @@ module.exports = {
     'utils', // a utility folder
     __dirname, // the root directory
   ],
+  moduleNameMapper: {
+    // Metro uses react-native-svg-transformer to turn `.svg` imports into
+    // React components; Jest has no equivalent, so map them to a plain View.
+    '\\.svg$': '<rootDir>/src/utils/svgMock.js',
+  },
 };

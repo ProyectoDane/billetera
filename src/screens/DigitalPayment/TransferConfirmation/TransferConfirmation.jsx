@@ -72,6 +72,7 @@ const TransferConfirmation = ({ navigation, route }) => {
           <ActionButton
             variant="primaryFull"
             text="CONFIRMAR TRANSFERENCIA"
+            testID="transfer-confirm-button"
             onPress={handleConfirm}
             fullWidth={true}
           />

@@ -1,129 +1,118 @@
-// TODO: HACER TEST
+import { render, fireEvent, waitFor } from '../../../../utils/test-utils';
 
-// import React from 'react';
+import Profile from '../index';
+import * as UserDataAccess from '../../../../dataAccess/User';
+import { labels } from '../../../../constants';
 
-// import { labels } from '../../../constants';
+jest.mock('expo-image-picker', () => ({
+  requestMediaLibraryPermissionsAsync: jest.fn(() =>
+    Promise.resolve({ granted: true }),
+  ),
+  requestCameraPermissionsAsync: jest.fn(() =>
+    Promise.resolve({ granted: true }),
+  ),
+  launchImageLibraryAsync: jest.fn(() =>
+    Promise.resolve({ canceled: false, assets: [{ uri: 'file://gallery' }] }),
+  ),
+  launchCameraAsync: jest.fn(() =>
+    Promise.resolve({ canceled: false, assets: [{ uri: 'file://camera' }] }),
+  ),
+  MediaTypeOptions: { All: 'All' },
+}));
 
-// import Perfil from '../../Perfil';
-// import * as dataAccesUser from '../../../dataAccess/User';
+const mockUser = { id: 1, name: 'Juan', photo: '' };
 
-// import { render, fireEvent, waitFor, act } from '@testing-library/react-native';
+const setup = async (contextState) => {
+  const utils = render(Profile, {
+    currentUser: { id: 1 },
+    setCurrentUser: jest.fn(),
+    ...contextState,
+  });
+  await waitFor(() =>
+    expect(
+      utils.getByPlaceholderText(labels.insertName.toUpperCase()),
+    ).toBeTruthy(),
+  );
+  return utils;
+};
 
-// jest.mock('expo-image-picker', () => {
-//   const resultPermission = Promise.resolve({ granted: true });
-//   const resultImageLibrary = Promise.resolve({
-//     cancelled: false,
-//     uri: 'file://ImageLibraryTest'
-//   });
-//   const resultCamera = Promise.resolve({
-//     cancelled: false,
-//     uri: 'file://CameraTest'
-//   });
-//   return {
-//     requestMediaLibraryPermissionsAsync: jest.fn(() => resultPermission),
-//     launchImageLibraryAsync: jest.fn(() => resultImageLibrary),
-//     requestCameraPermissionsAsync: jest.fn(() => resultPermission),
-//     launchCameraAsync: jest.fn(() => resultCamera),
-//     MediaTypeOptions: { All: 'All' }
-//   };
-// });
+describe('Profile screen', () => {
+  beforeEach(() => {
+    jest.spyOn(UserDataAccess, 'getUser').mockResolvedValue(mockUser);
+    jest.spyOn(UserDataAccess, 'updateName').mockResolvedValue();
+    jest.spyOn(UserDataAccess, 'updatePhoto').mockResolvedValue();
+  });
 
-// const setup = async () => await waitFor(() => render(<Perfil />));
+  afterEach(() => {
+    UserDataAccess.getUser.mockRestore();
+    UserDataAccess.updateName.mockRestore();
+    UserDataAccess.updatePhoto.mockRestore();
+  });
 
-// describe('Profile screen', () => {
-//   beforeAll(() => {
-//     const userResolve = Promise.resolve({
-//       data: { name: ' ', photo: '', id: 1 }
-//     });
-//     dataAccesUser.getUser = jest.fn(() => userResolve);
-//     dataAccesUser.updatePhoto = jest.fn(() => null);
-//     dataAccesUser.updateName = jest.fn(() => null);
-//   });
+  it('should render the user name', async () => {
+    const { getByDisplayValue } = await setup();
 
-//   afterAll(() => {
-//     jest.clearAllMocks();
-//   });
+    await waitFor(() => expect(getByDisplayValue('JUAN')).toBeTruthy());
+  });
 
-//   it('should render without crashing', async () => {
-//     const { getByPlaceholderText, getAllByRole } = await setup();
+  it('should update the name and notify the context when finishing edit', async () => {
+    const setCurrentUser = jest.fn();
+    const { getByPlaceholderText } = await setup({ setCurrentUser });
 
-//     getByPlaceholderText(labels.insertName);
+    const input = getByPlaceholderText(labels.insertName.toUpperCase());
+    fireEvent(input, 'onEndEditing', {
+      nativeEvent: { text: 'PEDRO' },
+    });
 
-//     const buttons = getAllByRole('button');
-//     expect(buttons.length).toBe(2);
-//   });
+    await waitFor(() => {
+      expect(UserDataAccess.updateName).toHaveBeenCalledWith(
+        expect.objectContaining({ name: 'PEDRO' }),
+      );
+      expect(setCurrentUser).toHaveBeenCalledWith(
+        expect.objectContaining({ name: 'PEDRO' }),
+      );
+    });
+  });
 
-//   it('when change name, it should show new one', async () => {
-//     const { getByPlaceholderText, getByDisplayValue } = await setup();
-//     const input = getByPlaceholderText(labels.insertName);
+  it('should navigate to SwitchUser screen', async () => {
+    const { getByText, navigation } = await setup();
 
-//     await act(async () => {
-//       await fireEvent(input, 'onChangeText', 'Juan Perez');
-//     });
+    fireEvent.press(getByText('CAMBIAR DE USUARIO'));
 
-//     getByDisplayValue(/Juan Perez/);
-//   });
+    expect(navigation.navigate).toBeCalledWith('SwitchUser');
+  });
 
-//   it('when change photo, it should show image', async () => {
-//     const { getAllByRole, getByRole } = await setup();
+  it('should update the photo and notify the context when a gallery image is picked', async () => {
+    const setCurrentUser = jest.fn();
+    const { UNSAFE_getByProps } = await setup({ setCurrentUser });
 
-//     const buttons = getAllByRole('button');
+    const galleryIcon = UNSAFE_getByProps({ name: 'image' });
+    await waitFor(() => fireEvent.press(galleryIcon.parent.parent));
 
-//     for (let i = 0; i < buttons.length; i++) {
-//       await act(async () => {
-//         await fireEvent(buttons[i], 'onPress');
-//       });
+    await waitFor(() => {
+      expect(UserDataAccess.updatePhoto).toHaveBeenCalledWith(
+        expect.objectContaining({ photo: 'file://gallery' }),
+      );
+      expect(setCurrentUser).toHaveBeenCalledWith(
+        expect.objectContaining({ photo: 'file://gallery' }),
+      );
+    });
+  });
 
-//       const image = getByRole('image');
-//       const file =
-//         buttons[i].parent.parent.props.icon === 'image'
-//           ? 'file://ImageLibraryTest'
-//           : 'file://CameraTest';
+  it('should not crash when getUser fails', async () => {
+    UserDataAccess.getUser.mockRejectedValueOnce(new Error('boom'));
+    const spy = jest.spyOn(console, 'log').mockImplementation(() => {});
 
-//       expect(image.props.source.uri).toBe(file);
-//     }
-//   });
-// });
+    const { getByPlaceholderText } = render(Profile, {
+      currentUser: { id: 1 },
+    });
 
-// describe('Profile screen with error find user', () => {
-//   beforeAll(() => {
-//     const userResolve = Promise.reject();
-//     dataAccesUser.getUser = jest.fn(() => userResolve);
-//     dataAccesUser.updatePhoto = jest.fn(() => null);
-//     dataAccesUser.updateName = jest.fn(() => null);
-
-//     console.log = jest.fn();
-//   });
-
-//   afterAll(() => {
-//     jest.clearAllMocks();
-//   });
-
-//   it('should render without crasing and empty', async () => {
-//     const { getByPlaceholderText } = await setup();
-//     const input = getByPlaceholderText(labels.insertName);
-
-//     expect(input.props.value).toBeFalsy();
-//     expect(console.log).toBeCalledTimes(1);
-//   });
-// });
-
-// describe('Profile screen not find user and retorn empty', () => {
-//   beforeAll(() => {
-//     const userResolve = Promise.resolve({});
-//     dataAccesUser.getUser = jest.fn(() => userResolve);
-//     dataAccesUser.updatePhoto = jest.fn(() => null);
-//     dataAccesUser.updateName = jest.fn(() => null);
-//   });
-
-//   afterAll(() => {
-//     jest.clearAllMocks();
-//   });
-
-//   it('should render without crasing and empty', async () => {
-//     const { getByPlaceholderText } = await setup();
-//     const input = getByPlaceholderText(labels.insertName);
-
-//     expect(input.props.value).toBeUndefined();
-//   });
-// });
+    await waitFor(() =>
+      expect(
+        getByPlaceholderText(labels.insertName.toUpperCase()),
+      ).toBeTruthy(),
+    );
+    expect(spy).toHaveBeenCalled();
+    spy.mockRestore();
+  });
+});

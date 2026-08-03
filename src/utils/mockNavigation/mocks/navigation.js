@@ -10,4 +10,7 @@ export const navigation = {
   popToTop: jest.fn(),
   isFocused: jest.fn().mockReturnValue(true),
   addListener: jest.fn(() => jest.fn(() => true)),
+  setOptions: jest.fn(),
+  setParams: jest.fn(),
+  canGoBack: jest.fn().mockReturnValue(true),
 };

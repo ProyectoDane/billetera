@@ -85,6 +85,7 @@ const TransferAliasEntry = ({ navigation }) => {
         <View style={styles.card}>
           <Text style={styles.label}>INGRESÁ EL CBU O ALIAS DE LA CUENTA DESTINO</Text>
           <TextInput
+            testID="transfer-alias-input"
             style={[styles.input, touched && !isValid && styles.inputError]}
             value={value}
             onChangeText={setValue}
@@ -112,6 +113,7 @@ const TransferAliasEntry = ({ navigation }) => {
           <ActionButton
             variant="primaryFull"
             text="SIGUIENTE"
+            testID="transfer-alias-next-button"
             onPress={handleContinue}
             disabled={touched && !isValid}
             fullWidth={true}

@@ -55,6 +55,8 @@
           }
         }
       ],
+      "./plugins/withDetox.js",
+      "./plugins/withDetoxTestClass.js",
       "expo-font",
       "expo-sqlite",
       "expo-web-browser",

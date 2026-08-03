@@ -203,6 +203,7 @@ const PaymentSourceSelector = ({
         <ActionButton
           variant="primaryFull"
           text="SIGUIENTE"
+          testID="payment-source-next-button"
           onPress={handleContinue}
           disabled={(isFinanced && loadingInstallments) || !!selectedOption?.insufficientFunds}
           fullWidth={true}

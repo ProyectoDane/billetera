@@ -9,12 +9,16 @@ import { navigation } from '../mocks';
  * @returns All the props with navigation mocked
  */
 export const getPropsWithNavigation = (
-  params = {},
+  params,
   props = {},
   navigationPropExtension = {},
   route = {},
 ) => ({
-  route: { ...route, params: { ...params } },
+  route: {
+    ...route,
+    params:
+      params !== undefined ? { ...(route.params || {}), ...params } : route.params,
+  },
   ...props,
   navigation: {
     state: {},
