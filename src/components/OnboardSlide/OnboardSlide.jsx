@@ -20,7 +20,7 @@ const OnboardSlide = ({ slides = [], onDone, navigation }) => {
 
   const goApp = async () => {
     await updateTourDone(currentUser.id);
-    navigation.navigate(SCREEN_NAME.HOME);
+    navigation.navigate(SCREEN_NAME.WALLET_LEARNING_HOME);
   }
 
   const onViewableItemsChanged = useRef((item) => {

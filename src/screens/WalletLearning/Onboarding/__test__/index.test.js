@@ -44,7 +44,7 @@ describe('Should render Onboarding screen', () => {
     expect(getByText('SALTAR')).toBeTruthy();
   });
 
-  it('Should call updateTourDone and navigate to Home when EMPECEMOS is pressed on last slide', async () => {
+  it('Should call updateTourDone and navigate to WalletLearningHome when EMPECEMOS is pressed on last slide', async () => {
     const utils = render(Onboarding, { currentUser: { id: 7 } });
     const { getByText, navigation } = utils;
 
@@ -53,7 +53,7 @@ describe('Should render Onboarding screen', () => {
     fireEvent.press(getByText('EMPECEMOS'));
 
     await waitFor(() => expect(UserDataAccess.updateTourDone).toBeCalledWith(7));
-    expect(navigation.navigate).toBeCalledWith(SCREEN_NAME.HOME);
+    expect(navigation.navigate).toBeCalledWith(SCREEN_NAME.WALLET_LEARNING_HOME);
   });
 
   it('Should navigate to Survey when IR A ENCUESTA is pressed on last slide', () => {
