@@ -114,6 +114,7 @@ export const labels = {
     acknowledgmentText: 'A definir',
     license: 'Licencia GNU V3',
     licenseLink: 'https://tinc.org.ar/licencias/',
+    version: 'Versión',
   },
   surveyScreen: {
     complete: '¡Gracias por completar la encuesta!',

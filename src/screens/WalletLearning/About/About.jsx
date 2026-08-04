@@ -6,6 +6,7 @@ import {SafeAreaView} from 'react-native-safe-area-context';
 import daneLogo from '../../../../assets/dane_logo.png';
 import tincLogo from '../../../../assets/tinc_logo.png';
 import intiveLogo from '../../../../assets/intive_logo_blue.png';
+import appJson from '../../../../app.json';
 
 import {colors, labels} from '../../../constants';
 import {styles} from './styles';
@@ -96,6 +97,9 @@ const About = () => {
         <Text style={{textTransform: 'lowercase'}} onPress={() => Linking.openURL(labels.aboutScreen.licenseLink)}>
           {labels.aboutScreen.licenseLink}
         </Text>
+        {appJson?.expo?.version ? (
+          <Text style={styles.version}>{`${labels.aboutScreen.version} ${appJson.expo.version}`}</Text>
+        ) : null}
       </View>
     </ScrollView>
     </SafeAreaView>

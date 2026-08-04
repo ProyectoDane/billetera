@@ -4,6 +4,7 @@ import { render, fireEvent } from '../../../../utils/test-utils';
 
 import About from '../index';
 import { labels } from '../../../../constants';
+import appJson from '../../../../../app.json';
 
 describe('Should render About screen', () => {
   beforeEach(() => {
@@ -62,5 +63,13 @@ describe('Should render About screen', () => {
     expect(Linking.openURL).toBeCalledWith(
       'https://www.linkedin.com/in/leandro-f-7a06a8171/',
     );
+  });
+
+  it('Should render the app version at the bottom', () => {
+    const { getByText } = render(About);
+
+    expect(
+      getByText(`${labels.aboutScreen.version} ${appJson.expo.version}`),
+    ).toBeTruthy();
   });
 });

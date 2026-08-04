@@ -20,5 +20,10 @@ export const styles = StyleSheet.create({
         marginVertical: 10, alignContent: 'center', justifyContent: 'center',
     }, title: {
         marginTop: 0, marginBottom: 10
+    }, version: {
+        marginTop: 20,
+        textAlign: 'center',
+        color: colors.darkGray,
+        fontSize: 12,
     }
 });
