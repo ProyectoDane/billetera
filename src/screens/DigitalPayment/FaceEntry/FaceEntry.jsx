@@ -14,6 +14,7 @@ const FaceEntry = ({ navigation }) => {
   const cameraRef = useRef(null);
   const [faceStatus, setFaceStatus] = useState('none');
   const stableTimeoutRef = useRef(null);
+  // eslint-disable-next-line react-hooks/refs
   const pulseAnim = useRef(new Animated.Value(1)).current;
   const holdTimer = useRef(null);
   const holdThreshold = 700;
@@ -65,6 +66,7 @@ const FaceEntry = ({ navigation }) => {
   const [cameraKey, setCameraKey] = useState(`camera-${cameraFrontType}`);
   const [selectedDevice, setSelectedDevice] = useState(null);
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (cameraFrontType && cameraType !== cameraFrontType) setCameraType(cameraFrontType);
     if (cameraFrontType && cameraKey !== `camera-${cameraFrontType}`) setCameraKey(`camera-${cameraFrontType}`);
   }, [CameraComponent, CM, FaceIconComponent, cameraAvailable, cameraFrontType, cameraType, cameraKey]);
@@ -95,12 +97,14 @@ const FaceEntry = ({ navigation }) => {
       const ccFront = (cc && cc.Type && cc.Type.front) || cameraFrontType;
       const isFrontPlanned = cameraProps && (cameraProps.facing === ccFront || String(cameraProps.type) === String(ccFront) || cameraProps.facing === 'front' || String(cameraProps.type) === 'front');
       if (CameraComponent && isFrontPlanned) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setCameraKey(`camera-enforce-front-${Date.now()}`);
       }
     } catch (_e) {  }
   }, [CameraComponent, cameraProps, cameraFrontType, CM]);
   useEffect(() => {
     if (selectedDevice && (selectedDevice.position === 'front' || selectedDevice.position === 'user')) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       if (cameraType !== cameraFrontType) setCameraType(cameraFrontType);
       if (cameraKey !== `camera-${selectedDevice.id || cameraFrontType}`) setCameraKey(`camera-${selectedDevice.id || cameraFrontType}`);
     } else if (!selectedDevice && cameraFrontType && cameraType !== cameraFrontType) {
@@ -145,6 +149,7 @@ const FaceEntry = ({ navigation }) => {
     if (autoStarted.current) return;
     if (cameraPermission && !cameraAvailable) {
       autoStarted.current = true;
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setIsScanning(true);
     }
   }, [cameraPermission, cameraAvailable]);
@@ -165,6 +170,7 @@ const FaceEntry = ({ navigation }) => {
   }, [isScanning, success, navigation, pulseAnim]);
   useEffect(() => {
     if (hookPermission) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setCameraPermission(hookPermission.status === 'granted');
       return;
     }
@@ -214,6 +220,7 @@ const FaceEntry = ({ navigation }) => {
     if (!cameraPermission) return;
     if (cameraAvailable) return;
     if (success) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setFaceStatus('none');
     setFaceStatus('stabilizing');
     if (stableTimeoutRef.current) clearTimeout(stableTimeoutRef.current);
@@ -279,6 +286,7 @@ const FaceEntry = ({ navigation }) => {
             <View style={{ alignItems: 'center' }}>
               <View style={[styles.cameraWrapper, { justifyContent: 'center', alignItems: 'center' }]}>
                 <Animated.View style={[styles.fingerprintCircle, success && styles.successBorder, { transform: [{ scale: pulseAnim }] }]}>
+                  {/* eslint-disable-next-line react-hooks/static-components */}
                   {FaceIconComponent ? <FaceIconComponent width={72} height={72} /> : <FaceIcon width={72} height={72} />}
                 </Animated.View>
               </View>

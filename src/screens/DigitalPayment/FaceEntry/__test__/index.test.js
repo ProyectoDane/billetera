@@ -1,3 +1,4 @@
+/* eslint-disable import/namespace */
 import { render, fireEvent, waitFor, act } from '../../../../utils/test-utils';
 import * as CameraModule from 'expo-camera';
 

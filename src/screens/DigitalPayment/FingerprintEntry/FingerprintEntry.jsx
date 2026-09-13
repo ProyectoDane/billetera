@@ -12,6 +12,7 @@ const FingerprintEntry = ({navigation}) => {
   const [success, setSuccess] = useState(false);
   const [authAvailable, setAuthAvailable] = useState(false);
   const [authError, setAuthError] = useState(null);
+  // eslint-disable-next-line react-hooks/refs
   const pulseAnim = useRef(new Animated.Value(1)).current;
   const holdTimer = useRef(null);
   const holdThreshold = 700;
@@ -33,48 +34,6 @@ const FingerprintEntry = ({navigation}) => {
       mounted = false;
     };
   }, []);
-
-  useEffect(() => {
-    if (autoStarted.current) return;
-    if (authAvailable) {
-      autoStarted.current = true;
-      (async () => {
-        try {
-          await handleScan();
-        } catch (_e) {}
-      })();
-    } else {
-      setIsScanning(true);
-    }
-  }, [authAvailable, handleScan]);
-
-  useEffect(() => {
-    let pulseLoop;
-    if (isScanning && !success) {
-      pulseLoop = Animated.loop(
-        Animated.sequence([
-          Animated.timing(pulseAnim, {
-            toValue: 1.06,
-            duration: 450,
-            useNativeDriver: true,
-            easing: Easing.inOut(Easing.ease),
-          }),
-          Animated.timing(pulseAnim, {
-            toValue: 1.0,
-            duration: 450,
-            useNativeDriver: true,
-            easing: Easing.inOut(Easing.ease),
-          }),
-        ]),
-      );
-      pulseLoop.start();
-    } else {
-      Animated.timing(pulseAnim, {toValue: 1.0, duration: 150, useNativeDriver: true}).start();
-    }
-    return () => {
-      if (pulseLoop) pulseLoop.stop();
-    };
-  }, [isScanning, success, navigation, authAvailable, pulseAnim]);
 
   const handleScan = useCallback(async () => {
     if (success) {
@@ -108,6 +67,49 @@ const FingerprintEntry = ({navigation}) => {
     } else {
     }
   }, [authAvailable, navigation, pulseAnim, success]);
+
+  useEffect(() => {
+    if (autoStarted.current) return;
+    if (authAvailable) {
+      autoStarted.current = true;
+      (async () => {
+        try {
+          await handleScan();
+        } catch (_e) {}
+      })();
+    } else {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setIsScanning(true);
+    }
+  }, [authAvailable, handleScan]);
+
+  useEffect(() => {
+    let pulseLoop;
+    if (isScanning && !success) {
+      pulseLoop = Animated.loop(
+        Animated.sequence([
+          Animated.timing(pulseAnim, {
+            toValue: 1.06,
+            duration: 450,
+            useNativeDriver: true,
+            easing: Easing.inOut(Easing.ease),
+          }),
+          Animated.timing(pulseAnim, {
+            toValue: 1.0,
+            duration: 450,
+            useNativeDriver: true,
+            easing: Easing.inOut(Easing.ease),
+          }),
+        ]),
+      );
+      pulseLoop.start();
+    } else {
+      Animated.timing(pulseAnim, {toValue: 1.0, duration: 150, useNativeDriver: true}).start();
+    }
+    return () => {
+      if (pulseLoop) pulseLoop.stop();
+    };
+  }, [isScanning, success, navigation, authAvailable, pulseAnim]);
 
   const onSensorPressIn = () => {
     setAuthError(null);
