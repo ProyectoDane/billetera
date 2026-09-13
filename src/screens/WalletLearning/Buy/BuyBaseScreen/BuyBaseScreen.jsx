@@ -73,7 +73,7 @@ const BuyBaseScreen = ({
     // Obtiene y ordena el dinero de la billetera
     // eslint-disable-next-line react-hooks/set-state-in-effect
     tomarDinero();
-  }, [isLoading]);
+  }, []);
 
   let optionsBills = [];
 
@@ -140,9 +140,11 @@ const BuyBaseScreen = ({
         toastNotification('LA COMPRA SE REALIZÓ CORRECTAMENTE!', 'success', 'success');
       }
 
+      await tomarDinero();
       setIsLoading(false);
     } catch (error) {
       console.log(error);
+      await tomarDinero();
       setIsLoading(false);
     }
   };
