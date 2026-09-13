@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, Animated } from 'react-native';
 import styles from './styles';
 import CheckmarkIcon from './CheckmarkIcon';
@@ -8,14 +8,10 @@ import CheckmarkIcon from './CheckmarkIcon';
  */
 const StepperLine = ({ steps = [], currentStep = 1 }) => {
   // Animation values for each line
-  const lineAnimations = useRef(
-    steps.map(() => new Animated.Value(0))
-  ).current;
+  const [lineAnimations] = useState(() => steps.map(() => new Animated.Value(0)));
 
   // Animation values for circles
-  const circleScales = useRef(
-    steps.map(() => new Animated.Value(1))
-  ).current;
+  const [circleScales] = useState(() => steps.map(() => new Animated.Value(1)));
 
   useEffect(() => {
     // Animate lines
@@ -66,7 +62,6 @@ const StepperLine = ({ steps = [], currentStep = 1 }) => {
         })}
       </View>
       <View style={styles.stepperWrapper}>
-        {/* eslint-disable-next-line react-hooks/refs */}
         {steps.map((_, index) => {
           const stepNumber = index + 1;
           const isActive = stepNumber === currentStep;

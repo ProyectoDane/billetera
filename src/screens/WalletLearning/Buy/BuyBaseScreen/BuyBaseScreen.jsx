@@ -71,8 +71,9 @@ const BuyBaseScreen = ({
 
   useEffect(() => {
     // Obtiene y ordena el dinero de la billetera
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    tomarDinero();
+    (async () => {
+      await tomarDinero();
+    })();
   }, []);
 
   let optionsBills = [];
