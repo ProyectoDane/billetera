@@ -74,7 +74,7 @@ export default StyleSheet.create({
     color: '#999',
     marginHorizontal: 10,
   },
-  faceCircle: {
+  methodCircle: {
     width: 96,
     height: 96,
     borderRadius: 48,
