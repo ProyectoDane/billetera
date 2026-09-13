@@ -61,7 +61,14 @@ const ActionButton = ({
       activeOpacity={0.7}
     >
       {iconLeft && <View style={styles.iconLeft}>{iconLeft}</View>}
-      <Text style={textStyles}>{text}</Text>
+      <Text
+        style={textStyles}
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        minimumFontScale={0.8}
+      >
+        {text}
+      </Text>
       {iconRight && <View style={styles.iconRight}>{iconRight}</View>}
     </TouchableOpacity>
   );

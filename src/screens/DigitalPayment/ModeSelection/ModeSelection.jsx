@@ -54,11 +54,8 @@ const ModeSelection = ({ navigation }) => {
       <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
       <Header title="PAGO DIGITAL" />
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
-        {}
         <Text style={styles.title}>SELECCIONA QUE DESEAS HACER</Text>
-        {}
         <View style={styles.optionsContainer}>
-          {}
           <LinearGradient
             colors={['#c8e6f0', '#a0cfe7']}
             start={{ x: 0, y: 0 }}
@@ -69,7 +66,14 @@ const ModeSelection = ({ navigation }) => {
               <LearnIcon width={99} height={99} />
             </View>
             <View style={styles.optionContent}>
-              <Text style={styles.optionTitle}>QUIERO APRENDER</Text>
+              <Text
+                style={styles.optionTitle}
+                numberOfLines={2}
+                adjustsFontSizeToFit
+                minimumFontScale={0.8}
+              >
+                QUIERO APRENDER
+              </Text>
               <ActionButton
                 variant="primary"
                 text="COMENZAR"
@@ -80,7 +84,6 @@ const ModeSelection = ({ navigation }) => {
               />
             </View>
           </LinearGradient>
-          {}
           <LinearGradient
             colors={['#c8e6f0', '#a0cfe7']}
             start={{ x: 0, y: 0 }}
@@ -91,7 +94,14 @@ const ModeSelection = ({ navigation }) => {
               <PracticeIcon width={99} height={99} />
             </View>
             <View style={styles.optionContent}>
-              <Text style={styles.optionTitle}>QUIERO PRACTICAR</Text>
+              <Text
+                style={styles.optionTitle}
+                numberOfLines={2}
+                adjustsFontSizeToFit
+                minimumFontScale={0.8}
+              >
+                QUIERO PRACTICAR
+              </Text>
               <ActionButton
                 variant="primary"
                 text="COMENZAR"
@@ -104,7 +114,6 @@ const ModeSelection = ({ navigation }) => {
           </LinearGradient>
         </View>
       </ScrollView>
-      {}
       <StepsModal
         visible={modalVisible}
         onClose={handleCloseModal}
@@ -112,7 +121,6 @@ const ModeSelection = ({ navigation }) => {
         steps={learnSteps}
         description="TE ENSEÑAMOS COMO PAGAR A TRAVÉS DE UNA APLICACIÓN EN TU CELULAR."
       />
-      {}
       <StepsModal
         visible={practiceModalVisible}
         onClose={handleClosePracticeModal}

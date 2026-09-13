@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import { colors, typography } from '../../../theme';
 
 const styles = StyleSheet.create({
   container: {
@@ -62,14 +63,15 @@ const styles = StyleSheet.create({
     width: 11,
     height: 11,
     borderRadius: 5.5,
-    backgroundColor: '#1f4183',
+    backgroundColor: colors.primaryBrand,
   },
   methodTitle: {
-    fontSize: 14,
-    fontFamily: 'Roboto',
+    fontSize: typography.size.md,
+    fontFamily: typography.fontFamily,
     fontWeight: '500',
-    color: '#1f4183',
+    color: colors.primaryBrand,
     lineHeight: 24,
+    paddingHorizontal: 8,
   },
 });
 
