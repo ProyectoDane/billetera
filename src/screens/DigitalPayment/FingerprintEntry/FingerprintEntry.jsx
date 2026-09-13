@@ -1,4 +1,4 @@
-import React, {useEffect, useState, useRef, useCallback} from 'react';
+import React, {useEffect, useState, useRef} from 'react';
 import {View, Text, StatusBar, Animated, Easing, Pressable} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import Header from '../../../components/Header';
@@ -16,26 +16,7 @@ const FingerprintEntry = ({navigation}) => {
   const pulseAnim = useRef(new Animated.Value(1)).current;
   const holdTimer = useRef(null);
   const holdThreshold = 700;
-  const autoStarted = useRef(false);
-
-  useEffect(() => {
-    let mounted = true;
-    async function checkAuth() {
-      try {
-        const hasHardware = await LocalAuthentication.hasHardwareAsync();
-        const isEnrolled = await LocalAuthentication.isEnrolledAsync();
-        if (mounted) setAuthAvailable(Boolean(hasHardware && isEnrolled));
-      } catch (_err) {
-        if (mounted) setAuthAvailable(false);
-      }
-    }
-    checkAuth();
-    return () => {
-      mounted = false;
-    };
-  }, []);
-
-  const handleScan = useCallback(async () => {
+  const performScan = async (isAvailable = authAvailable) => {
     if (success) {
       navigation.goBack();
       return;
@@ -43,45 +24,52 @@ const FingerprintEntry = ({navigation}) => {
     setAuthError(null);
     setIsScanning(true);
     setSuccess(false);
-    if (authAvailable) {
-      try {
-        const result = await LocalAuthentication.authenticateAsync({
-          promptMessage: 'Autenticá tu huella',
-          cancelLabel: 'Cancelar',
-        });
-        if (result.success) {
-          Animated.sequence([
-            Animated.timing(pulseAnim, {toValue: 1.12, duration: 220, useNativeDriver: true}),
-            Animated.timing(pulseAnim, {toValue: 1.0, duration: 220, useNativeDriver: true}),
-          ]).start();
-          setSuccess(true);
-          setTimeout(() => navigation.goBack(), 700);
-          return;
-        }
-        setAuthError('No se pudo autenticar la huella');
-        setIsScanning(false);
-      } catch (_err) {
-        setAuthError('Error en el sensor');
-        setIsScanning(false);
+    if (!isAvailable) return;
+    try {
+      const result = await LocalAuthentication.authenticateAsync({
+        promptMessage: 'Autenticá tu huella',
+        cancelLabel: 'Cancelar',
+      });
+      if (result.success) {
+        Animated.sequence([
+          Animated.timing(pulseAnim, {toValue: 1.12, duration: 220, useNativeDriver: true}),
+          Animated.timing(pulseAnim, {toValue: 1.0, duration: 220, useNativeDriver: true}),
+        ]).start();
+        setSuccess(true);
+        setTimeout(() => navigation.goBack(), 700);
+        return;
       }
-    } else {
+      setAuthError('No se pudo autenticar la huella');
+      setIsScanning(false);
+    } catch (_err) {
+      setAuthError('Error en el sensor');
+      setIsScanning(false);
     }
-  }, [authAvailable, navigation, pulseAnim, success]);
+  };
 
   useEffect(() => {
-    if (autoStarted.current) return;
-    if (authAvailable) {
-      autoStarted.current = true;
-      (async () => {
-        try {
-          await handleScan();
-        } catch (_e) {}
-      })();
-    } else {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setIsScanning(true);
-    }
-  }, [authAvailable, handleScan]);
+    let mounted = true;
+    (async () => {
+      let available = false;
+      try {
+        const hasHardware = await LocalAuthentication.hasHardwareAsync();
+        const isEnrolled = await LocalAuthentication.isEnrolledAsync();
+        available = Boolean(hasHardware && isEnrolled);
+      } catch (_err) {
+        available = false;
+      }
+      if (!mounted) return;
+      setAuthAvailable(available);
+      if (available) {
+        performScan(available);
+      } else {
+        setIsScanning(true);
+      }
+    })();
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   useEffect(() => {
     let pulseLoop;
@@ -116,7 +104,7 @@ const FingerprintEntry = ({navigation}) => {
     setIsScanning(true);
     setSuccess(false);
     if (authAvailable) {
-      handleScan();
+      performScan();
     } else {
       if (holdTimer.current) clearTimeout(holdTimer.current);
       holdTimer.current = setTimeout(() => {
@@ -151,7 +139,7 @@ const FingerprintEntry = ({navigation}) => {
     setSuccess(false);
     (async () => {
       try {
-        await handleScan();
+        await performScan();
       } catch (_e) {}
     })();
   };
