@@ -8,6 +8,7 @@ import TransferStep2SVG from '../../../../assets/v2-raw/transfer-step2.svg';
 import TransferStep3SVG from '../../../../assets/v2-raw/transfer-step3.svg';
 import TransferStep4SVG from '../../../../assets/v2-raw/transfer-step4.svg';
 import styles from '../QRPaymentFlow/styles';
+import { SCREEN_NAME } from '../../../constants';
 
 /**
  * Transfer Payment Step Components
@@ -65,7 +66,7 @@ const TransferPaymentFlow = ({ navigation }) => {
           { label: 'Paso 3', component: TransferStep3 },
           { label: 'Paso 4', component: TransferStep4 },
         ]}
-        onComplete={() => navigation.navigate('DigitalPayment')}
+        onComplete={() => navigation.navigate(SCREEN_NAME.DIGITAL_PAYMENT)}
         onCancel={() => navigation.goBack()}
       />
     </SafeAreaView>

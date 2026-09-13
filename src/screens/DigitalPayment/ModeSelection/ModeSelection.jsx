@@ -9,6 +9,7 @@ import Header from '../../../components/Header';
 import ActionButton from '../../../components/ActionButton';
 import StepsModal from '../../../components/StepsModal';
 import styles from './styles';
+import { SCREEN_NAME } from '../../../constants';
 const ModeSelection = ({ navigation }) => {
   const [modalVisible, setModalVisible] = useState(false);
   const [practiceModalVisible, setPracticeModalVisible] = useState(false);
@@ -29,17 +30,17 @@ const ModeSelection = ({ navigation }) => {
   const handleStepPress = (stepId) => {
     setModalVisible(false);
     if (stepId === 'sign-in') {
-      navigation.navigate('MethodSelection');
+      navigation.navigate(SCREEN_NAME.METHOD_SELECTION);
     } else if (stepId === 'pay') {
-      navigation.navigate('PaymentMethodSelection');
+      navigation.navigate(SCREEN_NAME.PAYMENT_METHOD_SELECTION);
     }
   };
   const handlePracticeStepPress = (stepId) => {
     setPracticeModalVisible(false);
     if (stepId === 'sign-in') {
-      navigation.navigate('PracticeNavigation');
+      navigation.navigate(SCREEN_NAME.PRACTICE_NAVIGATION);
     } else if (stepId === 'pay') {
-      navigation.navigate('PaymentMethodSelection', { practiceMode: true });
+      navigation.navigate(SCREEN_NAME.PAYMENT_METHOD_SELECTION, { practiceMode: true });
     }
   };
   const handleCloseModal = () => {

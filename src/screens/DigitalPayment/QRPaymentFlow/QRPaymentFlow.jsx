@@ -7,6 +7,7 @@ import QRStep1SVG from '../../../../assets/v2-raw/qr-step1.svg';
 import QRStep2SVG from '../../../../assets/v2-raw/qr-step2.svg';
 import QRStep3SVG from '../../../../assets/v2-raw/qr-step3.svg';
 import styles from './styles';
+import { SCREEN_NAME } from '../../../constants';
 
 /**
  * QR Payment Step Components
@@ -58,7 +59,7 @@ const QRPaymentFlow = ({ navigation }) => {
           { label: 'Paso 2', component: QRStep2 },
           { label: 'Paso 3', component: QRStep3 },
         ]}
-        onComplete={() => navigation.navigate('DigitalPayment')}
+        onComplete={() => navigation.navigate(SCREEN_NAME.DIGITAL_PAYMENT)}
         onCancel={() => navigation.goBack()}
       />
     </SafeAreaView>

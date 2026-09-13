@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import Header from '../../../components/Header';
 import PaymentSourceSelector from '../PaymentSourceSelector';
 import { DEFAULT_PAYMENT_SETTINGS } from '../../../dataAccess/PaymentSimulationSettings';
+import { SCREEN_NAME } from '../../../constants';
 
 /**
  * Nuevo paso del flujo de práctica "Pagar con QR": una vez escaneado el
@@ -22,7 +23,7 @@ const QRPayPaymentSource = ({ navigation, route }) => {
   const accountBalance = settings?.accountBalance ?? DEFAULT_PAYMENT_SETTINGS.accountBalance;
 
   const handleContinue = (paymentPayload) => {
-    navigation.navigate('QRPayConfirmation', {
+    navigation.navigate(SCREEN_NAME.QR_PAY_CONFIRMATION, {
       merchant,
       amount,
       ...paymentPayload,

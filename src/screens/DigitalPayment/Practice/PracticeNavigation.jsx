@@ -1,6 +1,7 @@
 import React from 'react';
 import { createStackNavigator } from 'expo-router/build/react-navigation/stack';
 
+import { SCREEN_NAME } from '../../../constants';
 import { PracticeProvider } from './PracticeContext';
 import MethodSelection from '../MethodSelection';
 import PinEntry from '../PinEntry';
@@ -27,22 +28,22 @@ const forFade = ({ current }) => ({
 const PracticeNavigation = () => (
   <PracticeProvider>
     <PracticeStack.Navigator
-      initialRouteName="MethodSelection"
+      initialRouteName={SCREEN_NAME.METHOD_SELECTION}
       screenOptions={{
         headerShown: false,
         cardStyleInterpolator: forFade,
       }}
     >
       <PracticeStack.Screen
-        name="MethodSelection"
+        name={SCREEN_NAME.METHOD_SELECTION}
         component={MethodSelection}
         initialParams={{ practiceMode: true }}
       />
-      <PracticeStack.Screen name="PinEntry" component={PinEntry} />
-      <PracticeStack.Screen name="PatternEntry" component={PatternEntry} />
-      <PracticeStack.Screen name="FingerprintLogin" component={FingerprintLogin} />
-      <PracticeStack.Screen name="FaceIdLogin" component={FaceIdLogin} />
-      <PracticeStack.Screen name="PracticeResult" component={PracticeResult} />
+      <PracticeStack.Screen name={SCREEN_NAME.PIN_ENTRY} component={PinEntry} />
+      <PracticeStack.Screen name={SCREEN_NAME.PATTERN_ENTRY} component={PatternEntry} />
+      <PracticeStack.Screen name={SCREEN_NAME.FINGERPRINT_LOGIN} component={FingerprintLogin} />
+      <PracticeStack.Screen name={SCREEN_NAME.FACE_ID_LOGIN} component={FaceIdLogin} />
+      <PracticeStack.Screen name={SCREEN_NAME.PRACTICE_RESULT} component={PracticeResult} />
     </PracticeStack.Navigator>
   </PracticeProvider>
 );

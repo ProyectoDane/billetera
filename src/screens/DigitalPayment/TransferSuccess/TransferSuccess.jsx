@@ -8,6 +8,7 @@ import TransferReceiptModal from '../../../components/TransferReceiptModal';
 import { formatNum } from '../../../utils/functions/formatNum';
 import { paymentMethodLabel } from '../PaymentSourceSelector';
 import styles from './styles';
+import { SCREEN_NAME } from '../../../constants';
 
 const formatToday = () => {
   const now = new Date();
@@ -31,7 +32,7 @@ const TransferSuccess = ({ navigation, route }) => {
   const [showReceipt, setShowReceipt] = useState(false);
 
   const handleRetry = () => {
-    navigation.navigate('TransferAliasEntry');
+    navigation.navigate(SCREEN_NAME.TRANSFER_ALIAS_ENTRY);
   };
 
   const handleExit = () => {

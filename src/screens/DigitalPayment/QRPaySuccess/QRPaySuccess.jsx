@@ -7,6 +7,7 @@ import CheckAnimation from '../../../components/CheckAnimation';
 import { formatNum } from '../../../utils/functions/formatNum';
 import { paymentMethodLabel } from '../PaymentSourceSelector';
 import styles from './styles';
+import { SCREEN_NAME } from '../../../constants';
 
 /**
  * Paso 5 del flujo de práctica "Pagar con QR": éxito.
@@ -18,7 +19,7 @@ const QRPaySuccess = ({ navigation, route }) => {
   const { merchant, amount, paymentMethod, installments, totalAmount } = route?.params || {};
 
   const handleRetry = () => {
-    navigation.navigate('QRPayFlowSelection');
+    navigation.navigate(SCREEN_NAME.QR_PAY_FLOW_SELECTION);
   };
 
   const handleExit = () => {

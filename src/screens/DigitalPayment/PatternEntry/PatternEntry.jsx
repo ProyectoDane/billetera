@@ -10,6 +10,7 @@ import CheckAnimation from '../../../components/CheckAnimation';
 import LockIcon from '../../../../assets/v2-raw/fi-rs-lock.svg';
 import {PracticeContext} from '../Practice/PracticeContext';
 import styles from './styles';
+import { SCREEN_NAME } from '../../../constants';
 const gridSize = 3;
 const dotRadius = 24;
 const touchHitPadding = 6;
@@ -72,7 +73,7 @@ const PatternEntry = ({navigation, route}) => {
       }
       attemptsRef.current += 1;
       if (attemptsRef.current >= MAX_ATTEMPTS) {
-        navigation.replace('PracticeResult', {method: 'pattern', outcome: 'locked'});
+        navigation.replace(SCREEN_NAME.PRACTICE_RESULT, {method: 'pattern', outcome: 'locked'});
       } else {
         setError(true);
         setTimeout(() => {
@@ -264,11 +265,11 @@ const PatternEntry = ({navigation, route}) => {
     // pasar a mode="verify" (ya está en el stack), así que limpiamos el
     // patrón dibujado para que la pantalla de verificación arranque en blanco.
     handleReset();
-    navigation.navigate('PatternEntry', {mode: 'verify'});
+    navigation.navigate(SCREEN_NAME.PATTERN_ENTRY, {mode: 'verify'});
   };
   const handleCheckDone = () => setShowContinue(true);
   const handleGoToResult = () => {
-    navigation.replace('PracticeResult', {method: 'pattern', outcome: 'success'});
+    navigation.replace(SCREEN_NAME.PRACTICE_RESULT, {method: 'pattern', outcome: 'success'});
   };
 
   const headerTitle = mode === 'define' ? 'CREAR PATRÓN' : 'INGRESAR PATRÓN';

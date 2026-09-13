@@ -6,6 +6,7 @@ import ActionButton from '../../../components/ActionButton';
 import { formatNum } from '../../../utils/functions/formatNum';
 import { paymentMethodLabel } from '../PaymentSourceSelector';
 import styles from './styles';
+import { SCREEN_NAME } from '../../../constants';
 
 /**
  * Paso 4 del flujo de práctica "Pagar con QR": revisar los datos del pago,
@@ -20,7 +21,7 @@ const QRPayConfirmation = ({ navigation, route }) => {
     route?.params || {};
 
   const handleConfirm = () => {
-    navigation.replace('QRPayProcessing', route.params);
+    navigation.replace(SCREEN_NAME.QR_PAY_PROCESSING, route.params);
   };
 
   return (
