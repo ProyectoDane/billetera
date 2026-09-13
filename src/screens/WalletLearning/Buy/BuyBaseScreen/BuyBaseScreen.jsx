@@ -71,6 +71,7 @@ const BuyBaseScreen = ({
 
   useEffect(() => {
     // Obtiene y ordena el dinero de la billetera
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     tomarDinero();
   }, [isLoading]);
 
@@ -133,9 +134,11 @@ const BuyBaseScreen = ({
       forceRefresh();
       navigation.navigate(SCREEN_NAME.HOME);
 
-      vuelto
-        ? toastNotification(`ACORDATE DE CARGAR TU VUELTO DE ${vuelto} EN LA BILLETERA !`, 'info', 'info')
-        : toastNotification('LA COMPRA SE REALIZÓ CORRECTAMENTE!', 'success', 'success');
+      if (vuelto) {
+        toastNotification(`ACORDATE DE CARGAR TU VUELTO DE ${vuelto} EN LA BILLETERA !`, 'info', 'info');
+      } else {
+        toastNotification('LA COMPRA SE REALIZÓ CORRECTAMENTE!', 'success', 'success');
+      }
 
       setIsLoading(false);
     } catch (error) {

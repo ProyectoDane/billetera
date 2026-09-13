@@ -1,6 +1,12 @@
+jest.mock('../../../../../utils/functions/evaluateArithmetic', () => {
+  const actual = jest.requireActual('../../../../../utils/functions/evaluateArithmetic');
+  return { evaluateArithmetic: jest.fn(actual.evaluateArithmetic) };
+});
+
 import { renderHook, act } from '@testing-library/react-native';
 
 import { useCalculator } from '../useCalculator';
+import { evaluateArithmetic } from '../../../../../utils/functions/evaluateArithmetic';
 
 describe('useCalculator', () => {
   const press = (result, button) => act(() => result.current.handleInput(button));
@@ -89,7 +95,7 @@ describe('useCalculator', () => {
   });
 
   it('should reset lastNumber and currentNumber after DEL while showing ERROR', () => {
-    const evalSpy = jest.spyOn(global, 'eval').mockImplementation(() => {
+    evaluateArithmetic.mockImplementationOnce(() => {
       throw new Error('boom');
     });
     const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
@@ -108,7 +114,6 @@ describe('useCalculator', () => {
     expect(result.current.currentNumber).toBe('');
     expect(result.current.lastNumber).toBe('');
 
-    evalSpy.mockRestore();
     errorSpy.mockRestore();
   });
 

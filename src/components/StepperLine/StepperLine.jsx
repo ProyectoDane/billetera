@@ -22,7 +22,7 @@ const StepperLine = ({ steps = [], currentStep = 1 }) => {
     steps.forEach((_, index) => {
       const stepNumber = index + 1;
       const isPastStep = stepNumber < currentStep;
-      
+
       Animated.timing(lineAnimations[index], {
         toValue: isPastStep ? 1 : 0,
         duration: 130,
@@ -34,7 +34,7 @@ const StepperLine = ({ steps = [], currentStep = 1 }) => {
     steps.forEach((_, index) => {
       const stepNumber = index + 1;
       const isActive = stepNumber === currentStep;
-      
+
       Animated.spring(circleScales[index], {
         toValue: isActive ? 1.1 : 1,
         friction: 8,
@@ -52,11 +52,11 @@ const StepperLine = ({ steps = [], currentStep = 1 }) => {
           const isActive = index + 1 === currentStep;
           const isPastStep = index + 1 < currentStep;
           return (
-            <Text 
-              key={`label-text-${index}`} 
+            <Text
+              key={`label-text-${index}`}
               style={[
-                styles.labelText, 
-                isActive && styles.labelTextActive, 
+                styles.labelText,
+                isActive && styles.labelTextActive,
                 isPastStep && styles.labelTextPastStep
               ]}
             >
@@ -66,12 +66,13 @@ const StepperLine = ({ steps = [], currentStep = 1 }) => {
         })}
       </View>
       <View style={styles.stepperWrapper}>
+        {/* eslint-disable-next-line react-hooks/refs */}
         {steps.map((_, index) => {
           const stepNumber = index + 1;
           const isActive = stepNumber === currentStep;
           const isPastStep = stepNumber < currentStep;
           const isLast = index === steps.length - 1;
-          
+
           return (
             <React.Fragment key={index}>
               <View style={styles.stepItem}>
@@ -100,7 +101,7 @@ const StepperLine = ({ steps = [], currentStep = 1 }) => {
               {!isLast && (
                 <View style={styles.lineContainer}>
                   <View style={styles.lineBackground} />
-                  <Animated.View 
+                  <Animated.View
                     style={[
                       styles.lineProgress,
                       {
@@ -109,7 +110,7 @@ const StepperLine = ({ steps = [], currentStep = 1 }) => {
                           outputRange: ['0%', '100%']
                         })
                       }
-                    ]} 
+                    ]}
                   />
                 </View>
               )}

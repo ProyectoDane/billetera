@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React from 'react';
 import Layout from '../../../components/Layout';
 import {ScrollView, Text, View} from "react-native";
 import {styles as WalletStyles} from "../MyWallet/styles";
@@ -13,9 +13,6 @@ const flexrow = {flex: 1, flexDirection: 'row', alignItems: 'center'};
 
 
 const WishesHome = ({navigation, route}) => {
-    const [isLoading, setIsLoading] = useState(false);
-
-
     return (
         <Layout>
             <ScrollView contentContainerStyle={WalletStyles.cardGroup}>

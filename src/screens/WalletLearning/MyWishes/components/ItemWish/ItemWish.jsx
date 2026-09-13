@@ -1,4 +1,4 @@
-import React, { useContext, useState } from 'react';
+import React, { useContext } from 'react';
 import { Alert, Text, TouchableOpacity, View } from 'react-native';
 import { CommonActions, useNavigation } from 'expo-router/react-navigation';
 import { FontAwesome5 } from '@expo/vector-icons';
@@ -13,7 +13,6 @@ import { AddRemoveContext } from '../../../AddRemove/AddRemoveContext';
 import ItemWishDone from './ItemWishDone';
 
 const ItemWish = ({ name, value, wishId, testID, icon, done, onChange }) => {
-  const [collapse, setCollapse] = useState(false);
   const { totalMoneySavings } = useContext(AddRemoveContext);
 
   const progress = totalMoneySavings ? totalMoneySavings / value : 0;

@@ -1,4 +1,4 @@
-import React, {useEffect} from 'react';
+import React from 'react';
 import {Text, useWindowDimensions, View} from 'react-native';
 import {FontAwesome5} from '@expo/vector-icons';
 import {styles} from './styles';

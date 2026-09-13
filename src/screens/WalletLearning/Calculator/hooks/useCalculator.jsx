@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Vibration } from 'react-native';
+import { evaluateArithmetic } from '../../../../utils/functions/evaluateArithmetic';
 
 export const useCalculator = () => {
   const [currentNumber, setCurrentNumber] = useState('');
@@ -37,8 +37,7 @@ export const useCalculator = () => {
         aux[i] = parseFloat(aux[i]);
       }
 
-      aux = aux.join("");
-      let result = eval(aux);
+      let result = evaluateArithmetic(aux);
       result = +result.toFixed(2); //fix to 2 decimals since this is money
       setCurrentNumber(''+result);
     } catch (error) {

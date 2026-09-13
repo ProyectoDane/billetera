@@ -93,5 +93,3 @@ export const deleteDinero = async (table,    user_id = 1,    money_id = 2,     q
         console.log('Error: ', err);
     }
 };
-
-

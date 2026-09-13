@@ -14,7 +14,6 @@ jest.mock('react-native-safe-area-context', () =>
 // responsibilities: resolving route params/accountBalance and wiring
 // onContinue into a TransferConfirmation navigation call.
 jest.mock('../../PaymentSourceSelector', () => {
-  const ReactMock = require('react');
   const { View, Text, Pressable } = require('react-native');
 
   const MockPaymentSourceSelector = ({

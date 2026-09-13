@@ -1,4 +1,4 @@
-import React, {useState, useRef, useContext} from 'react';
+import React, {useState, useRef, useCallback, useContext} from 'react';
 import { FlatList, View } from 'react-native';
 
 import Indicators from './Indicators';
@@ -23,10 +23,10 @@ const OnboardSlide = ({ slides = [], onDone, navigation }) => {
     navigation.navigate(SCREEN_NAME.WALLET_LEARNING_HOME);
   }
 
-  const onViewableItemsChanged = useRef((item) => {
+  const onViewableItemsChanged = useCallback((item) => {
     const index = item.viewableItems[0].index;
     setCurrentSlideIndex(index);
-  });
+  }, []);
 
   const handleSkip = () => {
     flatListRef.current.scrollToEnd({ animated: true });
@@ -61,7 +61,7 @@ const OnboardSlide = ({ slides = [], onDone, navigation }) => {
             </View>
           )}
           showsHorizontalScrollIndicator={false}
-          onViewableItemsChanged={onViewableItemsChanged.current}
+          onViewableItemsChanged={onViewableItemsChanged}
         />
 
         <View style={{ marginTop: 10, paddingHorizontal: 11, }}>

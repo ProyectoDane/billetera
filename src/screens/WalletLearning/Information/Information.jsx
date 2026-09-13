@@ -1,5 +1,5 @@
 import React from 'react';
-import {Image, Text, useWindowDimensions, View,} from 'react-native';
+import {Text, View,} from 'react-native';
 
 import Layout from '../../../components/Layout';
 import {colors, SCREEN_NAME} from '../../../constants';
@@ -15,14 +15,6 @@ const pkg = require('../../../../app.json');
 
 const flexrow = {flex: 1, flexDirection: 'row', alignItems: 'center'};
 const Information = ({navigation}) => {
-    const width = useWindowDimensions().width - 20;
-
-    const imageGenerator = (img, height) => (
-        <View style={styles.imageContainer}>
-            <Image source={img} style={{width, height}} resizeMode="contain"/>
-        </View>
-    );
-
     return (
         <Layout>
             <View style={styles.container}>

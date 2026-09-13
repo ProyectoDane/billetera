@@ -49,5 +49,3 @@ export const AddRemoveMoneyItem = React.memo(
     );
   },
 );
-
-export default AddRemoveMoneyItem;

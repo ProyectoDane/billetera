@@ -9,7 +9,7 @@ import {useCalculator} from './hooks/useCalculator';
 import {styles} from './styles';
 
 const Calculator = () => {
-  const { lastNumber, currentNumber, buttons, handleInput } = useCalculator();
+  const { lastNumber, currentNumber, handleInput } = useCalculator();
 
   return (
     <SafeAreaView style={{flex: 1}} edges={['bottom', 'left', 'right']}>
