@@ -12,8 +12,7 @@ const FingerprintEntry = ({navigation}) => {
   const [success, setSuccess] = useState(false);
   const [authAvailable, setAuthAvailable] = useState(false);
   const [authError, setAuthError] = useState(null);
-  // eslint-disable-next-line react-hooks/refs
-  const pulseAnim = useRef(new Animated.Value(1)).current;
+  const [pulseAnim] = useState(() => new Animated.Value(1));
   const holdTimer = useRef(null);
   const holdThreshold = 700;
   const performScan = async (isAvailable = authAvailable) => {
