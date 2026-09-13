@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Lint & test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        # Pre-existing lint debt is still being paid down; report it without
+        # blocking merges until it's clean enough to promote to a hard gate.
+        run: pnpm run lint
+        continue-on-error: true
+
+      - name: Test
+        run: pnpm test --ci --coverage
+
+      - name: expo-doctor
+        run: pnpm dlx expo-doctor@latest
+        continue-on-error: true
