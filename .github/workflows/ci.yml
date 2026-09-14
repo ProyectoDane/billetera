@@ -27,8 +27,6 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Lint
-        # Pre-existing lint debt is still being paid down; report it without
-        # blocking merges until it's clean enough to promote to a hard gate.
         run: pnpm run lint
         continue-on-error: true
 
