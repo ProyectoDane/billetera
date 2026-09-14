@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { View } from 'react-native';
-import PropTypes from 'prop-types';
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
@@ -34,10 +33,5 @@ const AnimatedBox = ({ open = false, children }) => {
     </Animated.View>
   );
 };
-
-AnimatedBox.propTypes = {
-  open: PropTypes.bool,
-};
-
 
 export default AnimatedBox;
