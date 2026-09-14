@@ -22,6 +22,7 @@ import Stepper from './Stepper';
 import Step1SVG from '../../../../assets/step1.svg';
 import Step2SVG from '../../../../assets/step2.svg';
 import styles from './styles';
+import { SCREEN_NAME } from '../../../constants';
 
 // Define step components
 const Step1 = () => (
@@ -50,7 +51,7 @@ const MyFlow = ({ navigation }) => {
           { label: 'Paso 1', component: Step1 },
           { label: 'Paso 2', component: Step2 },
         ]}
-        onComplete={() => navigation.navigate('Home')}
+        onComplete={() => navigation.navigate(SCREEN_NAME.HOME)}
         onCancel={() => navigation.goBack()}
       />
     </View>
@@ -89,6 +90,7 @@ import QRStep1SVG from '../../../../assets/v2-raw/qr-step1.svg';
 import QRStep2SVG from '../../../../assets/v2-raw/qr-step2.svg';
 import QRStep3SVG from '../../../../assets/v2-raw/qr-step3.svg';
 import styles from './styles';
+import { SCREEN_NAME } from '../../../constants';
 
 const QRStep1 = () => (
   <View style={styles.content}>
@@ -136,7 +138,7 @@ const QRPaymentFlow = ({ navigation }) => {
           { label: 'Paso 2', component: QRStep2 },
           { label: 'Paso 3', component: QRStep3 },
         ]}
-        onComplete={() => navigation.navigate('DigitalPayment')}
+        onComplete={() => navigation.navigate(SCREEN_NAME.DIGITAL_PAYMENT)}
         onCancel={() => navigation.goBack()}
       />
     </View>
@@ -178,7 +180,7 @@ const MyFlow = ({ navigation }) => {
 
   const handleComplete = () => {
     console.log({ amount, email });
-    navigation.navigate('Success');
+    navigation.navigate(SCREEN_NAME.HOME);
   };
 
   return (
@@ -209,7 +211,6 @@ const MyFlow = ({ navigation }) => {
   ]}
   onComplete={() => {}}         // Called on last step continue
   onCancel={() => {}}           // Called on first step back
-  showStepper={true}            // Show/hide visual stepper (optional)
   customStyles={{}}             // Custom styles (optional)
 />
 ```
@@ -277,7 +278,7 @@ const CustomFlow = ({ navigation }) => {
       { label: 'Step 1', component: Step1 },
       { label: 'Step 2', component: Step2 },
     ],
-    onComplete: () => navigation.navigate('Home'),
+    onComplete: () => navigation.navigate(SCREEN_NAME.HOME),
     onCancel: () => navigation.goBack()
   });
 
