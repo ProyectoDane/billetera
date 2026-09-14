@@ -1,9 +1,12 @@
-import {executeQuery3, executeSelect} from '../db/queries';
+import {executeQuery3, executeSelect, executeSelectForSingle} from '../db/queries';
 
 export const getAllWish = async (done, userId = 1) => {
   let wishes = [];
   try {
-    const result = await executeSelect(`SELECT * FROM wish WHERE userId = ${userId} and done = ${done ? '1' : '0'}`,[]);
+    const result = await executeSelect(
+      `SELECT * FROM wish WHERE userId = ? and done = ?`,
+      [userId, done ? 1 : 0]
+    );
 
     if (result.length > 0) {
       wishes = result;
@@ -18,13 +21,7 @@ export const getAllWish = async (done, userId = 1) => {
 export const getWishById = async (wishId) => {
   let wish = null;
   try {
-    const result = await executeSelect(
-      `SELECT * FROM wish WHERE id = ${wishId} `,
-    );
-
-    if (result._array && result._array.length > 0) {
-      wish = result._array[0];
-    }
+    wish = await executeSelectForSingle(`SELECT * FROM wish WHERE id = ?`, [wishId]);
   } catch (err) {
     console.log('Error: ', err);
   }
