@@ -2,33 +2,34 @@
 
 ## Project Overview
 
-React Native / Expo SDK 56 educational finance app ("Como Pago") targeting children and learners with disabilities. Fully offline — all data is stored in SQLite via `expo-sqlite`. The UI and all user-facing strings are in **Spanish**.
+React Native / Expo SDK 57 educational finance app ("Como Pago") targeting children and learners with disabilities. Fully offline — all data is stored in SQLite via `expo-sqlite`. The UI and all user-facing strings are in **Spanish**.
 
 - **New Architecture is enabled** (`newArchEnabled: true` in `app.json`)
 - **Hermes JS engine** on both iOS and Android
+- **Package manager: pnpm**, not npm (strict, non-flat `node_modules` — catches phantom dependencies that npm's hoisting silently allowed). Pinned via `packageManager` in `package.json`.
 
 ## Build, Lint & Test
 
 ```bash
 # Development
-npx expo start                  # Start Metro bundler
-npx expo run:android            # Run on Android
-npx expo run:ios                # Run on iOS
+pnpm start                      # Start Metro bundler
+pnpm run android                # Run on Android
+pnpm run ios                    # Run on iOS
 
 # Lint
-npm run lint                    # ESLint check
-npm run lint:fix                # Auto-fix
+pnpm run lint                   # ESLint check (expo lint)
+pnpm run lint:fix               # Auto-fix
 
 # Test
-npx jest                        # Full suite
-npx jest --testPathPattern=HomeScreen  # Single screen tests
-npx jest path/to/file.test.jsx  # Single test file
+pnpm test                       # Full suite
+pnpm test -- --testPathPattern=HomeScreen  # Single screen tests
+pnpm test -- path/to/file.test.jsx         # Single test file
 
 # Build (EAS)
 eas build --platform android    # Production Android build
 ```
 
-There is no TypeScript compilation step — the project uses JSX files with a `tsconfig.json` for editor support only.
+There is no TypeScript in this project — plain JS/JSX only, no `tsconfig.json` (removed: leftover from an abandoned Expo Router experiment, zero `.ts`/`.tsx` files and zero path-alias usage anywhere in the repo).
 
 ## Architecture
 
@@ -56,13 +57,18 @@ Screen names and titles are centralized in `src/constants/constants.js` (`SCREEN
 
 ### State Management
 
-Two React Context providers, both wrapped at the `App.js` level:
-- **`AddRemoveContext`** — primary global state: wallet/savings money, current user, app refresh triggers
-- **`ManualPaymentContext`** — payment flow state
+Five React Context providers, all wrapped at the `App.js` level, all memoizing their `value` (so a change in one doesn't re-render consumers of another):
+- **`WalletMoneyContext`** — "Mi Billetera" bills/coins and totals
+- **`SavingsMoneyContext`** — "Mis Ahorros" bills/coins and totals
+- **`UserContext`** — current user, in-progress-purchase flag, app-wide refresh trigger
+- **`ManualPaymentContext`** — manual-payment-flow (change/vuelto) state
+- **`PracticeContext`** — PIN/pattern defined during the "Quiero practicar" flow
 
-Both are defined in `src/screens/WalletLearning/AddRemove/`. There is no Redux or other state library.
+All defined in `src/screens/WalletLearning/AddRemove/` (except `PracticeContext`, in `src/screens/DigitalPayment/Practice/`). There is no Redux or other state library.
 
-### Database Schema (5 tables)
+Historical note: wallet/savings/user used to be one `AddRemoveContext`. It was split because bundling them meant any single balance change re-rendered every consumer, including screens that only cared about a different domain (e.g. changing a wallet bill count re-rendered the savings screen too).
+
+### Database Schema (6 tables)
 
 | Table | Purpose |
 |-------|---------|
@@ -71,6 +77,7 @@ Both are defined in `src/screens/WalletLearning/AddRemove/`. There is no Redux o
 | `Wallet` | User's wallet contents (quantity per denomination) |
 | `Saving` | User's savings contents (quantity per denomination) |
 | `Wish` | User's savings goals |
+| `PaymentSimulationSettings` | Simulated payment-method config (enabled cards, account balance, etc.) |
 
 Schema DDL and seed data live in `src/constants/bdStructure.js`.
 
@@ -109,7 +116,8 @@ Forms use `react-hook-form` with `yup` schemas defined in `src/validations/FormS
 ### Styling
 
 - Each screen/component has a separate `styles.jsx` using `StyleSheet.create()`
-- Color palette is in `src/constants/colors.js` (primary blue `#0093FF`, wallet blue `#1f93d1`, savings green `#00DE8E`, etc.)
+- Legacy color palette is in `src/constants/colors.js` (primary blue `#0093FF`, wallet blue `#1f93d1`, savings green `#00DE8E`, etc.)
+- `src/theme/index.js` holds design tokens (colors, spacing, radii, typography) on top of the legacy palette — prefer these in new/touched code, but there's no repo-wide migration in progress, so plenty of screens still reference `constants/colors.js` directly
 
 ### SVG Support
 

@@ -2,7 +2,7 @@
 
 ## ⏸️ Estado actual (pausado — retomar desde acá)
 
-**Última actualización:** 2026-08-03
+**Última actualización:** 2026-08-03 (el split de `AddRemoveContext` en `WalletMoneyContext`/`SavingsMoneyContext`/`UserContext` es posterior a esta fecha — las menciones de `AddRemoveContext` más abajo describen el estado de ese momento)
 
 ### ✅ Completado y verificado
 - **Infraestructura de testing reparada** (jest, jest-expo, RNTL instalados y configurados; ver `jest.config.js` / `jest-setup.js`).
@@ -64,7 +64,7 @@
 - `coveragePathIgnorePatterns` ya excluye: `src/utils`, `src/constants`, `src/navigation`,
   `src/validations`, `src/mockData/deseos.js`, `src/screens/FulfillWish`. El 80% aplica sobre el resto:
   `src/components` (26 carpetas), `src/screens/**` (~270 archivos .jsx entre Home, DigitalPayment,
-  WalletLearning), `src/dataAccess`, `src/db`, y los Context (`AddRomoveContext`, `ManualPaymentContext`,
+  WalletLearning), `src/dataAccess`, `src/db`, y los Context (`WalletMoneyContext`, `SavingsMoneyContext`, `UserContext`, `ManualPaymentContext`,
   `PracticeContext`).
 - Alcance acordado con el usuario: **80% global** sobre todo lo anterior (esfuerzo completo, no por fases
   reducidas).
