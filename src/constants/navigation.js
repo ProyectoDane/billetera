@@ -1,4 +1,14 @@
+import {DefaultTheme} from 'expo-router/react-navigation';
 import {colors} from './colors';
+
+export const appNavigationTheme = {
+  ...DefaultTheme,
+  colors: {
+    ...DefaultTheme.colors,
+    background: colors.white,
+    card: colors.white,
+  },
+};
 
 export const appNavigationScreenOptions = {
   headerStyle: { backgroundColor: colors.white,

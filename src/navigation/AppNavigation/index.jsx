@@ -57,7 +57,7 @@ import LoadingScreen from '../../screens/WalletLearning/HomeScreen/LoadingScreen
 import SvgChevron from '../../components/CustomButton/SvgChevron';
 import { colors, NAVIGATION_TITLE, SCREEN_NAME } from '../../constants';
 import { TouchableOpacity } from 'react-native-gesture-handler';
-import {appNavigationScreenOptions} from '../../constants/navigation';
+import {appNavigationScreenOptions, appNavigationTheme} from '../../constants/navigation';
 
 const HomeStack = createStackNavigator();
 const MyWishesStack = createStackNavigator();
@@ -522,7 +522,7 @@ const InformationNavigation = () => (
 
 const AppNavigation = () => {
   return (
-    <NavigationContainer>
+    <NavigationContainer theme={appNavigationTheme}>
       <HomeNavigation />
     </NavigationContainer>
   );
