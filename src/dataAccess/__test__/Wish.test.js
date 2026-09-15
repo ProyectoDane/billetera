@@ -1,4 +1,4 @@
-import { executeQuery3, executeSelect } from '../../db/queries';
+import { executeQuery3, executeSelect, executeSelectForSingle } from '../../db/queries';
 import {
   getAllWish,
   getWishById,
@@ -23,8 +23,8 @@ describe('Wish dataAccess', () => {
 
     expect(result).toEqual(wishes);
     expect(executeSelect).toHaveBeenCalledWith(
-      `SELECT * FROM wish WHERE userId = 1 and done = 1`,
-      []
+      `SELECT * FROM wish WHERE userId = ? and done = ?`,
+      [1, 1]
     );
   });
 
@@ -35,8 +35,8 @@ describe('Wish dataAccess', () => {
 
     expect(result).toEqual([]);
     expect(executeSelect).toHaveBeenCalledWith(
-      `SELECT * FROM wish WHERE userId = 1 and done = 0`,
-      []
+      `SELECT * FROM wish WHERE userId = ? and done = ?`,
+      [1, 0]
     );
   });
 
@@ -51,17 +51,17 @@ describe('Wish dataAccess', () => {
     consoleSpy.mockRestore();
   });
 
-  it('getWishById returns null when result has no _array field', async () => {
-    executeSelect.mockResolvedValueOnce([{ id: 1 }]);
+  it('getWishById returns null when no row matches', async () => {
+    executeSelectForSingle.mockResolvedValueOnce(null);
 
     const result = await getWishById(1);
 
     expect(result).toBeNull();
-    expect(executeSelect).toHaveBeenCalledWith(`SELECT * FROM wish WHERE id = 1 `);
+    expect(executeSelectForSingle).toHaveBeenCalledWith(`SELECT * FROM wish WHERE id = ?`, [1]);
   });
 
-  it('getWishById returns first item from _array when present', async () => {
-    executeSelect.mockResolvedValueOnce({ _array: [{ id: 1, name: 'Juguete' }] });
+  it('getWishById returns the matching row when present', async () => {
+    executeSelectForSingle.mockResolvedValueOnce({ id: 1, name: 'Juguete' });
 
     const result = await getWishById(1);
 
@@ -70,7 +70,7 @@ describe('Wish dataAccess', () => {
 
   it('getWishById returns null and logs error on rejection', async () => {
     const consoleSpy = jest.spyOn(console, 'log').mockImplementation(() => {});
-    executeSelect.mockRejectedValueOnce(new Error('boom'));
+    executeSelectForSingle.mockRejectedValueOnce(new Error('boom'));
 
     const result = await getWishById(1);
 

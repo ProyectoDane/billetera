@@ -90,6 +90,14 @@ describe('User dataAccess', () => {
     expect(result).toBe(false);
   });
 
+  it('surveyDone returns false when the user row does not exist', async () => {
+    executeSelect.mockResolvedValueOnce([]);
+
+    const result = await surveyDone(1);
+
+    expect(result).toBe(false);
+  });
+
   it('surveyDone logs error and returns undefined on rejection', async () => {
     const consoleSpy = jest.spyOn(console, 'log').mockImplementation(() => {});
     executeSelect.mockRejectedValueOnce(new Error('boom'));
@@ -117,6 +125,14 @@ describe('User dataAccess', () => {
     expect(result).toBe(false);
   });
 
+  it('tourDone returns false when the user row does not exist', async () => {
+    executeSelect.mockResolvedValueOnce([]);
+
+    const result = await tourDone(1);
+
+    expect(result).toBe(false);
+  });
+
   it('tourDone logs error and returns undefined on rejection', async () => {
     const consoleSpy = jest.spyOn(console, 'log').mockImplementation(() => {});
     executeSelect.mockRejectedValueOnce(new Error('boom'));
@@ -134,8 +150,8 @@ describe('User dataAccess', () => {
     await updateSurveyDone(1, true);
 
     expect(executeQuery3).toHaveBeenCalledWith(
-      `UPDATE User SET surveyDone = 1 WHERE id = ?`,
-      [1]
+      `UPDATE User SET surveyDone = ? WHERE id = ?`,
+      [1, 1]
     );
   });
 
@@ -145,8 +161,8 @@ describe('User dataAccess', () => {
     await updateSurveyDone(1, false);
 
     expect(executeQuery3).toHaveBeenCalledWith(
-      `UPDATE User SET surveyDone = 0 WHERE id = ?`,
-      [1]
+      `UPDATE User SET surveyDone = ? WHERE id = ?`,
+      [0, 1]
     );
   });
 
@@ -166,8 +182,8 @@ describe('User dataAccess', () => {
     await updateTourDone(1, true);
 
     expect(executeQuery3).toHaveBeenCalledWith(
-      `UPDATE User SET tourDone = 1 WHERE id = ?`,
-      [1]
+      `UPDATE User SET tourDone = ? WHERE id = ?`,
+      [1, 1]
     );
   });
 
@@ -177,8 +193,8 @@ describe('User dataAccess', () => {
     await updateTourDone(1, false);
 
     expect(executeQuery3).toHaveBeenCalledWith(
-      `UPDATE User SET tourDone = 0 WHERE id = ?`,
-      [1]
+      `UPDATE User SET tourDone = ? WHERE id = ?`,
+      [0, 1]
     );
   });
 
@@ -240,8 +256,8 @@ describe('User dataAccess', () => {
     await updateSurveyDone();
 
     expect(executeQuery3).toHaveBeenCalledWith(
-      `UPDATE User SET surveyDone = 1 WHERE id = ?`,
-      [1]
+      `UPDATE User SET surveyDone = ? WHERE id = ?`,
+      [1, 1]
     );
   });
 
@@ -251,8 +267,8 @@ describe('User dataAccess', () => {
     await updateTourDone();
 
     expect(executeQuery3).toHaveBeenCalledWith(
-      `UPDATE User SET tourDone = 1 WHERE id = ?`,
-      [1]
+      `UPDATE User SET tourDone = ? WHERE id = ?`,
+      [1, 1]
     );
   });
 

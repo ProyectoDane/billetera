@@ -41,6 +41,15 @@ describe('db/queries.js', () => {
     expect(fakeDb.runAsync).toHaveBeenCalledWith('UPDATE Foo SET bar = ?', [1]);
   });
 
+  it('executeQuery3 returns db.runAsync result so callers can inspect changes/lastInsertRowId', async () => {
+    await queries.initialization();
+    fakeDb.runAsync.mockResolvedValueOnce({ changes: 0, lastInsertRowId: 0 });
+
+    const result = await queries.executeQuery3('UPDATE Foo SET bar = ? WHERE id = ?', [1, 999]);
+
+    expect(result).toEqual({ changes: 0, lastInsertRowId: 0 });
+  });
+
   it('executeSelect forwards query/params to db.getAllAsync and returns result', async () => {
     await queries.initialization();
     fakeDb.getAllAsync.mockResolvedValueOnce([{ id: 1 }]);

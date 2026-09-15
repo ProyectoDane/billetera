@@ -21,7 +21,7 @@ let db = null;
  */
 export const executeQuery3 = async (query, params) => {
   // console.log('executeQuery3: ', query, "params:",  params);
-  db.runAsync(query, params);
+  return db.runAsync(query, params);
 };
 
 

@@ -42,7 +42,7 @@ export const surveyDone = async (id = 1) => {
   try {
     // console.log(`Checking if survey is done for user ${id}`);
     const result = await executeSelect(`SELECT * FROM User WHERE id = ?`, [id]);
-    return !!result[0].surveyDone;
+    return !!result[0]?.surveyDone;
   } catch (err) {
     console.log('Error: ', err);
   }
@@ -52,7 +52,7 @@ export const tourDone = async (id = 1) => {
   try {
     // console.log(`Checking if tour is done for user ${id}`);
     const result = await executeSelect(`SELECT * FROM User WHERE id = ?`, [id]);
-    return !!result[0].tourDone;
+    return !!result[0]?.tourDone;
   } catch (err) {
     console.log('Error: ', err);
   }
@@ -61,7 +61,7 @@ export const tourDone = async (id = 1) => {
 export const updateSurveyDone = async (id = 1, change = true) => {
   try {
     await executeQuery3(
-      `UPDATE User SET surveyDone = ${change ? 1 : 0} WHERE id = ?`, [id]);
+      `UPDATE User SET surveyDone = ? WHERE id = ?`, [change ? 1 : 0, id]);
   } catch (err) {
     console.log('Error: ', err);
   }
@@ -69,7 +69,7 @@ export const updateSurveyDone = async (id = 1, change = true) => {
 export const updateTourDone = async (id = 1, change = true) => {
   // console.log(`updateTourDone ${id} ${change}`);
   try {
-    await executeQuery3(`UPDATE User SET tourDone = ${change ? 1 : 0} WHERE id = ?`, [id]);
+    await executeQuery3(`UPDATE User SET tourDone = ? WHERE id = ?`, [change ? 1 : 0, id]);
   } catch (err) {
     console.log('Error: ', err);
   }
