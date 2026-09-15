@@ -1,7 +1,7 @@
-jest.mock('../dineroBase');
-
 import { getDinero, insertDinero, deleteDinero } from '../dineroBase';
 import { getDineroSaving, insertMoneyToSaving, deleteMoneySaving } from '../Savings';
+
+jest.mock('../dineroBase');
 
 afterEach(() => {
   jest.clearAllMocks();

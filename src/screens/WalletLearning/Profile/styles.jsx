@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
 
 import { colors } from '../../../constants';
-import {shadow} from "../../../constants/styles";
+import {shadow} from '../../../constants/styles';
 
 export const styles = StyleSheet.create({
   container: {
@@ -25,7 +25,7 @@ export const styles = StyleSheet.create({
     borderRadius: 5,
     borderWidth: 1,
     borderColor: colors.primary,
-    borderStyle: "solid",
+    borderStyle: 'solid',
     textAlign: 'center',
     alignItems: 'center',
     justifyContent: 'center',

@@ -1,5 +1,5 @@
 import React, {useContext, useEffect, useState} from 'react';
-import {Image, Keyboard, TouchableWithoutFeedback, useWindowDimensions, View,} from 'react-native';
+import {Image, Keyboard, TouchableWithoutFeedback, useWindowDimensions, View} from 'react-native';
 import {FontAwesome5} from '@expo/vector-icons';
 
 import Layout from '../../../components/Layout';
@@ -12,10 +12,10 @@ import {getUser, updateName, updatePhoto} from '../../../dataAccess/User';
 import {User} from '../../../models/User';
 
 import {styles} from './styles';
-import {styles as wishStyle} from '../MyWishes/styles'
+import {styles as wishStyle} from '../MyWishes/styles';
 
-import {AddRemoveContext} from "../AddRemove/AddRemoveContext";
-import SingleButton from "../../../components/SingleButton";
+import {AddRemoveContext} from '../AddRemove/AddRemoveContext';
+import SingleButton from '../../../components/SingleButton';
 
 const Profile = ({navigation, route}) => {
   const [user, setUser] = useState(new User());
@@ -42,7 +42,7 @@ const Profile = ({navigation, route}) => {
 
     return () => {
       cancel = true;
-    }
+    };
   }, [currentUser.id]);
 
   const changeName = (name) => {
@@ -71,27 +71,27 @@ const Profile = ({navigation, route}) => {
               <View>
                 <View style={styles.container}>
                   <Input
-                      text={user.name.toUpperCase()}
-                      onFinish={changeName}
-                      placeholder={labels.insertName}
-                      style={{...styles.name, fontSize: 25,}}
+                    text={user.name.toUpperCase()}
+                    onFinish={changeName}
+                    placeholder={labels.insertName}
+                    style={{...styles.name, fontSize: 25}}
                   />
 
                   {user.photo ? (
-                      <Image
-                          accessibilityRole="image"
-                          source={{ uri: user.photo }}
-                          style={imageStyle}
-                      />
+                    <Image
+                      accessibilityRole="image"
+                      source={{ uri: user.photo }}
+                      style={imageStyle}
+                    />
                   ) : (
-                      <View style={{ ...styles.emptyPhoto, ...imageStyle }}>
-                        <FontAwesome5
-                            style={styles.centered}
-                            name="user-alt"
-                            size={width / 2}
-                            color={colors.miBilletera}
-                        />
-                      </View>
+                    <View style={{ ...styles.emptyPhoto, ...imageStyle }}>
+                      <FontAwesome5
+                        style={styles.centered}
+                        name="user-alt"
+                        size={width / 2}
+                        color={colors.miBilletera}
+                      />
+                    </View>
                   )}
                 </View>
                 <ImagePicker setImage={changePhoto} />
@@ -101,9 +101,9 @@ const Profile = ({navigation, route}) => {
         </View>
         <View style={{...wishStyle.bottomButtonContainer}}>
           <SingleButton
-              style={{  width: "100%", marginBottom: 10 }}
-              label={'CAMBIAR DE USUARIO'}
-              onPress={() => navigation.navigate(SCREEN_NAME.SWITCH_USER)}
+            style={{  width: '100%', marginBottom: 10 }}
+            label={'CAMBIAR DE USUARIO'}
+            onPress={() => navigation.navigate(SCREEN_NAME.SWITCH_USER)}
           />
         </View>
       </View>

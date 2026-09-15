@@ -42,7 +42,7 @@ const NuevoDeseo = ({ navigation, route }) => {
     if (isKeyboardAnnoying) {
       scrollRef.current.scrollTo({ x: 0, y: 230, animated: true });
     }
-  }, [isKeyboardAnnoying])
+  }, [isKeyboardAnnoying]);
 
   // Insert wish
   const onSubmitNew = async (data) => {
@@ -81,57 +81,57 @@ const NuevoDeseo = ({ navigation, route }) => {
   return (
     <Layout>
       <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
-      <View style={{...styles.newWishContainer}}>
-        <View style={{          
-          flexBasis: 400,
-          flexGrow: 1,
-        }}>
-          <ScrollView ref={scrollRef} contentContainerStyle={{paddingBottom: isKeyboardAnnoying ? 100 : 0}}>
-            <View style={styles.card}>
-              <Text style={styles.title}>ELEGIR ICONO</Text>
-              <FormProvider {...methods}>
-                <View style={styles.form}>
-                  <IconCarousel icon={item.icon} onPrevStep={prevStep} onNextStep={nextStep} />
-                  <InputText testID="new-wish-name-input" name="name" label="NOMBRE" placeholder="INGRESE EL NOMBRE DEL DESEO" required />
-                  <InputText
-                    testID="new-wish-value-input"
-                    name="value"
-                    label="VALOR"
-                    keyboardType={"numeric"}
-                    placeholder="INGRESE EL VALOR DEL DESEO"
-                    required
-                  />
-                </View>
-              </FormProvider>
-            </View>
-          </ScrollView>
-        </View>        
-        <View style={styles.bottomButtonContainer}>
-          <View>
+        <View style={{...styles.newWishContainer}}>
+          <View style={{
+            flexBasis: 400,
+            flexGrow: 1,
+          }}>
+            <ScrollView ref={scrollRef} contentContainerStyle={{paddingBottom: isKeyboardAnnoying ? 100 : 0}}>
+              <View style={styles.card}>
+                <Text style={styles.title}>ELEGIR ICONO</Text>
+                <FormProvider {...methods}>
+                  <View style={styles.form}>
+                    <IconCarousel icon={item.icon} onPrevStep={prevStep} onNextStep={nextStep} />
+                    <InputText testID="new-wish-name-input" name="name" label="NOMBRE" placeholder="INGRESE EL NOMBRE DEL DESEO" required />
+                    <InputText
+                      testID="new-wish-value-input"
+                      name="value"
+                      label="VALOR"
+                      keyboardType={'numeric'}
+                      placeholder="INGRESE EL VALOR DEL DESEO"
+                      required
+                    />
+                  </View>
+                </FormProvider>
+              </View>
+            </ScrollView>
+          </View>
+          <View style={styles.bottomButtonContainer}>
+            <View>
               <SingleButton
                 // icon="magic"
                 // sizeIcon={22}
                 testID="new-wish-submit-button"
-                style={{  width: "100%", marginBottom: 10 }}
+                style={{  width: '100%', marginBottom: 10 }}
                 label={route.params === undefined ? 'AGREGAR DESEO' : 'EDITAR DESEO'}
                 isLoading={isLoading}
                 disabled={isLoading}
                 onPress={route.params === undefined ? handleSubmit(onSubmitNew) : handleSubmit(onSubmitEdit)}
               />
-            <SingleButton
+              <SingleButton
                 // icon="magic"
                 // sizeIcon={22}
                 testID="new-wish-cancel-button"
-                style={{  width: "100%", backgroundColor: colors.white, borderWidth: 2,
+                style={{  width: '100%', backgroundColor: colors.white, borderWidth: 2,
                   borderColor: colors.primary, color: colors.primary }}
-                label={"CANCELAR"}
+                label={'CANCELAR'}
                 isLoading={isLoading}
                 disabled={isLoading}
                 onPress={navigation.goBack}
               />
+            </View>
           </View>
         </View>
-      </View>
       </TouchableWithoutFeedback>
     </Layout>
   );

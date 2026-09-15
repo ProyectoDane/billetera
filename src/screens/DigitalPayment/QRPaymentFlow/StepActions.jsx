@@ -14,12 +14,12 @@ import styles from './styles';
  * @param {Function} props.onBack - Back button handler
  * @param {boolean} props.continueDisabled - Whether continue is disabled
  */
-const StepActions = ({ 
-  isFirstStep, 
-  isLastStep, 
-  onContinue, 
+const StepActions = ({
+  isFirstStep,
+  isLastStep,
+  onContinue,
   onBack,
-  continueDisabled = false 
+  continueDisabled = false
 }) => {
   const largeButtonStyle = { paddingVertical: 12, minHeight: 48 };
   const largeButtonTextStyle = { fontSize: 14, fontWeight: '400' };

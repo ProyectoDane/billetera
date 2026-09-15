@@ -1,5 +1,3 @@
-jest.mock('../../db/queries');
-
 import { executeQuery3, executeSelect } from '../../db/queries';
 import {
   getAllWish,
@@ -9,6 +7,8 @@ import {
   updateWish,
   deleteWish,
 } from '../Wish';
+
+jest.mock('../../db/queries');
 
 afterEach(() => {
   jest.clearAllMocks();

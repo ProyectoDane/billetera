@@ -1,3 +1,3 @@
-import Indicators from './Indicators'
+import Indicators from './Indicators';
 
-export default Indicators
+export default Indicators;

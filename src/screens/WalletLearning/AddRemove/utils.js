@@ -31,7 +31,7 @@ export function calcularEntraSale(subMoney, addMoney, initialList, novedades) {
 }
 
 export async function innerSaveAddRemove(
-    userId,
+  userId,
   initialCoinsMoneyWallet,
   coins,
   initialBillsMoneyWallet,
@@ -62,7 +62,7 @@ export async function innerSaveAddRemove(
   console.log(`innerSaveAddRemove took ${diff} ms for userId ${userId}`);
 }
 export async function innerSaveAddRemoveSavings(
-    userId,
+  userId,
   initialCoinsMoneyWallet,
   coins,
   initialBillsMoneyWallet,
@@ -115,7 +115,7 @@ export function calcularEntraSaleManualPaymentV2(
   initial,
   novedades,
 ) {
-  for (let i = 0; novedades.length > i; i++) {    
+  for (let i = 0; novedades.length > i; i++) {
     let initialValue = initial[i].quantity;
     let actualValue = novedades[i].quantity;
 
@@ -129,7 +129,7 @@ export function calcularEntraSaleManualPaymentV2(
 }
 
 export async function innerSaveManualPayment(
-    userId,
+  userId,
   initialCoinsMoneyWallet,
   coins,
   initialBillsMoneyWallet,
@@ -149,7 +149,7 @@ export async function innerSaveManualPayment(
 }
 
 export async function innerSaveManualPaymentSavings(
-    userId,
+  userId,
   initialCoinsMoneySavings,
   coins,
   initialBillsMoneySavings,
@@ -159,7 +159,7 @@ export async function innerSaveManualPaymentSavings(
 
   calcularEntraSaleManualPaymentV2(subMoney, initialCoinsMoneySavings, coins);
   calcularEntraSaleManualPaymentV2(subMoney, initialBillsMoneySavings, bills);
-  
+
   for (let elem of subMoney) {
     const { money_id, quantity } = elem;
     await deleteMoneySaving(userId, money_id, quantity);

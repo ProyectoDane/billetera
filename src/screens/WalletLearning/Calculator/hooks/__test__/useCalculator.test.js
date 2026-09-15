@@ -1,12 +1,12 @@
-jest.mock('../../../../../utils/functions/evaluateArithmetic', () => {
-  const actual = jest.requireActual('../../../../../utils/functions/evaluateArithmetic');
-  return { evaluateArithmetic: jest.fn(actual.evaluateArithmetic) };
-});
-
 import { renderHook, act } from '@testing-library/react-native';
 
 import { useCalculator } from '../useCalculator';
 import { evaluateArithmetic } from '../../../../../utils/functions/evaluateArithmetic';
+
+jest.mock('../../../../../utils/functions/evaluateArithmetic', () => {
+  const actual = jest.requireActual('../../../../../utils/functions/evaluateArithmetic');
+  return { evaluateArithmetic: jest.fn(actual.evaluateArithmetic) };
+});
 
 describe('useCalculator', () => {
   const press = (result, button) => act(() => result.current.handleInput(button));

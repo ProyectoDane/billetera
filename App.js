@@ -36,14 +36,14 @@ const defaultErrorHandler = ErrorUtils.getGlobalHandler();
 // ErrorUtils.setGlobalHandler(globalErrorHandler);
 
 const App = ({exp}) => {
-    return (
-        <ErrorBoundary>
-            <AddRemoveProvider>
-                <ManualPaymentProvider>
-                    <Root/>
-                </ManualPaymentProvider>
-            </AddRemoveProvider>
-        </ErrorBoundary>
-    );
+  return (
+    <ErrorBoundary>
+      <AddRemoveProvider>
+        <ManualPaymentProvider>
+          <Root/>
+        </ManualPaymentProvider>
+      </AddRemoveProvider>
+    </ErrorBoundary>
+  );
 };
 export default App;

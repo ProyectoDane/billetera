@@ -1,5 +1,5 @@
 module.exports = {
-    resolver: {
-        sourceExts: ['js', 'jsx', 'ts', 'tsx']
-    }
+  resolver: {
+    sourceExts: ['js', 'jsx', 'ts', 'tsx']
+  }
 };

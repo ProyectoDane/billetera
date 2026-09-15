@@ -5,7 +5,7 @@ import styles from './styles';
 
 /**
  * Component that displays a tip message with an icon
- * 
+ *
  * Props:
  * - title: Title text for the tip section
  * - message: The tip message to display

@@ -1,3 +1,3 @@
-import OnboardSlide from './OnboardSlide'
+import OnboardSlide from './OnboardSlide';
 
-export default OnboardSlide
+export default OnboardSlide;

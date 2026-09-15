@@ -10,7 +10,7 @@ import SingleButton from '../../../components/SingleButton';
 import { styles } from './styles';
 import { labels, colors, SCREEN_NAME } from '../../../constants';
 import { updateSurveyDone, surveyDone } from '../../../dataAccess/User';
-import {AddRemoveContext} from "../AddRemove/AddRemoveContext";
+import {AddRemoveContext} from '../AddRemove/AddRemoveContext';
 
 //TODO: Configurar para que se ejecute al iniciar app por primera vez.
 

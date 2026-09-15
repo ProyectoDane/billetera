@@ -1,5 +1,3 @@
-jest.mock('../../db/queries');
-
 import { executeQuery3, executeSelect } from '../../db/queries';
 import {
   getUser,
@@ -11,6 +9,8 @@ import {
   updatePhoto,
   updateName,
 } from '../User';
+
+jest.mock('../../db/queries');
 
 afterEach(() => {
   jest.clearAllMocks();

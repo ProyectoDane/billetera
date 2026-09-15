@@ -4,13 +4,13 @@ import {SafeAreaView} from 'react-native-safe-area-context';
 
 import OnboardSlide from '../../../components/OnboardSlide';
 
-import styles from './styles'
+import styles from './styles';
 
 // Assets
 import Pic01 from './assets/pic01.svg';
 import Pic02 from './assets/pic02.svg';
 import Pic03 from './assets/pic03.svg';
-import {FontAwesome5} from "@expo/vector-icons";
+import {FontAwesome5} from '@expo/vector-icons';
 
 const Onboarding = (props) => {
   const screenWidth = useWindowDimensions().width * 0.66;
@@ -45,7 +45,7 @@ const Onboarding = (props) => {
   return (
     <SafeAreaView style={styles.container} edges={['top', 'bottom', 'left', 'right']}>
       <StatusBar hidden />
-        <OnboardSlide slides={slides} {...props} />
+      <OnboardSlide slides={slides} {...props} />
     </SafeAreaView>
   );
 };

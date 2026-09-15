@@ -8,7 +8,7 @@ import styles from './styles';
 /**
  * Generic Stepper Component
  * Provides structure for multi-step flows with customizable content
- * 
+ *
  * @param {Object} props
  * @param {Array} props.steps - Array of step configurations with { label, component }
  * @param {Function} props.onComplete - Callback when flow completes
@@ -34,8 +34,8 @@ const Stepper = ({
 
   return (
     <View style={[styles.container, customStyles.container]}>
-      <ScrollView 
-        contentContainerStyle={[styles.scrollContent, customStyles.scrollContent]} 
+      <ScrollView
+        contentContainerStyle={[styles.scrollContent, customStyles.scrollContent]}
         showsVerticalScrollIndicator={false}
       >
         <StepperLine steps={stepLabels} currentStep={currentStep} />

@@ -46,7 +46,7 @@ export const whishesList = [
     name: 'GUITARRA',
     value: 3100,
     icon: 'guitar',
-  },  
+  },
   {
     id: 9,
     name: 'BINOCULARES',

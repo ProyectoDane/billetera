@@ -7,7 +7,7 @@ import { styles } from './styles';
 
 /**
  * Header reutilizable para pantallas de módulos de aprendizaje
- * 
+ *
  * Props:
  * - title: Título del header (ej: "PAGO DIGITAL", "MI BILLETERA")
  * - showBackButton: Muestra el botón de volver (default: true)
@@ -16,8 +16,8 @@ import { styles } from './styles';
  * - onHomePress: Callback personalizado para el botón home (default: navigation.navigate('Home'))
  * - onMenuPress: Si se provee, muestra un botón "⋯" (opciones) a la derecha, antes del botón home
  */
-const Header = ({ 
-  title = 'TÍTULO', 
+const Header = ({
+  title = 'TÍTULO',
   showBackButton = true,
   showHomeButton = true,
   onBackPress,
@@ -47,8 +47,8 @@ const Header = ({
     <View style={[styles.header, { paddingTop: insets.top + 20 }]}>
       <View style={styles.headerContent}>
         {showBackButton && (
-          <TouchableOpacity 
-            onPress={handleBackPress} 
+          <TouchableOpacity
+            onPress={handleBackPress}
             style={styles.backButton}
             activeOpacity={0.7}
           >
@@ -70,8 +70,8 @@ const Header = ({
         )}
 
         {showHomeButton && (
-          <TouchableOpacity 
-            onPress={handleHomePress} 
+          <TouchableOpacity
+            onPress={handleHomePress}
             style={styles.homeButton}
             activeOpacity={0.7}
           >

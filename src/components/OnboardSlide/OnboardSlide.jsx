@@ -8,8 +8,8 @@ import Button from './Button';
 import { SCREEN_NAME } from '../../constants';
 
 import styles from './styles';
-import {updateTourDone} from "../../dataAccess/User";
-import {AddRemoveContext} from "../../screens/WalletLearning/AddRemove/AddRemoveContext";
+import {updateTourDone} from '../../dataAccess/User';
+import {AddRemoveContext} from '../../screens/WalletLearning/AddRemove/AddRemoveContext';
 
 const OnboardSlide = ({ slides = [], onDone, navigation }) => {
   const { currentUser } = useContext(AddRemoveContext);
@@ -21,7 +21,7 @@ const OnboardSlide = ({ slides = [], onDone, navigation }) => {
   const goApp = async () => {
     await updateTourDone(currentUser.id);
     navigation.navigate(SCREEN_NAME.WALLET_LEARNING_HOME);
-  }
+  };
 
   const onViewableItemsChanged = useCallback((item) => {
     const index = item.viewableItems[0].index;
@@ -37,16 +37,16 @@ const OnboardSlide = ({ slides = [], onDone, navigation }) => {
     flatListRef.current.scrollToIndex({ index: currentSlideIndex + 1 });
   };
 
-  
+
   if (!slides || !slides.length) return null;
 
   return (
     <>
       <View style={{
-        display: "flex",
-          flexDirection: "column",
-          flex: 1,
-          justifyContent: "flex-start"
+        display: 'flex',
+        flexDirection: 'column',
+        flex: 1,
+        justifyContent: 'flex-start'
 
       }}>
         <FlatList
@@ -64,7 +64,7 @@ const OnboardSlide = ({ slides = [], onDone, navigation }) => {
           onViewableItemsChanged={onViewableItemsChanged}
         />
 
-        <View style={{ marginTop: 10, paddingHorizontal: 11, }}>
+        <View style={{ marginTop: 10, paddingHorizontal: 11 }}>
           {currentSlideIndex < slides.length - 1 ? (
             <Button testID="onboarding-continue-button" title="CONTINUAR" icon="long-arrow-alt-right" mode="contained" onPress={handleNext} />
           ) : (

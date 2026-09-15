@@ -129,13 +129,13 @@ const PinEntry = ({ navigation, route }) => {
   return (
     <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
       <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
-      <Header 
+      <Header
         title={headerTitle}
         showBackButton={true}
         onBackPress={() => navigation.goBack()}
       />
-      <ScrollView 
-        style={styles.container} 
+      <ScrollView
+        style={styles.container}
         contentContainerStyle={styles.contentContainer}
         showsVerticalScrollIndicator={false}
       >
@@ -150,8 +150,8 @@ const PinEntry = ({ navigation, route }) => {
         {}
         <View style={styles.pinIndicators}>
           {[...Array(PIN_LENGTH)].map((_, index) => (
-            <View 
-              key={index} 
+            <View
+              key={index}
               style={styles.pinDot}
             >
               {index < pin.length && (

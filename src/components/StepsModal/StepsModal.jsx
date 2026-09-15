@@ -7,7 +7,7 @@ import styles from './styles';
 
 /**
  * Modal que muestra los pasos del flujo de pago digital
- * 
+ *
  * Props:
  * - visible: Controla la visibilidad del modal
  * - onClose: Función que se ejecuta al cerrar el modal
@@ -15,9 +15,9 @@ import styles from './styles';
  * - steps: Array de objetos con la estructura { id, icon, title }
  * - description: Texto descriptivo que aparece arriba de los pasos
  */
-const StepsModal = ({ 
-  visible, 
-  onClose, 
+const StepsModal = ({
+  visible,
+  onClose,
   onStepPress,
   steps = [],
   description = ''
@@ -48,9 +48,9 @@ const StepsModal = ({
         animationType="slide"
         onRequestClose={onClose}
       >
-        <TouchableOpacity 
-          style={styles.overlay} 
-          activeOpacity={1} 
+        <TouchableOpacity
+          style={styles.overlay}
+          activeOpacity={1}
           onPress={onClose}
         >
           <View style={styles.modalContainer}>

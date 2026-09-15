@@ -137,7 +137,7 @@ const ItemWish = ({ name, value, wishId, testID, icon, done, onChange }) => {
             </View>
           </View>
         </View>
-      ) : (        
+      ) : (
         <ItemWishDone testID={testID} name={name} value={value} icon={icon} onDelete={handleDelete} />
       )}
     </>

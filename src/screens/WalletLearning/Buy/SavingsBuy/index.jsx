@@ -1,3 +1,3 @@
-import SavingsBuy from './SavingsBuy'
+import SavingsBuy from './SavingsBuy';
 
 export default SavingsBuy;

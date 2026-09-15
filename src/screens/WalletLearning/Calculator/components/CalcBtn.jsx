@@ -17,9 +17,9 @@ const CalcBtn = ({
     <TouchableOpacity
       key={button}
       style={{
-          ...styles.button
-          , ...(!isNumber ? {...styles.operationButton} : {})
-          , ...style
+        ...styles.button
+        , ...(!isNumber ? {...styles.operationButton} : {})
+        , ...style
       }}
       onPress={onPress}>
       {arrowBackIcon ? (

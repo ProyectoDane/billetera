@@ -1,13 +1,13 @@
 import { StyleSheet } from 'react-native';
-import {colors} from "../../../constants";
-import {bottomButtonContainer, shadow} from "../../../constants/styles";
+import {colors} from '../../../constants';
+import {bottomButtonContainer, shadow} from '../../../constants/styles';
 
 export const styles = StyleSheet.create({
   newWishContainer: {
-    display: "flex",
-    flexDirection: "column",
+    display: 'flex',
+    flexDirection: 'column',
     flex: 1,
-    justifyContent: "flex-start"
+    justifyContent: 'flex-start'
   },
   card: {
     paddingTop: 20,
@@ -31,6 +31,6 @@ export const styles = StyleSheet.create({
 
   },
   bottomButtonContainer: {
-   ...bottomButtonContainer
+    ...bottomButtonContainer
   },
 });

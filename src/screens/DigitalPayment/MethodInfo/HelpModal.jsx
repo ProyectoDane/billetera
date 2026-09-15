@@ -33,7 +33,7 @@ const HelpModal = ({ visible, onClose, methodTitle, helpContent }) => {
             </View>
 
             {/* Button */}
-            <TouchableOpacity 
+            <TouchableOpacity
               style={styles.button}
               onPress={onClose}
               activeOpacity={0.7}

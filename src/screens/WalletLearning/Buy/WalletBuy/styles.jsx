@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import {colors} from "../../../../constants";
+import {colors} from '../../../../constants';
 
 export const styles = StyleSheet.create({
   form: {
@@ -51,7 +51,7 @@ export const styles = StyleSheet.create({
   vuelto: {
     marginTop: 5,
     fontSize: 17,
-    fontWeight: "bold",
+    fontWeight: 'bold',
     paddingTop: 10,
     paddingBottom: 10,
     borderRadius: 3,

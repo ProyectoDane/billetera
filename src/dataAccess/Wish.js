@@ -35,8 +35,8 @@ export const getWishById = async (wishId) => {
 export const insertWish = async (wish) => {
   try {
     await executeQuery3(
-        `INSERT INTO wish (name, value, icon, done, userId) VALUES (?, ?, ?, ?, ?);`,
-        [wish.name, wish.value, wish.icon, wish.done ? 1 : 0, wish.userId]);
+      `INSERT INTO wish (name, value, icon, done, userId) VALUES (?, ?, ?, ?, ?);`,
+      [wish.name, wish.value, wish.icon, wish.done ? 1 : 0, wish.userId]);
   } catch (err) {
     console.log('Error: ', err);
   }
@@ -54,7 +54,7 @@ export const updateWish = async (wish) => {
   try {
     void (await executeQuery3(
       `UPDATE wish SET name = ?, value = ?, icon= ? WHERE id = ?`,
-    [wish.name, wish.value, wish.icon, wish.id]));
+      [wish.name, wish.value, wish.icon, wish.id]));
   } catch (err) {
     console.log('Error: ', err);
   }
