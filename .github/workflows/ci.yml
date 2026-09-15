@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Lint & test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm run lint
+        continue-on-error: true
+
+      - name: Test
+        run: pnpm test --ci --coverage
+
+      - name: expo-doctor
+        run: pnpm dlx expo-doctor@latest
+        continue-on-error: true
+
+  preview:
+    name: Publish EAS Update preview
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+    steps:
+      - name: Skip if EXPO_TOKEN is not configured
+        if: env.EXPO_TOKEN == ''
+        run: |
+          echo "::warning::EXPO_TOKEN secret is not set, skipping preview publish. See docs/CI.md for setup."
+          exit 0
+
+      - uses: actions/checkout@v4
+        if: env.EXPO_TOKEN != ''
+
+      - uses: pnpm/action-setup@v4
+        if: env.EXPO_TOKEN != ''
+
+      - uses: actions/setup-node@v4
+        if: env.EXPO_TOKEN != ''
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - uses: expo/expo-github-action@v8
+        if: env.EXPO_TOKEN != ''
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - name: Install dependencies
+        if: env.EXPO_TOKEN != ''
+        run: pnpm install --frozen-lockfile
+
+      - name: Publish preview and comment QR/link on the PR
+        if: env.EXPO_TOKEN != ''
+        uses: expo/expo-github-action/preview@v8
+        with:
+          command: eas update --auto

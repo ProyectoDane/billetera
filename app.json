@@ -10,6 +10,12 @@
     ],
     "scheme": "danebilletera",
     "userInterfaceStyle": "automatic",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/4e021457-ab53-47ce-bb5f-93c608217420"
+    },
     "ios": {
       "supportsTablet": true,
       "icon": "./assets/favicon_white.png",
