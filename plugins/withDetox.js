@@ -1,4 +1,4 @@
-const { withAppBuildGradle, withSettingsGradle } = require('@expo/config-plugins');
+const { withAppBuildGradle, withSettingsGradle } = require('expo/config-plugins');
 
 /**
  * Expo config plugin that wires up the native Android hooks Detox needs

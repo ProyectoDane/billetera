@@ -1,6 +1,5 @@
 import 'setimmediate';
 import { Alert } from 'react-native';
-import '@testing-library/jest-dom';
 
 jest.mock('react-native-worklets', () =>
   require('react-native-worklets/lib/module/mock'),

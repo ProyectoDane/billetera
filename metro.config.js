@@ -12,7 +12,8 @@ module.exports = (() => {
     config.resolver = {
         ...resolver,
         assetExts: [...resolver.assetExts.filter((ext) => ext !== "svg"), "wasm"],
-        sourceExts: [...resolver.sourceExts, "svg"]
+        sourceExts: [...resolver.sourceExts, "svg"],
+        unstable_enableSymlinks: true
     };
 
     return config;
