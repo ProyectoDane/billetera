@@ -5,6 +5,7 @@ import Spinner from '../../../components/Spinner';
 import { AddRemoveContext } from '../../WalletLearning/AddRemove/AddRemoveContext';
 import { deductAccountBalance } from '../../../dataAccess/PaymentSimulationSettings';
 import styles from './styles';
+import { SCREEN_NAME } from '../../../constants';
 
 /**
  * Simula el tiempo de "procesamiento" (~4 segundos) entre la confirmación de
@@ -26,7 +27,7 @@ const TransferProcessing = ({ navigation, route }) => {
       if (paymentMethod?.id === 'account') {
         await deductAccountBalance(userId, totalAmount || amount);
       }
-      navigation.replace('TransferSuccess', route.params);
+      navigation.replace(SCREEN_NAME.TRANSFER_SUCCESS, route.params);
     }, delay);
     return () => clearTimeout(timeout);
   }, [navigation, route, userId]);

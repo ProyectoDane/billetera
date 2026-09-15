@@ -6,6 +6,7 @@ import Header from '../../../components/Header';
 import ActionButton from '../../../components/ActionButton';
 import FaceIcon from '../../../../assets/v2-raw/fi-rs-smile.svg';
 import styles from './styles';
+import { SCREEN_NAME } from '../../../constants';
 
 /**
  * Pantalla "tipo login de billetera" para el simulacro de ingreso con Face ID
@@ -30,7 +31,7 @@ const FaceIdLogin = ({ navigation }) => {
       });
       setIsScanning(false);
       if (result.success) {
-        navigation.replace('PracticeResult', { method: 'face', outcome: 'success' });
+        navigation.replace(SCREEN_NAME.PRACTICE_RESULT, { method: 'face', outcome: 'success' });
         return;
       }
       // El usuario canceló el prompt a propósito: no es un error de lectura.

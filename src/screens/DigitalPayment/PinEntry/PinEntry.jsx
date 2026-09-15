@@ -7,6 +7,7 @@ import CheckAnimation from '../../../components/CheckAnimation';
 import LockIcon from '../../../../assets/v2-raw/fi-rs-lock.svg';
 import { PracticeContext } from '../Practice/PracticeContext';
 import styles from './styles';
+import { SCREEN_NAME } from '../../../constants';
 
 const PIN_LENGTH = 4;
 const MAX_ATTEMPTS = 3;
@@ -57,7 +58,7 @@ const PinEntry = ({ navigation, route }) => {
     setPin('');
     setError(false);
     setAttempts(0);
-    navigation.navigate('PinEntry', { mode: 'verify' });
+    navigation.navigate(SCREEN_NAME.PIN_ENTRY, { mode: 'verify' });
   };
 
   const handleContinueVerify = () => {
@@ -70,7 +71,7 @@ const PinEntry = ({ navigation, route }) => {
     setAttempts(nextAttempts);
     setPin('');
     if (nextAttempts >= MAX_ATTEMPTS) {
-      navigation.replace('PracticeResult', { method: 'pin', outcome: 'locked' });
+      navigation.replace(SCREEN_NAME.PRACTICE_RESULT, { method: 'pin', outcome: 'locked' });
       return;
     }
     setError(true);
@@ -85,7 +86,7 @@ const PinEntry = ({ navigation, route }) => {
   const handleCheckDone = () => setShowContinue(true);
 
   const handleGoToResult = () => {
-    navigation.replace('PracticeResult', { method: 'pin', outcome: 'success' });
+    navigation.replace(SCREEN_NAME.PRACTICE_RESULT, { method: 'pin', outcome: 'success' });
   };
 
   const headerTitle = mode === 'define' ? 'CREAR PIN' : 'INGRESAR PIN';

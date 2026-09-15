@@ -33,7 +33,38 @@ export const SCREEN_NAME = {
   CALCULATOR_NAV: 'CalculatorNav',
   WISHES_NAV: 'WishesNav',
   INFORMATION_NAV: 'InformationNav',
-  ONBOARDING_NAV: 'OnboardingNav'
+  ONBOARDING_NAV: 'OnboardingNav',
+
+  METHOD_SELECTION: 'MethodSelection',
+  METHOD_INFO: 'MethodInfo',
+  PIN_ENTRY: 'PinEntry',
+  PATTERN_ENTRY: 'PatternEntry',
+  FINGERPRINT_ENTRY: 'FingerprintEntry',
+  FACE_ENTRY: 'FaceEntry',
+  FINGERPRINT_LOGIN: 'FingerprintLogin',
+  FACE_ID_LOGIN: 'FaceIdLogin',
+  PRACTICE_NAVIGATION: 'PracticeNavigation',
+  PRACTICE_RESULT: 'PracticeResult',
+  PAYMENT_METHOD_SELECTION: 'PaymentMethodSelection',
+  PAYMENT_SIMULATION_SETTINGS: 'PaymentSimulationSettings',
+
+  QR_PAYMENT_FLOW: 'QRPaymentFlow',
+  QR_PAY_FLOW_SELECTION: 'QRPayFlowSelection',
+  QR_PAY_SCAN: 'QRPayScan',
+  QR_PAY_MERCHANT: 'QRPayMerchant',
+  QR_PAY_PAYMENT_SOURCE: 'QRPayPaymentSource',
+  QR_PAY_PROCESSING: 'QRPayProcessing',
+  QR_PAY_CONFIRMATION: 'QRPayConfirmation',
+  QR_PAY_SUCCESS: 'QRPaySuccess',
+
+  TRANSFER_PAYMENT_FLOW: 'TransferPaymentFlow',
+  TRANSFER_ALIAS_ENTRY: 'TransferAliasEntry',
+  TRANSFER_RECIPIENT: 'TransferRecipient',
+  TRANSFER_AMOUNT: 'TransferAmount',
+  TRANSFER_PAYMENT_SOURCE: 'TransferPaymentSource',
+  TRANSFER_CONFIRMATION: 'TransferConfirmation',
+  TRANSFER_PROCESSING: 'TransferProcessing',
+  TRANSFER_SUCCESS: 'TransferSuccess',
 };
 
 // Title navigation style

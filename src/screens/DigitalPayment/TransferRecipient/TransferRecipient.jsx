@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import Header from '../../../components/Header';
 import ActionButton from '../../../components/ActionButton';
 import styles from './styles';
+import { SCREEN_NAME } from '../../../constants';
 
 /**
  * Paso 2 del flujo de transferencia: muestra los datos del destinatario
@@ -23,7 +24,7 @@ const TransferRecipient = ({ navigation, route }) => {
   } = route?.params || {};
 
   const handleContinue = () => {
-    navigation.navigate('TransferAmount', {
+    navigation.navigate(SCREEN_NAME.TRANSFER_AMOUNT, {
       recipientCBU,
       recipientName,
       recipientCUIT,

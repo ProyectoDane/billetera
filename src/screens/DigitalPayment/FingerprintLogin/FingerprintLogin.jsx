@@ -6,6 +6,7 @@ import Header from '../../../components/Header';
 import ActionButton from '../../../components/ActionButton';
 import FingerprintIcon from '../../../../assets/v2-raw/huella-digital.svg';
 import styles from './styles';
+import { SCREEN_NAME } from '../../../constants';
 
 /**
  * Pantalla "tipo login de billetera" para el simulacro de ingreso con huella
@@ -29,7 +30,7 @@ const FingerprintLogin = ({ navigation }) => {
       });
       setIsScanning(false);
       if (result.success) {
-        navigation.replace('PracticeResult', { method: 'fingerprint', outcome: 'success' });
+        navigation.replace(SCREEN_NAME.PRACTICE_RESULT, { method: 'fingerprint', outcome: 'success' });
         return;
       }
       // El usuario canceló el prompt a propósito: no es un error de lectura.

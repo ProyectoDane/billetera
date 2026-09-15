@@ -14,6 +14,7 @@ import FaceIllustration from '../../../../assets/v2-raw/Ilustracion (5).svg';
 import HelpIcon from '../../../../assets/v2-raw/help-icon.svg';
 import HelpModal from './HelpModal';
 import styles from './styles';
+import { SCREEN_NAME } from '../../../constants';
 
 const MethodInfo = ({ navigation, route }) => {
   const { selectedMethod = 'pin' } = route?.params || {};
@@ -28,7 +29,7 @@ const MethodInfo = ({ navigation, route }) => {
       illustration: PinIllustration,
       helpText: '¡LO PODES RECUPERAR SI LO OLVIDAS!',
       helpContent: 'ESTE NÚMERO ES EL QUE UTILIZÁS PARA INGRESAR EN TU CELULAR O EL QUE CREASTE CON EL USUARIO.',
-      nextScreen: 'PinEntry',
+      nextScreen: SCREEN_NAME.PIN_ENTRY,
       icon: PasswordIcon,
       iconSize: { width: 18, height: 18 }
     },
@@ -40,7 +41,7 @@ const MethodInfo = ({ navigation, route }) => {
       illustration: PatternIllustration,
       helpText: '¡NO DESPEGUES EL DEDO DE LA PANTALLA MIENTRAS DIBUJAS!',
       helpContent: 'RECORDÁ EMPEZAR SIEMPRE EN EL MISMO PUNTO Y DIBUJAR EN EL MISMO ORDEN QUE ELEGISTE.',
-      nextScreen: 'PatternEntry',
+      nextScreen: SCREEN_NAME.PATTERN_ENTRY,
       icon: PatternIcon,
       iconSize: { width: 18, height: 18 }
     },
@@ -52,7 +53,7 @@ const MethodInfo = ({ navigation, route }) => {
       illustration: FingerprintIllustration,
       helpText: '¡UTILIZÁ SIEMPRE EL MISMO DEDO!',
       helpContent: '',
-      nextScreen: 'FingerprintEntry',
+      nextScreen: SCREEN_NAME.FINGERPRINT_ENTRY,
       icon: FingerprintIcon,
       iconSize: { width: 18, height: 18 }
     },
@@ -64,7 +65,7 @@ const MethodInfo = ({ navigation, route }) => {
       illustration: FaceIllustration,
       helpText: '¡BUSCÁ UN ESPACIO ILUMINADO PARA QUE SE VEA BIEN TU CARA!',
       helpContent: 'EVITÁ SONREÍR O ABRIR LA BOCA POR UNOS SEGUNDOS. intentá TENER TU CARA DESCUBIERTA.',
-      nextScreen: 'FaceEntry',
+      nextScreen: SCREEN_NAME.FACE_ENTRY,
       icon: FaceIcon,
       iconSize: { width: 18, height: 18 }
     }
@@ -81,7 +82,7 @@ const MethodInfo = ({ navigation, route }) => {
 
   const handleMethodFilter = (methodId) => {
     // Navegar a la misma pantalla pero con diferente método
-    navigation.replace('MethodInfo', { selectedMethod: methodId });
+    navigation.replace(SCREEN_NAME.METHOD_INFO, { selectedMethod: methodId });
   };
 
   const handleContinue = () => {

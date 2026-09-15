@@ -5,6 +5,7 @@ import Header from '../../../components/Header';
 import ActionButton from '../../../components/ActionButton';
 import TipMessage from '../../../components/TipMessage';
 import styles from './styles';
+import { SCREEN_NAME } from '../../../constants';
 
 /**
  * Paso 3 del flujo de transferencia: el usuario ingresa el importe a
@@ -33,7 +34,7 @@ const TransferAmount = ({ navigation, route }) => {
       setTouched(true);
       return;
     }
-    navigation.navigate('TransferPaymentSource', {
+    navigation.navigate(SCREEN_NAME.TRANSFER_PAYMENT_SOURCE, {
       recipientCBU,
       recipientName,
       recipientCUIT,

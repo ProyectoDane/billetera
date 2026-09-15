@@ -6,6 +6,7 @@ import ActionButton from '../../../components/ActionButton';
 import CheckAnimation from '../../../components/CheckAnimation';
 import LockIcon from '../../../../assets/v2-raw/fi-rs-lock.svg';
 import styles from './styles';
+import { SCREEN_NAME } from '../../../constants';
 
 const METHOD_LABEL = {
   pin: 'PIN',
@@ -20,9 +21,9 @@ const METHOD_LABEL = {
 const BIOMETRIC_METHODS = ['fingerprint', 'face'];
 
 const ENTRY_SCREEN_BY_METHOD = {
-  pattern: 'PatternEntry',
-  fingerprint: 'FingerprintLogin',
-  face: 'FaceIdLogin',
+  pattern: SCREEN_NAME.PATTERN_ENTRY,
+  fingerprint: SCREEN_NAME.FINGERPRINT_LOGIN,
+  face: SCREEN_NAME.FACE_ID_LOGIN,
 };
 
 /**
@@ -33,7 +34,7 @@ const ENTRY_SCREEN_BY_METHOD = {
  */
 const PracticeResult = ({ navigation, route }) => {
   const { method = 'pin', outcome = 'success' } = route?.params || {};
-  const entryScreen = ENTRY_SCREEN_BY_METHOD[method] || 'PinEntry';
+  const entryScreen = ENTRY_SCREEN_BY_METHOD[method] || SCREEN_NAME.PIN_ENTRY;
   const methodLabel = METHOD_LABEL[method] || METHOD_LABEL.pin;
   const isSuccess = outcome === 'success';
   const isBiometric = BIOMETRIC_METHODS.includes(method);

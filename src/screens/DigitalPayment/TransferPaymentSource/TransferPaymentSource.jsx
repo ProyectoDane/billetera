@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import Header from '../../../components/Header';
 import PaymentSourceSelector from '../PaymentSourceSelector';
 import { DEFAULT_PAYMENT_SETTINGS } from '../../../dataAccess/PaymentSimulationSettings';
+import { SCREEN_NAME } from '../../../constants';
 
 /**
  * Paso 3.5 del flujo de transferencia: el usuario elige, mediante el
@@ -24,7 +25,7 @@ const TransferPaymentSource = ({ navigation, route }) => {
   const accountBalance = settings?.accountBalance ?? DEFAULT_PAYMENT_SETTINGS.accountBalance;
 
   const handleContinue = (paymentPayload) => {
-    navigation.navigate('TransferConfirmation', {
+    navigation.navigate(SCREEN_NAME.TRANSFER_CONFIRMATION, {
       recipientCBU,
       recipientName,
       recipientCUIT,
