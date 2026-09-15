@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, Modal, TouchableOpacity, ScrollView } from 'react-native';
+import { View, Text, Modal, TouchableOpacity } from 'react-native';
 import SignInIcon from '../../../assets/v2-raw/fi-rs-sign-in-alt.svg';
 import UsdIcon from '../../../assets/v2-raw/Icons-usd.svg';
 import ChevronRight from '../../../assets/v2-raw/chevron-right-blue.svg';
@@ -39,50 +39,54 @@ const StepsModal = ({
   };
 
   return (
-    <Modal
-      visible={visible}
-      transparent={true}
-      animationType="slide"
-      onRequestClose={onClose}
-    >
-      <TouchableOpacity 
-        style={styles.overlay} 
-        activeOpacity={1} 
-        onPress={onClose}
-      >
-        <View style={styles.modalContainer}>
-          <TouchableOpacity activeOpacity={1}>
-            <View style={styles.modalContent}>
-              {/* Descripción */}
-              {description && (
-                <Text style={styles.description}>{description}</Text>
-              )}
+    <>
+      {visible && <View style={styles.overlayAbsolute} />}
 
-              {/* Lista de pasos */}
-              <View style={styles.stepsContainer}>
-                {steps.map((step, index) => (
-                  <TouchableOpacity
-                    key={step.id || index}
-                    testID={`steps-modal-step-${step.id}`}
-                    style={styles.stepItem}
-                    onPress={() => handleStepPress(step.id)}
-                    activeOpacity={0.7}
-                  >
-                    <View style={styles.stepContent}>
-                      <View style={styles.stepIconText}>
-                        {getIcon(step.icon)}
-                        <Text style={styles.stepTitle}>{step.title}</Text>
+      <Modal
+        visible={visible}
+        transparent={true}
+        animationType="slide"
+        onRequestClose={onClose}
+      >
+        <TouchableOpacity 
+          style={styles.overlay} 
+          activeOpacity={1} 
+          onPress={onClose}
+        >
+          <View style={styles.modalContainer}>
+            <TouchableOpacity activeOpacity={1}>
+              <View style={styles.modalContent}>
+                {/* Descripción */}
+                {description && (
+                  <Text style={styles.description}>{description}</Text>
+                )}
+
+                {/* Lista de pasos */}
+                <View style={styles.stepsContainer}>
+                  {steps.map((step, index) => (
+                    <TouchableOpacity
+                      key={step.id || index}
+                      testID={`steps-modal-step-${step.id}`}
+                      style={styles.stepItem}
+                      onPress={() => handleStepPress(step.id)}
+                      activeOpacity={0.7}
+                    >
+                      <View style={styles.stepContent}>
+                        <View style={styles.stepIconText}>
+                          {getIcon(step.icon)}
+                          <Text style={styles.stepTitle}>{step.title}</Text>
+                        </View>
+                        <ChevronRight width={24} height={24} />
                       </View>
-                      <ChevronRight width={24} height={24} />
-                    </View>
-                  </TouchableOpacity>
-                ))}
+                    </TouchableOpacity>
+                  ))}
+                </View>
               </View>
-            </View>
-          </TouchableOpacity>
-        </View>
-      </TouchableOpacity>
-    </Modal>
+            </TouchableOpacity>
+          </View>
+        </TouchableOpacity>
+      </Modal>
+    </>
   );
 };
 
