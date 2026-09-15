@@ -6,6 +6,7 @@ import QRIcon from '../../../../assets/v2-raw/qr-code.svg';
 import ChevronRight from '../../../../assets/v2-raw/chevron-right-blue.svg';
 import TipMessage from '../../../components/TipMessage';
 import styles from './styles';
+import { SCREEN_NAME } from '../../../constants';
 
 /**
  * Pantalla para elegir el sub-flujo de práctica de "Pagar con QR".
@@ -19,14 +20,14 @@ import styles from './styles';
  */
 const QRPayFlowSelection = ({ navigation }) => {
   const handleSelect = (flowType) => {
-    navigation.navigate('QRPayScan', { flowType });
+    navigation.navigate(SCREEN_NAME.QR_PAY_SCAN, { flowType });
   };
 
   const handleMenuPress = () => {
     Alert.alert('Opciones de la simulación', undefined, [
       {
         text: 'Configurar simulación',
-        onPress: () => navigation.navigate('PaymentSimulationSettings'),
+        onPress: () => navigation.navigate(SCREEN_NAME.PAYMENT_SIMULATION_SETTINGS),
       },
       { text: 'Cancelar', style: 'cancel' },
     ]);

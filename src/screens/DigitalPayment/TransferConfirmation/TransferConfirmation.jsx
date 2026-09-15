@@ -6,6 +6,7 @@ import ActionButton from '../../../components/ActionButton';
 import { formatNum } from '../../../utils/functions/formatNum';
 import { paymentMethodLabel } from '../PaymentSourceSelector';
 import styles from './styles';
+import { SCREEN_NAME } from '../../../constants';
 
 /**
  * Paso 4 del flujo de transferencia: revisar todos los datos antes de
@@ -29,7 +30,7 @@ const TransferConfirmation = ({ navigation, route }) => {
   } = route?.params || {};
 
   const handleConfirm = () => {
-    navigation.replace('TransferProcessing', route.params);
+    navigation.replace(SCREEN_NAME.TRANSFER_PROCESSING, route.params);
   };
 
   return (

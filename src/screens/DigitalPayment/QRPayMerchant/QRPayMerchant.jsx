@@ -10,6 +10,7 @@ import {
 } from '../../../dataAccess/PaymentSimulationSettings';
 import { formatNum } from '../../../utils/functions/formatNum';
 import styles from './styles';
+import { SCREEN_NAME } from '../../../constants';
 
 const randomAmount = () => {
   // Monto random entre $1.000 y $50.000, redondeado a la centena.
@@ -58,7 +59,7 @@ const QRPayMerchant = ({ navigation, route }) => {
       setTouched(true);
       return;
     }
-    navigation.navigate('QRPayPaymentSource', {
+    navigation.navigate(SCREEN_NAME.QR_PAY_PAYMENT_SOURCE, {
       merchant: settings.merchantName,
       amount,
       settings,

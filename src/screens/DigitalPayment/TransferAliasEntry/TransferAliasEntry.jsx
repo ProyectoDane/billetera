@@ -9,6 +9,7 @@ import { AddRemoveContext } from '../../WalletLearning/AddRemove/AddRemoveContex
 import { isCBU, isValidCbuOrAlias } from '../../../utils/functions/cbuAliasValidation';
 import { getPaymentSettings, DEFAULT_PAYMENT_SETTINGS } from '../../../dataAccess/PaymentSimulationSettings';
 import styles from './styles';
+import { SCREEN_NAME } from '../../../constants';
 
 /**
  * Paso 1 del flujo funcional de "Pagar con Transferencia" (modo práctica):
@@ -31,7 +32,7 @@ const TransferAliasEntry = ({ navigation }) => {
     Alert.alert('Opciones de la simulación', undefined, [
       {
         text: 'Configurar simulación',
-        onPress: () => navigation.navigate('PaymentSimulationSettings'),
+        onPress: () => navigation.navigate(SCREEN_NAME.PAYMENT_SIMULATION_SETTINGS),
       },
       { text: 'Cancelar', style: 'cancel' },
     ]);
@@ -48,7 +49,7 @@ const TransferAliasEntry = ({ navigation }) => {
 
     setTimeout(() => {
       setProcessing(false);
-      navigation.navigate('TransferRecipient', {
+      navigation.navigate(SCREEN_NAME.TRANSFER_RECIPIENT, {
         cbuOrAlias: value.trim(),
         recipientCBU: isCBU(value) ? value.trim() : settings.merchantAccountNumber,
         recipientName: settings.merchantName,

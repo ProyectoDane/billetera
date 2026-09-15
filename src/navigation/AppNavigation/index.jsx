@@ -103,7 +103,7 @@ const HomeNavigation = () => {
         }}
       />
       <HomeStack.Screen
-        name="MethodSelection"
+        name={SCREEN_NAME.METHOD_SELECTION}
         component={MethodSelection}
         options={{
             headerShown: false,
@@ -111,7 +111,7 @@ const HomeNavigation = () => {
         }}
       />
       <HomeStack.Screen
-        name="MethodInfo"
+        name={SCREEN_NAME.METHOD_INFO}
         component={MethodInfo}
         options={{
             headerShown: false,
@@ -119,7 +119,7 @@ const HomeNavigation = () => {
         }}
       />
       <HomeStack.Screen
-        name="PinEntry"
+        name={SCREEN_NAME.PIN_ENTRY}
         component={PinEntry}
         options={{
             headerShown: false,
@@ -127,7 +127,7 @@ const HomeNavigation = () => {
         }}
       />
         <HomeStack.Screen
-          name="PatternEntry"
+          name={SCREEN_NAME.PATTERN_ENTRY}
           component={PatternEntry}
           options={{
               headerShown: false,
@@ -135,7 +135,7 @@ const HomeNavigation = () => {
           }}
         />
         <HomeStack.Screen
-          name="FingerprintEntry"
+          name={SCREEN_NAME.FINGERPRINT_ENTRY}
           component={FingerprintEntry}
           options={{
               headerShown: false,
@@ -143,7 +143,7 @@ const HomeNavigation = () => {
           }}
         />
         <HomeStack.Screen
-          name="FaceEntry"
+          name={SCREEN_NAME.FACE_ENTRY}
           component={FaceEntry}
           options={{
               headerShown: false,
@@ -151,7 +151,7 @@ const HomeNavigation = () => {
           }}
         />
         <HomeStack.Screen
-          name="PaymentMethodSelection"
+          name={SCREEN_NAME.PAYMENT_METHOD_SELECTION}
           component={PaymentMethodSelection}
           options={{
               headerShown: false,
@@ -159,7 +159,7 @@ const HomeNavigation = () => {
           }}
         />
         <HomeStack.Screen
-          name="PracticeNavigation"
+          name={SCREEN_NAME.PRACTICE_NAVIGATION}
           component={PracticeNavigation}
           options={{
               headerShown: false,
@@ -167,7 +167,7 @@ const HomeNavigation = () => {
           }}
         />
         <HomeStack.Screen
-          name="QRPaymentFlow"
+          name={SCREEN_NAME.QR_PAYMENT_FLOW}
           component={QRPaymentFlow}
           options={{
               headerShown: false,
@@ -175,7 +175,7 @@ const HomeNavigation = () => {
           }}
         />
         <HomeStack.Screen
-          name="TransferPaymentFlow"
+          name={SCREEN_NAME.TRANSFER_PAYMENT_FLOW}
           component={TransferPaymentFlow}
           options={{
               headerShown: false,
@@ -183,7 +183,7 @@ const HomeNavigation = () => {
           }}
         />
         <HomeStack.Screen
-          name="QRPayFlowSelection"
+          name={SCREEN_NAME.QR_PAY_FLOW_SELECTION}
           component={QRPayFlowSelection}
           options={{
               headerShown: false,
@@ -191,7 +191,7 @@ const HomeNavigation = () => {
           }}
         />
         <HomeStack.Screen
-          name="QRPayScan"
+          name={SCREEN_NAME.QR_PAY_SCAN}
           component={QRPayScan}
           options={{
               headerShown: false,
@@ -199,7 +199,7 @@ const HomeNavigation = () => {
           }}
         />
         <HomeStack.Screen
-          name="QRPayMerchant"
+          name={SCREEN_NAME.QR_PAY_MERCHANT}
           component={QRPayMerchant}
           options={{
               headerShown: false,
@@ -207,7 +207,7 @@ const HomeNavigation = () => {
           }}
         />
         <HomeStack.Screen
-          name="QRPayPaymentSource"
+          name={SCREEN_NAME.QR_PAY_PAYMENT_SOURCE}
           component={QRPayPaymentSource}
           options={{
               headerShown: false,
@@ -215,7 +215,7 @@ const HomeNavigation = () => {
           }}
         />
         <HomeStack.Screen
-          name="QRPayProcessing"
+          name={SCREEN_NAME.QR_PAY_PROCESSING}
           component={QRPayProcessing}
           options={{
               headerShown: false,
@@ -223,7 +223,7 @@ const HomeNavigation = () => {
           }}
         />
         <HomeStack.Screen
-          name="QRPayConfirmation"
+          name={SCREEN_NAME.QR_PAY_CONFIRMATION}
           component={QRPayConfirmation}
           options={{
               headerShown: false,
@@ -231,7 +231,7 @@ const HomeNavigation = () => {
           }}
         />
         <HomeStack.Screen
-          name="QRPaySuccess"
+          name={SCREEN_NAME.QR_PAY_SUCCESS}
           component={QRPaySuccess}
           options={{
               headerShown: false,
@@ -239,7 +239,7 @@ const HomeNavigation = () => {
           }}
         />
         <HomeStack.Screen
-          name="TransferAliasEntry"
+          name={SCREEN_NAME.TRANSFER_ALIAS_ENTRY}
           component={TransferAliasEntry}
           options={{
               headerShown: false,
@@ -247,7 +247,7 @@ const HomeNavigation = () => {
           }}
         />
         <HomeStack.Screen
-          name="TransferRecipient"
+          name={SCREEN_NAME.TRANSFER_RECIPIENT}
           component={TransferRecipient}
           options={{
               headerShown: false,
@@ -255,7 +255,7 @@ const HomeNavigation = () => {
           }}
         />
         <HomeStack.Screen
-          name="TransferAmount"
+          name={SCREEN_NAME.TRANSFER_AMOUNT}
           component={TransferAmount}
           options={{
               headerShown: false,
@@ -263,7 +263,7 @@ const HomeNavigation = () => {
           }}
         />
         <HomeStack.Screen
-          name="TransferPaymentSource"
+          name={SCREEN_NAME.TRANSFER_PAYMENT_SOURCE}
           component={TransferPaymentSource}
           options={{
               headerShown: false,
@@ -271,7 +271,7 @@ const HomeNavigation = () => {
           }}
         />
         <HomeStack.Screen
-          name="TransferConfirmation"
+          name={SCREEN_NAME.TRANSFER_CONFIRMATION}
           component={TransferConfirmation}
           options={{
               headerShown: false,
@@ -279,7 +279,7 @@ const HomeNavigation = () => {
           }}
         />
         <HomeStack.Screen
-          name="TransferProcessing"
+          name={SCREEN_NAME.TRANSFER_PROCESSING}
           component={TransferProcessing}
           options={{
               headerShown: false,
@@ -287,7 +287,7 @@ const HomeNavigation = () => {
           }}
         />
         <HomeStack.Screen
-          name="TransferSuccess"
+          name={SCREEN_NAME.TRANSFER_SUCCESS}
           component={TransferSuccess}
           options={{
               headerShown: false,
@@ -295,7 +295,7 @@ const HomeNavigation = () => {
           }}
         />
         <HomeStack.Screen
-          name="PaymentSimulationSettings"
+          name={SCREEN_NAME.PAYMENT_SIMULATION_SETTINGS}
           component={PaymentSimulationSettings}
           options={{
               headerShown: false,

@@ -10,6 +10,7 @@ import Header from '../../../components/Header';
 import TipMessage from '../../../components/TipMessage';
 import { toastNotification } from '../../../utils/functions/toastNotifcation';
 import styles from './styles';
+import { SCREEN_NAME } from '../../../constants';
 
 // Métodos aún no implementados en el flujo de práctica.
 const COMING_SOON_METHODS = [];
@@ -28,7 +29,7 @@ const MethodSelection = ({ navigation, route }) => {
         );
         return;
       }
-      navigation.navigate('FingerprintLogin');
+      navigation.navigate(SCREEN_NAME.FINGERPRINT_LOGIN);
     } catch (_err) {
       toastNotification(
         'Necesitas un dispositivo con lector de huella digital para poder acceder',
@@ -52,7 +53,7 @@ const MethodSelection = ({ navigation, route }) => {
         );
         return;
       }
-      navigation.navigate('FaceIdLogin');
+      navigation.navigate(SCREEN_NAME.FACE_ID_LOGIN);
     } catch (_err) {
       toastNotification(
         'Necesitas un dispositivo con reconocimiento facial para poder acceder',
@@ -75,11 +76,11 @@ const MethodSelection = ({ navigation, route }) => {
         handleFaceIdPractice();
         return;
       }
-      const nextScreen = method === 'pattern' ? 'PatternEntry' : 'PinEntry';
+      const nextScreen = method === 'pattern' ? SCREEN_NAME.PATTERN_ENTRY : SCREEN_NAME.PIN_ENTRY;
       navigation.navigate(nextScreen, { mode: 'define' });
       return;
     }
-    navigation.navigate('MethodInfo', { selectedMethod: method });
+    navigation.navigate(SCREEN_NAME.METHOD_INFO, { selectedMethod: method });
   };
 
   const methods = [

@@ -6,6 +6,7 @@ import Header from '../../../components/Header';
 import ActionButton from '../../../components/ActionButton';
 import QRIcon from '../../../../assets/v2-raw/qr-code.svg';
 import styles from './styles';
+import { SCREEN_NAME } from '../../../constants';
 
 /**
  * Paso 1 del flujo de práctica "Pagar con QR": escanear.
@@ -26,7 +27,7 @@ const QRPayScan = ({ navigation, route }) => {
     if (scannedRef.current) return;
     scannedRef.current = true;
     setScanned(true);
-    navigation.navigate('QRPayMerchant', { flowType });
+    navigation.navigate(SCREEN_NAME.QR_PAY_MERCHANT, { flowType });
   }, [flowType, navigation]);
 
   const handleBarcodeScanned = useCallback(() => {
