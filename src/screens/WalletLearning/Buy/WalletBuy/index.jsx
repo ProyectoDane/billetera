@@ -1,3 +1,3 @@
-import WalletBuy from './WalletBuy'
+import WalletBuy from './WalletBuy';
 
 export default WalletBuy;

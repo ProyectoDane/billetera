@@ -1,7 +1,7 @@
 import { getBills, getCoins } from '../../dataAccess/Money';
 import { getDineroWallet } from '../../dataAccess/Wallet';
 import { getDineroSaving } from '../../dataAccess/Savings';
-import {getUser} from "../../dataAccess/User";
+import {getUser} from '../../dataAccess/User';
 
 async function getTotal(userId) {
   let totalWallet = 0;

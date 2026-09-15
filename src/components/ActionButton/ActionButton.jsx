@@ -4,7 +4,7 @@ import { styles } from './styles';
 
 /**
  * Botón reutilizable para acciones en toda la aplicación
- * 
+ *
  * Variantes disponibles:
  * - 'primary': Fondo blanco, texto azul (COMENZAR con chevron)
  * - 'success': Fondo verde, texto blanco (COMENZAR con chevron)
@@ -13,7 +13,7 @@ import { styles } from './styles';
  * - 'outline': Borde azul, fondo blanco, texto azul (VOLVER AL PASO ANTERIOR)
  * - 'continue': Fondo azul, texto blanco (CONTINUAR con chevron)
  * - 'tertiary': Fondo gris claro, texto azul (nueva variante)
- * 
+ *
  * Props:
  * - variant: Variante del botón
  * - text: Texto del botón
@@ -25,8 +25,8 @@ import { styles } from './styles';
  * - style: Estilos personalizados para el botón
  * - textStyle: Estilos personalizados para el texto
  */
-const ActionButton = ({ 
-  variant = 'primary', 
+const ActionButton = ({
+  variant = 'primary',
   text = 'COMENZAR',
   onPress,
   disabled = false,

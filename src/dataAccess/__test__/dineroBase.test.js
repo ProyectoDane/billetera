@@ -1,7 +1,7 @@
-jest.mock('../../db/queries');
-
 import { executeQuery3, executeSelect, executeSelectForSingle } from '../../db/queries';
 import { getDinero, insertDinero, deleteDinero } from '../dineroBase';
+
+jest.mock('../../db/queries');
 
 afterEach(() => {
   jest.clearAllMocks();

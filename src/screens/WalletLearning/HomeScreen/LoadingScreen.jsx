@@ -7,7 +7,7 @@ import Layout from '../../../components/Layout';
 import {SCREEN_NAME, TABS_NAME} from '../../../constants';
 import {styles} from './styles';
 import {surveyDone} from '../../../dataAccess/User';
-import {changeCurrentUserAndReload} from "../../../utils/functions/loadUserToContext";
+import {changeCurrentUserAndReload} from '../../../utils/functions/loadUserToContext';
 
 const LoadingScreen = ({ navigation, route }) => {
   const context = useContext(AddRemoveContext);
@@ -30,7 +30,7 @@ const LoadingScreen = ({ navigation, route }) => {
   useEffect(() => {
     async function onFocus() {
       // await getMoney(context);
-      console.log("focus! ")
+      console.log('focus! ');
       if (route.params?.switchUserId) {
         await changeCurrentUserAndReload(route.params.switchUserId, context);
       }
@@ -42,15 +42,15 @@ const LoadingScreen = ({ navigation, route }) => {
     navigation.addListener('focus', onFocus);
     return () => {
       navigation.removeListener('focus', onFocus);
-    }
+    };
   }, []);
 
   return (
     <Layout hideTextFooter>
       <View style={{ ...styles.titleContainer, height: '100%', padding: 30, marginTop: 30,
-        flexDirection: 'column', justifyContent: "flex-start" }}>
-        <Text style={{...styles.titleText, alignSelf: "center", fontWeight: "bold"}}>CARGANDO TU BILLETERA VIRTUAL</Text>
-        <Text style={{...styles.titleText, alignSelf: "center", fontWeight: "normal"}}>UN MOMENTO POR FAVOR...</Text>
+        flexDirection: 'column', justifyContent: 'flex-start' }}>
+        <Text style={{...styles.titleText, alignSelf: 'center', fontWeight: 'bold'}}>CARGANDO TU BILLETERA VIRTUAL</Text>
+        <Text style={{...styles.titleText, alignSelf: 'center', fontWeight: 'normal'}}>UN MOMENTO POR FAVOR...</Text>
       </View>
     </Layout>
   );

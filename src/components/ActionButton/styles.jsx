@@ -19,7 +19,7 @@ export const styles = StyleSheet.create({
   buttonFullWidth: {
     width: '100%',
   },
-  
+
   // Variante 'primary' - fondo blanco, texto azul
   button_primary: {
     backgroundColor: '#ffffff',

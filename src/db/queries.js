@@ -20,19 +20,19 @@ let db = null;
  * @returns {Promise<*>}
  */
 export const executeQuery3 = async (query, params) => {
-    // console.log('executeQuery3: ', query, "params:",  params);
-    db.runAsync(query, params);
-}
+  // console.log('executeQuery3: ', query, "params:",  params);
+  db.runAsync(query, params);
+};
 
 
 export const executeInitQuery = async (queries) => {
-    if (db === null) { console.log('db is null'); }
-    queries = queries || [];
-    // console.log(`Executing init querys: ${queries.length}`);
-    for (let i = 0; i < queries.length; i++) {
-        //console.log(`Executing query: ${queries[i]}`);
-        await db.execAsync(queries[i]);
-    }
+  if (db === null) { console.log('db is null'); }
+  queries = queries || [];
+  // console.log(`Executing init querys: ${queries.length}`);
+  for (let i = 0; i < queries.length; i++) {
+    //console.log(`Executing query: ${queries[i]}`);
+    await db.execAsync(queries[i]);
+  }
 };
 
 /**
@@ -43,21 +43,21 @@ export const executeInitQuery = async (queries) => {
  * esperado y no debe interrumpir el resto de la inicialización.
  */
 export const executeMigrationQuery = async (queries) => {
-    if (db === null) { console.log('db is null'); }
-    queries = queries || [];
-    for (let i = 0; i < queries.length; i++) {
-        try {
-            await db.execAsync(queries[i]);
-        } catch (err) {
-            // Se espera si la columna/migración ya fue aplicada anteriormente.
-            console.log('Migration skipped (likely already applied): ', queries[i], err?.message);
-        }
+  if (db === null) { console.log('db is null'); }
+  queries = queries || [];
+  for (let i = 0; i < queries.length; i++) {
+    try {
+      await db.execAsync(queries[i]);
+    } catch (err) {
+      // Se espera si la columna/migración ya fue aplicada anteriormente.
+      console.log('Migration skipped (likely already applied): ', queries[i], err?.message);
     }
+  }
 };
 
 export const executeSelectForSingle = async (query, params)=>
-    // console.log(`executeSelectForSingle: ${query}, ${params}`) ||
-    db.getFirstAsync(query, params);
+// console.log(`executeSelectForSingle: ${query}, ${params}`) ||
+  db.getFirstAsync(query, params);
 
 
 /**
@@ -67,12 +67,12 @@ export const executeSelectForSingle = async (query, params)=>
  * @returns {Promise<*>}
  */
 export const executeSelect = async (query, params)=>
-    db.getAllAsync(query, params);
+  db.getAllAsync(query, params);
 
 export const initialization = async () => {
-    db = await SQLite.openDatabaseAsync('db.DaneWallet');
-    global.db = db;
-    // console.log('db: ', db);
+  db = await SQLite.openDatabaseAsync('db.DaneWallet');
+  global.db = db;
+  // console.log('db: ', db);
   try {
     await executeInitQuery(queryCreateTables);
   } catch (err) {
@@ -98,5 +98,5 @@ export const initialization = async () => {
   } catch (err) {
     console.log('Error queryInsertPaymentSettings: ', err);
   }
-  console.log("db initialization done!");
+  console.log('db initialization done!');
 };

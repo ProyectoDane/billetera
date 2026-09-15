@@ -5,7 +5,7 @@ import Spinner from '../Spinner/Spinner';
 
 import { colors } from '../../constants';
 import { styles } from './styles';
-import {FontAwesome5} from "@expo/vector-icons";
+import {FontAwesome5} from '@expo/vector-icons';
 
 const SingleButton = ({
   style,
@@ -29,20 +29,20 @@ const SingleButton = ({
         <Spinner color={colors.white} size={26} />
       ) : (
         <View style={{flex: 1,
-          flexDirection: "row",
-          alignContent: "center"}}
+          flexDirection: 'row',
+          alignContent: 'center'}}
         >
-            <View style={styles.textContainer}>
-          <FontAwesome5
-            style={styles.icon}
-            name={icon}
-            size={sizeIcon}
-            color={style.color ? style.color : colors.white}
-          />
-          {label? (
+          <View style={styles.textContainer}>
+            <FontAwesome5
+              style={styles.icon}
+              name={icon}
+              size={sizeIcon}
+              color={style.color ? style.color : colors.white}
+            />
+            {label? (
               <Text style={{...styles.text, ...(style.color ? {color: style.color} : {})}}>{label}</Text>
-          ):null}
-            </View>
+            ):null}
+          </View>
         </View>
       )}
     </TouchableOpacity>

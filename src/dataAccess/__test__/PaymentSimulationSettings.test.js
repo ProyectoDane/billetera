@@ -1,5 +1,3 @@
-jest.mock('../../db/queries');
-
 import { executeQuery3, executeSelectForSingle } from '../../db/queries';
 import {
   DEFAULT_PAYMENT_SETTINGS,
@@ -7,6 +5,8 @@ import {
   savePaymentSettings,
   deductAccountBalance,
 } from '../PaymentSimulationSettings';
+
+jest.mock('../../db/queries');
 
 afterEach(() => {
   jest.clearAllMocks();

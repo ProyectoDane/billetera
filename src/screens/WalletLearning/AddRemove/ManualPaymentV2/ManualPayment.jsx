@@ -10,8 +10,8 @@ import {bottomButtonContainer, shadow} from '../../../../constants/styles';
 import SingleButton from '../../../../components/SingleButton';
 import {View, Text, useWindowDimensions} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
-import SvgCash from "../../MyWallet/SvgCash";
-import SvgBills from "../../MyWallet/SvgBills";
+import SvgCash from '../../MyWallet/SvgCash';
+import SvgBills from '../../MyWallet/SvgBills';
 
 export default function ManualPayment({
   navigation,
@@ -67,7 +67,7 @@ export default function ManualPayment({
     () =>
       SceneMap({
         first: () => <AddRemoveMoney money={initialBills} setActual={setActualBills} setTotal={setTotal} isPayment />,
-        second: () => <AddRemoveMoney money={initialCoins} setActual={setActualCoins} setTotal={setTotal} isPayment kind={"coins"} />,
+        second: () => <AddRemoveMoney money={initialCoins} setActual={setActualCoins} setTotal={setTotal} isPayment kind={'coins'} />,
       }),
     [initialTotal],
   );
@@ -77,8 +77,8 @@ export default function ManualPayment({
   const getTabBarIcon = useMemo(
     () =>
       SceneMap({
-          first: () => <SvgCash style={svgTabicon} />,
-          second: () => <SvgBills style={svgTabicon} />,
+        first: () => <SvgCash style={svgTabicon} />,
+        second: () => <SvgBills style={svgTabicon} />,
       }),
     [],
   );

@@ -93,8 +93,8 @@ const MethodSelection = ({ navigation, route }) => {
   return (
     <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
       <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
-      <Header 
-        title="INGRESAR A LA APP" 
+      <Header
+        title="INGRESAR A LA APP"
         showBackButton={true}
         onBackPress={() => navigation.goBack()}
       />
@@ -129,7 +129,7 @@ const MethodSelection = ({ navigation, route }) => {
           })}
         </View>
 
-        <TipMessage 
+        <TipMessage
           title="¿NECESITAS AYUDA?"
           message="RECUERDA EL MÉTODO DE INGRESO QUE ELEGISTE AL DAR DE ALTA EL USUARIO."
           containerStyle={{ paddingHorizontal: 22, marginTop: 25, marginBottom: 30 }}

@@ -1,19 +1,22 @@
-import React, {useCallback, useEffect, useState} from 'react';
+import React, {useCallback, useState} from 'react';
 import {ScrollView, Text, View} from 'react-native';
-import AddRemoveMoneyItem from './AddRemoveMoneyItem';
+import { AddRemoveMoneyItem } from './AddRemoveMoneyItem';
 import {colors} from '../../../../constants';
 
 const AddRemoveMoney = ({money, setActual, setTotal, isPayment = false, kind = 'bills'}) => {
-  const [moneyMap, setMoneyMap] = useState({});
   const moneyItems = isPayment ? money.filter((i) => i.quantity > 0) : money;
   const moneyDict = money.reduce((dict, {image, quantity}) => {
     dict[image] = isPayment ? 0 : quantity;
     return dict;
   }, {});
 
-  useEffect(() => {
+  const [moneyMap, setMoneyMap] = useState(moneyDict);
+  const [prevMoney, setPrevMoney] = useState(money);
+
+  if (money !== prevMoney) {
+    setPrevMoney(money);
     setMoneyMap(moneyDict);
-  }, [money]);
+  }
 
   const handleAdd = useCallback(
     (key, amount) => {

@@ -1,14 +1,14 @@
 import { StyleSheet } from 'react-native';
 
 import { colors } from '../../../../../constants';
-import {shadow} from "../../../../../constants/styles";
+import {shadow} from '../../../../../constants/styles';
 
 export const styles = StyleSheet.create({
   banner: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-evenly",
-    width: "60%",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-evenly',
+    width: '60%',
     backgroundColor: colors.primary,
     borderBottomRightRadius: 20,
     borderBottomLeftRadius: 20,
@@ -50,11 +50,11 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.primarySoft,
     borderRadius: 50,
     height: 50,
-    position: "relative",
-    width: "100%",
+    position: 'relative',
+    width: '100%',
     maxWidth: 300,
-    textAlign: "center",
-    overflow: "hidden",
+    textAlign: 'center',
+    overflow: 'hidden',
   },
   dataItem: {
     flex: 0.8,
@@ -73,14 +73,14 @@ export const styles = StyleSheet.create({
   },
   itemTextRow: {
     flex: 1,
-    flexDirection: "row",
+    flexDirection: 'row',
     marginBottom: 5,
 
   },
   valueItem: {
     flex: 0.7,
     textAlign: 'right',
-    fontWeight: "900",
+    fontWeight: '900',
     color: colors.newBlack,
     fontVariant: ['tabular-nums']
   },

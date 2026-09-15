@@ -29,9 +29,9 @@ const styles = StyleSheet.create({
     borderColor: '#e5e7eb',
     overflow: 'hidden',
     shadowColor: '#1f4183',
-    shadowOffset: { 
-      width: 0, 
-      height: 4 
+    shadowOffset: {
+      width: 0,
+      height: 4
     },
     shadowOpacity: 0.08,
     shadowRadius: 12,
@@ -46,7 +46,7 @@ const styles = StyleSheet.create({
     paddingVertical: 36,
     minWidth: 150,
     height: 165,
-    gap: 16, 
+    gap: 16,
   },
   optionTitle: {
     fontSize: 14,

@@ -1,4 +1,4 @@
-import {deleteDinero, getDinero, insertDinero} from "./dineroBase";
+import {deleteDinero, getDinero, insertDinero} from './dineroBase';
 
 const TABLE_NAME = 'Wallet';
 

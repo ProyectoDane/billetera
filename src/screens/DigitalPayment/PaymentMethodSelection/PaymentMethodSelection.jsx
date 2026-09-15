@@ -1,12 +1,9 @@
 import React from 'react';
 import { View, Text, ScrollView, StatusBar, Pressable } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { LinearGradient } from 'expo-linear-gradient';
 import QRIcon from '../../../../assets/v2-raw/qr-code.svg';
 import TransferIcon from '../../../../assets/v2-raw/transfer.svg';
-import ChevronRight from '../../../../assets/v2-raw/chevron-right-blue.svg';
 import Header from '../../../components/Header';
-import ActionButton from '../../../components/ActionButton';
 import styles from './styles';
 import TipMessage from '../../../components/TipMessage';
 import { SCREEN_NAME } from '../../../constants';

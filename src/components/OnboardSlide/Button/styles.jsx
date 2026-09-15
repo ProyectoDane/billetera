@@ -1,4 +1,4 @@
-import {StyleSheet} from 'react-native'
+import {StyleSheet} from 'react-native';
 
 const styles = StyleSheet.create({
   viewContainer: {
@@ -7,7 +7,7 @@ const styles = StyleSheet.create({
     borderRadius: 5
   },
   text: {
-    paddingVertical: 20,    
+    paddingVertical: 20,
     fontWeight: '700',
     fontSize: 13,
     lineHeight: 15,
@@ -20,4 +20,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default styles
+export default styles;

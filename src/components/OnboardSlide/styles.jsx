@@ -11,7 +11,7 @@ const styles = StyleSheet.create({
     flexBasis: 20,
     flexGrow: 0,
     flexShrink: 1,
-    justifyContent: "center",
+    justifyContent: 'center',
   }
 });
 

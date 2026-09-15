@@ -70,7 +70,7 @@ const Root = () => {
         setActualBillsSavings(totalBilletesSavings); //copia para usar en la UI
         setActualCoinsSavings(totalCoinsSavings); //copia para usar en la UI
 
-       });
+      });
     }
   }, [currentUser, currentUserId, forceRefresh]);
 

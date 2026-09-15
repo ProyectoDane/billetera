@@ -96,23 +96,23 @@ const MethodInfo = ({ navigation, route }) => {
   return (
     <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
       <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
-      <Header 
-        title="INGRESAR A LA APP" 
+      <Header
+        title="INGRESAR A LA APP"
         showBackButton={true}
         onBackPress={() => navigation.goBack()}
       />
-      
+
       <HelpModal
         visible={modalVisible}
         onClose={() => setModalVisible(false)}
         methodTitle={currentMethod.title}
         helpContent={currentMethod.helpContent}
       />
-      
+
       {/* Filtros de métodos */}
       <View style={styles.filtersContainer}>
-        <ScrollView 
-          horizontal 
+        <ScrollView
+          horizontal
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={styles.filtersContent}
         >
@@ -143,8 +143,8 @@ const MethodInfo = ({ navigation, route }) => {
         </ScrollView>
       </View>
 
-      <ScrollView 
-        style={styles.container} 
+      <ScrollView
+        style={styles.container}
         contentContainerStyle={styles.contentContainer}
         showsVerticalScrollIndicator={false}
       >
@@ -160,20 +160,20 @@ const MethodInfo = ({ navigation, route }) => {
           <View style={styles.illustrationAndHelpContent}>
             <View style={[styles.illustrationSection, { width: 316, alignSelf: 'center' }]}>
               {currentMethod.illustration ? (
-                typeof currentMethod.illustration === 'function' || 
+                typeof currentMethod.illustration === 'function' ||
                 currentMethod.illustration.default ? (
-                  <currentMethod.illustration 
-                    width={316}
-                    height={currentMethod.id === 'face' ? 351 : 333}
-                    preserveAspectRatio="xMidYMid meet"
-                  />
-                ) : (
-                  <Image 
-                    source={currentMethod.illustration}
-                    style={styles.illustrationImage}
-                    resizeMode="contain"
-                  />
-                )
+                    <currentMethod.illustration
+                      width={316}
+                      height={currentMethod.id === 'face' ? 351 : 333}
+                      preserveAspectRatio="xMidYMid meet"
+                    />
+                  ) : (
+                    <Image
+                      source={currentMethod.illustration}
+                      style={styles.illustrationImage}
+                      resizeMode="contain"
+                    />
+                  )
               ) : (
                 <View style={styles.illustrationPlaceholder}>
                   <Text style={styles.illustrationPlaceholderText}>
@@ -187,7 +187,7 @@ const MethodInfo = ({ navigation, route }) => {
             <View style={styles.helpSection}>
               <Text style={styles.helpText}>{currentMethod.helpText}</Text>
               {currentMethod.helpContent && currentMethod.helpContent.trim() !== '' && (
-                <TouchableOpacity 
+                <TouchableOpacity
                   style={styles.helpButton}
                   onPress={handleHelp}
                   activeOpacity={0.7}

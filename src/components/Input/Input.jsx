@@ -1,14 +1,16 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { View, TextInput } from 'react-native';
 
 import { styles } from './styles';
 
 const Input = ({ text, placeholder, onFinish, style }) => {
   const [insideText, setInsideText] = useState(text);
+  const [prevText, setPrevText] = useState(text);
 
-  useEffect(() => {
+  if (text !== prevText) {
+    setPrevText(text);
     setInsideText(text);
-  }, [text]);
+  }
 
   const endEditingHandler = (e) => onFinish(e.nativeEvent.text);
 

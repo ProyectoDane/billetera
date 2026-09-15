@@ -73,8 +73,8 @@ const CustomButton = ({ Icon, label, amount, onPress, isWallet, from }) => {
             isWallet
               ? navigation.navigate(SCREEN_NAME.WALLET_BUY, { isWallet: true })
               : navigation.navigate(SCREEN_NAME.SAVINGS_BUY, {
-                  isWallet: false,
-                })
+                isWallet: false,
+              })
           }>
           <Text style={styles.btnText}>COMPRAR</Text>
         </TouchableOpacity>

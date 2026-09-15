@@ -59,13 +59,13 @@ export const defaultManualPaymentContextValue = {};
 
 const getWrapper =
   (addRemoveContextValue, manualPaymentContextValue) =>
-  ({ children }) => (
-    <AddRemoveContext.Provider value={addRemoveContextValue}>
-      <ManualPaymentContext.Provider value={manualPaymentContextValue}>
-        {children}
-      </ManualPaymentContext.Provider>
-    </AddRemoveContext.Provider>
-  );
+    ({ children }) => (
+      <AddRemoveContext.Provider value={addRemoveContextValue}>
+        <ManualPaymentContext.Provider value={manualPaymentContextValue}>
+          {children}
+        </ManualPaymentContext.Provider>
+      </AddRemoveContext.Provider>
+    );
 
 /**
  *  This function, inject to the component the navigation context and props.

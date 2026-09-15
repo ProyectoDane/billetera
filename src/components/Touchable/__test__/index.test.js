@@ -1,8 +1,7 @@
-import { Platform } from 'react-native';
+import { Platform, Text } from 'react-native';
 import { fireEvent, render } from 'test-utils';
 
 import Touchable from '..';
-import { Text } from 'react-native';
 
 // `Platform.Version` is a getter-only property on the iOS platform module, so
 // a plain assignment (`Platform.Version = 23`) is silently ignored. We must

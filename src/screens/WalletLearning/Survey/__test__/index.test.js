@@ -1,5 +1,4 @@
 import React from 'react';
-import { View } from 'react-native';
 import { fireEvent, render, waitFor, act } from '../../../../utils/test-utils';
 import { navigation as navigationMock } from '../../../../utils/mockNavigation/mocks/navigation';
 

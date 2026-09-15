@@ -35,7 +35,7 @@ import MyWallet from '../../screens/WalletLearning/MyWallet';
 import MyWishes from '../../screens/WalletLearning/MyWishes';
 import MySavings from '../../screens/WalletLearning/MySavings';
 import Profile from '../../screens/WalletLearning/Profile';
-import SwitchUser from "../../screens/WalletLearning/SwitchUser";
+import SwitchUser from '../../screens/WalletLearning/SwitchUser';
 import NewWish from '../../screens/WalletLearning/NewWish';
 import WishesHome from '../../screens/WalletLearning/WishesHome';
 import ProfileButton from '../../components/ProfileButton';
@@ -50,14 +50,14 @@ import WalletBuy from '../../screens/WalletLearning/Buy/WalletBuy';
 import SavingsBuy from '../../screens/WalletLearning/Buy/SavingsBuy';
 import SavingsManualPayment from '../../screens/WalletLearning/AddRemove/SavingsManualPayment';
 import { AddRemoveWallet, AddRemoveSavings } from '../../screens/WalletLearning/AddRemove/AddRemoveMoneyV2';
-import WalletManualPayment from '../../screens/WalletLearning/AddRemove/WalletManualPayment/WalletManualPayment'
-import Onboarding from '../../screens/WalletLearning/Onboarding'
+import WalletManualPayment from '../../screens/WalletLearning/AddRemove/WalletManualPayment/WalletManualPayment';
+import Onboarding from '../../screens/WalletLearning/Onboarding';
 import LoadingScreen from '../../screens/WalletLearning/HomeScreen/LoadingScreen';
 
 import SvgChevron from '../../components/CustomButton/SvgChevron';
 import { colors, NAVIGATION_TITLE, SCREEN_NAME } from '../../constants';
 import { TouchableOpacity } from 'react-native-gesture-handler';
-import {appNavigationScreenOptions} from "../../constants/navigation";
+import {appNavigationScreenOptions} from '../../constants/navigation';
 
 const HomeStack = createStackNavigator();
 const MyWishesStack = createStackNavigator();
@@ -74,7 +74,7 @@ const HomeNavigation = () => {
       initialRouteName={SCREEN_NAME.HOME}
       detachInactiveScreens={false}
       screenOptions={({ route }) => ({
-          ...appNavigationScreenOptions,
+        ...appNavigationScreenOptions,
         headerLeft: ({ canGoBack, onPress }) => {
           if (route.name === SCREEN_NAME.HOME) return <ProfileButton sizeIcon={18} colorIcon={colors.newBlack} />;
           else if (canGoBack) {
@@ -90,40 +90,40 @@ const HomeNavigation = () => {
         name={SCREEN_NAME.HOME}
         component={Home}
         options={{
-            headerShown: false,
-            cardStyleInterpolator: forFade,
+          headerShown: false,
+          cardStyleInterpolator: forFade,
         }}
       />
       <HomeStack.Screen
         name={SCREEN_NAME.DIGITAL_PAYMENT}
         component={ModeSelection}
         options={{
-            headerShown: false,
-            cardStyleInterpolator: forFade,
+          headerShown: false,
+          cardStyleInterpolator: forFade,
         }}
       />
       <HomeStack.Screen
         name={SCREEN_NAME.METHOD_SELECTION}
         component={MethodSelection}
         options={{
-            headerShown: false,
-            cardStyleInterpolator: forFade,
+          headerShown: false,
+          cardStyleInterpolator: forFade,
         }}
       />
       <HomeStack.Screen
         name={SCREEN_NAME.METHOD_INFO}
         component={MethodInfo}
         options={{
-            headerShown: false,
-            cardStyleInterpolator: forFade,
+          headerShown: false,
+          cardStyleInterpolator: forFade,
         }}
       />
       <HomeStack.Screen
         name={SCREEN_NAME.PIN_ENTRY}
         component={PinEntry}
         options={{
-            headerShown: false,
-            cardStyleInterpolator: forFade,
+          headerShown: false,
+          cardStyleInterpolator: forFade,
         }}
       />
         <HomeStack.Screen
@@ -306,8 +306,8 @@ const HomeNavigation = () => {
         name={SCREEN_NAME.WALLET_LEARNING_HOME}
         component={HomeScreen}
         options={{
-            headerTitle: 'APRENDÉ A USAR TU DINERO',
-            cardStyleInterpolator: forFade,
+          headerTitle: 'APRENDÉ A USAR TU DINERO',
+          cardStyleInterpolator: forFade,
         }}
       />
       <HomeStack.Screen
@@ -317,12 +317,12 @@ const HomeNavigation = () => {
           headerTitle: NAVIGATION_TITLE.MY_WALLET,
         }}
       />
-        <HomeStack.Screen
+      <HomeStack.Screen
         name={SCREEN_NAME.LOADING}
         component={LoadingScreen}
         options={{
           headerTitle: '',
-            headerLeft: ()=> null,
+          headerLeft: ()=> null,
         }}
       />
       <HomeStack.Screen
@@ -381,7 +381,7 @@ const HomeNavigation = () => {
           title: NAVIGATION_TITLE.PROFILE,
         }}
       />
-        <HomeStack.Screen
+      <HomeStack.Screen
         name={SCREEN_NAME.SWITCH_USER}
         component={SwitchUser}
         options={{
@@ -420,25 +420,25 @@ const MyWishesNavigation = () => (
   <MyWishesStack.Navigator
     initialRouteName={SCREEN_NAME.MY_WISHES_HOME}
     screenOptions={{...appNavigationScreenOptions}}>
-      <MyWishesStack.Screen
-          name={SCREEN_NAME.MY_WISHES_HOME}
-          component={WishesHome}
-          options={{
-              title: NAVIGATION_TITLE.MY_WISHES,
-          }}
-      />
-      <MyWishesStack.Screen
-          name={NAVIGATION_TITLE.WISHES}
-          component={MyWishes}
-          options={{
-              title: NAVIGATION_TITLE.MY_WISHES,
-          }}
-      />
-      <MyWishesStack.Screen name={NAVIGATION_TITLE.WISHES_FULLFILLED}
-                            component={WishesFulfilled}
-                            options={{
-                                title: NAVIGATION_TITLE.WISHES_FULLFILLED,
-                            }}/>
+    <MyWishesStack.Screen
+      name={SCREEN_NAME.MY_WISHES_HOME}
+      component={WishesHome}
+      options={{
+        title: NAVIGATION_TITLE.MY_WISHES,
+      }}
+    />
+    <MyWishesStack.Screen
+      name={NAVIGATION_TITLE.WISHES}
+      component={MyWishes}
+      options={{
+        title: NAVIGATION_TITLE.MY_WISHES,
+      }}
+    />
+    <MyWishesStack.Screen name={NAVIGATION_TITLE.WISHES_FULLFILLED}
+      component={WishesFulfilled}
+      options={{
+        title: NAVIGATION_TITLE.WISHES_FULLFILLED,
+      }}/>
     <MyWishesStack.Screen
       name={SCREEN_NAME.NEW_WISH}
       component={NewWish}

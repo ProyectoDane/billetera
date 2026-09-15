@@ -44,7 +44,7 @@ const FaceEntry = ({ navigation }) => {
     (CM && CM.default && CM.default.Camera) ||
     CM
   );
-    const cameraAvailable = Boolean(CameraComponent && typeof CameraComponent === 'function');
+  const cameraAvailable = Boolean(CameraComponent && typeof CameraComponent === 'function');
   const FaceIconComponent = resolveComponent(FaceIcon);
   const cameraFrontType = (CM['CameraType'] && CM['CameraType'].front)
     || (CM['Constants'] && CM['Constants'].Type && CM['Constants'].Type.front)
@@ -115,17 +115,17 @@ const FaceEntry = ({ navigation }) => {
         if (typeof getDevices === 'function') {
           try {
             const devices = await getDevices();
-                  if (devices && devices.length > 0) {
-                    const isFrontCandidate = (d) => {
-                      if (!d) return false;
-                      const pos = (d.position || d.facingMode || d.position || '').toString().toLowerCase();
-                      if (pos === 'front' || pos === 'user' || pos === 'front-facing') return true;
-                      const meta = `${d.label || d.name || ''}`.toLowerCase();
-                      if (meta.includes('front') || meta.includes('user') || meta.includes('frontal')) return true;
-                      return false;
-                    };
-                    const frontDevice = devices.find(isFrontCandidate) || devices.find(d => d.position === 'front');
-                    const backDevice = devices.find(d => (d.position === 'back' || d.position === 'environment')) || devices.find(d => d.position === 'back');
+            if (devices && devices.length > 0) {
+              const isFrontCandidate = (d) => {
+                if (!d) return false;
+                const pos = (d.position || d.facingMode || d.position || '').toString().toLowerCase();
+                if (pos === 'front' || pos === 'user' || pos === 'front-facing') return true;
+                const meta = `${d.label || d.name || ''}`.toLowerCase();
+                if (meta.includes('front') || meta.includes('user') || meta.includes('frontal')) return true;
+                return false;
+              };
+              const frontDevice = devices.find(isFrontCandidate) || devices.find(d => d.position === 'front');
+              const backDevice = devices.find(d => (d.position === 'back' || d.position === 'environment')) || devices.find(d => d.position === 'back');
               if (frontDevice && (!selectedDevice || selectedDevice.position !== 'front')) {
                 setSelectedDevice(frontDevice);
                 if (cameraFrontType && cameraType !== cameraFrontType) setCameraType(cameraFrontType);
@@ -244,31 +244,31 @@ const FaceEntry = ({ navigation }) => {
               <View style={styles.cameraWrapper}>
                 {cameraAvailable && CameraComponent ? (
                   <Pressable onPressIn={() => {
-                      if (holdTimer.current) clearTimeout(holdTimer.current);
-                      holdTimer.current = setTimeout(() => {
-                        setFaceStatus('stable');
-                        setSuccess(true);
-                        setIsScanning(false);
-                        Animated.sequence([
-                          Animated.timing(pulseAnim, { toValue: 1.12, duration: 220, useNativeDriver: true }),
-                          Animated.timing(pulseAnim, { toValue: 1.0, duration: 220, useNativeDriver: true }),
-                        ]).start();
-                        setTimeout(() => navigation.goBack(), 700);
-                      }, holdThreshold);
-                    }} onPressOut={() => {
-                      if (holdTimer.current) { clearTimeout(holdTimer.current); holdTimer.current = null; }
-                    }}>
-                      <CameraComponent
-                    ref={cameraRef}
-                    style={styles.camera}
-                        {...cameraProps}
-                        key={cameraKey}
+                    if (holdTimer.current) clearTimeout(holdTimer.current);
+                    holdTimer.current = setTimeout(() => {
+                      setFaceStatus('stable');
+                      setSuccess(true);
+                      setIsScanning(false);
+                      Animated.sequence([
+                        Animated.timing(pulseAnim, { toValue: 1.12, duration: 220, useNativeDriver: true }),
+                        Animated.timing(pulseAnim, { toValue: 1.0, duration: 220, useNativeDriver: true }),
+                      ]).start();
+                      setTimeout(() => navigation.goBack(), 700);
+                    }, holdThreshold);
+                  }} onPressOut={() => {
+                    if (holdTimer.current) { clearTimeout(holdTimer.current); holdTimer.current = null; }
+                  }}>
+                    <CameraComponent
+                      ref={cameraRef}
+                      style={styles.camera}
+                      {...cameraProps}
+                      key={cameraKey}
                     />
                   </Pressable>
                 ) : (
                   <View style={[styles.camera, { backgroundColor: '#000' }]} />
                 )}
-                    <Animated.View style={[styles.overlayIcon, success && styles.successBorder, { transform: [{ scale: pulseAnim }] }]}>
+                <Animated.View style={[styles.overlayIcon, success && styles.successBorder, { transform: [{ scale: pulseAnim }] }]}>
                 </Animated.View>
                 {}
                 <View style={[styles.overlayCircle, faceStatus === 'stable' ? styles.overlayGreen : faceStatus === 'stabilizing' ? styles.overlayYellow : styles.overlayRed]} />
@@ -277,7 +277,7 @@ const FaceEntry = ({ navigation }) => {
             </>
           ) : (
             <View style={{ alignItems: 'center' }}>
-              <View style={[styles.cameraWrapper, { justifyContent: 'center', alignItems: 'center' }]}> 
+              <View style={[styles.cameraWrapper, { justifyContent: 'center', alignItems: 'center' }]}>
                 <Animated.View style={[styles.fingerprintCircle, success && styles.successBorder, { transform: [{ scale: pulseAnim }] }]}>
                   {FaceIconComponent ? <FaceIconComponent width={72} height={72} /> : <FaceIcon width={72} height={72} />}
                 </Animated.View>

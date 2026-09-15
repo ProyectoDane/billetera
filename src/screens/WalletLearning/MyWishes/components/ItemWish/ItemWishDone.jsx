@@ -66,7 +66,7 @@ const styles = StyleSheet.create({
   deleteButton: {
     fontSize: 13,
     paddingBottom: 15,
-    fontWeight: 'bold',    
+    fontWeight: 'bold',
     color: colors.primary,
   },
 });

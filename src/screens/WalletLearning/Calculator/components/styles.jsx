@@ -19,6 +19,6 @@ export const styles = StyleSheet.create({
   textButton: {
     color: colors.darkGray,
     fontSize: 28,
-    fontWeight:"bold"
+    fontWeight:'bold'
   },
 });
