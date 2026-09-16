@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import { colors, typography } from '../../theme';
 
 export const styles = StyleSheet.create({
   button: {
@@ -25,9 +26,9 @@ export const styles = StyleSheet.create({
     backgroundColor: '#ffffff',
   },
   text_primary: {
-    color: '#1f4183',
-    fontFamily: 'Roboto-Medium',
-    fontSize: 12,
+    color: colors.primaryBrand,
+    fontFamily: typography.fontFamilyMedium,
+    fontSize: typography.size.sm,
     fontWeight: '500',
     letterSpacing: 0,
   },
@@ -38,32 +39,32 @@ export const styles = StyleSheet.create({
   },
   text_success: {
     color: '#ffffff',
-    fontFamily: 'Roboto-Medium',
-    fontSize: 14,
+    fontFamily: typography.fontFamilyMedium,
+    fontSize: typography.size.md,
     fontWeight: '500',
     letterSpacing: 0,
   },
 
   // Variante 'primary-full' - fondo azul, texto blanco (ENTENDIDO)
   button_primaryFull: {
-    backgroundColor: '#1f4183',
+    backgroundColor: colors.primaryBrand,
   },
   text_primaryFull: {
     color: '#ffffff',
-    fontFamily: 'Roboto-Medium',
-    fontSize: 14,
+    fontFamily: typography.fontFamilyMedium,
+    fontSize: typography.size.md,
     fontWeight: '500',
     letterSpacing: 0,
   },
 
   // Variante 'help' - fondo azul, texto blanco (AYUDA)
   button_help: {
-    backgroundColor: '#1f4183',
+    backgroundColor: colors.primaryBrand,
   },
   text_help: {
     color: '#ffffff',
-    fontFamily: 'Roboto-Medium',
-    fontSize: 14,
+    fontFamily: typography.fontFamilyMedium,
+    fontSize: typography.size.md,
     fontWeight: '500',
     letterSpacing: 0,
   },
@@ -72,12 +73,12 @@ export const styles = StyleSheet.create({
   button_outline: {
     backgroundColor: '#ffffff',
     borderWidth: 2,
-    borderColor: '#1f4183',
+    borderColor: colors.primaryBrand,
   },
   text_outline: {
-    color: '#1f4183',
-    fontFamily: 'Roboto-Medium',
-    fontSize: 14,
+    color: colors.primaryBrand,
+    fontFamily: typography.fontFamilyMedium,
+    fontSize: typography.size.md,
     fontWeight: '500',
     letterSpacing: 0,
   },
@@ -87,21 +88,21 @@ export const styles = StyleSheet.create({
     backgroundColor: '#E8EEF2',
   },
   text_tertiary: {
-    color: '#1f4183',
-    fontFamily: 'Roboto-Medium',
-    fontSize: 14,
+    color: colors.primaryBrand,
+    fontFamily: typography.fontFamilyMedium,
+    fontSize: typography.size.md,
     fontWeight: '500',
     letterSpacing: 0,
   },
 
   // Variante 'continue' - fondo azul, texto blanco (CONTINUAR)
   button_continue: {
-    backgroundColor: '#1f4183',
+    backgroundColor: colors.primaryBrand,
   },
   text_continue: {
     color: '#ffffff',
-    fontFamily: 'Roboto-Medium',
-    fontSize: 14,
+    fontFamily: typography.fontFamilyMedium,
+    fontSize: typography.size.md,
     fontWeight: '500',
     letterSpacing: 0,
   },
@@ -117,12 +118,15 @@ export const styles = StyleSheet.create({
   // Iconos
   iconLeft: {
     marginRight: 8,
+    flexShrink: 0,
   },
   iconRight: {
     marginLeft: 8,
+    flexShrink: 0,
   },
 
   text: {
     textAlign: 'center',
+    flexShrink: 1,
   },
 });

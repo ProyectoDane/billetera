@@ -56,7 +56,14 @@ const Header = ({
           </TouchableOpacity>
         )}
 
-        <Text style={styles.headerTitle}>{title}</Text>
+        <Text
+          style={styles.headerTitle}
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          minimumFontScale={0.85}
+        >
+          {title}
+        </Text>
 
         {onMenuPress && (
           <TouchableOpacity

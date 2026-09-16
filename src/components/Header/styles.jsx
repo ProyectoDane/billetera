@@ -1,8 +1,9 @@
 import { StyleSheet } from 'react-native';
+import { colors, typography } from '../../theme';
 
 export const styles = StyleSheet.create({
   header: {
-    backgroundColor: '#1f4183',
+    backgroundColor: colors.primaryBrand,
     paddingHorizontal: 22,
     paddingVertical: 20,
   },
@@ -37,11 +38,12 @@ export const styles = StyleSheet.create({
   },
   headerTitle: {
     color: '#ffffff',
-    fontSize: 14,
-    fontFamily: 'Roboto',
+    fontSize: typography.size.md,
+    fontFamily: typography.fontFamily,
     fontWeight: '700',
     textAlign: 'left',
     flex: 1,
+    flexShrink: 1,
   },
   homeButton: {
     padding: 5,

@@ -119,7 +119,14 @@ const MethodSelection = ({ navigation, route }) => {
                   <View style={styles.iconContainer}>
                     <method.icon {...method.iconSize} />
                   </View>
-                  <Text style={styles.methodTitle}>{method.title}</Text>
+                  <Text
+                    style={styles.methodTitle}
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                    minimumFontScale={0.8}
+                  >
+                    {method.title}
+                  </Text>
                   {isComingSoon && (
                     <Text style={styles.comingSoonBadge}>PRÓXIMAMENTE</Text>
                   )}
