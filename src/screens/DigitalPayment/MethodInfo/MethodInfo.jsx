@@ -17,7 +17,7 @@ import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
 
 const MethodInfo = ({ navigation, route }) => {
-  const { selectedMethod = 'pin' } = route?.params || {};
+  const [selectedMethod, setSelectedMethod] = useState(route?.params?.selectedMethod ?? 'pin');
   const [modalVisible, setModalVisible] = useState(false);
 
   const methodsConfig = {
@@ -82,7 +82,7 @@ const MethodInfo = ({ navigation, route }) => {
 
   const handleMethodFilter = (methodId) => {
     // Navegar a la misma pantalla pero con diferente método
-    navigation.replace(SCREEN_NAME.METHOD_INFO, { selectedMethod: methodId });
+    setSelectedMethod(methodId);
   };
 
   const handleContinue = () => {
