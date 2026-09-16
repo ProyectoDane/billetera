@@ -39,7 +39,7 @@ describe('MethodInfo screen', () => {
     expect(getByText('AYUDA')).toBeTruthy();
   });
 
-  it('should navigate with navigation.replace when switching method filter', () => {
+  it('switches method in place, without remounting the screen', () => {
     const { getByText, navigation } = render(
       MethodInfo,
       undefined,
@@ -50,7 +50,9 @@ describe('MethodInfo screen', () => {
 
     fireEvent.press(getByText('Patrón'));
 
-    expect(navigation.replace).toHaveBeenCalledWith('MethodInfo', { selectedMethod: 'pattern' });
+    expect(getByText('INGRESAR CON PATRÓN')).toBeTruthy();
+    // Remounting would reset the horizontal tab scroll back to the start.
+    expect(navigation.replace).not.toHaveBeenCalled();
   });
 
   it('should navigate to PinEntry when pressing PROBAR', () => {
