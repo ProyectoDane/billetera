@@ -1,16 +1,16 @@
-import React, {useContext, useEffect, useRef} from 'react';
+import React, {useEffect, useRef} from 'react';
 import {Text, View} from 'react-native';
 
-import {AddRemoveContext} from '../AddRemove/AddRemoveContext';
 import Layout from '../../../components/Layout';
 
 import {SCREEN_NAME} from '../../../constants';
 import {styles} from './styles';
 import {surveyDone} from '../../../dataAccess/User';
 import {changeCurrentUserAndReload} from '../../../utils/functions/loadUserToContext';
+import { useUser } from '../../../context/MoneyContext';
 
 const LoadingScreen = ({ navigation, route }) => {
-  const context = useContext(AddRemoveContext);
+  const context = useUser();
   const currentUserId = context.currentUser?.id;
   const alreadyRedirected = useRef(false);
 

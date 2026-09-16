@@ -1,11 +1,11 @@
-import React, { useContext, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { View, Text, StatusBar } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Spinner from '../../../components/Spinner';
-import { AddRemoveContext } from '../../WalletLearning/AddRemove/AddRemoveContext';
 import { deductAccountBalance } from '../../../dataAccess/PaymentSimulationSettings';
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
+import { useUser } from '../../../context/MoneyContext';
 
 /**
  * Simula el tiempo de "procesamiento" (3 a 4 segundos) entre confirmar el
@@ -19,7 +19,7 @@ import { SCREEN_NAME } from '../../../constants';
  * QRPaySuccess.
  */
 const QRPayProcessing = ({ navigation, route }) => {
-  const { currentUser } = useContext(AddRemoveContext);
+  const { currentUser } = useUser();
   const userId = currentUser?.id || 1;
 
   useEffect(() => {

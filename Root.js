@@ -1,4 +1,4 @@
-import React, {useCallback, useContext, useEffect, useState} from 'react';
+import React, {useCallback, useEffect, useState} from 'react';
 import {View} from 'react-native';
 import * as SplashScreen from 'expo-splash-screen';
 import {SafeAreaProvider} from 'react-native-safe-area-context';
@@ -6,8 +6,8 @@ import {SafeAreaProvider} from 'react-native-safe-area-context';
 import AppNavigation from './src/navigation/AppNavigation';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import {initialization} from './src/db/client';
-import {AddRemoveContext} from './src/screens/WalletLearning/AddRemove/AddRemoveContext';
 import {getUser} from './src/dataAccess/User';
+import { useUser, useMoneyActions } from './src/context/MoneyContext';
 
 // Keep the splash screen visible while we fetch resources
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -15,7 +15,8 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
 const INIT_USER_ID = 1;
 
 const Root = () => {
-  const {currentUser, setCurrentUser, reloadMoney} = useContext(AddRemoveContext);
+  const { currentUser, setCurrentUser } = useUser();
+  const { reloadMoney } = useMoneyActions();
   const [appIsReady, setAppIsReady] = useState(false);
   const currentUserId = currentUser?.id;
 

@@ -1,9 +1,8 @@
-import React, { useContext, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, TextInput, ScrollView, StatusBar, Switch } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Header from '../../../components/Header';
 import ActionButton from '../../../components/ActionButton';
-import { AddRemoveContext } from '../../WalletLearning/AddRemove/AddRemoveContext';
 import {
   DEFAULT_PAYMENT_SETTINGS,
   getPaymentSettings,
@@ -11,6 +10,7 @@ import {
 } from '../../../dataAccess/PaymentSimulationSettings';
 import { toastNotification } from '../../../utils/functions/toastNotifcation';
 import styles from './styles';
+import { useUser } from '../../../context/MoneyContext';
 
 /**
  * Valida los campos editables de "Opciones de la simulación". Todos los
@@ -69,7 +69,7 @@ const validateSettings = (settings) => {
  * en QRPayPaymentSource.
  */
 const PaymentSimulationSettings = ({ navigation }) => {
-  const { currentUser } = useContext(AddRemoveContext);
+  const { currentUser } = useUser();
   const userId = currentUser?.id || 1;
 
   const [settings, setSettings] = useState(DEFAULT_PAYMENT_SETTINGS);

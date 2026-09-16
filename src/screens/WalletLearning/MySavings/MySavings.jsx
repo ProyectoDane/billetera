@@ -1,8 +1,7 @@
-import React, { useContext } from 'react';
+import React from 'react';
 import { ScrollView, View } from 'react-native';
 
 import Layout from '../../../components/Layout';
-import { AddRemoveContext } from '../AddRemove/AddRemoveContext';
 import { styles } from '../MyWallet/styles';
 import SvgPiggyBank from '../HomeScreen/SvgPiggyBank';
 import SvgBills from '../MyWallet/SvgBills';
@@ -13,6 +12,7 @@ import CardText from '../../../components/Card/CardText';
 import CardCollapse from '../../../components/Card/CardCollapse';
 import WalletCarrousel from '../MyWallet/WalletCarrousel';
 import SvgCash from '../MyWallet/SvgCash';
+import { useSavingsMoney } from '../../../context/MoneyContext';
 
 const totalize = (list) =>
   list.reduce((prevTotal, item) => {
@@ -22,7 +22,7 @@ const totalize = (list) =>
 const withQuantity = (list) => list.filter((item) => item.quantity > 0);
 
 export default function MySavings() {
-  const { totalMoneySavings, initialBillsMoneySavings, initialCoinsMoneySavings } = useContext(AddRemoveContext);
+  const { totalMoneySavings, initialBillsMoneySavings, initialCoinsMoneySavings } = useSavingsMoney();
   const bills = withQuantity(initialBillsMoneySavings);
   const coins = withQuantity(initialCoinsMoneySavings);
   const totalBills = totalize(bills);

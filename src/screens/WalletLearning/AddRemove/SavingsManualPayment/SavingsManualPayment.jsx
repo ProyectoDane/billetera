@@ -2,24 +2,15 @@ import React, {useContext} from 'react';
 import {SCREEN_NAME} from '../../../../constants';
 import {formatNum} from '../../../../utils/functions/formatNum';
 import {toastNotification} from '../../../../utils/functions/toastNotifcation';
-import {AddRemoveContext} from '../AddRemoveContext';
 import {ManualPaymentContext} from '../ManualPaymentContext';
 import {innerSaveManualPaymentSavings} from '../utils';
 import ManualPayment from '../ManualPaymentV2/ManualPayment';
+import { useSavingsMoney, useUser, useMoneyActions } from '../../../../context/MoneyContext';
 
 export default function SavingsManualPayment({navigation}) {
-  const {
-    actualBillsSavings: actualBills,
-    setActualBillsSavings: setActualBills,
-    actualCoinsSavings: actualCoins,
-    setActualCoinsSavings: setActualCoins,
-    totalMoneySavings: initialTotal,
-    setActualMoneySavings: setActualTotal,
-    initialBillsMoneySavings: initialBills,
-    initialCoinsMoneySavings: initialCoins,
-    currentUser,
-    waitRefresh,
-  } = useContext(AddRemoveContext);
+  const { actualBillsSavings: actualBills, setActualBillsSavings: setActualBills, actualCoinsSavings: actualCoins, setActualCoinsSavings: setActualCoins, totalMoneySavings: initialTotal, setActualMoneySavings: setActualTotal, initialBillsMoneySavings: initialBills, initialCoinsMoneySavings: initialCoins } = useSavingsMoney();
+  const { currentUser } = useUser();
+  const { waitRefresh } = useMoneyActions();
 
   const {totalPaymentSavings, setTotalPaymentSavings} = useContext(ManualPaymentContext);
 

@@ -3,11 +3,16 @@ import { render } from '@testing-library/react-native';
 
 // Internal
 import { getWithMockNavigation } from './mockNavigation';
-import { AddRemoveContext } from '../screens/WalletLearning/AddRemove/AddRemoveContext';
+import {
+  MoneyActionsContext,
+  SavingsMoneyContext,
+  UserContext,
+  WalletMoneyContext,
+} from '../context/MoneyContext';
 import { ManualPaymentContext } from '../screens/WalletLearning/AddRemove/ManualPaymentContext';
 
 // Default value used to satisfy screens/components that read from
-// AddRemoveContext without every test needing to build the full shape.
+// the money contexts without every test needing to build the full shape.
 export const defaultAddRemoveContextValue = {
   actualBillsSavings: [],
   setActualBillsSavings: jest.fn(),
@@ -60,19 +65,26 @@ export const defaultManualPaymentContextValue = {};
 const getWrapper =
   (addRemoveContextValue, manualPaymentContextValue) =>
     ({ children }) => (
-      <AddRemoveContext.Provider value={addRemoveContextValue}>
-        <ManualPaymentContext.Provider value={manualPaymentContextValue}>
-          {children}
-        </ManualPaymentContext.Provider>
-      </AddRemoveContext.Provider>
+      <MoneyActionsContext.Provider value={addRemoveContextValue}>
+        <UserContext.Provider value={addRemoveContextValue}>
+          <WalletMoneyContext.Provider value={addRemoveContextValue}>
+            <SavingsMoneyContext.Provider value={addRemoveContextValue}>
+              <ManualPaymentContext.Provider value={manualPaymentContextValue}>
+                {children}
+              </ManualPaymentContext.Provider>
+            </SavingsMoneyContext.Provider>
+          </WalletMoneyContext.Provider>
+        </UserContext.Provider>
+      </MoneyActionsContext.Provider>
     );
 
 /**
  *  This function, inject to the component the navigation context and props.
  *
  * @param ui Component we want to test example: Component.
- * @param state Overrides merged into the default AddRemoveContext value. Pass
- *   `false`/`null` to skip wrapping with AddRemoveContext entirely.
+ * @param state Overrides merged into the default money context value, which is
+ *   handed to every money context (wallet, savings, user, actions). Pass
+ *   `false`/`null` to skip wrapping entirely.
  * @param params Params to pass inside of route params.
  * @param props Custom props to be pass to the component.
  * @param customNavigationProps Custom props to pass to the navigation.

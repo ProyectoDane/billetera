@@ -1,12 +1,12 @@
-import { useContext, useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useIsFocused } from 'expo-router/react-navigation';
 
 import { getAllWish } from '../../../../dataAccess/Wish';
-import { AddRemoveContext } from '../../AddRemove/AddRemoveContext';
+import { useUser } from '../../../../context/MoneyContext';
 
 export const useGetWishes = (fulfilled = false) => {
   const isFocused = useIsFocused();
-  const { currentUser } = useContext(AddRemoveContext);
+  const { currentUser } = useUser();
   const userId = currentUser?.id;
   const [refresh, doRefresh] = useState(true);
   const [wishes, setWishes] = useState([]);

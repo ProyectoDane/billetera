@@ -1,4 +1,4 @@
-import React, { useContext } from 'react';
+import React from 'react';
 import { Alert, Text, TouchableOpacity, View } from 'react-native';
 import { CommonActions, useNavigation } from 'expo-router/react-navigation';
 import { FontAwesome5 } from '@expo/vector-icons';
@@ -9,11 +9,11 @@ import { deleteWish, fulfillWish } from '../../../../../dataAccess/Wish';
 import { styles } from './styles';
 import { formatNum } from '../../../../../utils/functions/formatNum';
 import { toastNotification } from '../../../../../utils/functions/toastNotifcation';
-import { AddRemoveContext } from '../../../AddRemove/AddRemoveContext';
 import ItemWishDone from './ItemWishDone';
+import { useSavingsMoney } from '../../../../../context/MoneyContext';
 
 const ItemWish = ({ name, value, wishId, testID, icon, done, onChange }) => {
-  const { totalMoneySavings } = useContext(AddRemoveContext);
+  const { totalMoneySavings } = useSavingsMoney();
 
   const progress = totalMoneySavings ? totalMoneySavings / value : 0;
   const missingMoney = value - totalMoneySavings < 0 ? 0 : value - totalMoneySavings;
