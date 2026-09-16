@@ -1,8 +1,8 @@
-import React, {useContext} from 'react';
-import {useNavigation} from 'expo-router/react-navigation';
-import {applyWalletChanges, getDineroWallet} from '../../../../dataAccess/Wallet';
-import {SCREEN_NAME} from '../../../../constants';
-import {ManualPaymentContext} from '../../AddRemove/ManualPaymentContext';
+import React, { useContext } from 'react';
+import { useNavigation } from 'expo-router/react-navigation';
+import { applyWalletChanges, getDineroWallet } from '../../../../dataAccess/Wallet';
+import { SCREEN_NAME } from '../../../../constants';
+import { ManualPaymentContext } from '../../AddRemove/ManualPaymentContext';
 import BuyBaseScreen from '../BuyBaseScreen/BuyBaseScreen';
 import { useWalletMoney } from '../../../../context/MoneyContext';
 
@@ -11,7 +11,7 @@ const WalletBuy = () => {
 
   const { setActualMoneyWallet, setTotalMoneyWallet, totalMoneyWallet, setInitialCoinsMoneyWallet, setInitialBillsMoneyWallet, initialCoinsMoneyWallet, initialBillsMoneyWallet } = useWalletMoney();
 
-  const {setTotalPaymentWallet} = useContext(ManualPaymentContext);
+  const { setTotalPaymentWallet } = useContext(ManualPaymentContext);
 
   const handleManualPay = (amount) => {
     setTotalPaymentWallet(amount);

@@ -1,21 +1,21 @@
-import React, {useEffect, useState} from 'react';
-import {Keyboard, ScrollView, Text, View} from 'react-native';
-import {FormProvider, useForm} from 'react-hook-form';
-import {yupResolver} from '@hookform/resolvers/yup';
-import {useNavigation} from 'expo-router/react-navigation';
+import React, { useEffect, useState } from 'react';
+import { Keyboard, ScrollView, Text, View } from 'react-native';
+import { FormProvider, useForm } from 'react-hook-form';
+import { yupResolver } from '@hookform/resolvers/yup';
+import { useNavigation } from 'expo-router/react-navigation';
 
 import InputText from '../../../../components/InputText';
 import Layout from '../../../../components/Layout';
-import {BalanceSchema} from '../../../../validations/FormSchemas';
+import { BalanceSchema } from '../../../../validations/FormSchemas';
 import SingleButton from '../../../../components/SingleButton';
 
-import {styles} from './styles';
-import {colors, SCREEN_NAME} from '../../../../constants';
-import {formatAmount, formatNum} from '../../../../utils/functions/formatNum';
-import {toastNotification} from '../../../../utils/functions/toastNotifcation';
+import { styles } from './styles';
+import { colors, SCREEN_NAME } from '../../../../constants';
+import { formatAmount, formatNum } from '../../../../utils/functions/formatNum';
+import { alertNotification } from '../../../../utils/functions/alertNotification';
 import pagarCon from '../../../../utils/functions/calculaComoPagar';
 import ItemMoney from '../../AddRemove/components/ItemMoney';
-import {bottomButtonContainer} from '../../../../constants/styles';
+import { bottomButtonContainer } from '../../../../constants/styles';
 import { useUser, useMoneyActions } from '../../../../context/MoneyContext';
 
 const BuyBaseScreen = ({
@@ -45,11 +45,11 @@ const BuyBaseScreen = ({
 
   const schema = BalanceSchema(initialTotal);
   const methods = useForm({
-    defaultValues: {amount: ''},
+    defaultValues: { amount: '' },
     resolver: yupResolver(schema),
   });
 
-  const {handleSubmit, reset} = methods;
+  const { handleSubmit, reset } = methods;
 
   const tomarDinero = async () => {
     const res = (await getDinero(currentUserId)) ?? [];
@@ -115,8 +115,8 @@ const BuyBaseScreen = ({
     setIsLoading(true);
     try {
       let substract = 0;
-      let newCoins = initialCoins.map((item) => ({...item}));
-      let newBills = initialBills.map((item) => ({...item}));
+      let newCoins = initialCoins.map((item) => ({ ...item }));
+      let newBills = initialBills.map((item) => ({ ...item }));
       const removedByUser = new Map();
 
       for (let opt of optPay) {
@@ -149,9 +149,9 @@ const BuyBaseScreen = ({
       navigation.navigate(SCREEN_NAME.HOME);
 
       if (vuelto) {
-        toastNotification(`ACORDATE DE CARGAR TU VUELTO DE ${vuelto} EN LA BILLETERA !`, 'info');
+        alertNotification(`ACORDATE DE CARGAR TU VUELTO DE ${vuelto} EN LA BILLETERA !`, 'info');
       } else {
-        toastNotification('LA COMPRA SE REALIZÓ CORRECTAMENTE!', 'success');
+        alertNotification('LA COMPRA SE REALIZÓ CORRECTAMENTE!', 'success');
       }
 
       await tomarDinero();
@@ -182,7 +182,7 @@ const BuyBaseScreen = ({
                 paddingHorizontal: 20,
               }}
             >
-              <View style={{flexDirection: 'row', marginTop: 10}}>
+              <View style={{ flexDirection: 'row', marginTop: 10 }}>
                 <Text
                   style={{
                     ...styles.resultTextLabel,
@@ -204,7 +204,7 @@ const BuyBaseScreen = ({
                 marginBottom: 10,
               }}
             >
-              <View style={{flex: 7}}>
+              <View style={{ flex: 7 }}>
                 <InputText
                   name="amount"
                   //label="IMPORTE DEL PRODUCTO A COMPRAR"
@@ -215,7 +215,7 @@ const BuyBaseScreen = ({
                   onSubmitEditing={handleSubmit(onSubmit)}
                 />
               </View>
-              <View style={{flex: 2, flexDirection: 'row'}}>
+              <View style={{ flex: 2, flexDirection: 'row' }}>
                 <SingleButton
                   icon="calculator"
                   sizeIcon={22}
@@ -286,10 +286,10 @@ const BuyBaseScreen = ({
                   </View>
                   {optionBill ? (
                     <ScrollView persistentScrollbar={true}>
-                      <View style={{marginRight: 10}}>
+                      <View style={{ marginRight: 10 }}>
                         {optionBill.map((item, index) => (
                           <View key={index} style={styles.itemOptBuy}>
-                            <Text style={{flex: 5, ...styles.text}}>{item}</Text>
+                            <Text style={{ flex: 5, ...styles.text }}>{item}</Text>
                             <ItemMoney
                               key={'money_' + index}
                               {...optPay[index]}
@@ -312,14 +312,14 @@ const BuyBaseScreen = ({
                         marginTop: 10,
                       }}
                     >
-                      <Text style={{...styles.resultTextLabel, fontWeight: 'bold'}}>TU VUELTO:</Text>
+                      <Text style={{ ...styles.resultTextLabel, fontWeight: 'bold' }}>TU VUELTO:</Text>
                       <Text style={styles.resultTextAmountVuelto}>{vuelto}</Text>
                     </View>
                   ) : null}
                 </View>
               </View>
 
-              <View style={{...bottomButtonContainer}}>
+              <View style={{ ...bottomButtonContainer }}>
                 <View>
                   <SingleButton
                     // icon="magic"

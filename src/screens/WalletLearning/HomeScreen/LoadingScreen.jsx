@@ -1,12 +1,12 @@
-import React, {useEffect, useRef} from 'react';
-import {Text, View} from 'react-native';
+import React, { useEffect, useRef } from 'react';
+import { Text, View } from 'react-native';
 
 import Layout from '../../../components/Layout';
 
-import {SCREEN_NAME} from '../../../constants';
-import {styles} from './styles';
-import {surveyDone} from '../../../dataAccess/User';
-import {changeCurrentUserAndReload} from '../../../utils/functions/loadUserToContext';
+import { SCREEN_NAME } from '../../../constants';
+import { styles } from './styles';
+import { surveyDone } from '../../../dataAccess/User';
+import { changeCurrentUserAndReload } from '../../../utils/functions/loadUserToContext';
 import { useUser } from '../../../context/MoneyContext';
 
 const LoadingScreen = ({ navigation, route }) => {
@@ -39,7 +39,7 @@ const LoadingScreen = ({ navigation, route }) => {
         await changeCurrentUserAndReload(route.params.switchUserId, context);
       }
 
-      navigation.navigate(SCREEN_NAME.HOME, {firstTime: true});
+      navigation.navigate(SCREEN_NAME.HOME, { firstTime: true });
 
     }
 
@@ -53,8 +53,8 @@ const LoadingScreen = ({ navigation, route }) => {
     <Layout hideTextFooter>
       <View style={{ ...styles.titleContainer, height: '100%', padding: 30, marginTop: 30,
         flexDirection: 'column', justifyContent: 'flex-start' }}>
-        <Text style={{...styles.titleText, alignSelf: 'center', fontWeight: 'bold'}}>CARGANDO TU BILLETERA VIRTUAL</Text>
-        <Text style={{...styles.titleText, alignSelf: 'center', fontWeight: 'normal'}}>UN MOMENTO POR FAVOR...</Text>
+        <Text style={{ ...styles.titleText, alignSelf: 'center', fontWeight: 'bold' }}>CARGANDO TU BILLETERA VIRTUAL</Text>
+        <Text style={{ ...styles.titleText, alignSelf: 'center', fontWeight: 'normal' }}>UN MOMENTO POR FAVOR...</Text>
       </View>
     </Layout>
   );

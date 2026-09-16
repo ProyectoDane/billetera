@@ -1,23 +1,23 @@
-import React, {useEffect, useState} from 'react';
-import {Image, Keyboard, TouchableWithoutFeedback, useWindowDimensions, View} from 'react-native';
-import {FontAwesome5} from '@expo/vector-icons';
+import React, { useEffect, useState } from 'react';
+import { Image, Keyboard, TouchableWithoutFeedback, useWindowDimensions, View } from 'react-native';
+import { FontAwesome5 } from '@expo/vector-icons';
 
 import Layout from '../../../components/Layout';
 import Input from '../../../components/Input';
 import ImagePicker from '../../../components/ImagePicker';
 
-import {colors, labels, SCREEN_NAME} from '../../../constants';
+import { colors, labels, SCREEN_NAME } from '../../../constants';
 
-import {getUser, updateName, updatePhoto} from '../../../dataAccess/User';
-import {User} from '../../../models/User';
+import { getUser, updateName, updatePhoto } from '../../../dataAccess/User';
+import { User } from '../../../models/User';
 
-import {styles} from './styles';
-import {styles as wishStyle} from '../MyWishes/styles';
+import { styles } from './styles';
+import { styles as wishStyle } from '../MyWishes/styles';
 
 import SingleButton from '../../../components/SingleButton';
 import { useUser } from '../../../context/MoneyContext';
 
-const Profile = ({navigation, route}) => {
+const Profile = ({ navigation, route }) => {
   const [user, setUser] = useState(new User());
 
   const { currentUser, setCurrentUser } = useUser();
@@ -62,8 +62,8 @@ const Profile = ({navigation, route}) => {
   return (
     <Layout>
       <View style={wishStyle.myWishesContainer}>
-        <View style={{flex: 1}}>
-          <View style={{...styles.card}}>
+        <View style={{ flex: 1 }}>
+          <View style={{ ...styles.card }}>
             <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
               <View>
                 <View style={styles.container}>
@@ -71,7 +71,7 @@ const Profile = ({navigation, route}) => {
                     text={user.name.toUpperCase()}
                     onFinish={changeName}
                     placeholder={labels.insertName}
-                    style={{...styles.name, fontSize: 25}}
+                    style={{ ...styles.name, fontSize: 25 }}
                   />
 
                   {user.photo ? (
@@ -96,7 +96,7 @@ const Profile = ({navigation, route}) => {
             </TouchableWithoutFeedback>
           </View>
         </View>
-        <View style={{...wishStyle.bottomButtonContainer}}>
+        <View style={{ ...wishStyle.bottomButtonContainer }}>
           <SingleButton
             style={{  width: '100%', marginBottom: 10 }}
             label={'CAMBIAR DE USUARIO'}

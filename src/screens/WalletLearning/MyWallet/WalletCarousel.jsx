@@ -3,15 +3,15 @@ import { Text, View } from 'react-native';
 import { colors } from '../../../constants';
 import { FontAwesome5 } from '@expo/vector-icons';
 
-import WalletCarrouselItem from './WalletCarrouselItem';
-import { styles } from './WalletCarrouselStyles';
+import WalletCarouselItem from './WalletCarouselItem';
+import { styles } from './WalletCarouselStyles';
 
-export default function WalletCarrousel({ moneyType, dataCarrousel }) {
+export default function WalletCarousel({ moneyType, dataCarousel }) {
   const [step, setStep] = useState(0);
-  const [item, setItem] = useState(dataCarrousel ? dataCarrousel[step] : []);
+  const [item, setItem] = useState(dataCarousel ? dataCarousel[step] : []);
 
   const lastStep =
-    dataCarrousel && dataCarrousel.length === 1 ? 1 : dataCarrousel.length > 0 ? dataCarrousel.length - 1 : 0;
+    dataCarousel && dataCarousel.length === 1 ? 1 : dataCarousel.length > 0 ? dataCarousel.length - 1 : 0;
 
   const firstStep = 0;
 
@@ -19,20 +19,20 @@ export default function WalletCarrousel({ moneyType, dataCarrousel }) {
 
   const nextStep = () =>
     step === lastStep
-      ? (setItem(dataCarrousel[firstStep]), setStep(firstStep))
-      : (setItem(dataCarrousel[calculateStep('+')]), setStep(calculateStep('+')));
+      ? (setItem(dataCarousel[firstStep]), setStep(firstStep))
+      : (setItem(dataCarousel[calculateStep('+')]), setStep(calculateStep('+')));
 
   const prevStep = () =>
     step === firstStep
-      ? (setItem(dataCarrousel[lastStep]), setStep(lastStep))
-      : (setItem(dataCarrousel[calculateStep('-')]), setStep(calculateStep('-')));
+      ? (setItem(dataCarousel[lastStep]), setStep(lastStep))
+      : (setItem(dataCarousel[calculateStep('-')]), setStep(calculateStep('-')));
 
   return (
     <View style={styles.carrouselItem}>
       {lastStep ? (
-        <WalletCarrouselItem
+        <WalletCarouselItem
           itemInfo={item}
-          oneStep={dataCarrousel.length === 1 ? true : false}
+          oneStep={dataCarousel.length === 1 ? true : false}
           nextStep={nextStep}
           prevStep={prevStep}
         />

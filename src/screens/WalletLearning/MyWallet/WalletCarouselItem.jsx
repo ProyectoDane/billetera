@@ -2,12 +2,12 @@ import React, { Fragment } from 'react';
 import { Text, View, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
-import { styles } from './WalletCarrouselItemStyles';
+import { styles } from './WalletCarouselItemStyles';
 import { colors } from '../../../constants';
 import ItemMoney from '../AddRemove/components/ItemMoney';
 import { formatAmount } from '../../../utils/functions/formatNum';
 
-export default function WalletCarrouselItem({ itemInfo, nextStep, prevStep, oneStep }) {
+export default function WalletCarouselItem({ itemInfo, nextStep, prevStep, oneStep }) {
   const { image, quantity, amount } = itemInfo;
   const total = amount * quantity;
   return (

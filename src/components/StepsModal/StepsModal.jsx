@@ -55,7 +55,7 @@ const StepsModal = ({
           activeOpacity={1}
           onPress={onClose}
         >
-          <View style={[styles.modalContainer, {paddingBottom: insets.bottom}]}>
+          <View style={[styles.modalContainer, { paddingBottom: insets.bottom }]}>
             <TouchableOpacity activeOpacity={1}>
               <View style={styles.modalContent}>
                 {/* Descripción */}

@@ -1,4 +1,4 @@
-import {getUser} from '../../dataAccess/User';
+import { getUser } from '../../dataAccess/User';
 
 export async function loadUserToContext(id, context) {
   const user = await getUser(id);

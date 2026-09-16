@@ -1,12 +1,12 @@
 // https://docs.expo.dev/guides/using-eslint/
-const {defineConfig} = require('eslint/config');
+const { defineConfig } = require('eslint/config');
 const expoConfig = require('eslint-config-expo/flat');
 const globals = require('globals');
 
 module.exports = defineConfig([
   expoConfig,
   {
-    ignores: ['dist/*'],
+    ignores: ['dist/*', 'coverage/*', '.expo/*'],
   },
   {
     languageOptions: {
@@ -30,8 +30,9 @@ module.exports = defineConfig([
       'import/prefer-default-export': 0,
       'react/jsx-props-no-spreading': 0,
       'react/display-name': 'off',
-      'no-multiple-empty-lines': ['warn', {max: 2, maxEOF: 1}],
-      'object-curly-spacing': 'off',
+      'no-multiple-empty-lines': ['warn', { max: 2, maxEOF: 1 }],
+      'object-curly-spacing': ['warn', 'always'],
+      'jsx-quotes': ['warn', 'prefer-double'],
       'array-bracket-spacing': 'off',
       'react/jsx-closing-bracket-location': 'off',
       'react/jsx-wrap-multilines': 'off',
@@ -42,13 +43,26 @@ module.exports = defineConfig([
       'react-hooks/refs': 'warn',
       'react-hooks/static-components': 'warn',
       'react/jsx-no-undef': 'off',
-      indent: ['warn', 2, {SwitchCase: 1}],
+      indent: ['warn', 2, { SwitchCase: 1 }],
       semi: ['warn', 'always'],
-      quotes: ['warn', 'single', {avoidEscape: true, allowTemplateLiterals: true}],
+      quotes: ['warn', 'single', { avoidEscape: true, allowTemplateLiterals: true }],
       'no-trailing-spaces': 'warn',
       'eol-last': ['warn', 'always'],
       'comma-dangle': ['warn', 'only-multiline'],
     },
   },
+  {
+    files: ['e2e/**/*.js'],
+    languageOptions: {
+      globals: {
+        ...globals.jest,
+        device: 'readonly',
+        element: 'readonly',
+        by: 'readonly',
+        waitFor: 'readonly',
+        expect: 'readonly',
+        detox: 'readonly',
+      },
+    },
+  },
 ]);
-

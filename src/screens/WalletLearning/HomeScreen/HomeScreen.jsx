@@ -1,12 +1,12 @@
-import React, {useEffect} from 'react';
-import {ScrollView, Text, TouchableOpacity, View} from 'react-native';
-import {SafeAreaView} from 'react-native-safe-area-context';
+import React, { useEffect } from 'react';
+import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 
-import {SCREEN_NAME} from '../../../constants';
-import {styles} from './styles';
-import {getUserProgress} from '../../../dataAccess/User';
-import {LinearGradient} from 'expo-linear-gradient';
+import { SCREEN_NAME } from '../../../constants';
+import { styles } from './styles';
+import { getUserProgress } from '../../../dataAccess/User';
+import { LinearGradient } from 'expo-linear-gradient';
 import SvgCalculator from './SvgCalculator';
 import SvgWishes from './SvgWishes';
 import SvgInformation from './SvgInformation';
@@ -21,7 +21,7 @@ import CardText from '../../../components/Card/CardText';
 import Amount from '../../../components/Amount/Amount';
 import CardActions from '../../../components/Card/CardActions';
 import CardContent from '../../../components/Card/CardContent';
-import {appNavigationScreenOptions} from '../../../constants/navigation';
+import { appNavigationScreenOptions } from '../../../constants/navigation';
 import { useWalletMoney, useSavingsMoney, useUser } from '../../../context/MoneyContext';
 
 const HomeScreen = ({ navigation }) => {
@@ -34,7 +34,7 @@ const HomeScreen = ({ navigation }) => {
       const { surveyDone: isSurveyDone, tourDone: isTourDone } = await getUserProgress(currentUser.id);
 
       if (!isTourDone) {
-        navigation.navigate(SCREEN_NAME.INFORMATION_NAV, {screen: SCREEN_NAME.ONBOARDING_NAV });
+        navigation.navigate(SCREEN_NAME.INFORMATION_NAV, { screen: SCREEN_NAME.ONBOARDING_NAV });
       } else if (!isSurveyDone) {
         navigation.navigate(SCREEN_NAME.INFORMATION_NAV, {
           screen: SCREEN_NAME.SURVEY,
@@ -51,22 +51,22 @@ const HomeScreen = ({ navigation }) => {
     if (name)
       navigation.setOptions({
         headerTitle: () => (
-          <Text style={{ textTransform: 'uppercase'}}>
+          <Text style={{ textTransform: 'uppercase' }}>
             HOLA, <Text style={{ fontWeight: 'bold' }}>{name}</Text>
           </Text>
         ),
       });
-    else navigation.setOptions({...appNavigationScreenOptions, headerTitle: 'INICIO'});
+    else navigation.setOptions({ ...appNavigationScreenOptions, headerTitle: 'INICIO' });
   }, [currentUser]);
 
   const marginTop = { marginTop: hasPurchase ? 10 : 5 };
   const flexRow = { flex: 1, flexDirection: 'row', alignItems: 'center' };
   const flexCol = { flex: 1, flexDirection: 'column', alignItems: 'center' };
 
-  let cardTextStyle = {fontSize: 10};
-  let bottomIconsStyles = {marginBottom: 15};
+  let cardTextStyle = { fontSize: 10 };
+  let bottomIconsStyles = { marginBottom: 15 };
   return (
-    <SafeAreaView style={{flex: 1}} edges={['bottom', 'left', 'right']}>
+    <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
       <ScrollView hideTextFooter>
         <View style={{ overflow: 'hidden' }}>
           <View style={styles.headerContainer}>
@@ -87,9 +87,9 @@ const HomeScreen = ({ navigation }) => {
             </LinearGradient>
           </View>
         </View>
-        <View style={{...styles.cardGroup, flex: 1}}>
-          <Card  style={{paddingVertical: 5}}>
-            <CardSection testID="home-wallet-card" onPress={() => navigation.navigate(SCREEN_NAME.MY_WALLET)} style={{marginBottom: 5}}>
+        <View style={{ ...styles.cardGroup, flex: 1 }}>
+          <Card  style={{ paddingVertical: 5 }}>
+            <CardSection testID="home-wallet-card" onPress={() => navigation.navigate(SCREEN_NAME.MY_WALLET)} style={{ marginBottom: 5 }}>
               <View style={flexRow}>
                 <SvgWallet style={{ height: 58, aspectRatio: 1 / 1, marginRight: 12 }} />
                 <CardText>Mi Billetera</CardText>
@@ -111,9 +111,9 @@ const HomeScreen = ({ navigation }) => {
               </TouchableOpacity>
             </CardActions>
           </Card>
-          <Card style={{paddingVertical: 5}}>
+          <Card style={{ paddingVertical: 5 }}>
             <CardContent>
-              <CardSection testID="home-savings-card" onPress={() => navigation.navigate(SCREEN_NAME.MY_SAVINGS)} style={{marginBottom: 5}}>
+              <CardSection testID="home-savings-card" onPress={() => navigation.navigate(SCREEN_NAME.MY_SAVINGS)} style={{ marginBottom: 5 }}>
                 <View style={flexRow}>
                   <SvgPiggyBank style={{ width: 58, aspectRatio: 1 / 1, marginRight: 12 }} />
                   <CardText>Mis Ahorros</CardText>
@@ -137,7 +137,7 @@ const HomeScreen = ({ navigation }) => {
             </CardContent>
           </Card>
         </View>
-        <View style={{...styles.cardGroup, flex: 1, flexDirection: 'row'}}>
+        <View style={{ ...styles.cardGroup, flex: 1, flexDirection: 'row' }}>
           <Card style={{}}>
             <CardSection testID="home-wishes-card" onPress={() => navigation.navigate(SCREEN_NAME.WISHES_NAV)}>
               <View style={flexCol}>
@@ -156,7 +156,7 @@ const HomeScreen = ({ navigation }) => {
           </Card>
           <Card style={{}}>
             <CardSection testID="home-information-card" onPress={() => navigation.navigate(SCREEN_NAME.INFORMATION_NAV)}>
-              <View style={{...flexCol, paddingVertical: 15}}>
+              <View style={{ ...flexCol, paddingVertical: 15 }}>
                 <SvgInformation style={bottomIconsStyles} />
                 <CardText style={cardTextStyle}>INFORMACION</CardText>
               </View>

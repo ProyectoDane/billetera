@@ -1,13 +1,13 @@
-import React, {useEffect, useState, useRef} from 'react';
-import {View, Text, StatusBar, Animated, Easing, Pressable} from 'react-native';
-import {SafeAreaView} from 'react-native-safe-area-context';
+import React, { useEffect, useState, useRef } from 'react';
+import { View, Text, StatusBar, Animated, Easing, Pressable } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import Header from '../../../components/Header';
 import * as LocalAuthentication from 'expo-local-authentication';
 import ActionButton from '../../../components/ActionButton';
 import styles from './styles';
 import FingerprintIcon from '../../../../assets/v2-raw/huella-digital.svg';
 
-const FingerprintEntry = ({navigation}) => {
+const FingerprintEntry = ({ navigation }) => {
   const [isScanning, setIsScanning] = useState(false);
   const [success, setSuccess] = useState(false);
   const [authAvailable, setAuthAvailable] = useState(false);
@@ -31,8 +31,8 @@ const FingerprintEntry = ({navigation}) => {
       });
       if (result.success) {
         Animated.sequence([
-          Animated.timing(pulseAnim, {toValue: 1.12, duration: 220, useNativeDriver: true}),
-          Animated.timing(pulseAnim, {toValue: 1.0, duration: 220, useNativeDriver: true}),
+          Animated.timing(pulseAnim, { toValue: 1.12, duration: 220, useNativeDriver: true }),
+          Animated.timing(pulseAnim, { toValue: 1.0, duration: 220, useNativeDriver: true }),
         ]).start();
         setSuccess(true);
         setTimeout(() => navigation.goBack(), 700);
@@ -91,7 +91,7 @@ const FingerprintEntry = ({navigation}) => {
       );
       pulseLoop.start();
     } else {
-      Animated.timing(pulseAnim, {toValue: 1.0, duration: 150, useNativeDriver: true}).start();
+      Animated.timing(pulseAnim, { toValue: 1.0, duration: 150, useNativeDriver: true }).start();
     }
     return () => {
       if (pulseLoop) pulseLoop.stop();
@@ -110,8 +110,8 @@ const FingerprintEntry = ({navigation}) => {
         setSuccess(true);
         setIsScanning(false);
         Animated.sequence([
-          Animated.timing(pulseAnim, {toValue: 1.12, duration: 220, useNativeDriver: true}),
-          Animated.timing(pulseAnim, {toValue: 1.0, duration: 220, useNativeDriver: true}),
+          Animated.timing(pulseAnim, { toValue: 1.12, duration: 220, useNativeDriver: true }),
+          Animated.timing(pulseAnim, { toValue: 1.0, duration: 220, useNativeDriver: true }),
         ]).start();
         setTimeout(() => navigation.goBack(), 700);
       }, holdThreshold);
@@ -144,7 +144,7 @@ const FingerprintEntry = ({navigation}) => {
   };
 
   return (
-    <SafeAreaView style={{flex: 1}} edges={['bottom', 'left', 'right']}>
+    <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
       <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
       <Header title="INGRESAR CON HUELLA" showBackButton onBackPress={() => navigation.goBack()} />
       <View style={styles.container}>
@@ -153,7 +153,7 @@ const FingerprintEntry = ({navigation}) => {
         <View style={styles.sensorContainer}>
           <Pressable onPressIn={onSensorPressIn} onPressOut={onSensorPressOut} style={styles.pressableSensor}>
             <Animated.View
-              style={[styles.fingerprintCircle, success && styles.successBorder, {transform: [{scale: pulseAnim}]}]}
+              style={[styles.fingerprintCircle, success && styles.successBorder, { transform: [{ scale: pulseAnim }] }]}
             >
               <FingerprintIcon width={72} height={72} />
             </Animated.View>
@@ -161,7 +161,7 @@ const FingerprintEntry = ({navigation}) => {
           <View style={styles.progressArea}>
             {success && (
               <View style={styles.progressBarBackground}>
-                <View style={[styles.progressBarFill, {width: `100%`}]} />
+                <View style={[styles.progressBarFill, { width: `100%` }]} />
               </View>
             )}
             <Text style={styles.progressText}>

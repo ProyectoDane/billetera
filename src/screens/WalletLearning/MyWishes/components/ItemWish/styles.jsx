@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
 
 import { colors } from '../../../../../constants';
-import {shadow} from '../../../../../constants/styles';
+import { shadow } from '../../../../../constants/styles';
 
 export const styles = StyleSheet.create({
   banner: {

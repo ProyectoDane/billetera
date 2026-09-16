@@ -1,4 +1,4 @@
-import React, {useState, useRef, useCallback} from 'react';
+import React, { useState, useRef, useCallback } from 'react';
 import { FlatList, View } from 'react-native';
 
 import Indicators from './Indicators';
@@ -8,7 +8,7 @@ import Button from './Button';
 import { SCREEN_NAME } from '../../constants';
 
 import styles from './styles';
-import {updateTourDone} from '../../dataAccess/User';
+import { updateTourDone } from '../../dataAccess/User';
 import { useUser } from '../../context/MoneyContext';
 
 const OnboardSlide = ({ slides = [], onDone, navigation }) => {
@@ -16,7 +16,7 @@ const OnboardSlide = ({ slides = [], onDone, navigation }) => {
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
   const flatListRef = useRef();
 
-  const goToSurvey = () => navigation.navigate(SCREEN_NAME.SURVEY, {fromTour: true});
+  const goToSurvey = () => navigation.navigate(SCREEN_NAME.SURVEY, { fromTour: true });
 
   const goApp = async () => {
     await updateTourDone(currentUser.id);

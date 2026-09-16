@@ -8,7 +8,7 @@ import { colors, NAVIGATION_TITLE, SCREEN_NAME } from '../../../../../constants'
 import { deleteWish, fulfillWish } from '../../../../../dataAccess/Wish';
 import { styles } from './styles';
 import { formatNum } from '../../../../../utils/functions/formatNum';
-import { toastNotification } from '../../../../../utils/functions/toastNotifcation';
+import { alertNotification } from '../../../../../utils/functions/alertNotification';
 import ItemWishDone from './ItemWishDone';
 import { useSavingsMoney } from '../../../../../context/MoneyContext';
 
@@ -53,7 +53,7 @@ const ItemWish = ({ name, value, wishId, testID, icon, done, onChange }) => {
           await fulfillWish(wishId);
           onChange();
           navigation.dispatch(jumpToWishesFullfilled);
-          toastNotification('✓ DESEO CUMPLIDO!', null, 'success');
+          alertNotification('✓ DESEO CUMPLIDO!', null, 'success');
         },
       }
     ]);
@@ -66,7 +66,7 @@ const ItemWish = ({ name, value, wishId, testID, icon, done, onChange }) => {
         onPress: async () => {
           await deleteWish(wishId);
           onChange();
-          toastNotification('✓ BORRASTE EL DESEO', null, 'success');
+          alertNotification('✓ BORRASTE EL DESEO', null, 'success');
         },
       },
       {

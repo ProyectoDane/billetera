@@ -28,7 +28,7 @@ const Stepper = ({
     isLastStep,
     goToNextStep,
     goToPreviousStep,
-  } = useStepper({steps, onComplete, onCancel});
+  } = useStepper({ steps, onComplete, onCancel });
   const stepLabels = steps.map(step => ({ label: step.label }));
   const StepComponent = currentStepConfig?.component;
 

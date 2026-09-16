@@ -45,7 +45,7 @@ const MyFlow = ({ navigation }) => {
     <View style={styles.screenContainer}>
       <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
       <Header title="MY FLOW" showBackButton onBackPress={() => navigation.goBack()} />
-      
+
       <Stepper
         steps={[
           { label: 'Paso 1', component: Step1 },
@@ -61,7 +61,7 @@ const MyFlow = ({ navigation }) => {
 export default MyFlow;
 ```
 
-That's it! 
+That's it!
 
 ## Step Configuration
 
@@ -131,7 +131,7 @@ const QRPaymentFlow = ({ navigation }) => {
     <View style={styles.screenContainer}>
       <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
       <Header title="PAGAR CON QR" showBackButton onBackPress={() => navigation.goBack()} />
-      
+
       <Stepper
         steps={[
           { label: 'Paso 1', component: QRStep1 },
@@ -187,7 +187,7 @@ const MyFlow = ({ navigation }) => {
     <View style={styles.screenContainer}>
       <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
       <Header title="MY FLOW" showBackButton onBackPress={() => navigation.goBack()} />
-      
+
       <Stepper
         steps={[
           { label: 'Amount', component: Step1 },
@@ -266,13 +266,13 @@ Don't like the `Stepper` component? Use the hook directly:
 
 ```jsx
 const CustomFlow = ({ navigation }) => {
-  const { 
-    currentStep, 
-    currentStepConfig, 
-    isFirstStep, 
+  const {
+    currentStep,
+    currentStepConfig,
+    isFirstStep,
     isLastStep,
-    goToNextStep, 
-    goToPreviousStep 
+    goToNextStep,
+    goToPreviousStep
   } = useStepper({
     steps: [
       { label: 'Step 1', component: Step1 },

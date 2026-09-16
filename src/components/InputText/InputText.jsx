@@ -24,7 +24,7 @@ const InputText = ({
               {...rest}
               testID={testID}
               placeholder={placeholder}
-              style={{...styles.input, ...inputStyle}}
+              style={{ ...styles.input, ...inputStyle }}
               onChangeText={(e) => onChange(e)}
               editable={editable}
               keyboardType={keyboardType}

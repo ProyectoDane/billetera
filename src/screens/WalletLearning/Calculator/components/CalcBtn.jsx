@@ -18,7 +18,7 @@ const CalcBtn = ({
       key={button}
       style={{
         ...styles.button
-        , ...(!isNumber ? {...styles.operationButton} : {})
+        , ...(!isNumber ? { ...styles.operationButton } : {})
         , ...style
       }}
       onPress={onPress}>

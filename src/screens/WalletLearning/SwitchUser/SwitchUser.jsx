@@ -1,17 +1,17 @@
 import Layout from '../../../components/Layout';
-import {styles as WalletStyles} from '../MyWallet/styles';
-import {Image, ScrollView, View} from 'react-native';
-import React, {useEffect, useState} from 'react';
-import {colors, SCREEN_NAME} from '../../../constants';
-import {getAllUsers} from '../../../dataAccess/User';
+import { styles as WalletStyles } from '../MyWallet/styles';
+import { Image, ScrollView, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { colors, SCREEN_NAME } from '../../../constants';
+import { getAllUsers } from '../../../dataAccess/User';
 import Card from '../../../components/Card/Card';
 import CardSection from '../../../components/Card/CardSection';
 import CardText from '../../../components/Card/CardText';
-import {FontAwesome5} from '@expo/vector-icons';
-import {styles as WishesStyles} from '../WishesHome/styles';
+import { FontAwesome5 } from '@expo/vector-icons';
+import { styles as WishesStyles } from '../WishesHome/styles';
 import { useUser } from '../../../context/MoneyContext';
 
-const flexrow = {flex: 1, flexDirection: 'row', alignItems: 'center'};
+const flexrow = { flex: 1, flexDirection: 'row', alignItems: 'center' };
 
 const SwitchUser = ({ navigation }) => {
 
@@ -51,11 +51,11 @@ const SwitchUser = ({ navigation }) => {
         {users.map((elem) => {
           return (
             <View style={WalletStyles.container} key={`entry_for_user_${elem.id}`}>
-              <Card containerStyle={{flex: 1}}>
+              <Card containerStyle={{ flex: 1 }}>
                 <CardSection
                   onPress={ () => handleClick(elem.id)}>
                   <View style={flexrow}>
-                    <View style={{...WishesStyles.icon, padding: 5}}>
+                    <View style={{ ...WishesStyles.icon, padding: 5 }}>
                       {elem.photo ? (
                         <Image
                           accessibilityRole="image"
