@@ -1,9 +1,9 @@
-import { executeQuery3, executeSelectForSingle } from '../db/queries';
+import { executeWrite, executeSelectOne } from '../db/client';
+import { statementsOf } from '../db/sqlFile';
+import paymentSettingsSql from '../db/sql/paymentSettings.sql';
 
-/**
- * Valores por defecto para la simulación de pagos (transferencia y QR),
- * usados cuando el usuario no configuró un valor propio, o el campo está vacío.
- */
+const sql = statementsOf(paymentSettingsSql);
+
 export const DEFAULT_PAYMENT_SETTINGS = {
   merchantName: 'Supermercado Ramón',
   originAccountNumber: '2643000900010358135019',
@@ -17,104 +17,61 @@ export const DEFAULT_PAYMENT_SETTINGS = {
   accountBalance: 100000,
 };
 
+const isBlank = (value) => value === null || value === undefined || value === '';
+
 const rowToSettings = (row) => ({
   merchantName: row?.merchantName || DEFAULT_PAYMENT_SETTINGS.merchantName,
   originAccountNumber: row?.originAccountNumber || DEFAULT_PAYMENT_SETTINGS.originAccountNumber,
   merchantCUIT: row?.merchantCUIT || DEFAULT_PAYMENT_SETTINGS.merchantCUIT,
-  merchantAccountNumber: row?.merchantAccountNumber || DEFAULT_PAYMENT_SETTINGS.merchantAccountNumber,
+  merchantAccountNumber:
+    row?.merchantAccountNumber || DEFAULT_PAYMENT_SETTINGS.merchantAccountNumber,
   visaEnabled: !!row?.visaEnabled,
   visaLast3: row?.visaLast3 || '',
   masterEnabled: !!row?.masterEnabled,
   masterLast3: row?.masterLast3 || '',
   loanEnabled: !!row?.loanEnabled,
-  accountBalance:
-    row?.accountBalance === null || row?.accountBalance === undefined || row?.accountBalance === ''
-      ? DEFAULT_PAYMENT_SETTINGS.accountBalance
-      : Number(row.accountBalance),
+  accountBalance: isBlank(row?.accountBalance)
+    ? DEFAULT_PAYMENT_SETTINGS.accountBalance
+    : Number(row.accountBalance),
 });
 
-/**
- * Obtiene la configuración de simulación de pagos del usuario (compartida
- * entre los flujos de Transferencia y QR), con valores por defecto para
- * cualquier campo vacío o no configurado.
- */
+const settingsToParams = (settings) => [
+  settings.merchantName,
+  settings.originAccountNumber,
+  settings.merchantCUIT,
+  settings.merchantAccountNumber,
+  settings.visaEnabled ? 1 : 0,
+  settings.visaLast3,
+  settings.masterEnabled ? 1 : 0,
+  settings.masterLast3,
+  settings.loanEnabled ? 1 : 0,
+  settings.accountBalance,
+];
+
 export const getPaymentSettings = async (userId = 1) => {
   try {
-    const row = await executeSelectForSingle(
-      'SELECT * FROM PaymentSimulationSettings WHERE userId = ?',
-      [userId]
-    );
-    return rowToSettings(row);
+    return rowToSettings(await executeSelectOne(sql.selectByUser, [userId]));
   } catch (err) {
     console.log('Error getPaymentSettings: ', err);
     return rowToSettings(null);
   }
 };
 
-/**
- * Guarda (upsert) la configuración de simulación de pagos del usuario,
- * compartida entre los flujos de Transferencia y QR.
- */
 export const savePaymentSettings = async (userId = 1, settings = {}) => {
   const merged = { ...DEFAULT_PAYMENT_SETTINGS, ...settings };
   try {
-    const existing = await executeSelectForSingle(
-      'SELECT id FROM PaymentSimulationSettings WHERE userId = ?',
-      [userId]
-    );
+    const existing = await executeSelectOne(sql.selectIdByUser, [userId]);
+
     if (existing) {
-      await executeQuery3(
-        `UPDATE PaymentSimulationSettings SET
-          merchantName = ?, originAccountNumber = ?, merchantCUIT = ?, merchantAccountNumber = ?,
-          visaEnabled = ?, visaLast3 = ?, masterEnabled = ?, masterLast3 = ?, loanEnabled = ?,
-          accountBalance = ?
-        WHERE userId = ?`,
-        [
-          merged.merchantName,
-          merged.originAccountNumber,
-          merged.merchantCUIT,
-          merged.merchantAccountNumber,
-          merged.visaEnabled ? 1 : 0,
-          merged.visaLast3,
-          merged.masterEnabled ? 1 : 0,
-          merged.masterLast3,
-          merged.loanEnabled ? 1 : 0,
-          merged.accountBalance,
-          userId,
-        ]
-      );
+      await executeWrite(sql.updateByUser, [...settingsToParams(merged), userId]);
     } else {
-      await executeQuery3(
-        `INSERT INTO PaymentSimulationSettings
-          (userId, merchantName, originAccountNumber, merchantCUIT, merchantAccountNumber,
-           visaEnabled, visaLast3, masterEnabled, masterLast3, loanEnabled, accountBalance)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-        [
-          userId,
-          merged.merchantName,
-          merged.originAccountNumber,
-          merged.merchantCUIT,
-          merged.merchantAccountNumber,
-          merged.visaEnabled ? 1 : 0,
-          merged.visaLast3,
-          merged.masterEnabled ? 1 : 0,
-          merged.masterLast3,
-          merged.loanEnabled ? 1 : 0,
-          merged.accountBalance,
-        ]
-      );
+      await executeWrite(sql.insert, [userId, ...settingsToParams(merged)]);
     }
   } catch (err) {
     console.log('Error savePaymentSettings: ', err);
   }
 };
 
-/**
- * Descuenta `amount` del "saldo en cuenta" configurado en
- * `PaymentSimulationSettings` (no baja de 0), y persiste el nuevo valor.
- * Se usa al finalizar con éxito un pago/transferencia cuyo medio de pago
- * elegido fue "Caja de ahorro / Dinero en cuenta".
- */
 export const deductAccountBalance = async (userId = 1, amount = 0) => {
   try {
     const current = await getPaymentSettings(userId);

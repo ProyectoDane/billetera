@@ -1,39 +1,36 @@
-import {executeQuery3, executeSelect, executeSelectForSingle} from '../db/queries';
+import { executeWrite, executeSelect, executeSelectOne } from '../db/client';
+import { statementsOf } from '../db/sqlFile';
+import wishSql from '../db/sql/wish.sql';
+
+const sql = statementsOf(wishSql);
 
 export const getAllWish = async (done, userId = 1) => {
-  let wishes = [];
   try {
-    const result = await executeSelect(
-      `SELECT * FROM wish WHERE userId = ? and done = ?`,
-      [userId, done ? 1 : 0]
-    );
-
-    if (result.length > 0) {
-      wishes = result;
-    }
+    return await executeSelect(sql.selectByUserAndStatus, [userId, done ? 1 : 0]);
   } catch (err) {
     console.log('Error: ', err);
+    return [];
   }
-
-  return wishes;
 };
 
 export const getWishById = async (wishId) => {
-  let wish = null;
   try {
-    wish = await executeSelectForSingle(`SELECT * FROM wish WHERE id = ?`, [wishId]);
+    return await executeSelectOne(sql.selectById, [wishId]);
   } catch (err) {
     console.log('Error: ', err);
+    return null;
   }
-
-  return wish;
 };
 
 export const insertWish = async (wish) => {
   try {
-    await executeQuery3(
-      `INSERT INTO wish (name, value, icon, done, userId) VALUES (?, ?, ?, ?, ?);`,
-      [wish.name, wish.value, wish.icon, wish.done ? 1 : 0, wish.userId]);
+    await executeWrite(sql.insert, [
+      wish.name,
+      wish.value,
+      wish.icon,
+      wish.done ? 1 : 0,
+      wish.userId,
+    ]);
   } catch (err) {
     console.log('Error: ', err);
   }
@@ -41,7 +38,7 @@ export const insertWish = async (wish) => {
 
 export const fulfillWish = async (wishId) => {
   try {
-    await executeQuery3(`UPDATE wish SET done = 1 WHERE id = ?`,    [wishId]);
+    await executeWrite(sql.markDone, [wishId]);
   } catch (err) {
     console.log('Error: ', err);
   }
@@ -49,9 +46,7 @@ export const fulfillWish = async (wishId) => {
 
 export const updateWish = async (wish) => {
   try {
-    void (await executeQuery3(
-      `UPDATE wish SET name = ?, value = ?, icon= ? WHERE id = ?`,
-      [wish.name, wish.value, wish.icon, wish.id]));
+    await executeWrite(sql.update, [wish.name, wish.value, wish.icon, wish.id]);
   } catch (err) {
     console.log('Error: ', err);
   }
@@ -59,40 +54,8 @@ export const updateWish = async (wish) => {
 
 export const deleteWish = async (wishId) => {
   try {
-    await executeQuery3(`DELETE FROM wish WHERE id = ?`,[wishId]);
+    await executeWrite(sql.remove, [wishId]);
   } catch (err) {
     console.log('Error: ', err);
   }
 };
-
-////////// Ejemplo de uso //////////
-
-// /// Insert wish
-//   await insertWish(new Wish('juguete', 12, 'camion')); // por defecto le pone el user 1 y que no esta cumplido
-
-// /// Get por id
-//   const wish = await getWishById(1);
-//   console.log('wish: ', wish);
-
-// /// Update
-//   const wish = await getWishById(1);
-//   console.log('wish: ', wish);
-//   wish.icon = 'auto';
-//   wish.name = 'deseo 1 modificado';
-//   wish.value = 1;
-//   void (await updateWish(wish));
-//   const wish2 = await getWishById(1);
-//   console.log('wish despues de modificar: ', wish2);
-
-// // Get todos los wish cumplidos
-//   const wishes = await getAllWish(true) // el usuario por defecto es el 1
-
-// // Marcar un deseo como cumplido
-//   void await fulfillWish (1);
-//   const wish = await getWishById(1);
-//   console.log('wish: ', wish);
-
-// // Borrar un deseo
-//   void (await deletetWish(1));
-//   const wish = await getWishById(1);
-//   console.log('despues de eliminar debería ser null: ', wish);

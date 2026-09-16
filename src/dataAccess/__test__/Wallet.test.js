@@ -1,59 +1,76 @@
-import { getDinero, insertDinero, deleteDinero } from '../dineroBase';
-import { getDineroWallet, insertMoneyToWallet, deleteMoneyWallet } from '../Wallet';
+import { executeWrite, executeSelect, executeTransaction } from '../../db/client';
+import {
+  applyWalletChanges,
+  deleteMoneyWallet,
+  getDineroWallet,
+  insertMoneyToWallet,
+} from '../Wallet';
 
-jest.mock('../dineroBase');
+jest.mock('../../db/client');
 
 afterEach(() => {
   jest.clearAllMocks();
 });
 
 describe('Wallet dataAccess', () => {
-  it('getDineroWallet delegates to getDinero with Wallet table', async () => {
-    getDinero.mockResolvedValueOnce([{ id: 1 }]);
+  it('getDineroWallet reads the wallet holdings', async () => {
+    executeSelect.mockResolvedValueOnce([{ id: 1 }]);
 
     const result = await getDineroWallet(1);
 
-    expect(getDinero).toHaveBeenCalledWith('Wallet', 1);
+    expect(executeSelect).toHaveBeenCalledWith(expect.any(String), ['wallet', 1]);
     expect(result).toEqual([{ id: 1 }]);
   });
 
-  it('getDineroWallet uses default money_id when not provided', async () => {
-    getDinero.mockResolvedValueOnce([]);
+  it('getDineroWallet uses default user_id when not provided', async () => {
+    executeSelect.mockResolvedValueOnce([]);
 
     await getDineroWallet();
 
-    expect(getDinero).toHaveBeenCalledWith('Wallet', 1);
+    expect(executeSelect).toHaveBeenCalledWith(expect.any(String), ['wallet', 1]);
   });
 
-  it('insertMoneyToWallet delegates to insertDinero with Wallet table', async () => {
-    insertDinero.mockResolvedValueOnce(undefined);
+  it('insertMoneyToWallet upserts against the wallet kind', async () => {
+    executeWrite.mockResolvedValueOnce(undefined);
 
     await insertMoneyToWallet(1, 2, 3);
 
-    expect(insertDinero).toHaveBeenCalledWith('Wallet', 1, 2, 3);
+    expect(executeWrite).toHaveBeenCalledWith(
+      expect.stringContaining('INSERT INTO MoneyHolding'),
+      ['wallet', 1, 2, 3]
+    );
   });
 
   it('insertMoneyToWallet uses defaults when not provided', async () => {
-    insertDinero.mockResolvedValueOnce(undefined);
+    executeWrite.mockResolvedValueOnce(undefined);
 
     await insertMoneyToWallet();
 
-    expect(insertDinero).toHaveBeenCalledWith('Wallet', 1, 2, 1);
+    expect(executeWrite).toHaveBeenCalledWith(expect.any(String), ['wallet', 1, 2, 1]);
   });
 
-  it('deleteMoneyWallet delegates to deleteDinero with Wallet table', async () => {
-    deleteDinero.mockResolvedValueOnce(undefined);
+  it('deleteMoneyWallet subtracts against the wallet kind', async () => {
+    executeWrite.mockResolvedValue(undefined);
 
     await deleteMoneyWallet(1, 2, 3);
 
-    expect(deleteDinero).toHaveBeenCalledWith('Wallet', 1, 2, 3);
+    expect(executeWrite).toHaveBeenNthCalledWith(1, expect.any(String), [3, 'wallet', 1, 2]);
   });
 
   it('deleteMoneyWallet uses defaults when not provided', async () => {
-    deleteDinero.mockResolvedValueOnce(undefined);
+    executeWrite.mockResolvedValue(undefined);
 
     await deleteMoneyWallet();
 
-    expect(deleteDinero).toHaveBeenCalledWith('Wallet', 1, 2, 1);
+    expect(executeWrite).toHaveBeenNthCalledWith(1, expect.any(String), [1, 'wallet', 1, 2]);
+  });
+
+  it('applyWalletChanges batches writes in a single transaction', async () => {
+    executeWrite.mockResolvedValue(undefined);
+
+    await applyWalletChanges(1, { added: [{ money_id: 2, quantity: 3 }] });
+
+    expect(executeTransaction).toHaveBeenCalledTimes(1);
+    expect(executeWrite).toHaveBeenCalledWith(expect.any(String), ['wallet', 1, 2, 3]);
   });
 });

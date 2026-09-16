@@ -10,7 +10,7 @@ import IconCarousel from '../../../components/IconCarousel';
 
 import {styles} from './styles';
 import {WishSchema} from '../../../validations/FormSchemas';
-import {getWishById, insertWish, updateWish} from '../../../dataAccess/Wish';
+import {insertWish, updateWish} from '../../../dataAccess/Wish';
 import {Wish} from '../../../models/Wish';
 import {colors, NAVIGATION_TITLE } from '../../../constants';
 import {toastNotification} from '../../../utils/functions/toastNotifcation';
@@ -66,8 +66,7 @@ const NuevoDeseo = ({ navigation, route }) => {
     const { icon, name, value } = data;
     try {
       const id = route.params.wishId;
-      await getWishById(id);
-      void (await updateWish({ id, icon, name, value }));
+      await updateWish({ id, icon, name, value });
       reset();
       setIsLoading(false);
       toastNotification('✓ EL DESEO SE EDITÓ CORRECTAMENTE!', null, 'success');

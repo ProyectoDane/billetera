@@ -4,15 +4,15 @@ import AddRemoveSavings from '../AddRemoveSavings';
 import * as SavingsDataAccess from '../../../../../dataAccess/Savings';
 import { SCREEN_NAME } from '../../../../../constants';
 
+jest.mock('../../../../../db/client');
+
 describe('Should render AddRemoveSavings screen', () => {
   beforeEach(() => {
-    jest.spyOn(SavingsDataAccess, 'insertMoneyToSaving').mockResolvedValue();
-    jest.spyOn(SavingsDataAccess, 'deleteMoneySaving').mockResolvedValue();
+    jest.spyOn(SavingsDataAccess, 'applySavingChanges').mockResolvedValue();
   });
 
   afterEach(() => {
-    SavingsDataAccess.insertMoneyToSaving.mockRestore();
-    SavingsDataAccess.deleteMoneySaving.mockRestore();
+    SavingsDataAccess.applySavingChanges.mockRestore();
   });
 
   it('Should render the "MIS AHORROS" title', () => {
@@ -39,8 +39,7 @@ describe('Should render AddRemoveSavings screen', () => {
 
     fireEvent.press(getByText('GUARDAR'));
 
-    expect(SavingsDataAccess.insertMoneyToSaving).not.toBeCalled();
-    expect(SavingsDataAccess.deleteMoneySaving).not.toBeCalled();
+    expect(SavingsDataAccess.applySavingChanges).not.toBeCalled();
   });
 
   it('Should save the removed money and navigate Home when GUARDAR is pressed with unsaved changes', async () => {
@@ -59,8 +58,11 @@ describe('Should render AddRemoveSavings screen', () => {
 
     fireEvent.press(getByText('GUARDAR'));
 
-    await waitFor(() => expect(SavingsDataAccess.deleteMoneySaving).toBeCalledWith(4, 1, 1));
-    expect(waitRefresh).toBeCalled();
-    expect(navigation.navigate).toBeCalledWith(SCREEN_NAME.HOME);
+    await waitFor(() => expect(SavingsDataAccess.applySavingChanges).toBeCalledWith(
+      4,
+      expect.objectContaining({ removed: expect.arrayContaining([{ money_id: 1, quantity: 1 }]) })
+    ));
+    await waitFor(() => expect(waitRefresh).toBeCalled());
+    await waitFor(() => expect(navigation.navigate).toBeCalledWith(SCREEN_NAME.HOME));
   });
 });

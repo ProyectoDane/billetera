@@ -1,109 +1,37 @@
 import { getBills, getCoins } from '../../dataAccess/Money';
 import { getDineroWallet } from '../../dataAccess/Wallet';
 import { getDineroSaving } from '../../dataAccess/Savings';
-import {getUser} from '../../dataAccess/User';
 
-async function getTotal(userId) {
-  let totalWallet = 0;
-  let moneyWallet = await getDineroWallet(userId);
+const sumHoldings = (holdings) =>
+  holdings.reduce((total, { amount, quantity }) => total + amount * quantity, 0);
 
-  for (let property of moneyWallet) {
-    const { amount, quantity } = property;
-    totalWallet = totalWallet + amount * quantity;
-  }
+const mergeQuantities = (denominations, holdings) => {
+  const quantityByMoneyId = new Map(holdings.map(({ moneyId, quantity }) => [moneyId, quantity]));
 
-  return {
-    moneyWallet,
-    totalWallet
-  };
+  return denominations.map((denomination) => ({
+    ...denomination,
+    quantity: denomination.quantity + (quantityByMoneyId.get(denomination.id) ?? 0),
+  }));
+};
 
-}
-
-async function getTotalSavings(userId) {
-  let totalSavings = 0;
-  let moneySavings = await getDineroSaving(userId);
-
-  for (let property of moneySavings) {
-    const { amount, quantity } = property;
-    totalSavings = totalSavings + amount * quantity;
-  }
-
-  return {
-    moneySavings,
-    totalSavings,
-  };
-}
-
-/**
- * Carga el dinero desde la BD y lo pone en el contexto
- * @param context
- * @returns {Promise<void>}
- */
 async function getMoney(userId) {
-  const start = new Date();
+  const [bills, coins, wallet, savings] = await Promise.all([
+    getBills(),
+    getCoins(),
+    getDineroWallet(userId),
+    getDineroSaving(userId),
+  ]);
 
-  console.log(`getMoney for user ${userId}`);
-
-  let user =  await getUser(userId); //TODO: get user from context
-  let billetes = await getBills(); //Maestro de billetes
-  let monedas = await getCoins(); //Maestro de monedas
-
-  const { moneyWallet, totalWallet } = await getTotal(user.id);
-  const { moneySavings, totalSavings } = await getTotalSavings(user.id);
-
-  const idMoney = moneyWallet.map(({ moneyId }) => moneyId);
-  const idMoneySavings = moneySavings.map(({ moneyId }) => moneyId);
-
-  let totalBilletesWallet = billetes.map((el) => {
-    let indexMoney = idMoney.indexOf(el.id);
-    let auxEl = {...el};
-
-    if (indexMoney > -1) {
-      auxEl.quantity = auxEl.quantity + moneyWallet[indexMoney].quantity;
-    }
-    return  auxEl;
-  });
-
-  let totalCoinsWallet = monedas.map((el) => {
-    let indexMoney = idMoney.indexOf(el.id);
-    let auxEl = {...el};
-    if (indexMoney > -1) {
-      auxEl.quantity = auxEl.quantity + moneyWallet[indexMoney].quantity;
-    }
-    return auxEl;
-  });
-
-  let totalBilletesSavings = billetes.map((el) => {
-    let indexMoney = idMoneySavings.indexOf(el.id);
-    let auxEl = {...el};
-    if (indexMoney > -1) {
-      auxEl.quantity = auxEl.quantity + moneySavings[indexMoney].quantity;
-    }
-
-    return auxEl;
-  });
-
-  let totalCoinsSavings = monedas.map((el) => {
-    let indexMoney = idMoneySavings.indexOf(el.id);
-    let auxEl = {...el};
-    if (indexMoney > -1) {
-      auxEl.quantity = auxEl.quantity + moneySavings[indexMoney].quantity;
-    }
-
-    return auxEl;
-  });
-
-  const end = new Date();
-  const time = end - start;
-  console.log(`getMoney took ${time} ms`);
+  const moneyWallet = wallet ?? [];
+  const moneySavings = savings ?? [];
 
   return {
-    totalBilletesWallet,
-    totalCoinsWallet,
-    totalBilletesSavings,
-    totalCoinsSavings,
-    totalWallet,
-    totalSavings,
+    totalBilletesWallet: mergeQuantities(bills, moneyWallet),
+    totalCoinsWallet: mergeQuantities(coins, moneyWallet),
+    totalBilletesSavings: mergeQuantities(bills, moneySavings),
+    totalCoinsSavings: mergeQuantities(coins, moneySavings),
+    totalWallet: sumHoldings(moneyWallet),
+    totalSavings: sumHoldings(moneySavings),
   };
 }
 

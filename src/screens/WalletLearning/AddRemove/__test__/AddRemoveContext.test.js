@@ -1,6 +1,22 @@
 import React from 'react';
 import { renderHook, act } from '@testing-library/react-native';
 import { AddRemoveContext, AddRemoveProvider } from '../AddRemoveContext';
+import getMoney from '../../../../utils/functions/loadMoneyToContext';
+
+jest.mock('../../../../utils/functions/loadMoneyToContext');
+
+const SNAPSHOT = {
+  totalBilletesWallet: [{ id: 1, quantity: 2 }],
+  totalCoinsWallet: [{ id: 2, quantity: 5 }],
+  totalWallet: 220,
+  totalBilletesSavings: [{ id: 3, quantity: 1 }],
+  totalCoinsSavings: [{ id: 4, quantity: 4 }],
+  totalSavings: 140,
+};
+
+beforeEach(() => {
+  getMoney.mockReset().mockResolvedValue(SNAPSHOT);
+});
 
 const wrapper = ({ children }) => <AddRemoveProvider>{children}</AddRemoveProvider>;
 
@@ -30,7 +46,6 @@ describe('AddRemoveContext / AddRemoveProvider', () => {
 
     expect(result.current.currentUser).toEqual({});
     expect(result.current.hasPurchase).toBe(false);
-    expect(result.current.appRefresh).toBeNull();
   });
 
   it('setActualBills / setActualCoins update wallet money state', () => {
@@ -119,85 +134,50 @@ describe('AddRemoveContext / AddRemoveProvider', () => {
     expect(result.current.hasPurchase).toBe(true);
   });
 
-  it('forceRefresh sets appRefresh to a Date instance', () => {
+  it('reloadMoney pulls a snapshot and applies it to wallet and savings state', async () => {
     const { result } = setup();
 
-    expect(result.current.appRefresh).toBeNull();
-    act(() => result.current.forceRefresh());
-    expect(result.current.appRefresh).toBeInstanceOf(Date);
+    await act(async () => {
+      await result.current.reloadMoney(1);
+    });
+
+    expect(getMoney).toHaveBeenCalledWith(1);
+    expect(result.current.initialBillsMoneyWallet).toEqual(SNAPSHOT.totalBilletesWallet);
+    expect(result.current.actualCoinsMoneyWallet).toEqual(SNAPSHOT.totalCoinsWallet);
+    expect(result.current.totalMoneyWallet).toBe(220);
+    expect(result.current.initialBillsMoneySavings).toEqual(SNAPSHOT.totalBilletesSavings);
+    expect(result.current.totalMoneySavings).toBe(140);
   });
 
-  it('wait resolves after the given delay using fake timers', async () => {
-    jest.useFakeTimers();
+  it('reloadMoney does nothing without a user', async () => {
     const { result } = setup();
 
-    let resolved = false;
-    let waitPromise;
-    act(() => {
-      waitPromise = result.current.wait(1000).then(() => {
-        resolved = true;
-      });
-    });
-
-    expect(resolved).toBe(false);
-
     await act(async () => {
-      jest.advanceTimersByTime(1000);
-      await waitPromise;
+      await result.current.reloadMoney(undefined);
     });
 
-    expect(resolved).toBe(true);
-    jest.useRealTimers();
+    expect(getMoney).not.toHaveBeenCalled();
   });
 
-  it('wait defaults to 1000ms when no argument is given', async () => {
-    jest.useFakeTimers();
+  it('waitRefresh resolves once the reload finished, with no artificial delay', async () => {
     const { result } = setup();
 
-    let resolved = false;
-    let waitPromise;
-    act(() => {
-      waitPromise = result.current.wait().then(() => {
-        resolved = true;
-      });
-    });
+    act(() => result.current.setCurrentUser({ id: 7 }));
 
     await act(async () => {
-      jest.advanceTimersByTime(999);
+      await result.current.waitRefresh();
     });
-    expect(resolved).toBe(false);
 
-    await act(async () => {
-      jest.advanceTimersByTime(1);
-      await waitPromise;
-    });
-    expect(resolved).toBe(true);
-    jest.useRealTimers();
+    expect(getMoney).toHaveBeenCalledWith(7);
+    expect(result.current.totalMoneyWallet).toBe(220);
   });
 
-  it('waitRefresh calls forceRefresh (sets appRefresh) then resolves after waiting', async () => {
-    jest.useFakeTimers();
-    const { result } = setup();
+  it('keeps reloadMoney identity stable so consumers do not refetch on every render', () => {
+    const { result, rerender } = setup();
+    const first = result.current.reloadMoney;
 
-    expect(result.current.appRefresh).toBeNull();
+    rerender({});
 
-    let resolved = false;
-    let refreshPromise;
-    act(() => {
-      refreshPromise = result.current.waitRefresh().then(() => {
-        resolved = true;
-      });
-    });
-
-    expect(result.current.appRefresh).toBeInstanceOf(Date);
-    expect(resolved).toBe(false);
-
-    await act(async () => {
-      jest.advanceTimersByTime(1000);
-      await refreshPromise;
-    });
-
-    expect(resolved).toBe(true);
-    jest.useRealTimers();
+    expect(result.current.reloadMoney).toBe(first);
   });
 });

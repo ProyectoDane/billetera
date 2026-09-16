@@ -1,15 +1,9 @@
-import {deleteDinero, getDinero, insertDinero} from './dineroBase';
+import { createHoldingAccess } from './moneyHolding';
+import { HOLDING_KIND } from '../db/schema';
 
-const TABLE_NAME = 'Saving';
+const saving = createHoldingAccess(HOLDING_KIND.SAVING);
 
-export const getDineroSaving = async (money_id = 1) => {
-  return await getDinero(TABLE_NAME, money_id);
-};
-
-export const insertMoneyToSaving = async (    user_id = 1,    money_id = 2,    quantity = 1) => {
-  return await insertDinero(TABLE_NAME, user_id, money_id, quantity);
-};
-
-export const deleteMoneySaving = async (    user_id = 1,    money_id = 2,     quantity = 1) => {
-  return await deleteDinero(TABLE_NAME, user_id, money_id, quantity);
-};
+export const getDineroSaving = saving.getDinero;
+export const insertMoneyToSaving = saving.insertDinero;
+export const deleteMoneySaving = saving.deleteDinero;
+export const applySavingChanges = saving.applyChanges;

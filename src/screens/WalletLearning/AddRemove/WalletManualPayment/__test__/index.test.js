@@ -56,12 +56,13 @@ describe('WalletManualPayment screen', () => {
       baseAddRemoveOverrides.actualBills,
     ));
     await waitFor(() => expect(baseAddRemoveOverrides.waitRefresh).toHaveBeenCalled());
-    expect(toastNotification).toHaveBeenCalledWith(
-      'SE REALIZO EL PAGO CORRECTAMENTE!',
-      'success',
-      'success',
+    await waitFor(() =>
+      expect(toastNotification).toHaveBeenCalledWith(
+        'SE REALIZO EL PAGO CORRECTAMENTE!',
+        'success',
+      )
     );
-    expect(navigation.navigate).toHaveBeenCalledWith('Home');
+    await waitFor(() => expect(navigation.navigate).toHaveBeenCalledWith('Home'));
 
     innerSaveSpy.mockRestore();
   });
@@ -75,7 +76,6 @@ describe('WalletManualPayment screen', () => {
     await waitFor(() =>
       expect(toastNotification).toHaveBeenCalledWith(
         expect.stringContaining('ACORDATE DE CARGAR TU VUELTO'),
-        'info',
         'info',
       ),
     );

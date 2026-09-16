@@ -1,4 +1,4 @@
-import { executeQuery3, executeSelect, executeSelectForSingle } from '../../db/queries';
+import { executeWrite, executeSelect, executeSelectOne } from '../../db/client';
 import {
   getAllWish,
   getWishById,
@@ -8,7 +8,7 @@ import {
   deleteWish,
 } from '../Wish';
 
-jest.mock('../../db/queries');
+jest.mock('../../db/client');
 
 afterEach(() => {
   jest.clearAllMocks();
@@ -23,7 +23,7 @@ describe('Wish dataAccess', () => {
 
     expect(result).toEqual(wishes);
     expect(executeSelect).toHaveBeenCalledWith(
-      `SELECT * FROM wish WHERE userId = ? and done = ?`,
+      expect.stringContaining('SELECT * FROM Wish WHERE userId = ? AND done = ?'),
       [1, 1]
     );
   });
@@ -35,7 +35,7 @@ describe('Wish dataAccess', () => {
 
     expect(result).toEqual([]);
     expect(executeSelect).toHaveBeenCalledWith(
-      `SELECT * FROM wish WHERE userId = ? and done = ?`,
+      expect.stringContaining('SELECT * FROM Wish WHERE userId = ? AND done = ?'),
       [1, 0]
     );
   });
@@ -52,16 +52,16 @@ describe('Wish dataAccess', () => {
   });
 
   it('getWishById returns null when no row matches', async () => {
-    executeSelectForSingle.mockResolvedValueOnce(null);
+    executeSelectOne.mockResolvedValueOnce(null);
 
     const result = await getWishById(1);
 
     expect(result).toBeNull();
-    expect(executeSelectForSingle).toHaveBeenCalledWith(`SELECT * FROM wish WHERE id = ?`, [1]);
+    expect(executeSelectOne).toHaveBeenCalledWith(expect.stringContaining('SELECT * FROM Wish WHERE id = ?'), [1]);
   });
 
   it('getWishById returns the matching row when present', async () => {
-    executeSelectForSingle.mockResolvedValueOnce({ id: 1, name: 'Juguete' });
+    executeSelectOne.mockResolvedValueOnce({ id: 1, name: 'Juguete' });
 
     const result = await getWishById(1);
 
@@ -70,7 +70,7 @@ describe('Wish dataAccess', () => {
 
   it('getWishById returns null and logs error on rejection', async () => {
     const consoleSpy = jest.spyOn(console, 'log').mockImplementation(() => {});
-    executeSelectForSingle.mockRejectedValueOnce(new Error('boom'));
+    executeSelectOne.mockRejectedValueOnce(new Error('boom'));
 
     const result = await getWishById(1);
 
@@ -80,30 +80,30 @@ describe('Wish dataAccess', () => {
   });
 
   it('insertWish inserts wish with done as 1 when truthy', async () => {
-    executeQuery3.mockResolvedValueOnce(undefined);
+    executeWrite.mockResolvedValueOnce(undefined);
 
     await insertWish({ name: 'Bici', value: 100, icon: 'bike', done: true, userId: 1 });
 
-    expect(executeQuery3).toHaveBeenCalledWith(
-      `INSERT INTO wish (name, value, icon, done, userId) VALUES (?, ?, ?, ?, ?);`,
+    expect(executeWrite).toHaveBeenCalledWith(
+      expect.stringContaining('INSERT INTO Wish (name, value, icon, done, userId)'),
       ['Bici', 100, 'bike', 1, 1]
     );
   });
 
   it('insertWish inserts wish with done as 0 when falsy', async () => {
-    executeQuery3.mockResolvedValueOnce(undefined);
+    executeWrite.mockResolvedValueOnce(undefined);
 
     await insertWish({ name: 'Bici', value: 100, icon: 'bike', done: false, userId: 1 });
 
-    expect(executeQuery3).toHaveBeenCalledWith(
-      `INSERT INTO wish (name, value, icon, done, userId) VALUES (?, ?, ?, ?, ?);`,
+    expect(executeWrite).toHaveBeenCalledWith(
+      expect.stringContaining('INSERT INTO Wish (name, value, icon, done, userId)'),
       ['Bici', 100, 'bike', 0, 1]
     );
   });
 
   it('insertWish logs error on rejection', async () => {
     const consoleSpy = jest.spyOn(console, 'log').mockImplementation(() => {});
-    executeQuery3.mockRejectedValueOnce(new Error('boom'));
+    executeWrite.mockRejectedValueOnce(new Error('boom'));
 
     await insertWish({ name: 'Bici', value: 100, icon: 'bike', done: false, userId: 1 });
 
@@ -112,16 +112,16 @@ describe('Wish dataAccess', () => {
   });
 
   it('fulfillWish marks wish as done', async () => {
-    executeQuery3.mockResolvedValueOnce(undefined);
+    executeWrite.mockResolvedValueOnce(undefined);
 
     await fulfillWish(1);
 
-    expect(executeQuery3).toHaveBeenCalledWith(`UPDATE wish SET done = 1 WHERE id = ?`, [1]);
+    expect(executeWrite).toHaveBeenCalledWith(expect.stringContaining('UPDATE Wish SET done = 1 WHERE id = ?'), [1]);
   });
 
   it('fulfillWish logs error on rejection', async () => {
     const consoleSpy = jest.spyOn(console, 'log').mockImplementation(() => {});
-    executeQuery3.mockRejectedValueOnce(new Error('boom'));
+    executeWrite.mockRejectedValueOnce(new Error('boom'));
 
     await fulfillWish(1);
 
@@ -130,19 +130,19 @@ describe('Wish dataAccess', () => {
   });
 
   it('updateWish updates wish fields', async () => {
-    executeQuery3.mockResolvedValueOnce(undefined);
+    executeWrite.mockResolvedValueOnce(undefined);
 
     await updateWish({ id: 1, name: 'Bici nueva', value: 200, icon: 'bike2' });
 
-    expect(executeQuery3).toHaveBeenCalledWith(
-      `UPDATE wish SET name = ?, value = ?, icon= ? WHERE id = ?`,
+    expect(executeWrite).toHaveBeenCalledWith(
+      expect.stringContaining('UPDATE Wish SET name = ?, value = ?, icon = ? WHERE id = ?'),
       ['Bici nueva', 200, 'bike2', 1]
     );
   });
 
   it('updateWish logs error on rejection', async () => {
     const consoleSpy = jest.spyOn(console, 'log').mockImplementation(() => {});
-    executeQuery3.mockRejectedValueOnce(new Error('boom'));
+    executeWrite.mockRejectedValueOnce(new Error('boom'));
 
     await updateWish({ id: 1, name: 'Bici nueva', value: 200, icon: 'bike2' });
 
@@ -151,16 +151,16 @@ describe('Wish dataAccess', () => {
   });
 
   it('deleteWish deletes the wish', async () => {
-    executeQuery3.mockResolvedValueOnce(undefined);
+    executeWrite.mockResolvedValueOnce(undefined);
 
     await deleteWish(1);
 
-    expect(executeQuery3).toHaveBeenCalledWith(`DELETE FROM wish WHERE id = ?`, [1]);
+    expect(executeWrite).toHaveBeenCalledWith(expect.stringContaining('DELETE FROM Wish WHERE id = ?'), [1]);
   });
 
   it('deleteWish logs error on rejection', async () => {
     const consoleSpy = jest.spyOn(console, 'log').mockImplementation(() => {});
-    executeQuery3.mockRejectedValueOnce(new Error('boom'));
+    executeWrite.mockRejectedValueOnce(new Error('boom'));
 
     await deleteWish(1);
 

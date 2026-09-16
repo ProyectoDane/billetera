@@ -1,53 +1,16 @@
-import {showMessage} from 'react-native-flash-message';
 import {Alert} from 'react-native';
 
-const createTwoButtonAlert = (title, message) =>
-  Alert.alert(
-    title,
-    message,
-    [
-      // {
-      //   text: "Cancel",
-      //   onPress: () => console.log("Cancel Pressed"),
-      //   style: "cancel"
-      // },
-      {text: 'OK' }
-    ]
-  );
+// Blocking native alerts, on purpose: floating toasts were not being noticed by
+// the users this app targets. See c8b690f, which moved bottom/3.5s toasts to
+// center, then to autoHide:false, and finally to Alert.
 
-// Options toast notificacion
-// Message: Description for notification.
-// Type: "success" (green), "warning" (orange), "danger" (red), "info" (blue) and "default" (gray).
-// Icon: "none" (default), "auto" (guided by type), "success", "info", "warning", "danger"
+const TITLES = {
+  success: 'EXITO',
+  warning: 'ADVERTENCIA',
+  danger: 'PELIGRO',
+  info: null,
+};
 
-export const toastNotification = (message, type, icon) => {
-  function dameTitulo() {
-    switch (type) {
-      case 'success':
-        return 'EXITO';
-      case 'warning':
-        return 'ADVERTENCIA';
-      case 'danger':
-        return 'PELIGRO';
-      case 'info':
-      default:
-        return null;
-    }
-  }
-
-  const titulo = dameTitulo();
-  createTwoButtonAlert(titulo, message);
-  if (true)
-    return;
-  showMessage({
-    message: message,
-    position: 'center',
-    floating: false,
-    //    duration: 3500,
-    autoHide: false,
-    type: type,
-    icon: icon,
-    hideStatusBar: true,
-    titleStyle: {textAlign: 'center', fontWeight: 'bold'},
-  });
+export const toastNotification = (message, type) => {
+  Alert.alert(TITLES[type] ?? null, message, [{text: 'OK'}]);
 };

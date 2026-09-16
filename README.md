@@ -63,18 +63,85 @@ Antes eran dos contexts (`AddRemoveContext` + `ManualPaymentContext`); `AddRemov
 
 `src/theme/index.js` centraliza colores, spacing, radios y tipografía como tokens de diseño (por encima de la paleta legacy en `src/constants/colors.js`, que sigue existiendo para no romper nada de golpe). El objetivo es ir migrando estilos hardcodeados hacia estos tokens, no reescribir todo de una vez.
 
-### Base de datos (SQLite, `src/db/queries.js` + `src/dataAccess/`)
+### Base de datos (SQLite, `src/db/` + `src/dataAccess/`)
 
 | Tabla | Contenido |
 |---|---|
 | `User` | Perfil (nombre, foto, encuesta/tour completados) |
 | `Money` | Maestro de denominaciones de billetes/monedas |
-| `Wallet` | Billetes/monedas que tiene el usuario en la billetera |
-| `Saving` | Billetes/monedas que tiene el usuario en ahorros |
+| `MoneyHolding` | Billetes/monedas que tiene el usuario, con `kind` = `'wallet'` o `'saving'` |
 | `Wish` | Deseos/metas de ahorro |
 | `PaymentSimulationSettings` | Configuración del simulador de pagos (tarjetas habilitadas, saldo en cuenta, etc.) |
 
-DDL y datos semilla en `src/constants/bdStructure.js`. Helpers de bajo nivel en `src/db/queries.js`: `executeQuery3` (INSERT/UPDATE/DELETE), `executeSelect` (lee muchas filas), `executeSelectForSingle` (lee una fila o `null`).
+**Todo el SQL vive en archivos `.sql`.** Ningún string de SQL se arma en JavaScript.
+
+```
+src/db/
+├── client.js        # conexión, executors y runner de migraciones
+├── migrations.js    # lista versionada + detección de bases legacy
+├── seeds.js         # datos semilla (billetes, monedas, usuarios)
+├── schema.js        # nombres de tablas/índices para la introspección
+├── pragma.js        # PRAGMAs (son dinámicos, no pueden ser .sql)
+├── sqlFile.js       # parser de statements nombrados
+└── sql/
+    ├── migrations/001_create_tables.sql
+    ├── migrations/002_add_account_balance.sql
+    ├── migrations/003_unique_money_indexes.sql
+    ├── migrations/005_merge_money_holdings.sql
+    ├── user.sql  wish.sql  money.sql
+    ├── moneyHolding.sql
+    ├── paymentSettings.sql
+    └── seeds.sql
+```
+
+`Wallet` y `Saving` eran la misma tabla con distinto nombre. La migración 5 las unificó en `MoneyHolding`, distinguidas por `kind`. `src/dataAccess/moneyHolding.js` expone una factory; `Wallet.js` y `Savings.js` sólo la atan a su `kind`.
+
+Para escribir varios cambios juntos usá `applyWalletChanges(userId, { added, removed })` (o `applySavingChanges`): corre todo en **una** transacción y limpia las filas en cero con **un solo** DELETE, en vez de uno por denominación.
+
+Los `.sql` de migración se ejecutan enteros. Los de runtime declaran varios statements con nombre:
+
+```sql
+-- name: selectById
+SELECT * FROM User WHERE id = ?;
+```
+
+y se consumen así:
+
+```js
+import { statementsOf } from '../db/sqlFile';
+import userSql from '../db/sql/user.sql';
+
+const sql = statementsOf(userSql);
+await executeSelectOne(sql.selectById, [userId]);
+```
+
+`statementsOf` tira error si pedís un nombre que no existe, así que un typo se ve en el primer uso.
+
+#### Versionado
+
+Al abrir la app se lee `PRAGMA user_version` y sólo corren las migraciones con versión mayor, cada una en una transacción que además estampa la nueva versión. Una base previa sin versionar se detecta por introspección **una sola vez** y se estampa; desde ahí el arranque es una única lectura.
+
+Para cambiar el esquema: agregar un `.sql` nuevo con el número siguiente y su entrada al final de `migrations`. **Nunca editar una migración ya publicada.**
+
+#### Importante: caché al editar un `.sql`
+
+Los `.sql` se inlinean en tiempo de build (`babel-plugin-inline-import` + `sourceExts` en `metro.config.js`). Metro y Jest cachean por el hash del archivo **JS**, así que si editás un `.sql` el cambio no se toma solo:
+
+```bash
+npx expo start --clear
+```
+
+```bash
+npx jest --clearCache
+```
+
+Esto no afecta agregar archivos nuevos, sólo editar existentes.
+
+#### Helpers
+
+En `src/db/client.js`: `executeWrite` (INSERT/UPDATE/DELETE), `executeSelect` (muchas filas), `executeSelectOne` (una fila o `null`), `executeTransaction` (agrupa escrituras).
+
+La conexión es una sola promesa perezosa: el primer helper que se llame abre la base y corre las migraciones; el resto espera esa misma promesa. No hay que inicializar nada a mano antes de consultar.
 
 ### Estructura de carpetas por pantalla
 

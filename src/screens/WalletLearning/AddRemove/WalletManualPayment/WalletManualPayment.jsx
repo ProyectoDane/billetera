@@ -27,11 +27,10 @@ export default function WalletManualPayment({navigation}) {
     await innerSaveManualPayment(currentUser.id, initialCoins, actualCoins, initialBills, actualBills);
     await waitRefresh();
     if (totalPaymentWallet === 0) {
-      toastNotification('SE REALIZO EL PAGO CORRECTAMENTE!', 'success', 'success');
+      toastNotification('SE REALIZO EL PAGO CORRECTAMENTE!', 'success');
     } else {
       toastNotification(
         `ACORDATE DE CARGAR TU VUELTO DE ${formatNum(Math.abs(totalPaymentWallet))} EN LA BILLETERA !`,
-        'info',
         'info',
       );
     }

@@ -4,15 +4,15 @@ import AddRemoveWallet from '../AddRemoveWallet';
 import * as WalletDataAccess from '../../../../../dataAccess/Wallet';
 import { SCREEN_NAME } from '../../../../../constants';
 
+jest.mock('../../../../../db/client');
+
 describe('Should render AddRemoveWallet screen', () => {
   beforeEach(() => {
-    jest.spyOn(WalletDataAccess, 'insertMoneyToWallet').mockResolvedValue();
-    jest.spyOn(WalletDataAccess, 'deleteMoneyWallet').mockResolvedValue();
+    jest.spyOn(WalletDataAccess, 'applyWalletChanges').mockResolvedValue();
   });
 
   afterEach(() => {
-    WalletDataAccess.insertMoneyToWallet.mockRestore();
-    WalletDataAccess.deleteMoneyWallet.mockRestore();
+    WalletDataAccess.applyWalletChanges.mockRestore();
   });
 
   it('Should render the "MI BILLETERA" title', () => {
@@ -39,8 +39,7 @@ describe('Should render AddRemoveWallet screen', () => {
 
     fireEvent.press(getByText('GUARDAR'));
 
-    expect(WalletDataAccess.insertMoneyToWallet).not.toBeCalled();
-    expect(WalletDataAccess.deleteMoneyWallet).not.toBeCalled();
+    expect(WalletDataAccess.applyWalletChanges).not.toBeCalled();
   });
 
   it('Should save the added/removed money and navigate Home when GUARDAR is pressed with unsaved changes', async () => {
@@ -59,8 +58,11 @@ describe('Should render AddRemoveWallet screen', () => {
 
     fireEvent.press(getByText('GUARDAR'));
 
-    await waitFor(() => expect(WalletDataAccess.insertMoneyToWallet).toBeCalledWith(9, 1, 1));
-    expect(waitRefresh).toBeCalled();
-    expect(navigation.navigate).toBeCalledWith(SCREEN_NAME.HOME);
+    await waitFor(() => expect(WalletDataAccess.applyWalletChanges).toBeCalledWith(
+      9,
+      expect.objectContaining({ added: expect.arrayContaining([{ money_id: 1, quantity: 1 }]) })
+    ));
+    await waitFor(() => expect(waitRefresh).toBeCalled());
+    await waitFor(() => expect(navigation.navigate).toBeCalledWith(SCREEN_NAME.HOME));
   });
 });

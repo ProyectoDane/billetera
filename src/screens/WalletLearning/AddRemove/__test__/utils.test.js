@@ -11,6 +11,8 @@ import {
   innerSaveManualPaymentSavings,
 } from '../utils';
 
+jest.mock('../../../../db/client');
+
 describe('AddRemove utils', () => {
   afterEach(() => {
     jest.clearAllMocks();
@@ -130,9 +132,8 @@ describe('AddRemove utils', () => {
   });
 
   describe('innerSaveAddRemove', () => {
-    it('should insert added money and delete subtracted money for both coins and bills', async () => {
-      const insertSpy = jest.spyOn(Wallet, 'insertMoneyToWallet').mockResolvedValue();
-      const deleteSpy = jest.spyOn(Wallet, 'deleteMoneyWallet').mockResolvedValue();
+    it('sends added and removed money as one batched wallet change', async () => {
+      const applySpy = jest.spyOn(Wallet, 'applyWalletChanges').mockResolvedValue();
 
       const initialCoins = [{ id: 10, quantity: 1 }];
       const coins = [{ id: 10, quantity: 3 }]; // increased -> add
@@ -141,16 +142,17 @@ describe('AddRemove utils', () => {
 
       await innerSaveAddRemove(1, initialCoins, coins, initialBills, bills);
 
-      expect(insertSpy).toHaveBeenCalledWith(1, 10, 2);
-      expect(deleteSpy).toHaveBeenCalledWith(1, 20, 3);
+      expect(applySpy).toHaveBeenCalledTimes(1);
+      expect(applySpy).toHaveBeenCalledWith(1, {
+        added: [{ money_id: 10, quantity: 2 }],
+        removed: [{ money_id: 20, quantity: 3 }],
+      });
 
-      insertSpy.mockRestore();
-      deleteSpy.mockRestore();
+      applySpy.mockRestore();
     });
 
-    it('should not call insert/delete when nothing changed', async () => {
-      const insertSpy = jest.spyOn(Wallet, 'insertMoneyToWallet').mockResolvedValue();
-      const deleteSpy = jest.spyOn(Wallet, 'deleteMoneyWallet').mockResolvedValue();
+    it('sends empty change sets when nothing changed', async () => {
+      const applySpy = jest.spyOn(Wallet, 'applyWalletChanges').mockResolvedValue();
 
       const initialCoins = [{ id: 10, quantity: 1 }];
       const coins = [{ id: 10, quantity: 1 }];
@@ -159,18 +161,15 @@ describe('AddRemove utils', () => {
 
       await innerSaveAddRemove(1, initialCoins, coins, initialBills, bills);
 
-      expect(insertSpy).not.toHaveBeenCalled();
-      expect(deleteSpy).not.toHaveBeenCalled();
+      expect(applySpy).toHaveBeenCalledWith(1, { added: [], removed: [] });
 
-      insertSpy.mockRestore();
-      deleteSpy.mockRestore();
+      applySpy.mockRestore();
     });
   });
 
   describe('innerSaveAddRemoveSavings', () => {
-    it('should insert added money and delete subtracted money for savings', async () => {
-      const insertSpy = jest.spyOn(Savings, 'insertMoneyToSaving').mockResolvedValue();
-      const deleteSpy = jest.spyOn(Savings, 'deleteMoneySaving').mockResolvedValue();
+    it('sends added and removed money as one batched savings change', async () => {
+      const applySpy = jest.spyOn(Savings, 'applySavingChanges').mockResolvedValue();
 
       const initialCoins = [{ id: 10, quantity: 1 }];
       const coins = [{ id: 10, quantity: 3 }];
@@ -179,17 +178,19 @@ describe('AddRemove utils', () => {
 
       await innerSaveAddRemoveSavings(1, initialCoins, coins, initialBills, bills);
 
-      expect(insertSpy).toHaveBeenCalledWith(1, 10, 2);
-      expect(deleteSpy).toHaveBeenCalledWith(1, 20, 3);
+      expect(applySpy).toHaveBeenCalledTimes(1);
+      expect(applySpy).toHaveBeenCalledWith(1, {
+        added: [{ money_id: 10, quantity: 2 }],
+        removed: [{ money_id: 20, quantity: 3 }],
+      });
 
-      insertSpy.mockRestore();
-      deleteSpy.mockRestore();
+      applySpy.mockRestore();
     });
   });
 
   describe('innerSaveManualPayment', () => {
-    it('should only delete money for decreased quantities', async () => {
-      const deleteSpy = jest.spyOn(Wallet, 'deleteMoneyWallet').mockResolvedValue();
+    it('removes only the decreased quantities, in one batch', async () => {
+      const applySpy = jest.spyOn(Wallet, 'applyWalletChanges').mockResolvedValue();
 
       const initialCoins = [{ id: 10, quantity: 5 }];
       const coins = [{ id: 10, quantity: 2 }];
@@ -198,14 +199,14 @@ describe('AddRemove utils', () => {
 
       await innerSaveManualPayment(1, initialCoins, coins, initialBills, bills);
 
-      expect(deleteSpy).toHaveBeenCalledTimes(1);
-      expect(deleteSpy).toHaveBeenCalledWith(1, 10, 3);
+      expect(applySpy).toHaveBeenCalledTimes(1);
+      expect(applySpy).toHaveBeenCalledWith(1, { removed: [{ money_id: 10, quantity: 3 }] });
 
-      deleteSpy.mockRestore();
+      applySpy.mockRestore();
     });
 
-    it('should not call delete when subMoney is empty', async () => {
-      const deleteSpy = jest.spyOn(Wallet, 'deleteMoneyWallet').mockResolvedValue();
+    it('sends an empty removal set when nothing was spent', async () => {
+      const applySpy = jest.spyOn(Wallet, 'applyWalletChanges').mockResolvedValue();
 
       const initialCoins = [{ id: 10, quantity: 2 }];
       const coins = [{ id: 10, quantity: 2 }];
@@ -214,15 +215,15 @@ describe('AddRemove utils', () => {
 
       await innerSaveManualPayment(1, initialCoins, coins, initialBills, bills);
 
-      expect(deleteSpy).not.toHaveBeenCalled();
+      expect(applySpy).toHaveBeenCalledWith(1, { removed: [] });
 
-      deleteSpy.mockRestore();
+      applySpy.mockRestore();
     });
   });
 
   describe('innerSaveManualPaymentSavings', () => {
-    it('should delete savings money for decreased quantities', async () => {
-      const deleteSpy = jest.spyOn(Savings, 'deleteMoneySaving').mockResolvedValue();
+    it('removes the decreased savings quantities in one batch', async () => {
+      const applySpy = jest.spyOn(Savings, 'applySavingChanges').mockResolvedValue();
 
       const initialCoins = [{ id: 10, quantity: 5 }];
       const coins = [{ id: 10, quantity: 1 }];
@@ -231,10 +232,10 @@ describe('AddRemove utils', () => {
 
       await innerSaveManualPaymentSavings(1, initialCoins, coins, initialBills, bills);
 
-      expect(deleteSpy).toHaveBeenCalledTimes(1);
-      expect(deleteSpy).toHaveBeenCalledWith(1, 10, 4);
+      expect(applySpy).toHaveBeenCalledTimes(1);
+      expect(applySpy).toHaveBeenCalledWith(1, { removed: [{ money_id: 10, quantity: 4 }] });
 
-      deleteSpy.mockRestore();
+      applySpy.mockRestore();
     });
   });
 });

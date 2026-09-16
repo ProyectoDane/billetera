@@ -5,7 +5,7 @@
  * - The app launches and the "APRENDÉ A USAR TU DINERO" module on the Home
  *   screen is reachable.
  * - Because every fresh install seeds `User.tourDone = 0` (see
- *   src/constants/bdStructure.js), entering the money-learning module for
+ *   src/db/seeds.js), entering the money-learning module for
  *   the first time always redirects to the onboarding carousel
  *   (src/screens/WalletLearning/Onboarding).
  * - The onboarding carousel can be driven end-to-end via taps

@@ -1,6 +1,6 @@
 import React, {useContext} from 'react';
 import {useNavigation} from 'expo-router/react-navigation';
-import {deleteMoneyWallet, getDineroWallet} from '../../../../dataAccess/Wallet';
+import {applyWalletChanges, getDineroWallet} from '../../../../dataAccess/Wallet';
 import {AddRemoveContext} from '../../AddRemove/AddRemoveContext';
 import {SCREEN_NAME} from '../../../../constants';
 import {ManualPaymentContext} from '../../AddRemove/ManualPaymentContext';
@@ -36,7 +36,7 @@ const WalletBuy = () => {
       initialCoins={initialCoinsMoneyWallet}
       initialBills={initialBillsMoneyWallet}
       getDinero={getDineroWallet}
-      deleteMoney={deleteMoneyWallet}
+      applyChanges={applyWalletChanges}
       handleManualPay={handleManualPay}
     />
   );

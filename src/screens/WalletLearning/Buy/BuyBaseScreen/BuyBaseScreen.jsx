@@ -27,10 +27,11 @@ const BuyBaseScreen = ({
   initialCoins,
   initialBills,
   getDinero,
-  deleteMoney,
+  applyChanges,
   handleManualPay,
 }) => {
-  const {setPurchase, forceRefresh} = useContext(AddRemoveContext);
+  const {setPurchase, forceRefresh, currentUser} = useContext(AddRemoveContext);
+  const currentUserId = currentUser?.id;
   const [valueBuy, setValueBuy] = useState();
   const [optionBill, setOptionBill] = useState('');
   const [optPay, setOptPay] = useState();
@@ -50,7 +51,7 @@ const BuyBaseScreen = ({
   const {handleSubmit, reset} = methods;
 
   const tomarDinero = async () => {
-    const res = await getDinero();
+    const res = (await getDinero(currentUserId)) ?? [];
     if (res.length > 0) {
       let dineroBillDB = res
         .filter((item) => item.isCoins === 0)
@@ -74,7 +75,7 @@ const BuyBaseScreen = ({
     (async () => {
       await tomarDinero();
     })();
-  }, []);
+  }, [currentUserId]);
 
   let optionsBills = [];
 
@@ -113,11 +114,17 @@ const BuyBaseScreen = ({
     setIsLoading(true);
     try {
       let substract = 0;
-      let newCoins = [...initialCoins];
-      let newBills = [...initialBills];
+      let newCoins = initialCoins.map((item) => ({...item}));
+      let newBills = initialBills.map((item) => ({...item}));
+      const removedByUser = new Map();
+
       for (let opt of optPay) {
         substract += opt.amount * opt.quantity;
-        await deleteMoney(opt.userId, opt.moneyId, opt.quantity);
+
+        const removed = removedByUser.get(opt.userId) ?? [];
+        removed.push({ money_id: opt.moneyId, quantity: opt.quantity });
+        removedByUser.set(opt.userId, removed);
+
         if (opt.quantity > 0) {
           const moneyArray = opt.isCoins ? newCoins : newBills;
           moneyArray.forEach((item) => {
@@ -127,6 +134,11 @@ const BuyBaseScreen = ({
           });
         }
       }
+
+      for (const [ownerId, removed] of removedByUser) {
+        await applyChanges(ownerId, { removed });
+      }
+
       setInitialBills(newBills);
       setInitialCoins(newCoins);
       setInitialTotal(initialTotal - substract);
@@ -136,9 +148,9 @@ const BuyBaseScreen = ({
       navigation.navigate(SCREEN_NAME.HOME);
 
       if (vuelto) {
-        toastNotification(`ACORDATE DE CARGAR TU VUELTO DE ${vuelto} EN LA BILLETERA !`, 'info', 'info');
+        toastNotification(`ACORDATE DE CARGAR TU VUELTO DE ${vuelto} EN LA BILLETERA !`, 'info');
       } else {
-        toastNotification('LA COMPRA SE REALIZÓ CORRECTAMENTE!', 'success', 'success');
+        toastNotification('LA COMPRA SE REALIZÓ CORRECTAMENTE!', 'success');
       }
 
       await tomarDinero();

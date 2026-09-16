@@ -1,15 +1,9 @@
-import {deleteDinero, getDinero, insertDinero} from './dineroBase';
+import { createHoldingAccess } from './moneyHolding';
+import { HOLDING_KIND } from '../db/schema';
 
-const TABLE_NAME = 'Wallet';
+const wallet = createHoldingAccess(HOLDING_KIND.WALLET);
 
-export const getDineroWallet = async (money_id = 1) => {
-  return getDinero(TABLE_NAME, money_id);
-};
-
-export const insertMoneyToWallet = async (    user_id = 1,    money_id = 2,    quantity = 1) => {
-  return insertDinero(TABLE_NAME, user_id, money_id, quantity);
-};
-
-export const deleteMoneyWallet = async (    user_id = 1,    money_id = 2,     quantity = 1) => {
-  return deleteDinero(TABLE_NAME, user_id, money_id, quantity);
-};
+export const getDineroWallet = wallet.getDinero;
+export const insertMoneyToWallet = wallet.insertDinero;
+export const deleteMoneyWallet = wallet.deleteDinero;
+export const applyWalletChanges = wallet.applyChanges;

@@ -20,7 +20,7 @@ describe('Should render WishesFulfilled screen', () => {
 
     await waitFor(() => expect(getByText(/bicicleta/i)).toBeTruthy());
     expect(getByText(/juguete/i)).toBeTruthy();
-    expect(WishDataAccess.getAllWish).toBeCalledWith(true);
+    expect(WishDataAccess.getAllWish).toBeCalledWith(true, undefined);
   });
 
   it('Should render the empty state message when there are no fulfilled wishes', async () => {

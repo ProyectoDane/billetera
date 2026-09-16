@@ -1,75 +1,53 @@
-import {executeQuery3, executeSelect} from '../db/queries';
-import {User} from '../models/User';
+import { executeWrite, executeSelect, executeSelectOne } from '../db/client';
+import { statementsOf } from '../db/sqlFile';
+import userSql from '../db/sql/user.sql';
+import { User } from '../models/User';
+
+const sql = statementsOf(userSql);
 
 export const getUser = async (userId) => {
-  let user = new User();
   try {
-    const result = await executeSelect(`SELECT * FROM User WHERE id = ?`,[userId]);
-
-    // console.log(`getUser result: ${JSON.stringify(result, null, 2)}`);
-
-    if (result.length > 0) {
-      user = result[0];
-    }
+    return (await executeSelectOne(sql.selectById, [userId])) ?? new User();
   } catch (err) {
     console.log('Error: ', err);
+    return new User();
   }
-  console.log(`Loaded user ${user.name}`);
-  return user;
 };
 
 export const getAllUsers = async () => {
-
-  const ret = [];
   try {
-    const result = await executeSelect(`SELECT * FROM User ORDER BY id`,[]);
-
-    if (result.length > 0) {
-      for (let i=0; i< result.length; i++){
-        let user = new User();
-        user = result[i];
-        ret.push(user);
-      }
-    }
+    return await executeSelect(sql.selectAll, []);
   } catch (err) {
     console.log('Error: ', err);
-  }
-  // console.log(`Loaded ${ret.length} users`);
-  return ret;
-};
-
-export const surveyDone = async (id = 1) => {
-  try {
-    // console.log(`Checking if survey is done for user ${id}`);
-    const result = await executeSelect(`SELECT * FROM User WHERE id = ?`, [id]);
-    return !!result[0]?.surveyDone;
-  } catch (err) {
-    console.log('Error: ', err);
+    return [];
   }
 };
 
-export const tourDone = async (id = 1) => {
+export const getUserProgress = async (id = 1) => {
   try {
-    // console.log(`Checking if tour is done for user ${id}`);
-    const result = await executeSelect(`SELECT * FROM User WHERE id = ?`, [id]);
-    return !!result[0]?.tourDone;
+    const row = await executeSelectOne(sql.selectProgress, [id]);
+    return { surveyDone: !!row?.surveyDone, tourDone: !!row?.tourDone };
   } catch (err) {
     console.log('Error: ', err);
+    return { surveyDone: false, tourDone: false };
   }
 };
+
+export const surveyDone = async (id = 1) => (await getUserProgress(id)).surveyDone;
+
+export const tourDone = async (id = 1) => (await getUserProgress(id)).tourDone;
 
 export const updateSurveyDone = async (id = 1, change = true) => {
   try {
-    await executeQuery3(
-      `UPDATE User SET surveyDone = ? WHERE id = ?`, [change ? 1 : 0, id]);
+    await executeWrite(sql.updateSurveyDone, [change ? 1 : 0, id]);
   } catch (err) {
     console.log('Error: ', err);
   }
 };
+
 export const updateTourDone = async (id = 1, change = true) => {
-  // console.log(`updateTourDone ${id} ${change}`);
   try {
-    await executeQuery3(`UPDATE User SET tourDone = ? WHERE id = ?`, [change ? 1 : 0, id]);
+    await executeWrite(sql.updateTourDone, [change ? 1 : 0, id]);
   } catch (err) {
     console.log('Error: ', err);
   }
@@ -77,7 +55,7 @@ export const updateTourDone = async (id = 1, change = true) => {
 
 export const updatePhoto = async (user) => {
   try {
-    await executeQuery3(`UPDATE User SET photo = ? WHERE id = ?`,    [user.photo, user.id]);
+    await executeWrite(sql.updatePhoto, [user.photo, user.id]);
   } catch (err) {
     console.log('Error: ', err);
   }
@@ -85,7 +63,7 @@ export const updatePhoto = async (user) => {
 
 export const updateName = async (user) => {
   try {
-    await executeQuery3(`UPDATE User SET name = ? WHERE id = ?`,    [user.name, user.id]);
+    await executeWrite(sql.updateName, [user.name, user.id]);
   } catch (err) {
     console.log('Error: ', err);
   }
