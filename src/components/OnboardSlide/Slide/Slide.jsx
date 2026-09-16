@@ -1,13 +1,14 @@
 import React from 'react';
-import { View, Text } from 'react-native';
+import { useWindowDimensions, View, Text } from 'react-native';
 
 import styles from './styles';
 
 const Slide = ({ item }) => {
   const { title, subtitle1, subtitle2, subtitle3, img } = item;
+  const { width } = useWindowDimensions();
 
   return (
-    <View style={styles.slide}>
+    <View style={[styles.slide, {width}]}>
       <View style={styles.viewText1}>
         <Text style={styles.title}>{title}</Text>
         <Text style={styles.subtitle1}>{subtitle1}</Text>

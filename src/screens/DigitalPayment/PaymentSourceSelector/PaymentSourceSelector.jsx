@@ -1,12 +1,12 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { View, Text, ScrollView, FlatList, Pressable } from 'react-native';
+import { useWindowDimensions, View, Text, ScrollView, FlatList, Pressable } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import ActionButton from '../../../components/ActionButton';
 import Skeleton from '../../../components/Skeleton';
 import { formatNum } from '../../../utils/functions/formatNum';
 import { computeInstallmentPlan } from '../../../utils/functions/transferInstallments';
 import { usePaymentSourceOptions } from './usePaymentSourceOptions';
-import styles, { CARD_WIDTH, CARD_SPACING } from './styles';
+import styles, { cardMetrics, CARD_SPACING } from './styles';
 
 const INSTALLMENTS_LOADING_DELAY = 1000;
 
@@ -38,6 +38,8 @@ const PaymentSourceSelector = ({
   sectionTitle = 'CÓMO QUERÉS PAGAR',
   onContinue,
 }) => {
+  const { width } = useWindowDimensions();
+  const card = useMemo(() => cardMetrics(width), [width]);
   const paymentOptions = usePaymentSourceOptions(settings, amount, accountBalance);
 
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -104,11 +106,11 @@ const PaymentSourceSelector = ({
           keyExtractor={(item) => item.id}
           horizontal
           showsHorizontalScrollIndicator={false}
-          snapToInterval={CARD_WIDTH + CARD_SPACING}
+          snapToInterval={card.width + CARD_SPACING}
           decelerationRate="fast"
           onMomentumScrollEnd={(e) => {
             const index = Math.round(
-              e.nativeEvent.contentOffset.x / (CARD_WIDTH + CARD_SPACING)
+              e.nativeEvent.contentOffset.x / (card.width + CARD_SPACING)
             );
             setSelectedIndex(Math.min(Math.max(index, 0), paymentOptions.length - 1));
             setInstallments(1);
@@ -121,6 +123,7 @@ const PaymentSourceSelector = ({
                 end={{ x: 1, y: 1 }}
                 style={[
                   styles.carouselCard,
+                  card,
                   selectedIndex === index && styles.cardSelected,
                   item.insufficientFunds && styles.cardDisabled,
                 ]}

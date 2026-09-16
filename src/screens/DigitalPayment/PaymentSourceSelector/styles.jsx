@@ -1,9 +1,12 @@
-import { StyleSheet, Dimensions } from 'react-native';
+import { StyleSheet } from 'react-native';
 
-const { width } = Dimensions.get('window');
-export const CARD_WIDTH = width - 44 - 40; // container padding (22*2) + peek margin
-export const CARD_HEIGHT = CARD_WIDTH / 1.586; // ratio tarjeta de crédito estándar
 export const CARD_SPACING = 16;
+
+// container padding (22*2) + peek margin, then the standard credit-card ratio
+export const cardMetrics = (windowWidth) => {
+  const width = windowWidth - 44 - 40;
+  return { width, height: width / 1.586 };
+};
 
 export default StyleSheet.create({
   container: {
@@ -47,8 +50,6 @@ export default StyleSheet.create({
     marginTop: 8,
   },
   carouselCard: {
-    width: CARD_WIDTH,
-    height: CARD_HEIGHT,
     borderRadius: 16,
     padding: 20,
     marginRight: CARD_SPACING,
