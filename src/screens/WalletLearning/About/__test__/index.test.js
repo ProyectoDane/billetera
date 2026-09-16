@@ -2,7 +2,7 @@ import { Linking } from 'react-native';
 
 import { render, fireEvent } from '../../../../utils/test-utils';
 
-import About from '../index';
+import About from '../About';
 import { labels } from '../../../../constants';
 import appJson from '../../../../../app.json';
 

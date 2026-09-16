@@ -42,8 +42,6 @@ import ProfileButton from '../../components/ProfileButton';
 import Survey from '../../screens/WalletLearning/Survey/Survey';
 import About from '../../screens/WalletLearning/About/About';
 import Information from '../../screens/WalletLearning/Information';
-import HowToUseApp from '../../screens/WalletLearning/HowToUseApp';
-import SignLanguage from '../../screens/WalletLearning/SignLanguage';
 import WishesFulfilled from '../../screens/WalletLearning/WishesFulfilled';
 import NavTitle from '../../components/NavTitle';
 import WalletBuy from '../../screens/WalletLearning/Buy/WalletBuy';
@@ -52,9 +50,8 @@ import SavingsManualPayment from '../../screens/WalletLearning/AddRemove/Savings
 import { AddRemoveWallet, AddRemoveSavings } from '../../screens/WalletLearning/AddRemove/AddRemoveMoneyV2';
 import WalletManualPayment from '../../screens/WalletLearning/AddRemove/WalletManualPayment/WalletManualPayment';
 import Onboarding from '../../screens/WalletLearning/Onboarding';
-import LoadingScreen from '../../screens/WalletLearning/HomeScreen/LoadingScreen';
 
-import SvgChevron from '../../components/CustomButton/SvgChevron';
+import SvgChevron from '../../components/Card/SvgChevron';
 import { colors, NAVIGATION_TITLE, SCREEN_NAME } from '../../constants';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { appNavigationScreenOptions, appNavigationTheme } from '../../constants/navigation';
@@ -318,14 +315,6 @@ const HomeNavigation = () => {
         }}
       />
       <HomeStack.Screen
-        name={SCREEN_NAME.LOADING}
-        component={LoadingScreen}
-        options={{
-          headerTitle: '',
-          headerLeft: ()=> null,
-        }}
-      />
-      <HomeStack.Screen
         name={SCREEN_NAME.MY_SAVINGS}
         component={MySavings}
         options={{
@@ -490,24 +479,10 @@ const InformationNavigation = () => (
       }}
     />
     <InformationStack.Screen
-      name={SCREEN_NAME.SIGN_LANGUAGE}
-      component={SignLanguage}
-      options={{
-        title: NAVIGATION_TITLE.SIGN_LANGUAGE,
-      }}
-    />
-    <InformationStack.Screen
       name={SCREEN_NAME.ABOUT}
       component={About}
       options={{
         title: NAVIGATION_TITLE.ABOUT,
-      }}
-    />
-    <InformationStack.Screen
-      name={SCREEN_NAME.HOW_TO_USE_APP}
-      component={HowToUseApp}
-      options={{
-        title: NAVIGATION_TITLE.HOW_TO_USE_APP,
       }}
     />
     <InformationStack.Screen

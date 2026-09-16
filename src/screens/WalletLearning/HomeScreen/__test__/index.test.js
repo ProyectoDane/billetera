@@ -1,4 +1,4 @@
-import { render, fireEvent, waitFor, act } from '../../../../utils/test-utils';
+import { render, fireEvent, waitFor } from '../../../../utils/test-utils';
 import * as UserDataAccess from '../../../../dataAccess/User';
 
 import HomeScreen from '../index';

@@ -33,7 +33,6 @@ const SwitchUser = ({ navigation }) => {
   }, []);
 
   async function handleClick(userId) {
-    // navigation.navigate(SCREEN_NAME.LOADING, {switchUserId:userId });
 
     const selectedUser = users.find(u => u.id === userId);
     context.setCurrentUser(selectedUser);

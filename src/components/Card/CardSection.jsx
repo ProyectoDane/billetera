@@ -1,6 +1,6 @@
 import React, { useContext } from 'react';
 import { TouchableOpacity, View, StyleSheet } from 'react-native';
-import SvgChevron from '../CustomButton/SvgChevron';
+import SvgChevron from './SvgChevron';
 import { ToggleContext } from './Card';
 import myStyles from './styles';
 import SvgChevron2 from './SvgChevron2';

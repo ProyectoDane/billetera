@@ -2,7 +2,7 @@ import React from 'react';
 import { fireEvent, render, waitFor, act } from '../../../../utils/test-utils';
 import { navigation as navigationMock } from '../../../../utils/mockNavigation/mocks/navigation';
 
-import Survey from '../index';
+import Survey from '../Survey';
 import * as UserDataAccess from '../../../../dataAccess/User';
 import { labels } from '../../../../constants';
 
