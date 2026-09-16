@@ -9,7 +9,7 @@
       "**/*"
     ],
     "scheme": "danebilletera",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "light",
     "runtimeVersion": {
       "policy": "appVersion"
     },
