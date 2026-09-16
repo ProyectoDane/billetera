@@ -76,7 +76,7 @@ const About = () => {
             <MarkedList counterRenderer={disc}>
               {members.map((elem, index) => (
                 <Text key={index} style={{flexShrink: 2, marginVertical: 3}} onPress={() => Linking.openURL(elem.url)}>
-                  {elem.name} <FontAwesome5 name='linkedin'/>
+                  {elem.name} <FontAwesome5 name='linkedin' brand />
                 </Text>
               ))}
             </MarkedList>
@@ -87,7 +87,7 @@ const About = () => {
             <MarkedList counterRenderer={disc}>
               {thanksTo.map((elem, index) => (
                 <Text key={index} style={{flexShrink: 2, marginVertical: 3}} onPress={() => Linking.openURL(elem.url)}>
-                  {elem.name} <FontAwesome5 name='linkedin'/>
+                  {elem.name} <FontAwesome5 name='linkedin' brand />
                 </Text>
               ))}
             </MarkedList>
