@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, Modal, TouchableOpacity } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import SignInIcon from '../../../assets/v2-raw/fi-rs-sign-in-alt.svg';
 import UsdIcon from '../../../assets/v2-raw/Icons-usd.svg';
 import ChevronRight from '../../../assets/v2-raw/chevron-right-blue.svg';
@@ -22,6 +23,7 @@ const StepsModal = ({
   steps = [],
   description = ''
 }) => {
+  const insets = useSafeAreaInsets();
 
   const handleStepPress = (stepId) => {
     if (onStepPress) {
@@ -53,7 +55,7 @@ const StepsModal = ({
           activeOpacity={1}
           onPress={onClose}
         >
-          <View style={styles.modalContainer}>
+          <View style={[styles.modalContainer, {paddingBottom: insets.bottom}]}>
             <TouchableOpacity activeOpacity={1}>
               <View style={styles.modalContent}>
                 {/* Descripción */}
