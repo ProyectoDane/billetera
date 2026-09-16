@@ -1,31 +1,35 @@
-import React, {useContext, useEffect} from 'react';
+import React, {useContext, useEffect, useRef} from 'react';
 import {Text, View} from 'react-native';
 
 import {AddRemoveContext} from '../AddRemove/AddRemoveContext';
 import Layout from '../../../components/Layout';
 
-import {SCREEN_NAME, TABS_NAME} from '../../../constants';
+import {SCREEN_NAME} from '../../../constants';
 import {styles} from './styles';
 import {surveyDone} from '../../../dataAccess/User';
 import {changeCurrentUserAndReload} from '../../../utils/functions/loadUserToContext';
 
 const LoadingScreen = ({ navigation, route }) => {
   const context = useContext(AddRemoveContext);
+  const currentUserId = context.currentUser?.id;
+  const alreadyRedirected = useRef(false);
 
   useEffect(() => {
-    // console.log('SOMETHING HAPPENS');
     const isDone = async () => {
-      const done = await surveyDone();
-      if (!done) {
-        navigation.navigate(TABS_NAME.INFORMATION);
-        setTimeout(() => {
-          navigation.navigate(SCREEN_NAME.SURVEY, { firstTime: true });
-        }, 50);
-      }
+      if (alreadyRedirected.current) return;
+
+      const done = await surveyDone(currentUserId);
+      if (done) return;
+
+      alreadyRedirected.current = true;
+      navigation.navigate(SCREEN_NAME.INFORMATION_NAV, {
+        screen: SCREEN_NAME.SURVEY,
+        params: { firstTime: true },
+      });
     };
 
     isDone();
-  }, []);
+  }, [currentUserId]);
 
   useEffect(() => {
     async function onFocus() {

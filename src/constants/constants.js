@@ -107,25 +107,6 @@ export const NAVIGATION_ICONS = {
   ADD_REMOVE: 'hand-holding-usd',
 };
 
-// Title for navigation tab
-export const TABS_NAME = {
-  HOME: 'HomeScreenTab',
-  CALCULATOR: 'CalculatorTab',
-  MY_WALLET: 'MyWalletTab',
-  MY_WISHES: 'MyWishesTab',
-  MY_SAVINGS: 'MySavingsTab',
-  PROFILE: 'ProfileTab',
-  NEW_WISH: 'NewWishTab',
-  FULFILL_WISH: 'FulfillWishTab',
-  BUY: 'BuyTab',
-  ADD_REMOVE: 'AddRemoveTab',
-  ADD_REMOVE_WALLET: 'AddRemoveWalletTab',
-  ABOUT: 'AboutTab',
-  INFORMATION: 'InformationTab',
-  SAVINGS_BUY: 'SavingsBuyTab',
-  WALLET_BUY: 'WalletBuyTab',
-};
-
 export const labels = {
   attention: 'Atención',
   permissions: {

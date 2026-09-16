@@ -104,8 +104,9 @@ describe('Should render HomeScreen', () => {
 
   describe('Onboarding/Survey redirects', () => {
     it('should redirect to the onboarding flow when the tour is not done', async () => {
-      const surveyDoneSpy = jest.spyOn(UserDataAccess, 'surveyDone').mockResolvedValue(true);
-      const tourDoneSpy = jest.spyOn(UserDataAccess, 'tourDone').mockResolvedValue(false);
+      const progressSpy = jest
+        .spyOn(UserDataAccess, 'getUserProgress')
+        .mockResolvedValue({ surveyDone: true, tourDone: false });
 
       const { navigation } = setup({ currentUser: { id: 1 } });
 
@@ -113,49 +114,46 @@ describe('Should render HomeScreen', () => {
         expect(navigation.navigate).toHaveBeenCalledWith('InformationNav', { screen: 'OnboardingNav' }),
       );
 
-      surveyDoneSpy.mockRestore();
-      tourDoneSpy.mockRestore();
+      progressSpy.mockRestore();
     });
 
     it('should redirect to the survey flow after a delay when the tour is done but the survey is not', async () => {
-      const surveyDoneSpy = jest.spyOn(UserDataAccess, 'surveyDone').mockResolvedValue(false);
-      const tourDoneSpy = jest.spyOn(UserDataAccess, 'tourDone').mockResolvedValue(true);
+      const progressSpy = jest
+        .spyOn(UserDataAccess, 'getUserProgress')
+        .mockResolvedValue({ surveyDone: false, tourDone: true });
 
       const { navigation } = setup({ currentUser: { id: 1 } });
 
-      await waitFor(() => expect(surveyDoneSpy).toHaveBeenCalled());
-      await act(async () => {
-        await new Promise((resolve) => setTimeout(resolve, 60));
-      });
+      await waitFor(() =>
+        expect(navigation.navigate).toHaveBeenCalledWith('InformationNav', {
+          screen: 'Survey',
+          params: { firstTime: true },
+        })
+      );
 
-      expect(navigation.navigate).toHaveBeenCalledWith('InformationNav', {
-        screen: 'Survey',
-        firstTime: true,
-      });
-
-      surveyDoneSpy.mockRestore();
-      tourDoneSpy.mockRestore();
+      progressSpy.mockRestore();
     });
 
     it('should not redirect anywhere when both the tour and survey are done', async () => {
-      const surveyDoneSpy = jest.spyOn(UserDataAccess, 'surveyDone').mockResolvedValue(true);
-      const tourDoneSpy = jest.spyOn(UserDataAccess, 'tourDone').mockResolvedValue(true);
+      const progressSpy = jest
+        .spyOn(UserDataAccess, 'getUserProgress')
+        .mockResolvedValue({ surveyDone: true, tourDone: true });
 
       const { navigation } = setup({ currentUser: { id: 1 } });
 
-      await waitFor(() => expect(tourDoneSpy).toHaveBeenCalled());
+      await waitFor(() => expect(progressSpy).toHaveBeenCalled());
 
       expect(navigation.navigate).not.toHaveBeenCalledWith('InformationNav', expect.anything());
 
-      surveyDoneSpy.mockRestore();
-      tourDoneSpy.mockRestore();
+      progressSpy.mockRestore();
     });
   });
 
   describe('Header title', () => {
     it('should show the user name in the header when a currentUser has a name', () => {
-      const surveyDoneSpy = jest.spyOn(UserDataAccess, 'surveyDone').mockResolvedValue(true);
-      const tourDoneSpy = jest.spyOn(UserDataAccess, 'tourDone').mockResolvedValue(true);
+      const progressSpy = jest
+        .spyOn(UserDataAccess, 'getUserProgress')
+        .mockResolvedValue({ surveyDone: true, tourDone: true });
 
       const { navigation } = setup({ currentUser: { id: 1, name: 'Ana' } });
 
@@ -163,13 +161,13 @@ describe('Should render HomeScreen', () => {
         expect.objectContaining({ headerTitle: expect.any(Function) }),
       );
 
-      surveyDoneSpy.mockRestore();
-      tourDoneSpy.mockRestore();
+      progressSpy.mockRestore();
     });
 
     it('should show the default INICIO title when there is no currentUser name', () => {
-      const surveyDoneSpy = jest.spyOn(UserDataAccess, 'surveyDone').mockResolvedValue(true);
-      const tourDoneSpy = jest.spyOn(UserDataAccess, 'tourDone').mockResolvedValue(true);
+      const progressSpy = jest
+        .spyOn(UserDataAccess, 'getUserProgress')
+        .mockResolvedValue({ surveyDone: true, tourDone: true });
 
       const { navigation } = setup({ currentUser: { id: 1 } });
 
@@ -177,8 +175,7 @@ describe('Should render HomeScreen', () => {
         expect.objectContaining({ headerTitle: 'INICIO' }),
       );
 
-      surveyDoneSpy.mockRestore();
-      tourDoneSpy.mockRestore();
+      progressSpy.mockRestore();
     });
   });
 });

@@ -31,11 +31,14 @@ describe('LoadingScreen', () => {
     const surveyDoneSpy = jest.spyOn(UserDataAccess, 'surveyDone').mockResolvedValue(false);
     const { navigation } = render(LoadingScreen, undefined, {}, undefined, { removeListener: jest.fn() });
 
-    await waitFor(() => expect(navigation.navigate).toHaveBeenCalledWith('InformationTab'));
+    await waitFor(() =>
+      expect(navigation.navigate).toHaveBeenCalledWith('InformationNav', {
+        screen: 'Survey',
+        params: { firstTime: true },
+      })
+    );
 
-    await new Promise((resolve) => setTimeout(resolve, 60));
-
-    expect(navigation.navigate).toHaveBeenCalledWith('Survey', { firstTime: true });
+    expect(navigation.navigate).toHaveBeenCalledTimes(1);
 
     surveyDoneSpy.mockRestore();
   });

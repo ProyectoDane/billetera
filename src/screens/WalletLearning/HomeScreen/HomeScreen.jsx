@@ -6,7 +6,7 @@ import {AddRemoveContext} from '../AddRemove/AddRemoveContext';
 
 import {SCREEN_NAME} from '../../../constants';
 import {styles} from './styles';
-import {surveyDone, tourDone} from '../../../dataAccess/User';
+import {getUserProgress} from '../../../dataAccess/User';
 import {LinearGradient} from 'expo-linear-gradient';
 import SvgCalculator from './SvgCalculator';
 import SvgWishes from './SvgWishes';
@@ -29,14 +29,15 @@ const HomeScreen = ({ navigation }) => {
 
   useEffect(() => {
     const isDone = async () => {
-      const [isSurveyDone, isTourDone] = await Promise.all([surveyDone(currentUser.id), tourDone(currentUser.id)]);
+      const { surveyDone: isSurveyDone, tourDone: isTourDone } = await getUserProgress(currentUser.id);
 
       if (!isTourDone) {
         navigation.navigate(SCREEN_NAME.INFORMATION_NAV, {screen: SCREEN_NAME.ONBOARDING_NAV });
       } else if (!isSurveyDone) {
-        setTimeout(() => {
-          navigation.navigate(SCREEN_NAME.INFORMATION_NAV, {screen: SCREEN_NAME.SURVEY, firstTime: true});
-        }, 50);
+        navigation.navigate(SCREEN_NAME.INFORMATION_NAV, {
+          screen: SCREEN_NAME.SURVEY,
+          params: { firstTime: true },
+        });
       }
     };
 
