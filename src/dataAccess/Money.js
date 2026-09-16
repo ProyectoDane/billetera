@@ -1,55 +1,38 @@
-import {executeSelect} from '../db/queries';
+import { executeSelect } from '../db/client';
+import { statementsOf } from '../db/sqlFile';
+import moneySql from '../db/sql/money.sql';
 
-let billsCache = [];
-let coinsCache = [];
+const sql = statementsOf(moneySql);
 
+const BILLS = 0;
+const COINS = 1;
 
-async function innerGetMoney(isCoin = 0) {
-  // console.log(`innerGetMoney -> isCoin = ${isCoin}`)
-  let money = [];
+const cache = new Map();
+
+const loadMoney = async (isCoins) => {
   try {
-    const result = await executeSelect(
-      `SELECT *
-             FROM Money
-             WHERE isCoins = ?
-             ORDER BY amount DESC, id DESC`,
-      [isCoin]);
-
-    //console.log(`innerGetMoney -> result = ${result}`)
-
-    for (let i = 0; i < result.length; i++) {
-      let item = result[i];
-      const {id, amount, image, isCoins: isCoin} = item;
-
-      // console.log(`innerGetMoney -> item = ${JSON.stringify(item)}`)
-
-      money.push({
-        id,
-        amount,
-        image,
-        isCoins: !!isCoin,
-        quantity: 0,
-      });
-    }
+    const rows = await executeSelect(sql.selectByKind, [isCoins]);
+    return rows.map(({ id, amount, image, isCoins: isCoin }) => ({
+      id,
+      amount,
+      image,
+      isCoins: !!isCoin,
+      quantity: 0,
+    }));
   } catch (err) {
     console.log('Error: ', err);
+    return [];
   }
-  // console.log(`innerGetMoney done! -> isCoin = ${isCoin}`)
-  return money;
-}
+};
 
-export const getBills = async () => {
-  if (billsCache.length > 0) return billsCache;
+const getMoneyOfKind = async (kind) => {
+  if (cache.has(kind)) return cache.get(kind);
 
-  let money = await innerGetMoney(0);
-  billsCache = money;
+  const money = await loadMoney(kind);
+  if (money.length > 0) cache.set(kind, money);
   return money;
 };
 
-export const getCoins = async () => {
-  if (coinsCache.length > 0) return coinsCache;
+export const getBills = () => getMoneyOfKind(BILLS);
 
-  let money = await innerGetMoney(1);
-  coinsCache = money;
-  return money;
-};
+export const getCoins = () => getMoneyOfKind(COINS);

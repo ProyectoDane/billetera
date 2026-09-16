@@ -1,4 +1,4 @@
-import { executeQuery3, executeSelectForSingle } from '../../db/queries';
+import { executeWrite, executeSelectOne } from '../../db/client';
 import {
   DEFAULT_PAYMENT_SETTINGS,
   getPaymentSettings,
@@ -6,7 +6,7 @@ import {
   deductAccountBalance,
 } from '../PaymentSimulationSettings';
 
-jest.mock('../../db/queries');
+jest.mock('../../db/client');
 
 afterEach(() => {
   jest.clearAllMocks();
@@ -15,19 +15,19 @@ afterEach(() => {
 describe('PaymentSimulationSettings dataAccess', () => {
   describe('getPaymentSettings', () => {
     it('returns defaults when no row found', async () => {
-      executeSelectForSingle.mockResolvedValueOnce(null);
+      executeSelectOne.mockResolvedValueOnce(null);
 
       const result = await getPaymentSettings(1);
 
       expect(result).toEqual(DEFAULT_PAYMENT_SETTINGS);
-      expect(executeSelectForSingle).toHaveBeenCalledWith(
+      expect(executeSelectOne).toHaveBeenCalledWith(
         'SELECT * FROM PaymentSimulationSettings WHERE userId = ?',
         [1]
       );
     });
 
     it('maps a full row, converting boolean-ish and numeric fields', async () => {
-      executeSelectForSingle.mockResolvedValueOnce({
+      executeSelectOne.mockResolvedValueOnce({
         merchantName: 'Kiosco',
         originAccountNumber: '111',
         merchantCUIT: '20-1-1',
@@ -57,7 +57,7 @@ describe('PaymentSimulationSettings dataAccess', () => {
     });
 
     it('falls back to default field values when row fields are empty/falsy', async () => {
-      executeSelectForSingle.mockResolvedValueOnce({
+      executeSelectOne.mockResolvedValueOnce({
         merchantName: '',
         originAccountNumber: '',
         merchantCUIT: '',
@@ -82,7 +82,7 @@ describe('PaymentSimulationSettings dataAccess', () => {
     });
 
     it('treats accountBalance of empty string as default', async () => {
-      executeSelectForSingle.mockResolvedValueOnce({ accountBalance: '' });
+      executeSelectOne.mockResolvedValueOnce({ accountBalance: '' });
 
       const result = await getPaymentSettings(1);
 
@@ -91,7 +91,7 @@ describe('PaymentSimulationSettings dataAccess', () => {
 
     it('returns defaults and logs error on rejection', async () => {
       const consoleSpy = jest.spyOn(console, 'log').mockImplementation(() => {});
-      executeSelectForSingle.mockRejectedValueOnce(new Error('boom'));
+      executeSelectOne.mockRejectedValueOnce(new Error('boom'));
 
       const result = await getPaymentSettings(1);
 
@@ -103,36 +103,36 @@ describe('PaymentSimulationSettings dataAccess', () => {
 
   describe('savePaymentSettings', () => {
     it('updates existing settings when a row exists', async () => {
-      executeSelectForSingle.mockResolvedValueOnce({ id: 1 });
-      executeQuery3.mockResolvedValueOnce(undefined);
+      executeSelectOne.mockResolvedValueOnce({ id: 1 });
+      executeWrite.mockResolvedValueOnce(undefined);
 
       await savePaymentSettings(1, { merchantName: 'Nuevo', visaEnabled: true });
 
-      expect(executeQuery3).toHaveBeenCalledWith(
-        expect.stringContaining('UPDATE PaymentSimulationSettings SET'),
+      expect(executeWrite).toHaveBeenCalledWith(
+        expect.stringContaining('UPDATE PaymentSimulationSettings'),
         expect.arrayContaining(['Nuevo', 1])
       );
     });
 
     it('inserts new settings when no row exists', async () => {
-      executeSelectForSingle.mockResolvedValueOnce(null);
-      executeQuery3.mockResolvedValueOnce(undefined);
+      executeSelectOne.mockResolvedValueOnce(null);
+      executeWrite.mockResolvedValueOnce(undefined);
 
       await savePaymentSettings(2, { merchantName: 'Nuevo' });
 
-      expect(executeQuery3).toHaveBeenCalledWith(
+      expect(executeWrite).toHaveBeenCalledWith(
         expect.stringContaining('INSERT INTO PaymentSimulationSettings'),
         expect.arrayContaining([2, 'Nuevo'])
       );
     });
 
     it('uses default settings when none provided', async () => {
-      executeSelectForSingle.mockResolvedValueOnce(null);
-      executeQuery3.mockResolvedValueOnce(undefined);
+      executeSelectOne.mockResolvedValueOnce(null);
+      executeWrite.mockResolvedValueOnce(undefined);
 
       await savePaymentSettings(1);
 
-      expect(executeQuery3).toHaveBeenCalledWith(
+      expect(executeWrite).toHaveBeenCalledWith(
         expect.stringContaining('INSERT INTO PaymentSimulationSettings'),
         expect.arrayContaining([DEFAULT_PAYMENT_SETTINGS.merchantName])
       );
@@ -140,7 +140,7 @@ describe('PaymentSimulationSettings dataAccess', () => {
 
     it('logs error on rejection', async () => {
       const consoleSpy = jest.spyOn(console, 'log').mockImplementation(() => {});
-      executeSelectForSingle.mockRejectedValueOnce(new Error('boom'));
+      executeSelectOne.mockRejectedValueOnce(new Error('boom'));
 
       await savePaymentSettings(1, {});
 
@@ -151,10 +151,10 @@ describe('PaymentSimulationSettings dataAccess', () => {
 
   describe('deductAccountBalance', () => {
     it('deducts amount from current balance and persists', async () => {
-      executeSelectForSingle
+      executeSelectOne
         .mockResolvedValueOnce({ accountBalance: 1000 }) // getPaymentSettings row
         .mockResolvedValueOnce({ id: 1 }); // savePaymentSettings existing check
-      executeQuery3.mockResolvedValueOnce(undefined);
+      executeWrite.mockResolvedValueOnce(undefined);
 
       const result = await deductAccountBalance(1, 300);
 
@@ -162,10 +162,10 @@ describe('PaymentSimulationSettings dataAccess', () => {
     });
 
     it('does not go below zero', async () => {
-      executeSelectForSingle
+      executeSelectOne
         .mockResolvedValueOnce({ accountBalance: 100 })
         .mockResolvedValueOnce({ id: 1 });
-      executeQuery3.mockResolvedValueOnce(undefined);
+      executeWrite.mockResolvedValueOnce(undefined);
 
       const result = await deductAccountBalance(1, 500);
 
@@ -173,10 +173,10 @@ describe('PaymentSimulationSettings dataAccess', () => {
     });
 
     it('treats non-numeric amount as 0', async () => {
-      executeSelectForSingle
+      executeSelectOne
         .mockResolvedValueOnce({ accountBalance: 100 })
         .mockResolvedValueOnce({ id: 1 });
-      executeQuery3.mockResolvedValueOnce(undefined);
+      executeWrite.mockResolvedValueOnce(undefined);
 
       const result = await deductAccountBalance(1, 'not-a-number');
 

@@ -1,4 +1,4 @@
-jest.mock('../../db/queries');
+jest.mock('../../db/client');
 
 afterEach(() => {
   jest.clearAllMocks();
@@ -8,7 +8,7 @@ afterEach(() => {
 describe('Money dataAccess', () => {
   it('getBills maps rows and populates cache on first call', async () => {
     jest.resetModules();
-    const { executeSelect } = require('../../db/queries');
+    const { executeSelect } = require('../../db/client');
     executeSelect.mockResolvedValueOnce([
       { id: 1, amount: 100, image: 'img100', isCoins: 0 },
       { id: 2, amount: 50, image: 'img50', isCoins: 0 },
@@ -30,7 +30,7 @@ describe('Money dataAccess', () => {
 
   it('getBills reuses cache on subsequent calls (does not re-query)', async () => {
     jest.resetModules();
-    const { executeSelect } = require('../../db/queries');
+    const { executeSelect } = require('../../db/client');
     executeSelect.mockResolvedValueOnce([{ id: 1, amount: 100, image: 'img100', isCoins: 0 }]);
     const { getBills } = require('../Money');
 
@@ -42,7 +42,7 @@ describe('Money dataAccess', () => {
 
   it('getCoins maps rows and populates cache on first call', async () => {
     jest.resetModules();
-    const { executeSelect } = require('../../db/queries');
+    const { executeSelect } = require('../../db/client');
     executeSelect.mockResolvedValueOnce([
       { id: 3, amount: 10, image: 'img10', isCoins: 1 },
     ]);
@@ -61,7 +61,7 @@ describe('Money dataAccess', () => {
 
   it('getCoins reuses cache on subsequent calls (does not re-query)', async () => {
     jest.resetModules();
-    const { executeSelect } = require('../../db/queries');
+    const { executeSelect } = require('../../db/client');
     executeSelect.mockResolvedValueOnce([{ id: 3, amount: 10, image: 'img10', isCoins: 1 }]);
     const { getCoins } = require('../Money');
 
@@ -73,7 +73,7 @@ describe('Money dataAccess', () => {
 
   it('returns empty array and logs error when query rejects', async () => {
     jest.resetModules();
-    const { executeSelect } = require('../../db/queries');
+    const { executeSelect } = require('../../db/client');
     const consoleSpy = jest.spyOn(console, 'log').mockImplementation(() => {});
     executeSelect.mockRejectedValueOnce(new Error('boom'));
     const { getBills } = require('../Money');
@@ -87,7 +87,7 @@ describe('Money dataAccess', () => {
 
   it('does not cache empty results, re-queries on next call', async () => {
     jest.resetModules();
-    const { executeSelect } = require('../../db/queries');
+    const { executeSelect } = require('../../db/client');
     executeSelect.mockResolvedValueOnce([]);
     executeSelect.mockResolvedValueOnce([{ id: 5, amount: 20, image: 'img20', isCoins: 0 }]);
     const { getBills } = require('../Money');

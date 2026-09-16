@@ -1,59 +1,76 @@
-import { getDinero, insertDinero, deleteDinero } from '../dineroBase';
-import { getDineroSaving, insertMoneyToSaving, deleteMoneySaving } from '../Savings';
+import { executeWrite, executeSelect, executeTransaction } from '../../db/client';
+import {
+  applySavingChanges,
+  deleteMoneySaving,
+  getDineroSaving,
+  insertMoneyToSaving,
+} from '../Savings';
 
-jest.mock('../dineroBase');
+jest.mock('../../db/client');
 
 afterEach(() => {
   jest.clearAllMocks();
 });
 
 describe('Savings dataAccess', () => {
-  it('getDineroSaving delegates to getDinero with Saving table', async () => {
-    getDinero.mockResolvedValueOnce([{ id: 1 }]);
+  it('getDineroSaving reads the saving holdings', async () => {
+    executeSelect.mockResolvedValueOnce([{ id: 1 }]);
 
     const result = await getDineroSaving(1);
 
-    expect(getDinero).toHaveBeenCalledWith('Saving', 1);
+    expect(executeSelect).toHaveBeenCalledWith(expect.any(String), ['saving', 1]);
     expect(result).toEqual([{ id: 1 }]);
   });
 
-  it('getDineroSaving uses default money_id when not provided', async () => {
-    getDinero.mockResolvedValueOnce([]);
+  it('getDineroSaving uses default user_id when not provided', async () => {
+    executeSelect.mockResolvedValueOnce([]);
 
     await getDineroSaving();
 
-    expect(getDinero).toHaveBeenCalledWith('Saving', 1);
+    expect(executeSelect).toHaveBeenCalledWith(expect.any(String), ['saving', 1]);
   });
 
-  it('insertMoneyToSaving delegates to insertDinero with Saving table', async () => {
-    insertDinero.mockResolvedValueOnce(undefined);
+  it('insertMoneyToSaving upserts against the saving kind', async () => {
+    executeWrite.mockResolvedValueOnce(undefined);
 
     await insertMoneyToSaving(1, 2, 3);
 
-    expect(insertDinero).toHaveBeenCalledWith('Saving', 1, 2, 3);
+    expect(executeWrite).toHaveBeenCalledWith(
+      expect.stringContaining('INSERT INTO MoneyHolding'),
+      ['saving', 1, 2, 3]
+    );
   });
 
   it('insertMoneyToSaving uses defaults when not provided', async () => {
-    insertDinero.mockResolvedValueOnce(undefined);
+    executeWrite.mockResolvedValueOnce(undefined);
 
     await insertMoneyToSaving();
 
-    expect(insertDinero).toHaveBeenCalledWith('Saving', 1, 2, 1);
+    expect(executeWrite).toHaveBeenCalledWith(expect.any(String), ['saving', 1, 2, 1]);
   });
 
-  it('deleteMoneySaving delegates to deleteDinero with Saving table', async () => {
-    deleteDinero.mockResolvedValueOnce(undefined);
+  it('deleteMoneySaving subtracts against the saving kind', async () => {
+    executeWrite.mockResolvedValue(undefined);
 
     await deleteMoneySaving(1, 2, 3);
 
-    expect(deleteDinero).toHaveBeenCalledWith('Saving', 1, 2, 3);
+    expect(executeWrite).toHaveBeenNthCalledWith(1, expect.any(String), [3, 'saving', 1, 2]);
   });
 
   it('deleteMoneySaving uses defaults when not provided', async () => {
-    deleteDinero.mockResolvedValueOnce(undefined);
+    executeWrite.mockResolvedValue(undefined);
 
     await deleteMoneySaving();
 
-    expect(deleteDinero).toHaveBeenCalledWith('Saving', 1, 2, 1);
+    expect(executeWrite).toHaveBeenNthCalledWith(1, expect.any(String), [1, 'saving', 1, 2]);
+  });
+
+  it('applySavingChanges batches writes in a single transaction', async () => {
+    executeWrite.mockResolvedValue(undefined);
+
+    await applySavingChanges(1, { added: [{ money_id: 2, quantity: 3 }] });
+
+    expect(executeTransaction).toHaveBeenCalledTimes(1);
+    expect(executeWrite).toHaveBeenCalledWith(expect.any(String), ['saving', 1, 2, 3]);
   });
 });

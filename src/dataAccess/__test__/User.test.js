@@ -1,7 +1,8 @@
-import { executeQuery3, executeSelect } from '../../db/queries';
+import { executeWrite, executeSelect, executeSelectOne } from '../../db/client';
 import {
   getUser,
   getAllUsers,
+  getUserProgress,
   surveyDone,
   tourDone,
   updateSurveyDone,
@@ -10,7 +11,7 @@ import {
   updateName,
 } from '../User';
 
-jest.mock('../../db/queries');
+jest.mock('../../db/client');
 
 afterEach(() => {
   jest.clearAllMocks();
@@ -18,16 +19,19 @@ afterEach(() => {
 
 describe('User dataAccess', () => {
   it('getUser returns first matching row', async () => {
-    executeSelect.mockResolvedValueOnce([{ id: 1, name: 'Juan' }]);
+    executeSelectOne.mockResolvedValueOnce({ id: 1, name: 'Juan' });
 
     const result = await getUser(1);
 
     expect(result).toEqual({ id: 1, name: 'Juan' });
-    expect(executeSelect).toHaveBeenCalledWith(`SELECT * FROM User WHERE id = ?`, [1]);
+    expect(executeSelectOne).toHaveBeenCalledWith(
+      expect.stringContaining('SELECT * FROM User WHERE id = ?'),
+      [1]
+    );
   });
 
   it('getUser returns a default new User when no rows found', async () => {
-    executeSelect.mockResolvedValueOnce([]);
+    executeSelectOne.mockResolvedValueOnce(null);
 
     const result = await getUser(99);
 
@@ -37,7 +41,7 @@ describe('User dataAccess', () => {
 
   it('getUser returns default user and logs error on rejection', async () => {
     const consoleSpy = jest.spyOn(console, 'log').mockImplementation(() => {});
-    executeSelect.mockRejectedValueOnce(new Error('boom'));
+    executeSelectOne.mockRejectedValueOnce(new Error('boom'));
 
     const result = await getUser(1);
 
@@ -52,7 +56,10 @@ describe('User dataAccess', () => {
     const result = await getAllUsers();
 
     expect(result).toEqual([{ id: 1 }, { id: 2 }]);
-    expect(executeSelect).toHaveBeenCalledWith(`SELECT * FROM User ORDER BY id`, []);
+    expect(executeSelect).toHaveBeenCalledWith(
+      expect.stringContaining('SELECT * FROM User ORDER BY id'),
+      []
+    );
   });
 
   it('getAllUsers returns empty array when no rows', async () => {
@@ -75,7 +82,7 @@ describe('User dataAccess', () => {
   });
 
   it('surveyDone returns true when set', async () => {
-    executeSelect.mockResolvedValueOnce([{ surveyDone: 1 }]);
+    executeSelectOne.mockResolvedValueOnce({ surveyDone: 1 });
 
     const result = await surveyDone(1);
 
@@ -83,7 +90,7 @@ describe('User dataAccess', () => {
   });
 
   it('surveyDone returns false when not set', async () => {
-    executeSelect.mockResolvedValueOnce([{ surveyDone: 0 }]);
+    executeSelectOne.mockResolvedValueOnce({ surveyDone: 0 });
 
     const result = await surveyDone(1);
 
@@ -91,26 +98,26 @@ describe('User dataAccess', () => {
   });
 
   it('surveyDone returns false when the user row does not exist', async () => {
-    executeSelect.mockResolvedValueOnce([]);
+    executeSelectOne.mockResolvedValueOnce(null);
 
     const result = await surveyDone(1);
 
     expect(result).toBe(false);
   });
 
-  it('surveyDone logs error and returns undefined on rejection', async () => {
+  it('surveyDone returns false and logs error on rejection', async () => {
     const consoleSpy = jest.spyOn(console, 'log').mockImplementation(() => {});
-    executeSelect.mockRejectedValueOnce(new Error('boom'));
+    executeSelectOne.mockRejectedValueOnce(new Error('boom'));
 
     const result = await surveyDone(1);
 
-    expect(result).toBeUndefined();
+    expect(result).toBe(false);
     expect(consoleSpy).toHaveBeenCalled();
     consoleSpy.mockRestore();
   });
 
   it('tourDone returns true when set', async () => {
-    executeSelect.mockResolvedValueOnce([{ tourDone: 1 }]);
+    executeSelectOne.mockResolvedValueOnce({ tourDone: 1 });
 
     const result = await tourDone(1);
 
@@ -118,7 +125,7 @@ describe('User dataAccess', () => {
   });
 
   it('tourDone returns false when not set', async () => {
-    executeSelect.mockResolvedValueOnce([{ tourDone: 0 }]);
+    executeSelectOne.mockResolvedValueOnce({ tourDone: 0 });
 
     const result = await tourDone(1);
 
@@ -126,49 +133,49 @@ describe('User dataAccess', () => {
   });
 
   it('tourDone returns false when the user row does not exist', async () => {
-    executeSelect.mockResolvedValueOnce([]);
+    executeSelectOne.mockResolvedValueOnce(null);
 
     const result = await tourDone(1);
 
     expect(result).toBe(false);
   });
 
-  it('tourDone logs error and returns undefined on rejection', async () => {
+  it('tourDone returns false and logs error on rejection', async () => {
     const consoleSpy = jest.spyOn(console, 'log').mockImplementation(() => {});
-    executeSelect.mockRejectedValueOnce(new Error('boom'));
+    executeSelectOne.mockRejectedValueOnce(new Error('boom'));
 
     const result = await tourDone(1);
 
-    expect(result).toBeUndefined();
+    expect(result).toBe(false);
     expect(consoleSpy).toHaveBeenCalled();
     consoleSpy.mockRestore();
   });
 
   it('updateSurveyDone runs UPDATE with 1 when change=true', async () => {
-    executeQuery3.mockResolvedValueOnce(undefined);
+    executeWrite.mockResolvedValueOnce(undefined);
 
     await updateSurveyDone(1, true);
 
-    expect(executeQuery3).toHaveBeenCalledWith(
-      `UPDATE User SET surveyDone = ? WHERE id = ?`,
+    expect(executeWrite).toHaveBeenCalledWith(
+      expect.stringContaining('UPDATE User SET surveyDone = ? WHERE id = ?'),
       [1, 1]
     );
   });
 
   it('updateSurveyDone runs UPDATE with 0 when change=false', async () => {
-    executeQuery3.mockResolvedValueOnce(undefined);
+    executeWrite.mockResolvedValueOnce(undefined);
 
     await updateSurveyDone(1, false);
 
-    expect(executeQuery3).toHaveBeenCalledWith(
-      `UPDATE User SET surveyDone = ? WHERE id = ?`,
+    expect(executeWrite).toHaveBeenCalledWith(
+      expect.stringContaining('UPDATE User SET surveyDone = ? WHERE id = ?'),
       [0, 1]
     );
   });
 
   it('updateSurveyDone logs error on rejection', async () => {
     const consoleSpy = jest.spyOn(console, 'log').mockImplementation(() => {});
-    executeQuery3.mockRejectedValueOnce(new Error('boom'));
+    executeWrite.mockRejectedValueOnce(new Error('boom'));
 
     await updateSurveyDone(1, true);
 
@@ -177,30 +184,30 @@ describe('User dataAccess', () => {
   });
 
   it('updateTourDone runs UPDATE with 1 when change=true', async () => {
-    executeQuery3.mockResolvedValueOnce(undefined);
+    executeWrite.mockResolvedValueOnce(undefined);
 
     await updateTourDone(1, true);
 
-    expect(executeQuery3).toHaveBeenCalledWith(
-      `UPDATE User SET tourDone = ? WHERE id = ?`,
+    expect(executeWrite).toHaveBeenCalledWith(
+      expect.stringContaining('UPDATE User SET tourDone = ? WHERE id = ?'),
       [1, 1]
     );
   });
 
   it('updateTourDone runs UPDATE with 0 when change=false', async () => {
-    executeQuery3.mockResolvedValueOnce(undefined);
+    executeWrite.mockResolvedValueOnce(undefined);
 
     await updateTourDone(1, false);
 
-    expect(executeQuery3).toHaveBeenCalledWith(
-      `UPDATE User SET tourDone = ? WHERE id = ?`,
+    expect(executeWrite).toHaveBeenCalledWith(
+      expect.stringContaining('UPDATE User SET tourDone = ? WHERE id = ?'),
       [0, 1]
     );
   });
 
   it('updateTourDone logs error on rejection', async () => {
     const consoleSpy = jest.spyOn(console, 'log').mockImplementation(() => {});
-    executeQuery3.mockRejectedValueOnce(new Error('boom'));
+    executeWrite.mockRejectedValueOnce(new Error('boom'));
 
     await updateTourDone(1, true);
 
@@ -209,19 +216,19 @@ describe('User dataAccess', () => {
   });
 
   it('updatePhoto updates the photo field', async () => {
-    executeQuery3.mockResolvedValueOnce(undefined);
+    executeWrite.mockResolvedValueOnce(undefined);
 
     await updatePhoto({ id: 1, photo: 'foto.png' });
 
-    expect(executeQuery3).toHaveBeenCalledWith(
-      `UPDATE User SET photo = ? WHERE id = ?`,
+    expect(executeWrite).toHaveBeenCalledWith(
+      expect.stringContaining('UPDATE User SET photo = ? WHERE id = ?'),
       ['foto.png', 1]
     );
   });
 
   it('updatePhoto logs error on rejection', async () => {
     const consoleSpy = jest.spyOn(console, 'log').mockImplementation(() => {});
-    executeQuery3.mockRejectedValueOnce(new Error('boom'));
+    executeWrite.mockRejectedValueOnce(new Error('boom'));
 
     await updatePhoto({ id: 1, photo: 'foto.png' });
 
@@ -230,19 +237,19 @@ describe('User dataAccess', () => {
   });
 
   it('updateName updates the name field', async () => {
-    executeQuery3.mockResolvedValueOnce(undefined);
+    executeWrite.mockResolvedValueOnce(undefined);
 
     await updateName({ id: 1, name: 'Juana' });
 
-    expect(executeQuery3).toHaveBeenCalledWith(
-      `UPDATE User SET name = ? WHERE id = ?`,
+    expect(executeWrite).toHaveBeenCalledWith(
+      expect.stringContaining('UPDATE User SET name = ? WHERE id = ?'),
       ['Juana', 1]
     );
   });
 
   it('updateName logs error on rejection', async () => {
     const consoleSpy = jest.spyOn(console, 'log').mockImplementation(() => {});
-    executeQuery3.mockRejectedValueOnce(new Error('boom'));
+    executeWrite.mockRejectedValueOnce(new Error('boom'));
 
     await updateName({ id: 1, name: 'Juana' });
 
@@ -251,42 +258,60 @@ describe('User dataAccess', () => {
   });
 
   it('updateSurveyDone uses default id and change when not provided', async () => {
-    executeQuery3.mockResolvedValueOnce(undefined);
+    executeWrite.mockResolvedValueOnce(undefined);
 
     await updateSurveyDone();
 
-    expect(executeQuery3).toHaveBeenCalledWith(
-      `UPDATE User SET surveyDone = ? WHERE id = ?`,
+    expect(executeWrite).toHaveBeenCalledWith(
+      expect.stringContaining('UPDATE User SET surveyDone = ? WHERE id = ?'),
       [1, 1]
     );
   });
 
   it('updateTourDone uses default id and change when not provided', async () => {
-    executeQuery3.mockResolvedValueOnce(undefined);
+    executeWrite.mockResolvedValueOnce(undefined);
 
     await updateTourDone();
 
-    expect(executeQuery3).toHaveBeenCalledWith(
-      `UPDATE User SET tourDone = ? WHERE id = ?`,
+    expect(executeWrite).toHaveBeenCalledWith(
+      expect.stringContaining('UPDATE User SET tourDone = ? WHERE id = ?'),
       [1, 1]
     );
   });
 
   it('surveyDone uses default id when not provided', async () => {
-    executeSelect.mockResolvedValueOnce([{ surveyDone: 1 }]);
+    executeSelectOne.mockResolvedValueOnce({ surveyDone: 1 });
 
     const result = await surveyDone();
 
     expect(result).toBe(true);
-    expect(executeSelect).toHaveBeenCalledWith(`SELECT * FROM User WHERE id = ?`, [1]);
+    expect(executeSelectOne).toHaveBeenCalledWith(expect.any(String), [1]);
   });
 
   it('tourDone uses default id when not provided', async () => {
-    executeSelect.mockResolvedValueOnce([{ tourDone: 1 }]);
+    executeSelectOne.mockResolvedValueOnce({ tourDone: 1 });
 
     const result = await tourDone();
 
     expect(result).toBe(true);
-    expect(executeSelect).toHaveBeenCalledWith(`SELECT * FROM User WHERE id = ?`, [1]);
+    expect(executeSelectOne).toHaveBeenCalledWith(expect.any(String), [1]);
+  });
+  it('getUserProgress reads both flags with a single query', async () => {
+    executeSelectOne.mockResolvedValueOnce({ surveyDone: 1, tourDone: 0 });
+
+    const result = await getUserProgress(1);
+
+    expect(result).toEqual({ surveyDone: true, tourDone: false });
+    expect(executeSelectOne).toHaveBeenCalledTimes(1);
+    expect(executeSelectOne).toHaveBeenCalledWith(
+      expect.stringContaining('SELECT surveyDone, tourDone FROM User WHERE id = ?'),
+      [1]
+    );
+  });
+
+  it('getUserProgress falls back to false for a missing row', async () => {
+    executeSelectOne.mockResolvedValueOnce(null);
+
+    expect(await getUserProgress(99)).toEqual({ surveyDone: false, tourDone: false });
   });
 });
