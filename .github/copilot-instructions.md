@@ -68,27 +68,32 @@ All defined in `src/screens/WalletLearning/AddRemove/` (except `PracticeContext`
 
 Historical note: wallet/savings/user used to be one `AddRemoveContext`. It was split because bundling them meant any single balance change re-rendered every consumer, including screens that only cared about a different domain (e.g. changing a wallet bill count re-rendered the savings screen too).
 
-### Database Schema (6 tables)
+### Database Schema (5 tables)
 
 | Table | Purpose |
 |-------|---------|
 | `User` | User profiles (name, photo, survey/tour completion) |
 | `Money` | Master list of bill/coin denominations with images |
-| `Wallet` | User's wallet contents (quantity per denomination) |
-| `Saving` | User's savings contents (quantity per denomination) |
+| `MoneyHolding` | What the user holds, per denomination, with `kind` = `'wallet'` or `'saving'` |
 | `Wish` | User's savings goals |
 | `PaymentSimulationSettings` | Simulated payment-method config (enabled cards, account balance, etc.) |
 
-Schema DDL and seed data live in `src/constants/bdStructure.js`.
+**All SQL lives in `.sql` files under `src/db/sql/`** — never build SQL strings in JavaScript. Runtime files declare named statements (`-- name: selectById`) read through `statementsOf()` from `src/db/sqlFile.js`; migration files are executed whole.
+
+The schema is versioned with `PRAGMA user_version`. `src/db/client.js` holds the connection, executors and migration runner; `src/db/migrations.js` the numbered list plus legacy-baseline detection; `src/db/seeds.js` the reference data; `src/db/pragma.js` the dynamic PRAGMAs.
+
+To change the schema, add a new numbered `.sql` under `src/db/sql/migrations/` and append its entry — never edit a published migration.
+
+`.sql` files are inlined at build time (`babel-plugin-inline-import`), so editing an existing one needs `expo start --clear` / `jest --clearCache`.
 
 ### Data Access Layer (`src/dataAccess/`)
 
-- `dineroBase.js` — generic CRUD for wallet/savings tables
-- `Wallet.js`, `Savings.js` — wrap dineroBase with table-specific queries
-- `User.js`, `Money.js`, `Wish.js` — direct SQL queries
-- `Money.js` uses in-memory caching (`billsCache`, `coinsCache`)
+- `moneyHolding.js` — `createHoldingAccess(kind)` factory over the single `MoneyHolding` table
+- `Wallet.js`, `Savings.js` — bind that factory to `'wallet'` / `'saving'`, and expose `applyWalletChanges` / `applySavingChanges` for batched writes (one transaction, one cleanup DELETE)
+- `User.js`, `Money.js`, `Wish.js`, `PaymentSimulationSettings.js` — one `.sql` file each
+- `Money.js` caches denominations in memory (they are seed data and never change)
 
-DB query helpers are in `src/db/queries.js`: `executeQuery3` (write), `executeSelect` (read many), `executeSelectForSingle` (read one).
+DB helpers are in `src/db/client.js`: `executeWrite` (INSERT/UPDATE/DELETE), `executeSelect` (read many), `executeSelectOne` (read one), `executeTransaction` (batch writes). The connection is one lazy promise — the first helper called opens the database and runs migrations, everyone else awaits that same promise.
 
 ## Key Conventions
 
@@ -125,7 +130,7 @@ SVGs are imported as React components via `react-native-svg-transformer` (config
 
 ### Notifications
 
-Toast messages use `react-native-flash-message` via helpers in `src/utils/functions/toastNotifcation.js`.
+User feedback goes through `toastNotification(message, type)` in `src/utils/functions/toastNotifcation.js`, which raises a **blocking native `Alert`** — not a toast, despite the name. This is deliberate: floating toasts were not being noticed by the users this app targets (see c8b690f, which moved them bottom → center → `autoHide: false` → `Alert`). `type` is one of success / warning / danger / info and only picks the title.
 
 ### Multi-Step Flows
 

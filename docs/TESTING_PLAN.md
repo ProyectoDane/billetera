@@ -10,7 +10,7 @@
 - **Cobertura de tests unitarios: OBJETIVO CUMPLIDO ✅**
   - **111 test suites / 706 tests, 100% passing** (`npx jest`).
   - Cobertura global (`npx jest --coverage`): **92.56% statements / 80.51% branches / 90.93% functions / 94.42% lines** — los 4 objetivos de 80% están superados.
-  - Cubre: `src/dataAccess/*`, `src/db/queries.js`, los 3 Context providers (`AddRemoveContext`, `ManualPaymentContext`, `PracticeContext`), los 26 componentes de `src/components/`, todas las pantallas de `src/screens/WalletLearning/*` (18 subcarpetas) y `src/screens/Home`, y las 30 subcarpetas de `src/screens/DigitalPayment/`.
+  - Cubre: `src/dataAccess/*`, `src/db/client.js`, los 3 Context providers (`AddRemoveContext`, `ManualPaymentContext`, `PracticeContext`), los 26 componentes de `src/components/`, todas las pantallas de `src/screens/WalletLearning/*` (18 subcarpetas) y `src/screens/Home`, y las 30 subcarpetas de `src/screens/DigitalPayment/`.
 - **Detox — setup base (parcial, sin build/emulador validado end-to-end):**
   - `detox@20.51.4` instalado como devDependency.
   - `.detoxrc.js` en la raíz: apps `android.debug`/`android.release`, device `emulator` (AVD `Medium_Phone_API_36`, ya existe en esta máquina).
@@ -83,7 +83,7 @@
 2. **Fase 1 — Infraestructura de cobertura y convenciones** (helpers de mocks para SQLite, contexts,
    navigation ya existentes; mocks reutilizables para `expo-sqlite`, `expo-local-authentication`,
    `expo-image-picker`, `expo-camera`, etc.).
-3. **Fase 2 — Tests unitarios de capa de datos** (`src/dataAccess/*`, `src/db/queries.js`): es la base
+3. **Fase 2 — Tests unitarios de capa de datos** (`src/dataAccess/*`, `src/db/client.js`): es la base
    más fácil de llevar a alta cobertura y desbloquea tests de screens que dependen de ella.
 4. **Fase 3 — Tests de Context providers** (`AddRemoveContext`, `ManualPaymentContext`,
    `PracticeContext`).
