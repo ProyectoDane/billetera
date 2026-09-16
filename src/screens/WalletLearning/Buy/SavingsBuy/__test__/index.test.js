@@ -17,17 +17,17 @@ const pressCalculatorButton = (utils) => {
 describe('Should render SavingsBuy screen', () => {
   beforeAll(() => {
     jest.spyOn(SavingsDataAccess, 'getDineroSaving').mockResolvedValue(mockMoney);
-    jest.spyOn(SavingsDataAccess, 'deleteMoneySaving').mockResolvedValue();
+    jest.spyOn(SavingsDataAccess, 'applySavingChanges').mockResolvedValue();
   });
 
   afterEach(() => {
     SavingsDataAccess.getDineroSaving.mockClear();
-    SavingsDataAccess.deleteMoneySaving.mockClear();
+    SavingsDataAccess.applySavingChanges.mockClear();
   });
 
   afterAll(() => {
     SavingsDataAccess.getDineroSaving.mockRestore();
-    SavingsDataAccess.deleteMoneySaving.mockRestore();
+    SavingsDataAccess.applySavingChanges.mockRestore();
   });
 
   it('Should render the current savings balance', async () => {
@@ -68,7 +68,7 @@ describe('Should render SavingsBuy screen', () => {
     await waitFor(() => expect(getByText('USAR SUGERIDO')).toBeTruthy());
     fireEvent.press(getByText('USAR SUGERIDO'));
 
-    await waitFor(() => expect(SavingsDataAccess.deleteMoneySaving).toBeCalled());
+    await waitFor(() => expect(SavingsDataAccess.applySavingChanges).toBeCalled());
     expect(setPurchase).toBeCalledWith(true);
     expect(forceRefresh).toBeCalled();
     expect(navigation.navigate).toBeCalledWith(SCREEN_NAME.HOME);

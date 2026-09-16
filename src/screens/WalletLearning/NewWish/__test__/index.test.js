@@ -121,7 +121,7 @@ describe('Should render NewWish screen', () => {
         name: 'PELOTA',
         value: 3000,
       }));
-      expect(getWishByIdSpy).toHaveBeenCalledWith(editParams.wishId);
+      expect(getWishByIdSpy).not.toHaveBeenCalled();
       expect(navigation.navigate).toBeCalledWith('DESEOS');
 
       getWishByIdSpy.mockRestore();

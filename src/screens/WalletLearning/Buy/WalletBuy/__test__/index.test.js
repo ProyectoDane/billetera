@@ -17,17 +17,17 @@ const pressCalculatorButton = (utils) => {
 describe('Should render WalletBuy screen', () => {
   beforeAll(() => {
     jest.spyOn(WalletDataAccess, 'getDineroWallet').mockResolvedValue(mockMoney);
-    jest.spyOn(WalletDataAccess, 'deleteMoneyWallet').mockResolvedValue();
+    jest.spyOn(WalletDataAccess, 'applyWalletChanges').mockResolvedValue();
   });
 
   afterEach(() => {
     WalletDataAccess.getDineroWallet.mockClear();
-    WalletDataAccess.deleteMoneyWallet.mockClear();
+    WalletDataAccess.applyWalletChanges.mockClear();
   });
 
   afterAll(() => {
     WalletDataAccess.getDineroWallet.mockRestore();
-    WalletDataAccess.deleteMoneyWallet.mockRestore();
+    WalletDataAccess.applyWalletChanges.mockRestore();
   });
 
   it('Should render the current wallet balance', async () => {
@@ -68,7 +68,7 @@ describe('Should render WalletBuy screen', () => {
     await waitFor(() => expect(getByText('USAR SUGERIDO')).toBeTruthy());
     fireEvent.press(getByText('USAR SUGERIDO'));
 
-    await waitFor(() => expect(WalletDataAccess.deleteMoneyWallet).toBeCalled());
+    await waitFor(() => expect(WalletDataAccess.applyWalletChanges).toBeCalled());
     expect(setPurchase).toBeCalledWith(true);
     expect(forceRefresh).toBeCalled();
     expect(navigation.navigate).toBeCalledWith(SCREEN_NAME.HOME);
@@ -124,7 +124,7 @@ describe('Should render WalletBuy screen', () => {
 
     fireEvent.press(getByText('USAR SUGERIDO'));
 
-    await waitFor(() => expect(WalletDataAccess.deleteMoneyWallet).toBeCalled());
+    await waitFor(() => expect(WalletDataAccess.applyWalletChanges).toBeCalled());
     await waitFor(() => expect(WalletDataAccess.getDineroWallet.mock.calls.length).toBeGreaterThan(1));
   });
 });

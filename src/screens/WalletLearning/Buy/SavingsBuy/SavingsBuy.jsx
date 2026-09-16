@@ -3,7 +3,7 @@ import {useNavigation} from 'expo-router/react-navigation';
 
 import {ManualPaymentContext} from '../../AddRemove/ManualPaymentContext';
 import {AddRemoveContext} from '../../AddRemove/AddRemoveContext';
-import {deleteMoneySaving, getDineroSaving} from '../../../../dataAccess/Savings';
+import {applySavingChanges, getDineroSaving} from '../../../../dataAccess/Savings';
 import {SCREEN_NAME} from '../../../../constants';
 import BuyBaseScreen from '../BuyBaseScreen/BuyBaseScreen';
 
@@ -37,7 +37,7 @@ const SavingsBuy = () => {
       initialCoins={initialCoinsMoneySavings}
       initialBills={initialBillsMoneySavings}
       getDinero={getDineroSaving}
-      deleteMoney={deleteMoneySaving}
+      applyChanges={applySavingChanges}
       handleManualPay={handleManualPay}
     />
   );

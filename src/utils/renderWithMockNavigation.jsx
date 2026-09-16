@@ -49,7 +49,7 @@ export const defaultAddRemoveContextValue = {
   hasPurchase: false,
   setPurchase: jest.fn(),
 
-  appRefresh: null,
+  reloadMoney: jest.fn(async () => {}),
   forceRefresh: jest.fn(),
   waitRefresh: jest.fn(async () => {}),
   wait: jest.fn(async () => {}),

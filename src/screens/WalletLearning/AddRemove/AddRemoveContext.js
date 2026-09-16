@@ -1,4 +1,6 @@
-import React, { useState, createContext } from 'react';
+import React, { useCallback, useState, createContext } from 'react';
+
+import getMoney from '../../../utils/functions/loadMoneyToContext';
 
 export const AddRemoveContext = createContext();
 
@@ -23,18 +25,51 @@ export const AddRemoveProvider = ({ children }) => {
 
   const [currentUser, setCurrentUser] = useState({});
   const [hasPurchase, setPurchase] = useState(false);
-  const [appRefresh, setAppRefresh] = useState(null);
 
-  const forceRefresh = () => setAppRefresh(new Date());
+  const applyMoney = useCallback((snapshot) => {
+    const {
+      totalBilletesWallet,
+      totalCoinsWallet,
+      totalWallet,
+      totalBilletesSavings,
+      totalCoinsSavings,
+      totalSavings,
+    } = snapshot;
 
-  const waitRefresh = async () => {
-    forceRefresh();
-    await wait();
-  };
+    setInitialBillsMoneyWallet(totalBilletesWallet);
+    setActualBillsMoneyWallet(totalBilletesWallet);
+    setInitialCoinsMoneyWallet(totalCoinsWallet);
+    setActualCoinsMoneyWallet(totalCoinsWallet);
+    setTotalMoneyWallet(totalWallet);
+    setActualMoneyWallet(totalWallet);
+    setActualBills(totalBilletesWallet);
+    setActualCoins(totalCoinsWallet);
 
-  const wait = async (ms = 1000) => {
-    await new Promise((resolve) => setTimeout(resolve, ms));
-  };
+    setInitialBillsMoneySavings(totalBilletesSavings);
+    setActualBillsMoneySavings(totalBilletesSavings);
+    setInitialCoinsMoneySavings(totalCoinsSavings);
+    setActualCoinsMoneySavings(totalCoinsSavings);
+    setTotalMoneySavings(totalSavings);
+    setActualMoneySavings(totalSavings);
+    setActualBillsSavings(totalBilletesSavings);
+    setActualCoinsSavings(totalCoinsSavings);
+  }, []);
+
+  const reloadMoney = useCallback(
+    async (userId) => {
+      if (!userId) return;
+      applyMoney(await getMoney(userId));
+    },
+    [applyMoney]
+  );
+
+  const currentUserId = currentUser?.id;
+
+  const waitRefresh = useCallback(() => reloadMoney(currentUserId), [reloadMoney, currentUserId]);
+
+  const forceRefresh = useCallback(() => {
+    reloadMoney(currentUserId);
+  }, [reloadMoney, currentUserId]);
 
   return (
     <AddRemoveContext.Provider
@@ -82,10 +117,9 @@ export const AddRemoveProvider = ({ children }) => {
         hasPurchase,
         setPurchase,
 
-        appRefresh,
+        reloadMoney,
         forceRefresh,
         waitRefresh,
-        wait,
       }}>
       {children}
     </AddRemoveContext.Provider>

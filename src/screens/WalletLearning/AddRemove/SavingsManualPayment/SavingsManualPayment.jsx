@@ -27,11 +27,10 @@ export default function SavingsManualPayment({navigation}) {
     await innerSaveManualPaymentSavings(currentUser.id, initialCoins, actualCoins, initialBills, actualBills);
     await waitRefresh();
     if (totalPaymentSavings === 0) {
-      toastNotification('SE REALIZO EL PAGO CORRECTAMENTE!', 'success', 'success');
+      toastNotification('SE REALIZO EL PAGO CORRECTAMENTE!', 'success');
     } else {
       toastNotification(
         `ACORDATE DE CARGAR TU VUELTO DE ${formatNum(Math.abs(totalPaymentSavings))} EN TUS AHORROS !`,
-        'info',
         'info',
       );
     }

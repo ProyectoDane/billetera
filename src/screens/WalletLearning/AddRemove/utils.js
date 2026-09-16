@@ -1,12 +1,5 @@
-import {
-  deleteMoneyWallet,
-  insertMoneyToWallet,
-} from '../../../dataAccess/Wallet';
-
-import {
-  deleteMoneySaving,
-  insertMoneyToSaving,
-} from '../../../dataAccess/Savings';
+import { applyWalletChanges } from '../../../dataAccess/Wallet';
+import { applySavingChanges } from '../../../dataAccess/Savings';
 
 export function calcularEntraSale(subMoney, addMoney, initialList, novedades) {
   let moneyLength = novedades.length;
@@ -30,6 +23,16 @@ export function calcularEntraSale(subMoney, addMoney, initialList, novedades) {
   }
 }
 
+const collectChanges = (initialCoins, coins, initialBills, bills) => {
+  const added = [];
+  const removed = [];
+
+  calcularEntraSale(removed, added, initialCoins, coins);
+  calcularEntraSale(removed, added, initialBills, bills);
+
+  return { added, removed };
+};
+
 export async function innerSaveAddRemove(
   userId,
   initialCoinsMoneyWallet,
@@ -37,30 +40,10 @@ export async function innerSaveAddRemove(
   initialBillsMoneyWallet,
   bills,
 ) {
-  let start = new Date();
-  let addMoney = [];
-  let subMoney = [];
-
-  calcularEntraSale(subMoney, addMoney, initialCoinsMoneyWallet, coins);
-  calcularEntraSale(subMoney, addMoney, initialBillsMoneyWallet, bills);
-
-  if (addMoney.length) {
-    for (let property in addMoney) {
-      const { money_id, quantity } = addMoney[property];
-      await insertMoneyToWallet(userId, money_id, quantity);
-    }
-  }
-
-  if (subMoney.length) {
-    for (let property in subMoney) {
-      const { money_id, quantity } = subMoney[property];
-      await deleteMoneyWallet(userId, money_id, quantity);
-    }
-  }
-  let end = new Date();
-  const diff = end - start;
-  console.log(`innerSaveAddRemove took ${diff} ms for userId ${userId}`);
+  const changes = collectChanges(initialCoinsMoneyWallet, coins, initialBillsMoneyWallet, bills);
+  await applyWalletChanges(userId, changes);
 }
+
 export async function innerSaveAddRemoveSavings(
   userId,
   initialCoinsMoneyWallet,
@@ -68,25 +51,8 @@ export async function innerSaveAddRemoveSavings(
   initialBillsMoneyWallet,
   bills,
 ) {
-  let addMoney = [];
-  let subMoney = [];
-
-  calcularEntraSale(subMoney, addMoney, initialCoinsMoneyWallet, coins);
-  calcularEntraSale(subMoney, addMoney, initialBillsMoneyWallet, bills);
-
-  if (addMoney.length) {
-    for (let property in addMoney) {
-      const { money_id, quantity } = addMoney[property];
-      await insertMoneyToSaving(userId, money_id, quantity);
-    }
-  }
-
-  if (subMoney.length) {
-    for (let property in subMoney) {
-      const { money_id, quantity } = subMoney[property];
-      await deleteMoneySaving(userId, money_id, quantity);
-    }
-  }
+  const changes = collectChanges(initialCoinsMoneyWallet, coins, initialBillsMoneyWallet, bills);
+  await applySavingChanges(userId, changes);
 }
 
 export function calcularEntraSaleManualPayment(
@@ -128,6 +94,15 @@ export function calcularEntraSaleManualPaymentV2(
   }
 }
 
+const collectSpent = (initialCoins, coins, initialBills, bills) => {
+  const removed = [];
+
+  calcularEntraSaleManualPaymentV2(removed, initialCoins, coins);
+  calcularEntraSaleManualPaymentV2(removed, initialBills, bills);
+
+  return { removed };
+};
+
 export async function innerSaveManualPayment(
   userId,
   initialCoinsMoneyWallet,
@@ -135,17 +110,8 @@ export async function innerSaveManualPayment(
   initialBillsMoneyWallet,
   bills,
 ) {
-  let subMoney = [];
-
-  calcularEntraSaleManualPaymentV2(subMoney, initialCoinsMoneyWallet, coins);
-  calcularEntraSaleManualPaymentV2(subMoney, initialBillsMoneyWallet, bills);
-
-  if (subMoney.length) {
-    for (let property in subMoney) {
-      const { money_id, quantity } = subMoney[property];
-      await deleteMoneyWallet(userId, money_id, quantity);
-    }
-  }
+  const changes = collectSpent(initialCoinsMoneyWallet, coins, initialBillsMoneyWallet, bills);
+  await applyWalletChanges(userId, changes);
 }
 
 export async function innerSaveManualPaymentSavings(
@@ -155,13 +121,6 @@ export async function innerSaveManualPaymentSavings(
   initialBillsMoneySavings,
   bills,
 ) {
-  let subMoney = [];
-
-  calcularEntraSaleManualPaymentV2(subMoney, initialCoinsMoneySavings, coins);
-  calcularEntraSaleManualPaymentV2(subMoney, initialBillsMoneySavings, bills);
-
-  for (let elem of subMoney) {
-    const { money_id, quantity } = elem;
-    await deleteMoneySaving(userId, money_id, quantity);
-  }
+  const changes = collectSpent(initialCoinsMoneySavings, coins, initialBillsMoneySavings, bills);
+  await applySavingChanges(userId, changes);
 }

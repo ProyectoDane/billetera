@@ -27,7 +27,7 @@ export default function AddRemoveWallet({navigation}) {
   const handleSave = async () => {
     await innerSaveAddRemove(currentUser.id, initialCoins, actualCoins, initialBills, actualBills);
     await waitRefresh();
-    toastNotification('SE ACTUALIZO EL DINERO CORRECTAMENTE!', 'success', 'success');
+    toastNotification('SE ACTUALIZO EL DINERO CORRECTAMENTE!', 'success');
     navigation.navigate(SCREEN_NAME.HOME);
   };
 
