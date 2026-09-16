@@ -42,3 +42,7 @@ jest.mock('expo-camera', () => {
 });
 
 jest.spyOn(Alert, 'alert');
+
+jest.mock('react-native-safe-area-context', () =>
+  require('react-native-safe-area-context/jest/mock').default
+);
