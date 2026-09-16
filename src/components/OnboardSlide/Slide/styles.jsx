@@ -1,10 +1,7 @@
-import { StyleSheet, Dimensions } from 'react-native';
-
-const { width } = Dimensions.get('screen');
+import { StyleSheet } from 'react-native';
 
 const styles = StyleSheet.create({
   slide: {
-    width,
     marginTop: 10,
     alignItems: 'center',
   },

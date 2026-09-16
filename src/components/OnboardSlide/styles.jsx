@@ -1,10 +1,8 @@
-import { StyleSheet, Dimensions } from 'react-native';
-
-const { width } = Dimensions.get('screen');
+import { StyleSheet } from 'react-native';
 
 const styles = StyleSheet.create({
   indicatorContainer: {
-    width,
+    alignSelf: 'stretch',
     marginTop: 15,
     flexDirection: 'row',
     paddingHorizontal: 5 ,
