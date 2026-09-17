@@ -1,8 +1,7 @@
-import React, {useContext, useEffect} from 'react';
+import React, {useEffect} from 'react';
 import {ScrollView, Text, TouchableOpacity, View} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
 
-import {AddRemoveContext} from '../AddRemove/AddRemoveContext';
 
 import {SCREEN_NAME} from '../../../constants';
 import {styles} from './styles';
@@ -23,9 +22,12 @@ import Amount from '../../../components/Amount/Amount';
 import CardActions from '../../../components/Card/CardActions';
 import CardContent from '../../../components/Card/CardContent';
 import {appNavigationScreenOptions} from '../../../constants/navigation';
+import { useWalletMoney, useSavingsMoney, useUser } from '../../../context/MoneyContext';
 
 const HomeScreen = ({ navigation }) => {
-  const { totalMoneyWallet, totalMoneySavings, currentUser, hasPurchase } = useContext(AddRemoveContext);
+  const { totalMoneyWallet } = useWalletMoney();
+  const { totalMoneySavings } = useSavingsMoney();
+  const { currentUser, hasPurchase } = useUser();
 
   useEffect(() => {
     const isDone = async () => {

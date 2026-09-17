@@ -47,17 +47,18 @@ SQLite (expo-sqlite) → src/dataAccess/ → Context API → Pantallas/Component
 
 ### Estado global (Context API, sin Redux)
 
-Cinco Context providers, todos montados en `App.js`, cada uno memoizando su `value` para no re-renderizar pantallas que no les corresponde:
+Un `MoneyProvider` (`src/context/MoneyContext.jsx`) que expone cuatro contexts memoizados por separado, más dos providers propios de flujos, todos montados en `App.js`:
 
 | Context | Qué guarda |
 |---|---|
 | `WalletMoneyContext` | Billetes/monedas y totales de "Mi Billetera" |
 | `SavingsMoneyContext` | Billetes/monedas y totales de "Mis Ahorros" |
-| `UserContext` | Usuario actual, flag de compra en curso, refresh global |
+| `UserContext` | Usuario actual y flag de compra en curso |
+| `MoneyActionsContext` | `reloadMoney`, `forceRefresh`, `waitRefresh` — callbacks de identidad estable; quien sólo dispara una recarga no re-renderiza cuando cambian los números |
 | `ManualPaymentContext` | Estado del flujo de pago manual (vuelto) |
 | `PracticeContext` | PIN/patrón definido durante el flujo "Quiero practicar" |
 
-Antes eran dos contexts (`AddRemoveContext` + `ManualPaymentContext`); `AddRemoveContext` mezclaba wallet + savings + usuario en un solo objeto, así que cualquier cambio de saldo re-renderizaba pantallas que no tenían nada que ver. Se separó por dominio para que cada pantalla solo escuche los datos que realmente usa.
+Antes era un solo `AddRemoveContext` con wallet + savings + usuario en un objeto sin memoizar, así que cualquier cambio de saldo re-renderizaba pantallas que no tenían nada que ver. Un solo provider alimenta los cuatro contexts para que `reloadMoney` siga cargando billetera y ahorros de una; cada pantalla se suscribe sólo al dominio que usa vía `useWalletMoney()`, `useSavingsMoney()`, `useUser()` o `useMoneyActions()`. El aislamiento está verificado con tests de conteo de commits (`src/context/__test__`).
 
 ### Theming
 
@@ -157,5 +158,5 @@ Pantallas agrupadas por dominio bajo `src/screens/`: `DigitalPayment/` (login bi
 
 ### Testing
 
-- `import { render } from '../../../utils/test-utils'` (no directo de `@testing-library/react-native`) — envuelve el componente con mocks de navegación y de los 5 Context providers (`src/utils/renderWithMockNavigation.jsx`).
+- `import { render } from '../../../utils/test-utils'` (no directo de `@testing-library/react-native`) — envuelve el componente con mocks de navegación y de todos los Context providers (`src/utils/renderWithMockNavigation.jsx`).
 - Mocks de librerías nativas (cámara, autenticación biométrica, íconos) en `jest-setup.js` y `src/db/__mocks__/queries.js`.

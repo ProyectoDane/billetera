@@ -1,16 +1,16 @@
-import React, { useContext } from 'react';
+import React from 'react';
 import { Image, TouchableOpacity } from 'react-native';
 import { useNavigation, useRoute } from 'expo-router/react-navigation';
 import { FontAwesome5 } from '@expo/vector-icons';
 
 import { colors, SCREEN_NAME } from '../../constants';
-import { AddRemoveContext } from '../../screens/WalletLearning/AddRemove/AddRemoveContext';
+import { useUser } from '../../context/MoneyContext';
 
 const ProfileButton = ({ sizeIcon = 24, colorIcon = 'white' }) => {
   const navigation = useNavigation();
   const route = useRoute();
 
-  const { currentUser } = useContext(AddRemoveContext);
+  const { currentUser } = useUser();
 
   if (route.name === SCREEN_NAME.PROFILE) return null;
 

@@ -1,4 +1,4 @@
-import React, {useState, useRef, useCallback, useContext} from 'react';
+import React, {useState, useRef, useCallback} from 'react';
 import { FlatList, View } from 'react-native';
 
 import Indicators from './Indicators';
@@ -9,10 +9,10 @@ import { SCREEN_NAME } from '../../constants';
 
 import styles from './styles';
 import {updateTourDone} from '../../dataAccess/User';
-import {AddRemoveContext} from '../../screens/WalletLearning/AddRemove/AddRemoveContext';
+import { useUser } from '../../context/MoneyContext';
 
 const OnboardSlide = ({ slides = [], onDone, navigation }) => {
-  const { currentUser } = useContext(AddRemoveContext);
+  const { currentUser } = useUser();
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
   const flatListRef = useRef();
 

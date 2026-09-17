@@ -1,9 +1,8 @@
-import React, { useContext, useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { View, Text, TextInput, ScrollView, StatusBar } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Header from '../../../components/Header';
 import ActionButton from '../../../components/ActionButton';
-import { AddRemoveContext } from '../../WalletLearning/AddRemove/AddRemoveContext';
 import {
   getPaymentSettings,
   DEFAULT_PAYMENT_SETTINGS,
@@ -11,6 +10,7 @@ import {
 import { formatNum } from '../../../utils/functions/formatNum';
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
+import { useUser } from '../../../context/MoneyContext';
 
 const randomAmount = () => {
   // Monto random entre $1.000 y $50.000, redondeado a la centena.
@@ -31,7 +31,7 @@ const randomAmount = () => {
  */
 const QRPayMerchant = ({ navigation, route }) => {
   const { flowType } = route?.params || {};
-  const { currentUser } = useContext(AddRemoveContext);
+  const { currentUser } = useUser();
   const userId = currentUser?.id || 1;
 
   const [settings, setSettings] = useState(DEFAULT_PAYMENT_SETTINGS);

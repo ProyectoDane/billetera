@@ -1,20 +1,20 @@
-import React, { useContext } from 'react';
+import React from 'react';
 import { View, Text, ScrollView, TouchableOpacity, Image } from 'react-native';
 import { useNavigation } from 'expo-router/react-navigation';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import Layout from '../../components/Layout';
 import { SCREEN_NAME } from '../../constants';
-import { AddRemoveContext } from '../WalletLearning/AddRemove/AddRemoveContext';
 import styles from './styles';
 import PagoDigitalIllustration from '../../../assets/v2-raw/Frame 118.svg';
 import AprenderDineroIllustration from '../../../assets/v2-raw/Frame 117.svg';
 import ProfileImage from '../../../assets/v2-raw/Ellipse 3.svg';
 import ChevronRight from '../../../assets/v2-raw/chevron-right.svg';
+import { useUser } from '../../context/MoneyContext';
 
 const Home = () => {
   const navigation = useNavigation();
-  const { currentUser } = useContext(AddRemoveContext);
+  const { currentUser } = useUser();
 
   const handleDigitalPayment = () => {
     navigation.navigate(SCREEN_NAME.DIGITAL_PAYMENT);

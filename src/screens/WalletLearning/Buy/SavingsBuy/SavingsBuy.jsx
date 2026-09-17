@@ -2,23 +2,15 @@ import React, {useContext} from 'react';
 import {useNavigation} from 'expo-router/react-navigation';
 
 import {ManualPaymentContext} from '../../AddRemove/ManualPaymentContext';
-import {AddRemoveContext} from '../../AddRemove/AddRemoveContext';
 import {applySavingChanges, getDineroSaving} from '../../../../dataAccess/Savings';
 import {SCREEN_NAME} from '../../../../constants';
 import BuyBaseScreen from '../BuyBaseScreen/BuyBaseScreen';
+import { useSavingsMoney } from '../../../../context/MoneyContext';
 
 const SavingsBuy = () => {
   const navigation = useNavigation();
 
-  const {
-    setTotalMoneySavings,
-    totalMoneySavings,
-    setActualMoneySavings,
-    setInitialCoinsMoneySavings,
-    setInitialBillsMoneySavings,
-    initialCoinsMoneySavings,
-    initialBillsMoneySavings,
-  } = useContext(AddRemoveContext);
+  const { setTotalMoneySavings, totalMoneySavings, setActualMoneySavings, setInitialCoinsMoneySavings, setInitialBillsMoneySavings, initialCoinsMoneySavings, initialBillsMoneySavings } = useSavingsMoney();
 
   const {setTotalPaymentSavings} = useContext(ManualPaymentContext);
 

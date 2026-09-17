@@ -1,4 +1,4 @@
-import React, {useContext, useEffect, useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {Keyboard, ScrollView, Text, View} from 'react-native';
 import {FormProvider, useForm} from 'react-hook-form';
 import {yupResolver} from '@hookform/resolvers/yup';
@@ -15,8 +15,8 @@ import {formatAmount, formatNum} from '../../../../utils/functions/formatNum';
 import {toastNotification} from '../../../../utils/functions/toastNotifcation';
 import pagarCon from '../../../../utils/functions/calculaComoPagar';
 import ItemMoney from '../../AddRemove/components/ItemMoney';
-import {AddRemoveContext} from '../../AddRemove/AddRemoveContext';
 import {bottomButtonContainer} from '../../../../constants/styles';
+import { useUser, useMoneyActions } from '../../../../context/MoneyContext';
 
 const BuyBaseScreen = ({
   setActualTotal,
@@ -30,7 +30,8 @@ const BuyBaseScreen = ({
   applyChanges,
   handleManualPay,
 }) => {
-  const {setPurchase, forceRefresh, currentUser} = useContext(AddRemoveContext);
+  const { setPurchase, currentUser } = useUser();
+  const { forceRefresh } = useMoneyActions();
   const currentUserId = currentUser?.id;
   const [valueBuy, setValueBuy] = useState();
   const [optionBill, setOptionBill] = useState('');

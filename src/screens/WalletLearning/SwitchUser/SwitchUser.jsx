@@ -1,8 +1,7 @@
 import Layout from '../../../components/Layout';
 import {styles as WalletStyles} from '../MyWallet/styles';
 import {Image, ScrollView, View} from 'react-native';
-import React, {useContext, useEffect, useState} from 'react';
-import {AddRemoveContext} from '../AddRemove/AddRemoveContext';
+import React, {useEffect, useState} from 'react';
 import {colors, SCREEN_NAME} from '../../../constants';
 import {getAllUsers} from '../../../dataAccess/User';
 import Card from '../../../components/Card/Card';
@@ -10,6 +9,7 @@ import CardSection from '../../../components/Card/CardSection';
 import CardText from '../../../components/Card/CardText';
 import {FontAwesome5} from '@expo/vector-icons';
 import {styles as WishesStyles} from '../WishesHome/styles';
+import { useUser } from '../../../context/MoneyContext';
 
 const flexrow = {flex: 1, flexDirection: 'row', alignItems: 'center'};
 
@@ -17,7 +17,7 @@ const SwitchUser = ({ navigation }) => {
 
   const [users, setUsers] = useState([]);
 
-  const context = useContext(AddRemoveContext);
+  const context = useUser();
 
   useEffect(() => {
     let cancel = false;

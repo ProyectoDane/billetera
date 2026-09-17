@@ -1,7 +1,7 @@
 import React from 'react';
 import Root from './Root';
 
-import {AddRemoveProvider} from './src/screens/WalletLearning/AddRemove/AddRemoveContext';
+import { MoneyProvider } from './src/context/MoneyContext';
 import {ManualPaymentProvider} from './src/screens/WalletLearning/AddRemove/ManualPaymentContext';
 import ErrorBoundary from './src/components/ErrorBoundary/ErrorBoundary';
 //import * as ErrorRecovery from "expo-error-recovery";
@@ -38,11 +38,11 @@ const defaultErrorHandler = ErrorUtils.getGlobalHandler();
 const App = ({exp}) => {
   return (
     <ErrorBoundary>
-      <AddRemoveProvider>
+      <MoneyProvider>
         <ManualPaymentProvider>
           <Root/>
         </ManualPaymentProvider>
-      </AddRemoveProvider>
+      </MoneyProvider>
     </ErrorBoundary>
   );
 };

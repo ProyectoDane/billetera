@@ -1,4 +1,4 @@
-import React, {useRef, useState, useEffect, useContext} from 'react';
+import React, {useRef, useState, useEffect} from 'react';
 import { View, ActivityIndicator, useWindowDimensions } from 'react-native';
 import { WebView } from 'react-native-webview';
 import {SafeAreaView} from 'react-native-safe-area-context';
@@ -10,12 +10,12 @@ import SingleButton from '../../../components/SingleButton';
 import { styles } from './styles';
 import { labels, colors, SCREEN_NAME } from '../../../constants';
 import { updateSurveyDone, surveyDone } from '../../../dataAccess/User';
-import {AddRemoveContext} from '../AddRemove/AddRemoveContext';
+import { useUser } from '../../../context/MoneyContext';
 
 //TODO: Configurar para que se ejecute al iniciar app por primera vez.
 
 const Survey = ({ navigation, route }) => {
-  const {currentUser} = useContext(AddRemoveContext);
+  const { currentUser } = useUser();
 
   const fromTour = !!route?.params?.fromTour;
   const firstTime = !!route?.params?.firstTime;

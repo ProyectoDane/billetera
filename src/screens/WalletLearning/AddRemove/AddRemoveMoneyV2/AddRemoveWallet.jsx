@@ -1,26 +1,16 @@
-import React, {useContext} from 'react';
-import {AddRemoveContext} from '../AddRemoveContext';
+import React from 'react';
 import {innerSaveAddRemove} from '../utils';
 import {calculateChanges} from '../../../../utils/functions/calculateChanges';
 import {toastNotification} from '../../../../utils/functions/toastNotifcation';
 import {SCREEN_NAME} from '../../../../constants';
 
 import AddRemove from './AddRemove';
+import { useWalletMoney, useUser, useMoneyActions } from '../../../../context/MoneyContext';
 
 export default function AddRemoveWallet({navigation}) {
-  const {
-    actualBillsMoneyWallet: actualBills,
-    setActualBillsMoneyWallet: setActualBills,
-    actualCoinsMoneyWallet: actualCoins,
-    setActualCoinsMoneyWallet: setActualCoins,
-    totalMoneyWallet: initialTotal,
-    actualMoneyWallet: actualTotal,
-    setActualMoneyWallet: setActualTotal,
-    initialBillsMoneyWallet: initialBills,
-    initialCoinsMoneyWallet: initialCoins,
-    currentUser,
-    waitRefresh,
-  } = useContext(AddRemoveContext);
+  const { actualBillsMoneyWallet: actualBills, setActualBillsMoneyWallet: setActualBills, actualCoinsMoneyWallet: actualCoins, setActualCoinsMoneyWallet: setActualCoins, totalMoneyWallet: initialTotal, actualMoneyWallet: actualTotal, setActualMoneyWallet: setActualTotal, initialBillsMoneyWallet: initialBills, initialCoinsMoneyWallet: initialCoins } = useWalletMoney();
+  const { currentUser } = useUser();
+  const { waitRefresh } = useMoneyActions();
 
   const hasUnsavedChanges = calculateChanges(initialBills, initialCoins, actualBills, actualCoins);
 

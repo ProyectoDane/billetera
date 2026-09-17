@@ -1,15 +1,15 @@
-import React, { useContext, useState } from 'react';
+import React, { useState } from 'react';
 import { View, Text, TextInput, ScrollView, StatusBar, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Header from '../../../components/Header';
 import ActionButton from '../../../components/ActionButton';
 import Spinner from '../../../components/Spinner';
 import TipMessage from '../../../components/TipMessage';
-import { AddRemoveContext } from '../../WalletLearning/AddRemove/AddRemoveContext';
 import { isCBU, isValidCbuOrAlias } from '../../../utils/functions/cbuAliasValidation';
 import { getPaymentSettings, DEFAULT_PAYMENT_SETTINGS } from '../../../dataAccess/PaymentSimulationSettings';
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
+import { useUser } from '../../../context/MoneyContext';
 
 /**
  * Paso 1 del flujo funcional de "Pagar con Transferencia" (modo práctica):
@@ -19,7 +19,7 @@ import { SCREEN_NAME } from '../../../constants';
  * defecto si no hay configuración propia).
  */
 const TransferAliasEntry = ({ navigation }) => {
-  const { currentUser } = useContext(AddRemoveContext);
+  const { currentUser } = useUser();
   const userId = currentUser?.id || 1;
 
   const [value, setValue] = useState('');

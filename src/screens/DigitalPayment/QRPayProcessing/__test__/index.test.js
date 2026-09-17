@@ -89,7 +89,7 @@ describe('QRPayProcessing screen', () => {
     );
   }, 10000);
 
-  it('should use currentUser.id for the deduction when provided by AddRemoveContext', async () => {
+  it('should use currentUser.id for the deduction when provided by the user context', async () => {
     const replace = jest.fn();
     const params = {
       merchant: 'Kiosco',

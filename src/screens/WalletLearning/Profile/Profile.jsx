@@ -1,4 +1,4 @@
-import React, {useContext, useEffect, useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {Image, Keyboard, TouchableWithoutFeedback, useWindowDimensions, View} from 'react-native';
 import {FontAwesome5} from '@expo/vector-icons';
 
@@ -14,16 +14,13 @@ import {User} from '../../../models/User';
 import {styles} from './styles';
 import {styles as wishStyle} from '../MyWishes/styles';
 
-import {AddRemoveContext} from '../AddRemove/AddRemoveContext';
 import SingleButton from '../../../components/SingleButton';
+import { useUser } from '../../../context/MoneyContext';
 
 const Profile = ({navigation, route}) => {
   const [user, setUser] = useState(new User());
 
-  const {
-    currentUser,
-    setCurrentUser
-  } = useContext(AddRemoveContext);
+  const { currentUser, setCurrentUser } = useUser();
 
 
   useEffect(() => {

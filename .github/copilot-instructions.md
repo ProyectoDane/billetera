@@ -57,16 +57,17 @@ Screen names and titles are centralized in `src/constants/constants.js` (`SCREEN
 
 ### State Management
 
-Five React Context providers, all wrapped at the `App.js` level, all memoizing their `value` (so a change in one doesn't re-render consumers of another):
+One `MoneyProvider` (`src/context/MoneyContext.jsx`) exposes four separately memoized contexts, plus two flow-specific providers, all wrapped at the `App.js` level:
 - **`WalletMoneyContext`** — "Mi Billetera" bills/coins and totals
 - **`SavingsMoneyContext`** — "Mis Ahorros" bills/coins and totals
-- **`UserContext`** — current user, in-progress-purchase flag, app-wide refresh trigger
+- **`UserContext`** — current user, in-progress-purchase flag
+- **`MoneyActionsContext`** — `reloadMoney`, `forceRefresh`, `waitRefresh`: stable callbacks, so a screen that only triggers a reload never re-renders on data changes
 - **`ManualPaymentContext`** — manual-payment-flow (change/vuelto) state
 - **`PracticeContext`** — PIN/pattern defined during the "Quiero practicar" flow
 
-All defined in `src/screens/WalletLearning/AddRemove/` (except `PracticeContext`, in `src/screens/DigitalPayment/Practice/`). There is no Redux or other state library.
+Consume through `useWalletMoney()`, `useSavingsMoney()`, `useUser()`, `useMoneyActions()` — each throws a clear error outside the provider. `ManualPaymentContext` lives in `src/screens/WalletLearning/AddRemove/`, `PracticeContext` in `src/screens/DigitalPayment/Practice/`. Render isolation is asserted by commit-count tests in `src/context/__test__`. There is no Redux or other state library.
 
-Historical note: wallet/savings/user used to be one `AddRemoveContext`. It was split because bundling them meant any single balance change re-rendered every consumer, including screens that only cared about a different domain (e.g. changing a wallet bill count re-rendered the savings screen too).
+Historical note: wallet/savings/user used to be one unmemoized `AddRemoveContext`; any balance change re-rendered every consumer. A single provider still owns all the state so `reloadMoney` can fill wallet and savings from one load.
 
 ### Database Schema (5 tables)
 

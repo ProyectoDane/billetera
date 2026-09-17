@@ -1,26 +1,16 @@
-import React, {useContext} from 'react';
-import {AddRemoveContext} from '../AddRemoveContext';
+import React from 'react';
 import {innerSaveAddRemoveSavings} from '../utils';
 import {calculateChanges} from '../../../../utils/functions/calculateChanges';
 import {toastNotification} from '../../../../utils/functions/toastNotifcation';
 import {SCREEN_NAME} from '../../../../constants';
 
 import AddRemove from './AddRemove';
+import { useSavingsMoney, useUser, useMoneyActions } from '../../../../context/MoneyContext';
 
 export default function AddRemoveSavings({navigation}) {
-  const {
-    actualBillsSavings: actualBills,
-    setActualBillsSavings: setActualBills,
-    actualCoinsSavings: actualCoins,
-    setActualCoinsSavings: setActualCoins,
-    totalMoneySavings: initialTotal,
-    actualMoneySavings: actualTotal,
-    setActualMoneySavings: setActualTotal,
-    initialBillsMoneySavings: initialBills,
-    initialCoinsMoneySavings: initialCoins,
-    currentUser,
-    waitRefresh,
-  } = useContext(AddRemoveContext);
+  const { actualBillsSavings: actualBills, setActualBillsSavings: setActualBills, actualCoinsSavings: actualCoins, setActualCoinsSavings: setActualCoins, totalMoneySavings: initialTotal, actualMoneySavings: actualTotal, setActualMoneySavings: setActualTotal, initialBillsMoneySavings: initialBills, initialCoinsMoneySavings: initialCoins } = useSavingsMoney();
+  const { currentUser } = useUser();
+  const { waitRefresh } = useMoneyActions();
 
   const hasUnsavedChanges = calculateChanges(initialBills, initialCoins, actualBills, actualCoins);
 
