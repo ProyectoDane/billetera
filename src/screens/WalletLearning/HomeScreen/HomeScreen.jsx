@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { gradients } from '../../../theme';
 
 
 import { SCREEN_NAME } from '../../../constants';
@@ -72,7 +73,7 @@ const HomeScreen = ({ navigation }) => {
           <View style={styles.headerContainer}>
             <LinearGradient
               style={{ marginTop: 0, width: '96%', borderRadius: 10, height: 140 }}
-              colors={['rgba(0, 63, 186, 0.2)', 'rgba(0, 63, 186, 0.06)']}>
+              colors={gradients.heroCard}>
               <View style={{ flex: 1, flexDirection: 'row' }}>
                 <View style={{ flex: 0.6, marginRight: 10 }}>
                   <View style={{ flex: 1 }}>

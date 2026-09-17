@@ -1,8 +1,8 @@
 import { StyleSheet } from 'react-native';
-import { shadow } from '../../../constants/styles';
+import { colors, shadows } from '../../../theme';
 
 const shadow2 = {
-  shadowColor: 'rgba(0, 0, 0, 0.5)',
+  shadowColor: colors.overlay,
   shadowOpacity: 0.5,
   elevation: 3,
   shadowRadius: 3,
@@ -20,12 +20,12 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     width: '100%',
     minHeight: 100,
-    ...shadow
+    ...shadows.sm
   },
 
   btnText: {
     fontWeight: 'bold',
-    color: '#fffeee',
+    color: colors.textOnBrand,
   },
   shadow2: { ...shadow2 },
 });

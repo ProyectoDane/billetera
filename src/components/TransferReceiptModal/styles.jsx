@@ -1,16 +1,17 @@
 import { StyleSheet } from 'react-native';
+import { colors } from '../../theme';
 
 export default StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.6)',
+    backgroundColor: colors.overlay,
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: 24,
   },
   receiptCard: {
     width: '100%',
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.surface,
     borderRadius: 16,
     padding: 24,
     overflow: 'hidden',
@@ -26,7 +27,7 @@ export default StyleSheet.create({
     fontSize: 16,
     fontFamily: 'Roboto',
     fontWeight: '700',
-    color: '#1f4183',
+    color: colors.brand,
     textAlign: 'center',
     marginBottom: 16,
   },
@@ -36,31 +37,31 @@ export default StyleSheet.create({
   rowLabel: {
     fontSize: 11,
     fontFamily: 'Roboto',
-    color: '#666',
+    color: colors.textMuted,
   },
   rowValue: {
     fontSize: 14,
     fontFamily: 'Roboto',
     fontWeight: '700',
-    color: '#0c0c0c',
+    color: colors.text,
     marginTop: 2,
   },
   divider: {
     height: 1,
-    backgroundColor: '#eee',
+    backgroundColor: colors.divider,
     marginVertical: 12,
   },
   watermarkWrapper: {
     marginTop: 16,
     paddingTop: 12,
     borderTopWidth: 1,
-    borderTopColor: '#eee',
+    borderTopColor: colors.divider,
   },
   watermarkText: {
     fontSize: 11,
     fontFamily: 'Roboto',
     fontWeight: '700',
-    color: '#C62828',
+    color: colors.danger,
     textAlign: 'center',
     lineHeight: 16,
   },

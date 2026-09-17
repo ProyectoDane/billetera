@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import { colors } from '../../../theme';
 
 export const CARD_SPACING = 16;
 
@@ -11,15 +12,15 @@ export const cardMetrics = (windowWidth) => {
 export default StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f2f5f9',
+    backgroundColor: colors.surfaceMuted,
     paddingHorizontal: 22,
   },
   amountSummary: {
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.surface,
     borderRadius: 12,
     padding: 20,
     marginTop: 24,
-    shadowColor: '#1f4183',
+    shadowColor: colors.brand,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.08,
     shadowRadius: 12,
@@ -28,20 +29,20 @@ export default StyleSheet.create({
   amountSummaryLabel: {
     fontSize: 12,
     fontFamily: 'Roboto',
-    color: '#666',
+    color: colors.textMuted,
   },
   amountSummaryValue: {
     fontSize: 28,
     fontFamily: 'Roboto',
     fontWeight: '700',
-    color: '#0c0c0c',
+    color: colors.text,
     marginTop: 4,
   },
   sectionTitle: {
     fontSize: 12,
     fontFamily: 'Roboto',
     fontWeight: '700',
-    color: '#666',
+    color: colors.textMuted,
     marginTop: 24,
     marginBottom: 8,
     textTransform: 'uppercase',
@@ -57,14 +58,14 @@ export default StyleSheet.create({
   },
   cardSelected: {
     borderWidth: 3,
-    borderColor: '#ffffff',
+    borderColor: colors.white,
   },
   cardDisabled: {
     opacity: 0.45,
   },
   insufficientBadge: {
     alignSelf: 'flex-start',
-    backgroundColor: '#ffffffe6',
+    backgroundColor: colors.surfaceTranslucent,
     borderRadius: 6,
     paddingHorizontal: 8,
     paddingVertical: 3,
@@ -74,7 +75,7 @@ export default StyleSheet.create({
     fontSize: 11,
     fontFamily: 'Roboto',
     fontWeight: '700',
-    color: '#d63031',
+    color: colors.danger,
   },
   cardTopRow: {
     flexDirection: 'row',
@@ -85,25 +86,25 @@ export default StyleSheet.create({
     fontSize: 16,
     fontFamily: 'Roboto',
     fontWeight: '700',
-    color: '#ffffff',
+    color: colors.textOnBrand,
   },
   cardBrand: {
     fontSize: 18,
     fontFamily: 'Roboto',
     fontWeight: '700',
-    color: '#ffffff',
+    color: colors.textOnBrand,
     fontStyle: 'italic',
   },
   cardSubtitle: {
     fontSize: 13,
     fontFamily: 'Roboto',
-    color: '#ffffffcc',
+    color: colors.textOnBrandMuted,
   },
   cardNumber: {
     fontSize: 16,
     fontFamily: 'Roboto',
     fontWeight: '700',
-    color: '#ffffff',
+    color: colors.textOnBrand,
     letterSpacing: 2,
   },
   dotsWrapper: {
@@ -116,24 +117,24 @@ export default StyleSheet.create({
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: '#d9d9d9',
+    backgroundColor: colors.borderStrong,
   },
   dotActive: {
-    backgroundColor: '#1f93d1',
+    backgroundColor: colors.accent,
   },
   radioRow: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: colors.divider,
   },
   radioOuter: {
     width: 20,
     height: 20,
     borderRadius: 10,
     borderWidth: 2,
-    borderColor: '#1f93d1',
+    borderColor: colors.accent,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 12,
@@ -142,18 +143,18 @@ export default StyleSheet.create({
     width: 10,
     height: 10,
     borderRadius: 5,
-    backgroundColor: '#1f93d1',
+    backgroundColor: colors.accent,
   },
   radioLabel: {
     fontSize: 14,
     fontFamily: 'Roboto',
     fontWeight: '700',
-    color: '#0c0c0c',
+    color: colors.text,
   },
   radioValue: {
     fontSize: 13,
     fontFamily: 'Roboto',
-    color: '#666',
+    color: colors.textMuted,
     marginTop: 2,
   },
   skeletonRow: {
@@ -161,12 +162,12 @@ export default StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: colors.divider,
   },
   legalText: {
     fontSize: 11,
     fontFamily: 'Roboto',
-    color: '#999',
+    color: colors.textSubtle,
     marginTop: 16,
   },
   buttonWrapper: {

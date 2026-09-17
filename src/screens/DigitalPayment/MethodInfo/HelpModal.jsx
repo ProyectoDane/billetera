@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, Modal, TouchableOpacity, StyleSheet } from 'react-native';
 import QuickTipIcon from '../../../../assets/v2-raw/quick-tip.svg';
 import IconClose from '../../../components/IconClose/IconClose';
+import { colors } from '../../../theme';
 
 const HelpModal = ({ visible, onClose, methodTitle, helpContent }) => {
   return (
@@ -50,12 +51,12 @@ const HelpModal = ({ visible, onClose, methodTitle, helpContent }) => {
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    backgroundColor: colors.overlay,
     justifyContent: 'flex-end',
   },
   modalContainer: {
     width: '100%',
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.surface,
     borderTopLeftRadius: 16,
     borderTopRightRadius: 16,
     overflow: 'hidden',
@@ -74,7 +75,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '700',
     lineHeight: 24,
-    color: '#000000',
+    color: colors.black,
   },
   closeButton: {
     width: 24,
@@ -92,7 +93,7 @@ const styles = StyleSheet.create({
     width: 52,
     height: 52,
     borderRadius: 26,
-    backgroundColor: '#d4f0e6',
+    backgroundColor: colors.successSoft,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -102,10 +103,10 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '400',
     lineHeight: 24,
-    color: '#0c0c0c',
+    color: colors.text,
   },
   button: {
-    backgroundColor: '#1f4183',
+    backgroundColor: colors.brand,
     borderRadius: 57.59,
     height: 48,
     justifyContent: 'center',
@@ -116,7 +117,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '500',
     lineHeight: 27.64,
-    color: '#ffffff',
+    color: colors.textOnBrand,
   },
 });
 

@@ -11,6 +11,7 @@ import {
 import { alertNotification } from '../../../utils/functions/alertNotification';
 import styles from './styles';
 import { useUser } from '../../../context/MoneyContext';
+import { colors } from '../../../theme';
 
 /**
  * Valida los campos editables de "Opciones de la simulación". Todos los
@@ -108,7 +109,7 @@ const PaymentSimulationSettings = ({ navigation }) => {
   if (loading) {
     return (
       <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
-        <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
+        <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
         <Header title="OPCIONES DE LA SIMULACIÓN" showBackButton onBackPress={() => navigation.goBack()} />
       </SafeAreaView>
     );
@@ -116,7 +117,7 @@ const PaymentSimulationSettings = ({ navigation }) => {
 
   return (
     <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
-      <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
+      <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
       <Header title="OPCIONES DE LA SIMULACIÓN" showBackButton onBackPress={() => navigation.goBack()} />
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
         <Text style={styles.sectionTitle}>Nombre del comercio</Text>
@@ -125,7 +126,7 @@ const PaymentSimulationSettings = ({ navigation }) => {
           value={settings.merchantName}
           onChangeText={(v) => updateField('merchantName', v)}
           placeholder={DEFAULT_PAYMENT_SETTINGS.merchantName}
-          placeholderTextColor="#bbb"
+          placeholderTextColor={colors.placeholder}
         />
 
         <Text style={styles.sectionTitle}>Saldo en cuenta</Text>
@@ -134,7 +135,7 @@ const PaymentSimulationSettings = ({ navigation }) => {
           value={String(settings.accountBalance ?? '')}
           onChangeText={(v) => updateField('accountBalance', v.replace(/[^0-9.,]/g, ''))}
           placeholder={String(DEFAULT_PAYMENT_SETTINGS.accountBalance)}
-          placeholderTextColor="#bbb"
+          placeholderTextColor={colors.placeholder}
           keyboardType="numeric"
         />
         {errors.accountBalance ? (
@@ -152,7 +153,7 @@ const PaymentSimulationSettings = ({ navigation }) => {
           value={settings.originAccountNumber}
           onChangeText={(v) => updateField('originAccountNumber', v)}
           placeholder={DEFAULT_PAYMENT_SETTINGS.originAccountNumber}
-          placeholderTextColor="#bbb"
+          placeholderTextColor={colors.placeholder}
           keyboardType="numeric"
         />
         {errors.originAccountNumber ? (
@@ -167,7 +168,7 @@ const PaymentSimulationSettings = ({ navigation }) => {
           value={settings.merchantCUIT}
           onChangeText={(v) => updateField('merchantCUIT', v)}
           placeholder={DEFAULT_PAYMENT_SETTINGS.merchantCUIT}
-          placeholderTextColor="#bbb"
+          placeholderTextColor={colors.placeholder}
         />
         {errors.merchantCUIT ? (
           <Text style={styles.errorText}>{errors.merchantCUIT}</Text>
@@ -181,7 +182,7 @@ const PaymentSimulationSettings = ({ navigation }) => {
           value={settings.merchantAccountNumber}
           onChangeText={(v) => updateField('merchantAccountNumber', v)}
           placeholder={DEFAULT_PAYMENT_SETTINGS.merchantAccountNumber}
-          placeholderTextColor="#bbb"
+          placeholderTextColor={colors.placeholder}
           keyboardType="numeric"
         />
         {errors.merchantAccountNumber ? (
@@ -206,7 +207,7 @@ const PaymentSimulationSettings = ({ navigation }) => {
               value={settings.visaLast3}
               onChangeText={(v) => updateField('visaLast3', v.replace(/[^0-9]/g, '').slice(0, 3))}
               placeholder="Últimos 3 dígitos"
-              placeholderTextColor="#bbb"
+              placeholderTextColor={colors.placeholder}
               keyboardType="numeric"
               maxLength={3}
             />
@@ -228,7 +229,7 @@ const PaymentSimulationSettings = ({ navigation }) => {
               value={settings.masterLast3}
               onChangeText={(v) => updateField('masterLast3', v.replace(/[^0-9]/g, '').slice(0, 3))}
               placeholder="Últimos 3 dígitos"
-              placeholderTextColor="#bbb"
+              placeholderTextColor={colors.placeholder}
               keyboardType="numeric"
               maxLength={3}
             />

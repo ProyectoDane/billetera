@@ -11,6 +11,7 @@ import AprenderDineroIllustration from '../../../assets/v2-raw/Frame 117.svg';
 import ProfileImage from '../../../assets/v2-raw/Ellipse 3.svg';
 import ChevronRight from '../../../assets/v2-raw/chevron-right.svg';
 import { useUser } from '../../context/MoneyContext';
+import { colors, gradients } from '../../theme';
 
 const Home = () => {
   const navigation = useNavigation();
@@ -50,7 +51,7 @@ const Home = () => {
               </View>
             </View>
             <TouchableOpacity style={styles.infoButton} onPress={handleInfoPress} activeOpacity={0.7}>
-              <Ionicons name="information-circle-outline" size={24} color="#ffffff" />
+              <Ionicons name="information-circle-outline" size={24} color={colors.textOnBrand} />
             </TouchableOpacity>
           </View>
         </View>
@@ -59,7 +60,7 @@ const Home = () => {
         <View style={styles.modulesContainer}>
           <View style={styles.moduleCard}>
             <LinearGradient
-              colors={['#f1f1f1', '#26d496']}
+              colors={gradients.successCard}
               start={{ x: 0.551, y: 0.693 }}
               end={{ x: 1.091, y: -0.231 }}
               style={styles.moduleBackground}
@@ -85,7 +86,7 @@ const Home = () => {
           </View>
           <View style={styles.moduleCard}>
             <LinearGradient
-              colors={['#f1f1f1', '#26d496']}
+              colors={gradients.successCard}
               start={{ x: 0.551, y: 0.693 }}
               end={{ x: 1.091, y: -0.231 }}
               style={styles.moduleBackground}

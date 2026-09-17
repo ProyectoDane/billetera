@@ -1,7 +1,6 @@
 import { StyleSheet } from 'react-native';
+import { colors, shadows } from '../../../../../theme';
 
-import { colors } from '../../../../../constants';
-import { shadow } from '../../../../../constants/styles';
 
 export const styles = StyleSheet.create({
   banner: {
@@ -21,7 +20,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     // width: '100%',
     padding: 10,
-    color: colors.red
+    color: colors.dangerStrong
   },
   itemTopSection: {
     flexDirection: 'row',
@@ -41,7 +40,7 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.white,
     borderRadius: 10,
-    ...shadow
+    ...shadows.sm
   },
   iconItem: {
     //flex: 1,
@@ -81,16 +80,16 @@ export const styles = StyleSheet.create({
     flex: 0.7,
     textAlign: 'right',
     fontWeight: '900',
-    color: colors.newBlack,
+    color: colors.textSecondary,
     fontVariant: ['tabular-nums']
   },
   valueItemSpecial: {
-    color: colors.orange,
+    color: colors.highlightSoft,
   },
   itemLabel: {
     flex: 1,
     fontWeight: 'bold',
-    color: colors.newBlack
+    color: colors.textSecondary
   },
   actionsContainer: {
     flexDirection: 'row',
@@ -115,7 +114,7 @@ export const styles = StyleSheet.create({
   collapse: {
     borderBottomLeftRadius: 15,
     borderBottomRightRadius: 15,
-    backgroundColor: colors.strongCyan,
+    backgroundColor: colors.success,
     width: '80%',
     justifyContent: 'center',
     alignItems: 'center',

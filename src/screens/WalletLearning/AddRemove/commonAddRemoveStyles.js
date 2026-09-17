@@ -1,20 +1,20 @@
 import { StyleSheet } from 'react-native';
-import { colors } from '../../../constants';
+import { colors } from '../../../theme';
 
 export const styles = StyleSheet.create({
   scene: {
     flex: 1,
   },
   tabLabel: {
-    // backgroundColor: "red"
-    color: colors.newBlack,
+    // backgroundColor: colors.danger
+    color: colors.textSecondary,
   },
   tabStyle: {
     flex: 1,
     flexDirection: 'row',
   },
   indicatorStyle: {
-    backgroundColor: '#ef8639',
+    backgroundColor: colors.highlightSoft,
     height: 3,
   }
 });

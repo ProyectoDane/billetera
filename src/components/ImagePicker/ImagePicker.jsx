@@ -4,7 +4,8 @@ import * as ImagePickerExpo from 'expo-image-picker';
 
 import IconButton from '../IconButton';
 
-import { colors, labels } from '../../constants';
+import { labels } from '../../constants';
+import { colors } from '../../theme';
 import { styles } from './styles';
 
 const ImagePicker = ({ setImage }) => {

@@ -4,13 +4,13 @@ import { colors, typography } from '../../../theme';
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f2f5f9',
+    backgroundColor: colors.surfaceMuted,
   },
   title: {
     fontSize: 14,
     fontFamily: 'Roboto',
     fontWeight: '400',
-    color: '#0c0c0c',
+    color: colors.text,
     lineHeight: 24,
     textAlign: 'left',
     marginTop: 25,
@@ -25,7 +25,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   methodCard: {
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.surface,
     borderRadius: 16,
     width: 150,
     height: 169,
@@ -39,7 +39,7 @@ const styles = StyleSheet.create({
     fontSize: 10,
     fontFamily: 'Roboto',
     fontWeight: '500',
-    color: '#7c7c7c',
+    color: colors.textMuted,
     letterSpacing: 0.3,
   },
   methodContent: {
@@ -63,13 +63,13 @@ const styles = StyleSheet.create({
     width: 11,
     height: 11,
     borderRadius: 5.5,
-    backgroundColor: colors.primaryBrand,
+    backgroundColor: colors.brand,
   },
   methodTitle: {
     fontSize: typography.size.md,
     fontFamily: typography.fontFamily,
     fontWeight: '500',
-    color: colors.primaryBrand,
+    color: colors.brand,
     lineHeight: 24,
     paddingHorizontal: 8,
   },

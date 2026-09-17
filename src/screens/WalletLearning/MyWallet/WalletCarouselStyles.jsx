@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors } from '../../../constants';
+import { colors } from '../../../theme';
 
 export const styles = StyleSheet.create({
   wrapperQuestion: {
@@ -18,11 +18,11 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    color: colors.blueText,
+    color: colors.info,
   },
   textWithoutMoney: {
     marginLeft: 10,
-    color: colors.blueText,
+    color: colors.info,
     fontWeight: 'bold',
   },
 });

@@ -1,7 +1,7 @@
 import { View, StyleSheet } from 'react-native';
 import { FontAwesome5 } from '@expo/vector-icons';
 
-import { colors } from '../../../../../constants';
+import { colors } from '../../../../../theme';
 
 const IconContainer = ({ iconName = 'bicycle' }) => (
   <View style={styles.container}>

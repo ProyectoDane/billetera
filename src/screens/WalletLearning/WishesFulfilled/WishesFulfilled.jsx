@@ -1,13 +1,13 @@
 import React from 'react';
 import { FlatList, Text, View, ActivityIndicator } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { colors } from '../../../theme';
 
 import ItemWish from '../MyWishes/components/ItemWish';
 
 import { useGetWishes } from '../MyWishes/hooks/useGetWishes';
 import { styles } from './styles';
 import { savings } from '../../../mockData/deseos';
-import { colors } from '../../../constants';
 
 const WishesFulfilled = () => {
   const { wishes: wishesFulfilled, loading, doRefresh } = useGetWishes(true);
@@ -40,7 +40,7 @@ const WishesFulfilled = () => {
       )}
     </SafeAreaView>
   ) : (
-    <ActivityIndicator style={styles.spinner} size="large" color={colors.miBilletera} />
+    <ActivityIndicator style={styles.spinner} size="large" color={colors.accent} />
   );
 };
 

@@ -1,19 +1,19 @@
 import { StyleSheet } from 'react-native';
-import { colors } from '../../../constants';
+import { colors } from '../../../theme';
 
 const styles = StyleSheet.create({
   indicator: {
     flex: 1,
     height: 10,
-    backgroundColor: colors.skyBlue,
+    backgroundColor: colors.accent,
     borderRadius: 3,
     marginHorizontal: 5,
   },
   selected: {
-    backgroundColor: colors.skyBlue,
+    backgroundColor: colors.accent,
   },
   unSelected: {
-    backgroundColor: colors.slide,
+    backgroundColor: colors.borderStrong,
   },
 });
 

@@ -7,6 +7,7 @@ import Header from '../../../components/Header';
 import styles from './styles';
 import TipMessage from '../../../components/TipMessage';
 import { SCREEN_NAME } from '../../../constants';
+import { colors } from '../../../theme';
 
 const PaymentMethodSelection = ({ navigation, route }) => {
   const practiceMode = route?.params?.practiceMode === true;
@@ -29,7 +30,7 @@ const PaymentMethodSelection = ({ navigation, route }) => {
 
   return (
     <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
-      <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
+      <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
       <Header
         title="PAGO DIGITAL"
         showBackButton={true}
@@ -42,7 +43,7 @@ const PaymentMethodSelection = ({ navigation, route }) => {
           <Pressable
             testID="payment-method-qr-option"
             android_ripple={{
-              color: '#1f418333',
+              color: colors.brandTint,
               borderless: false,
               foreground: true
             }}
@@ -61,7 +62,7 @@ const PaymentMethodSelection = ({ navigation, route }) => {
           <Pressable
             testID="payment-method-transfer-option"
             android_ripple={{
-              color: '#1f418333',
+              color: colors.brandTint,
               borderless: false,
               foreground: true
             }}

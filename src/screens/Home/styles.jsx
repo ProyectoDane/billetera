@@ -1,12 +1,13 @@
 import { StyleSheet } from 'react-native';
+import { colors } from '../../theme';
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#3d6cc4', // Azul medio claro como fondo base (en vez del oscuro)
+    backgroundColor: colors.brandLight, // Azul medio claro como fondo base (en vez del oscuro)
   },
   header: {
-    backgroundColor: '#1f4183',
+    backgroundColor: colors.brand,
     paddingHorizontal: 22,
     paddingTop: 48,
     paddingBottom: 20,
@@ -37,7 +38,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   greetingText: {
-    color: '#ffffff',
+    color: colors.textOnBrand,
     fontSize: 12,
     fontFamily: 'Roboto',
     fontWeight: '400',
@@ -45,7 +46,7 @@ const styles = StyleSheet.create({
     lineHeight: 14,
   },
   nameText: {
-    color: '#ffffff',
+    color: colors.textOnBrand,
     fontSize: 16,
     fontFamily: 'Roboto',
     fontWeight: '700',
@@ -62,7 +63,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     height: 480,
-    backgroundColor: '#1f4183',
+    backgroundColor: colors.brand,
     borderBottomLeftRadius: 200,
     borderBottomRightRadius: 200,
     zIndex: 2,
@@ -73,7 +74,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: '#3d6cc4',
+    backgroundColor: colors.brandLight,
     zIndex: 1,
   },
   modulesContainer: {
@@ -88,7 +89,7 @@ const styles = StyleSheet.create({
     borderRadius: 24,
     overflow: 'hidden',
     elevation: 4,
-    shadowColor: '#000',
+    shadowColor: colors.black,
     shadowOffset: {
       width: 0,
       height: 3,
@@ -112,7 +113,7 @@ const styles = StyleSheet.create({
     paddingBottom: 0,
   },
   moduleTitle: {
-    color: '#0c0c0c',
+    color: colors.text,
     fontSize: 19.22,
     fontFamily: 'Roboto',
     fontWeight: '700',
@@ -121,7 +122,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   moduleButton: {
-    backgroundColor: '#26d496',
+    backgroundColor: colors.success,
     borderRadius: 61.5,
     paddingVertical: 6,
     paddingHorizontal: 24,
@@ -132,7 +133,7 @@ const styles = StyleSheet.create({
     height: 42.3,
     minWidth: 170,
     elevation: 2,
-    shadowColor: '#000',
+    shadowColor: colors.black,
     shadowOffset: {
       width: 0,
       height: 1,
@@ -141,7 +142,7 @@ const styles = StyleSheet.create({
     shadowRadius: 2,
   },
   moduleButtonText: {
-    color: '#ffffff',
+    color: colors.textOnBrand,
     fontSize: 14.95,
     fontFamily: 'Roboto',
     fontWeight: '500',

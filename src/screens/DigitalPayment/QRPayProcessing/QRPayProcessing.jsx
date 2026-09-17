@@ -6,6 +6,7 @@ import { deductAccountBalance } from '../../../dataAccess/PaymentSimulationSetti
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
 import { useUser } from '../../../context/MoneyContext';
+import { colors } from '../../../theme';
 
 /**
  * Simula el tiempo de "procesamiento" (3 a 4 segundos) entre confirmar el
@@ -36,10 +37,10 @@ const QRPayProcessing = ({ navigation, route }) => {
 
   return (
     <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
-      <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
+      <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
       <View style={styles.container}>
         <View style={styles.spinnerWrapper}>
-          <Spinner size="large" color="#1f4183" />
+          <Spinner size="large" color={colors.brand} />
         </View>
         <Text style={styles.title}>PROCESANDO PAGO...</Text>
         <Text style={styles.subtitle}>Esperá un momento, no cierres la aplicación.</Text>

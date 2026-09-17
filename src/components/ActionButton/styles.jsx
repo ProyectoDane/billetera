@@ -23,10 +23,10 @@ export const styles = StyleSheet.create({
 
   // Variante 'primary' - fondo blanco, texto azul
   button_primary: {
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.surface,
   },
   text_primary: {
-    color: colors.primaryBrand,
+    color: colors.brand,
     fontFamily: typography.fontFamilyMedium,
     fontSize: typography.size.sm,
     fontWeight: '500',
@@ -35,10 +35,10 @@ export const styles = StyleSheet.create({
 
   // Variante 'success' - fondo verde, texto blanco
   button_success: {
-    backgroundColor: '#26d496',
+    backgroundColor: colors.success,
   },
   text_success: {
-    color: '#ffffff',
+    color: colors.textOnBrand,
     fontFamily: typography.fontFamilyMedium,
     fontSize: typography.size.md,
     fontWeight: '500',
@@ -47,10 +47,10 @@ export const styles = StyleSheet.create({
 
   // Variante 'primary-full' - fondo azul, texto blanco (ENTENDIDO)
   button_primaryFull: {
-    backgroundColor: colors.primaryBrand,
+    backgroundColor: colors.brand,
   },
   text_primaryFull: {
-    color: '#ffffff',
+    color: colors.textOnBrand,
     fontFamily: typography.fontFamilyMedium,
     fontSize: typography.size.md,
     fontWeight: '500',
@@ -59,10 +59,10 @@ export const styles = StyleSheet.create({
 
   // Variante 'help' - fondo azul, texto blanco (AYUDA)
   button_help: {
-    backgroundColor: colors.primaryBrand,
+    backgroundColor: colors.brand,
   },
   text_help: {
-    color: '#ffffff',
+    color: colors.textOnBrand,
     fontFamily: typography.fontFamilyMedium,
     fontSize: typography.size.md,
     fontWeight: '500',
@@ -71,12 +71,12 @@ export const styles = StyleSheet.create({
 
   // Variante 'outline' - borde azul, fondo blanco, texto azul
   button_outline: {
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.surface,
     borderWidth: 2,
-    borderColor: colors.primaryBrand,
+    borderColor: colors.brand,
   },
   text_outline: {
-    color: colors.primaryBrand,
+    color: colors.brand,
     fontFamily: typography.fontFamilyMedium,
     fontSize: typography.size.md,
     fontWeight: '500',
@@ -85,10 +85,10 @@ export const styles = StyleSheet.create({
 
   // Variante 'tertiary' - fondo gris claro, texto azul
   button_tertiary: {
-    backgroundColor: '#E8EEF2',
+    backgroundColor: colors.brandSoft,
   },
   text_tertiary: {
-    color: colors.primaryBrand,
+    color: colors.brand,
     fontFamily: typography.fontFamilyMedium,
     fontSize: typography.size.md,
     fontWeight: '500',
@@ -97,10 +97,10 @@ export const styles = StyleSheet.create({
 
   // Variante 'continue' - fondo azul, texto blanco (CONTINUAR)
   button_continue: {
-    backgroundColor: colors.primaryBrand,
+    backgroundColor: colors.brand,
   },
   text_continue: {
-    color: '#ffffff',
+    color: colors.textOnBrand,
     fontFamily: typography.fontFamilyMedium,
     fontSize: typography.size.md,
     fontWeight: '500',

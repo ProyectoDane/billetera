@@ -1,10 +1,10 @@
 import { StyleSheet } from 'react-native';
+import { colors } from '../../theme';
 
-import { colors } from '../../constants';
 
 export const styles = StyleSheet.create({
   container: {
-    // backgroundColor: "green",
+    // backgroundColor: colors.success,
     flex: 10,
   },
   text: {

@@ -9,6 +9,7 @@ import TransferStep3SVG from '../../../../assets/v2-raw/transfer-step3.svg';
 import TransferStep4SVG from '../../../../assets/v2-raw/transfer-step4.svg';
 import styles from '../QRPaymentFlow/styles';
 import { SCREEN_NAME } from '../../../constants';
+import { colors } from '../../../theme';
 
 /**
  * Transfer Payment Step Components
@@ -57,7 +58,7 @@ const TransferStep4 = () => (
 const TransferPaymentFlow = ({ navigation }) => {
   return (
     <SafeAreaView style={styles.screenContainer} edges={['bottom', 'left', 'right']}>
-      <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
+      <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
       <Header title="TRANSFERIR DINERO" showBackButton={true} onBackPress={() => navigation.goBack()} />
       <Stepper
         steps={[

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Text, View } from 'react-native';
-import { colors } from '../../../constants';
 import { FontAwesome5 } from '@expo/vector-icons';
+import { colors } from '../../../theme';
 
 import WalletCarouselItem from './WalletCarouselItem';
 import { styles } from './WalletCarouselStyles';
@@ -38,7 +38,7 @@ export default function WalletCarousel({ moneyType, dataCarousel }) {
         />
       ) : (
         <View style={styles.viewWithoutMoney}>
-          <FontAwesome5 accessibilityLabel="Info icon" name="info-circle" size={22} color={colors.blueText} />
+          <FontAwesome5 accessibilityLabel="Info icon" name="info-circle" size={22} color={colors.info} />
           <Text style={styles.textWithoutMoney}>AÚN NO SE HAN AGREGADO {moneyType.toUpperCase()}</Text>
         </View>
       )}

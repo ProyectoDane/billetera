@@ -15,6 +15,7 @@ import HelpIcon from '../../../../assets/v2-raw/help-icon.svg';
 import HelpModal from './HelpModal';
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
+import { colors } from '../../../theme';
 
 const MethodInfo = ({ navigation, route }) => {
   const [selectedMethod, setSelectedMethod] = useState(route?.params?.selectedMethod ?? 'pin');
@@ -95,7 +96,7 @@ const MethodInfo = ({ navigation, route }) => {
 
   return (
     <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
-      <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
+      <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
       <Header
         title="INGRESAR A LA APP"
         showBackButton={true}

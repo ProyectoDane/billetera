@@ -3,7 +3,7 @@ import { TouchableOpacity, Text, View } from 'react-native';
 
 import Spinner from '../Spinner/Spinner';
 
-import { colors } from '../../constants';
+import { colors } from '../../theme';
 import { styles } from './styles';
 import { FontAwesome5 } from '@expo/vector-icons';
 

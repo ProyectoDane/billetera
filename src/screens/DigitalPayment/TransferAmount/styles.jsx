@@ -1,17 +1,18 @@
 import { StyleSheet } from 'react-native';
+import { colors } from '../../../theme';
 
 export default StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f2f5f9',
+    backgroundColor: colors.surfaceMuted,
     paddingHorizontal: 22,
   },
   card: {
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.surface,
     borderRadius: 12,
     padding: 20,
     marginTop: 24,
-    shadowColor: '#1f4183',
+    shadowColor: colors.brand,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.08,
     shadowRadius: 12,
@@ -20,14 +21,14 @@ export default StyleSheet.create({
   label: {
     fontSize: 12,
     fontFamily: 'Roboto',
-    color: '#666',
+    color: colors.textMuted,
     marginBottom: 8,
   },
   amountInputWrapper: {
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 2,
-    borderColor: '#e5e7eb',
+    borderColor: colors.border,
     borderRadius: 8,
     paddingHorizontal: 16,
   },
@@ -35,21 +36,21 @@ export default StyleSheet.create({
     fontSize: 28,
     fontFamily: 'Roboto',
     fontWeight: '700',
-    color: '#0c0c0c',
+    color: colors.text,
   },
   amountInput: {
     flex: 1,
     fontSize: 28,
     fontFamily: 'Roboto',
     fontWeight: '700',
-    color: '#0c0c0c',
+    color: colors.text,
     paddingVertical: 12,
     paddingLeft: 8,
   },
   errorText: {
     fontSize: 12,
     fontFamily: 'Roboto',
-    color: '#C62828',
+    color: colors.danger,
     marginTop: 8,
   },
   buttonWrapper: {

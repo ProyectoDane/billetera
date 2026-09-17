@@ -2,10 +2,10 @@ import React from 'react';
 import { Text, useWindowDimensions, View } from 'react-native';
 import { FontAwesome5 } from '@expo/vector-icons';
 import { styles } from './styles';
-import { colors } from '../../constants';
+import { colors } from '../../theme';
 
 
-const NavTitle = ({ iconName, title, color = colors.newBlack }) => {
+const NavTitle = ({ iconName, title, color = colors.textSecondary }) => {
   const screenWidth = useWindowDimensions().width;
 
   return (

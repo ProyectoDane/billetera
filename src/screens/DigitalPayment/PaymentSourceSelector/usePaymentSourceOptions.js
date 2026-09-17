@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { getLoanDueDate } from '../../../utils/functions/transferInstallments';
+import { gradients } from '../../../theme';
 
 /**
  * Arma la lista de medios de pago disponibles (Caja de Ahorro/dinero en
@@ -24,7 +25,7 @@ export const usePaymentSourceOptions = (settings, amount, accountBalance) =>
         id: 'account',
         title: 'CAJA DE AHORRO',
         subtitle: 'Dinero en cuenta',
-        colors: ['#1f93d1', '#12264a'],
+        colors: gradients.sourceWallet,
         productType: null,
         insufficientFunds: (Number(amount) || 0) > (Number(accountBalance) || 0),
       },
@@ -34,7 +35,7 @@ export const usePaymentSourceOptions = (settings, amount, accountBalance) =>
         id: 'loan',
         title: 'PRÉSTAMO',
         subtitle: `Usá ahora y pagá el ${getLoanDueDate()}`,
-        colors: ['#ffa600', '#ef933f'],
+        colors: gradients.sourceCredit,
         productType: 'loan',
       });
     }
@@ -44,7 +45,7 @@ export const usePaymentSourceOptions = (settings, amount, accountBalance) =>
         title: 'TARJETA DE CRÉDITO',
         brand: 'VISA',
         subtitle: `**** ${settings.visaLast3 || '000'}`,
-        colors: ['#12264a', '#1f4183'],
+        colors: gradients.sourceDebit,
         productType: 'card',
       });
     }
@@ -54,7 +55,7 @@ export const usePaymentSourceOptions = (settings, amount, accountBalance) =>
         title: 'TARJETA DE CRÉDITO',
         brand: 'MASTERCARD',
         subtitle: `**** ${settings.masterLast3 || '000'}`,
-        colors: ['#b11c20', '#e03c37'],
+        colors: gradients.sourceCash,
         productType: 'card',
       });
     }

@@ -7,6 +7,7 @@ import Header from '../../../components/Header';
 import ActionButton from '../../../components/ActionButton';
 import styles from './styles';
 import FaceIcon from '../../../../assets/v2-raw/fi-rs-smile.svg';
+import { colors } from '../../../theme';
 const CM = CameraModule || {};
 const resolveComponent = (mod) => {
   if (!mod) return null;
@@ -243,7 +244,7 @@ const FaceEntry = ({ navigation }) => {
   }, [cameraPermission, cameraAvailable, success, navigation, pulseAnim]);
   return (
     <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
-      <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
+      <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
       <Header title="INGRESAR CON RECONOCIMIENTO FACIAL" showBackButton onBackPress={() => navigation.goBack()} />
       <View style={styles.container}>
         <Text style={styles.title}>Posicioná tu rostro en el cuadro</Text>
@@ -276,7 +277,7 @@ const FaceEntry = ({ navigation }) => {
                     />
                   </Pressable>
                 ) : (
-                  <View style={[styles.camera, { backgroundColor: '#000' }]} />
+                  <View style={[styles.camera, { backgroundColor: colors.black }]} />
                 )}
                 <Animated.View style={[styles.overlayIcon, success && styles.successBorder, { transform: [{ scale: pulseAnim }] }]}>
                 </Animated.View>
@@ -292,7 +293,7 @@ const FaceEntry = ({ navigation }) => {
                   <ResolvedFaceIcon width={72} height={72} />
                 </Animated.View>
               </View>
-              <Text style={{ fontFamily: 'Roboto', fontSize: 12, color: '#666', marginTop: 10, textAlign: 'center' }}>
+              <Text style={{ fontFamily: 'Roboto', fontSize: 12, color: colors.textMuted, marginTop: 10, textAlign: 'center' }}>
                 La cámara no está disponible para vista previa en este runtime. Podés simular la detección o verificar permisos.
               </Text>
               <View style={{ flexDirection: 'row', gap: 12, marginTop: 12 }}>

@@ -10,6 +10,7 @@ import ActionButton from '../../../components/ActionButton';
 import StepsModal from '../../../components/StepsModal';
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
+import { colors, gradients } from '../../../theme';
 const ModeSelection = ({ navigation }) => {
   const [modalVisible, setModalVisible] = useState(false);
   const [practiceModalVisible, setPracticeModalVisible] = useState(false);
@@ -51,13 +52,13 @@ const ModeSelection = ({ navigation }) => {
   };
   return (
     <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
-      <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
+      <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
       <Header title="PAGO DIGITAL" />
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
         <Text style={styles.title}>SELECCIONA QUE DESEAS HACER</Text>
         <View style={styles.optionsContainer}>
           <LinearGradient
-            colors={['#c8e6f0', '#a0cfe7']}
+            colors={gradients.skyCard}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={styles.optionCard}
@@ -85,7 +86,7 @@ const ModeSelection = ({ navigation }) => {
             </View>
           </LinearGradient>
           <LinearGradient
-            colors={['#c8e6f0', '#a0cfe7']}
+            colors={gradients.skyCard}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={styles.optionCard}

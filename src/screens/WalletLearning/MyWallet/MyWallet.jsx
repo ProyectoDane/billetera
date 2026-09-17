@@ -1,5 +1,6 @@
 import React from 'react';
 import { ScrollView, View } from 'react-native';
+import { colors } from '../../../theme';
 // import { useNavigation } from '@react-navigation/native';
 
 import Layout from '../../../components/Layout';
@@ -54,7 +55,7 @@ export default function MyWallet() {
               <Amount>{totalBills}</Amount>
             </CardSection>
             <CardCollapse>
-              <View style={{ backgroundColor: '#fff' }}>
+              <View style={{ backgroundColor: colors.surface }}>
                 <WalletCarousel moneyType="billetes" dataCarousel={bills} />
               </View>
             </CardCollapse>
@@ -70,7 +71,7 @@ export default function MyWallet() {
               <Amount>{totalCoins}</Amount>
             </CardSection>
             <CardCollapse>
-              <View style={{ backgroundColor: '#fff' }}>
+              <View style={{ backgroundColor: colors.surface }}>
                 <WalletCarousel moneyType="monedas" dataCarousel={coins} />
               </View>
             </CardCollapse>

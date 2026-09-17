@@ -1,7 +1,7 @@
 import React from 'react';
 import { Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { colors } from '../../../constants';
+import { colors } from '../../../theme';
 import CalcBtn from './components';
 
 import { useCalculator } from './hooks/useCalculator';

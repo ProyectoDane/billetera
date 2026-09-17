@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import { colors } from '../../theme';
 
 const styles = StyleSheet.create({
   container: {
@@ -6,7 +7,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 14,
-    color: '#0c0c0c',
+    color: colors.text,
     marginBottom: 20,
     letterSpacing: 0.5,
   },
@@ -18,14 +19,14 @@ const styles = StyleSheet.create({
   },
   labelText: {
     fontSize: 14,
-    color: '#9ca3af',
+    color: colors.textSubtle,
   },
   labelTextActive: {
-    color: '#0c0c0c',
+    color: colors.text,
     fontWeight: '700',
   },
   labelTextPastStep: {
-    color: '#0c0c0c',
+    color: colors.text,
   },
   stepperWrapper: {
     flexDirection: 'row',
@@ -45,12 +46,12 @@ const styles = StyleSheet.create({
     position: 'absolute',
     width: '100%',
     height: 2,
-    backgroundColor: '#CED4DA',
+    backgroundColor: colors.borderStrong,
   },
   lineProgress: {
     position: 'absolute',
     height: 2,
-    backgroundColor: '#10b981',
+    backgroundColor: colors.success,
     zIndex: 1,
   },
   labelContainer: {
@@ -68,30 +69,30 @@ const styles = StyleSheet.create({
     height: 32,
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: '#CED4DA',
-    backgroundColor: '#ffffff',
+    borderColor: colors.borderStrong,
+    backgroundColor: colors.surface,
     alignItems: 'center',
     justifyContent: 'center',
     zIndex: 2,
   },
   circleActive: {
-    borderColor: '#10b981',
+    borderColor: colors.success,
   },
   circleCompleted: {
-    borderColor: '#10b981',
-    backgroundColor: '#10b981',
+    borderColor: colors.success,
+    backgroundColor: colors.success,
   },
   innerDot: {
     width: 16,
     height: 16,
     borderRadius: 8,
-    backgroundColor: '#CED4DA',
+    backgroundColor: colors.borderStrong,
   },
   innerDotActive: {
-    backgroundColor: '#10b981',
+    backgroundColor: colors.success,
   },
   innerDotCompleted: {
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.surface,
   },
 });
 

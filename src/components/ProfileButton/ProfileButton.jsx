@@ -2,11 +2,12 @@ import React from 'react';
 import { Image, TouchableOpacity } from 'react-native';
 import { useNavigation, useRoute } from 'expo-router/react-navigation';
 import { FontAwesome5 } from '@expo/vector-icons';
+import { colors } from '../../theme';
 
-import { colors, SCREEN_NAME } from '../../constants';
+import { SCREEN_NAME } from '../../constants';
 import { useUser } from '../../context/MoneyContext';
 
-const ProfileButton = ({ sizeIcon = 24, colorIcon = 'white' }) => {
+const ProfileButton = ({ sizeIcon = 24, colorIcon = colors.white }) => {
   const navigation = useNavigation();
   const route = useRoute();
 
@@ -25,7 +26,7 @@ const ProfileButton = ({ sizeIcon = 24, colorIcon = 'white' }) => {
             height: sizeIcon * 2,
             borderRadius: 35,
             marginLeft: 5,
-            borderColor: colors.menu2,
+            borderColor: colors.brand,
           }}
         />
       ) : (

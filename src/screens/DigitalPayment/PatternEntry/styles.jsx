@@ -1,9 +1,10 @@
 import { StyleSheet } from 'react-native';
+import { colors } from '../../../theme';
 
 export default StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     padding: 24,
     justifyContent: 'center',
   },
@@ -16,7 +17,7 @@ export default StyleSheet.create({
     fontWeight: 'bold',
     textAlign: 'center',
     marginBottom: 24,
-    color: '#1f4183',
+    color: colors.brand,
   },
   patternGrid: {
     flexDirection: 'row',
@@ -35,7 +36,7 @@ export default StyleSheet.create({
     fontFamily: 'Roboto',
     fontSize: 14,
     fontWeight: '400',
-    color: '#e03c37',
+    color: colors.dangerStrong,
     textAlign: 'center',
     marginBottom: 8,
   },

@@ -2,7 +2,8 @@ import React from 'react';
 import { Text, View } from 'react-native';
 
 import Layout from '../../../components/Layout';
-import { colors, SCREEN_NAME } from '../../../constants';
+import { SCREEN_NAME } from '../../../constants';
+import { colors } from '../../../theme';
 
 import { styles } from './styles';
 import Card from '../../../components/Card/Card';

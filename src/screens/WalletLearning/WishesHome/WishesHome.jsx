@@ -5,9 +5,10 @@ import { styles as WalletStyles } from '../MyWallet/styles';
 import Card from '../../../components/Card/Card';
 import CardSection from '../../../components/Card/CardSection';
 import CardText from '../../../components/Card/CardText';
-import { colors, NAVIGATION_TITLE } from '../../../constants';
+import { NAVIGATION_TITLE } from '../../../constants';
 import { FontAwesome5 } from '@expo/vector-icons';
 import { styles } from './styles';
+import { colors } from '../../../theme';
 
 const flexrow = { flex: 1, flexDirection: 'row', alignItems: 'center' };
 
@@ -59,7 +60,7 @@ const WishesHome = ({ navigation, route }) => {
                   />
                 </View>
                 <CardText style={{ flexGrow: 1,  alignItems: 'center',
-                  backgroundColor: 'red' }}>MIS DESEOS CUMPLIDOS</CardText>
+                  backgroundColor: colors.danger }}>MIS DESEOS CUMPLIDOS</CardText>
               </View>
             </CardSection>
           </Card>

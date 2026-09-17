@@ -3,12 +3,13 @@ import { View, ActivityIndicator, useWindowDimensions } from 'react-native';
 import { WebView } from 'react-native-webview';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useIsFocused } from 'expo-router/react-navigation';
+import { colors } from '../../../theme';
 
 import Text from '../../../components/TextUppercase';
 import SingleButton from '../../../components/SingleButton';
 
 import { styles } from './styles';
-import { labels, colors, SCREEN_NAME } from '../../../constants';
+import { labels, SCREEN_NAME } from '../../../constants';
 import { updateSurveyDone, surveyDone } from '../../../dataAccess/User';
 import { useUser } from '../../../context/MoneyContext';
 
@@ -65,7 +66,7 @@ const Survey = ({ navigation, route }) => {
   const width = useWindowDimensions().width;
   const renderActivityIndicator = () => (
     <View style={styles.spinner}>
-      <ActivityIndicator color={colors.lightGreen} size="large" />
+      <ActivityIndicator color={colors.accent} size="large" />
     </View>
   );
 

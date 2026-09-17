@@ -1,7 +1,7 @@
 import React from 'react';
 import { Text, View } from 'react-native';
-import { colors } from '../../constants';
 import { formatAmount as formatAmount } from '../../utils/functions/formatNum';
+import { colors } from '../../theme';
 
 const Amount = ({ children, showDecimals = null, align = 'center', testID }) => {
   let withDecimals = showDecimals !== null ? showDecimals : null;
@@ -16,7 +16,7 @@ const Amount = ({ children, showDecimals = null, align = 'center', testID }) => 
         style={{
           fontSize: 16,
           fontWeight: 'bold',
-          color: colors.orange2,
+          color: colors.highlight,
         }}>
         {formatAmount(children, withDecimals, withDecimals)}
       </Text>

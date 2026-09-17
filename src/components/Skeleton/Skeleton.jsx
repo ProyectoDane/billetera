@@ -6,6 +6,7 @@ import Animated, {
   withSequence,
   withTiming,
 } from 'react-native-reanimated';
+import { colors } from '../../theme';
 
 /**
  * Placeholder de carga con efecto de pulso (fade in/out), usado para simular
@@ -40,7 +41,7 @@ const Skeleton = ({ width = '100%', height = 16, borderRadius = 8, style }) => {
           width,
           height,
           borderRadius,
-          backgroundColor: '#e2e6ea',
+          backgroundColor: colors.divider,
         },
         animatedStyle,
         style,

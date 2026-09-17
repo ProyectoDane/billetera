@@ -1,9 +1,10 @@
 import { StyleSheet } from 'react-native';
+import { colors } from '../../../theme';
 
 export default StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.surface,
     padding: 24,
     alignItems: 'center',
   },
@@ -11,7 +12,7 @@ export default StyleSheet.create({
     fontFamily: 'Roboto',
     fontSize: 18,
     fontWeight: '700',
-    color: '#1f4183',
+    color: colors.brand,
     textAlign: 'center',
     marginTop: 12,
     marginBottom: 8,
@@ -19,7 +20,7 @@ export default StyleSheet.create({
   subtitle: {
     fontFamily: 'Roboto',
     fontSize: 14,
-    color: '#666',
+    color: colors.textMuted,
     marginBottom: 24,
     textAlign: 'center',
   },
@@ -29,9 +30,9 @@ export default StyleSheet.create({
     borderRadius: 16,
     overflow: 'hidden',
     borderWidth: 2,
-    borderColor: '#e6edf8',
+    borderColor: colors.brandSoft,
     marginBottom: 24,
-    backgroundColor: '#000',
+    backgroundColor: colors.black,
   },
   camera: {
     width: '100%',
@@ -45,15 +46,15 @@ export default StyleSheet.create({
     bottom: '15%',
     borderRadius: 16,
     borderWidth: 3,
-    borderColor: '#23C66C',
+    borderColor: colors.success,
   },
   fallbackWrapper: {
     width: '100%',
     height: 380,
     borderRadius: 16,
-    backgroundColor: '#f5f7fb',
+    backgroundColor: colors.surfaceMuted,
     borderWidth: 2,
-    borderColor: '#e6edf8',
+    borderColor: colors.brandSoft,
     marginBottom: 24,
     justifyContent: 'center',
     alignItems: 'center',
@@ -62,7 +63,7 @@ export default StyleSheet.create({
   fallbackText: {
     fontFamily: 'Roboto',
     fontSize: 13,
-    color: '#666',
+    color: colors.textMuted,
     textAlign: 'center',
     marginTop: 16,
     marginBottom: 20,

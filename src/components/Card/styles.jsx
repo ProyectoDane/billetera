@@ -1,5 +1,5 @@
-import { colors } from '../../constants';
 import { StyleSheet } from 'react-native';
+import { colors } from '../../theme';
 
 const styles = StyleSheet.create({
   card: {
@@ -10,7 +10,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     padding: 8,
     elevation: 6,
-    backgroundColor: colors['white'],
+    backgroundColor: colors.surface,
     paddingHorizontal: 12,
   },
   cardContainer: {
@@ -26,7 +26,7 @@ const styles = StyleSheet.create({
     flex: 1,
     flexDirection: 'column',
     justifyContent: 'space-around',
-    // backgroundColor: 'green',
+    // backgroundColor: colors.success,
     // height: 300,
   },
   cardSection: {
@@ -34,7 +34,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     // width: '100%',
-    // backgroundColor: 'red',
+    // backgroundColor: colors.danger,
   },
   cardActions: {
     flexDirection: 'row',
@@ -45,7 +45,7 @@ const styles = StyleSheet.create({
     width: '100%',
     flexDirection: 'column',
     justifyContent: 'center',
-    backgroundColor: 'green',
+    backgroundColor: colors.success,
   },
   cardChevron2: {
     position: 'absolute',
@@ -58,14 +58,14 @@ const styles = StyleSheet.create({
     width: '5%',
   },
   label: {
-    color: '#222',
+    color: colors.text,
     fontSize: 14,
     textTransform: 'uppercase',
   },
   amount: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: colors.orange2,
+    color: colors.highlight,
   },
   cardButtons: {
     flexDirection: 'row',

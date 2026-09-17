@@ -1,6 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors } from '../../../../constants';
-import { shadow } from '../../../../constants/styles';
+import { colors, shadows } from '../../../../theme';
 
 export const styles = StyleSheet.create({
   form: {
@@ -19,26 +18,26 @@ export const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: 'bold',
     textAlign: 'center',
-    color: 'black',
+    color: colors.black,
     // paddingTop: 25,
   },
   resultTextLabel: {
     flex: 3,
     fontSize: 17,
-    color: colors.newBlack,
+    color: colors.textSecondary,
     textAlign: 'left',
   },
   resultTextAmount: {
     flex: 2,
     fontSize: 17,
-    color: colors.newBlack,
+    color: colors.textSecondary,
     fontWeight: 'bold',
     textAlign: 'right',
   },
   resultTextAmountVuelto: {
     flex: 1,
     fontSize: 17,
-    color: colors.orange,
+    color: colors.highlightSoft,
     fontWeight: 'bold',
     textAlign: 'right',
   },
@@ -46,7 +45,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'column',
     justifyContent: 'space-evenly',
     backgroundColor: colors.white,
-    ...shadow
+    ...shadows.sm
   },
   optBuy: {
     fontSize: 17,
@@ -63,7 +62,7 @@ export const styles = StyleSheet.create({
   text: {
     fontSize: 17,
     alignSelf: 'center',
-    color: colors.newBlack
+    color: colors.textSecondary
   },
   vuelto: {
     marginTop: 5,
@@ -72,7 +71,7 @@ export const styles = StyleSheet.create({
     paddingTop: 10,
     paddingBottom: 10,
     borderRadius: 3,
-    // backgroundColor: '#70c585',
+    // backgroundColor: colors.success,
     textAlign: 'right',
   },
   error: {
@@ -80,7 +79,7 @@ export const styles = StyleSheet.create({
     fontWeight: 'bold',
     padding: 20,
     textAlign: 'center',
-    color: 'red',
+    color: colors.danger,
   },
   icon: {
     alignSelf: 'center',

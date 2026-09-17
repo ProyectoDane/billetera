@@ -3,7 +3,7 @@ import { View, TouchableOpacity } from 'react-native';
 import { FontAwesome5 } from '@expo/vector-icons';
 
 import { styles } from './styles';
-import { colors } from '../../constants';
+import { colors } from '../../theme';
 
 const IconCarousel = ({ icon, onPrevStep, onNextStep }) => {
   return (

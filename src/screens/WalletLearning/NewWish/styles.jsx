@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
-import { colors } from '../../../constants';
-import { bottomButtonContainer, shadow } from '../../../constants/styles';
+import { colors, shadows } from '../../../theme';
+import { bottomButtonContainer } from '../../../constants/styles';
 
 export const styles = StyleSheet.create({
   newWishContainer: {
@@ -16,7 +16,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.white,
     margin: 10,
     borderRadius: 10,
-    ...shadow
+    ...shadows.sm
   },
   form: {
     alignContent: 'center',

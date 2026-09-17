@@ -2,6 +2,7 @@ import React, { useCallback, useMemo, useState } from 'react';
 import { StyleSheet, View, TouchableWithoutFeedback } from 'react-native';
 import AnimatedBox from './AnimatedBox';
 import styles from './styles';
+import { colors } from '../../theme';
 
 export const ToggleContext = React.createContext({ expanded: null, expandable: null });
 
@@ -26,7 +27,7 @@ const Card = ({ expandable = false, children, containerStyle, style }) => {
   const styles2 = StyleSheet.flatten([expandable ? styles.cardContent : styles.cardContentFlex, style]);
   const divider = {
     borderBottomWidth: 1,
-    borderBottomColor: '#ddd',
+    borderBottomColor: colors.border,
     margin: 15,
     marginBottom: 10,
   };

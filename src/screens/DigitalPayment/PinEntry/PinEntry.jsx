@@ -8,6 +8,7 @@ import LockIcon from '../../../../assets/v2-raw/fi-rs-lock.svg';
 import { PracticeContext } from '../Practice/PracticeContext';
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
+import { colors } from '../../../theme';
 
 const PIN_LENGTH = 4;
 const MAX_ATTEMPTS = 3;
@@ -96,7 +97,7 @@ const PinEntry = ({ navigation, route }) => {
   if (mode === 'verify' && verified) {
     return (
       <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
-        <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
+        <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
         <Header
           title={headerTitle}
           showBackButton={true}
@@ -128,7 +129,7 @@ const PinEntry = ({ navigation, route }) => {
 
   return (
     <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
-      <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
+      <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
       <Header
         title={headerTitle}
         showBackButton={true}

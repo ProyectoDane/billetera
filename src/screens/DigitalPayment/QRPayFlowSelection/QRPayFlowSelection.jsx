@@ -7,6 +7,7 @@ import ChevronRight from '../../../../assets/v2-raw/chevron-right-blue.svg';
 import TipMessage from '../../../components/TipMessage';
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
+import { colors } from '../../../theme';
 
 /**
  * Pantalla para elegir el sub-flujo de práctica de "Pagar con QR".
@@ -35,7 +36,7 @@ const QRPayFlowSelection = ({ navigation }) => {
 
   return (
     <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
-      <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
+      <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
       <Header
         title="PAGAR CON QR"
         showBackButton
@@ -46,7 +47,7 @@ const QRPayFlowSelection = ({ navigation }) => {
         <Text style={styles.title}>ELEGÍ CÓMO QUERÉS PRACTICAR</Text>
         <View style={styles.optionsContainer}>
           <Pressable
-            android_ripple={{ color: '#1f418333', borderless: false, foreground: true }}
+            android_ripple={{ color: colors.brandTint, borderless: false, foreground: true }}
             onPress={() => handleSelect('fixed')}
             style={({ pressed }) => [styles.optionCard, pressed && styles.optionCardPressed]}
           >
@@ -63,7 +64,7 @@ const QRPayFlowSelection = ({ navigation }) => {
           </Pressable>
 
           <Pressable
-            android_ripple={{ color: '#1f418333', borderless: false, foreground: true }}
+            android_ripple={{ color: colors.brandTint, borderless: false, foreground: true }}
             onPress={() => handleSelect('manual')}
             style={({ pressed }) => [styles.optionCard, pressed && styles.optionCardPressed]}
           >

@@ -5,6 +5,7 @@ import Header from '../../../components/Header';
 import PaymentSourceSelector from '../PaymentSourceSelector';
 import { DEFAULT_PAYMENT_SETTINGS } from '../../../dataAccess/PaymentSimulationSettings';
 import { SCREEN_NAME } from '../../../constants';
+import { colors } from '../../../theme';
 
 /**
  * Paso 3.5 del flujo de transferencia: el usuario elige, mediante el
@@ -37,7 +38,7 @@ const TransferPaymentSource = ({ navigation, route }) => {
 
   return (
     <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
-      <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
+      <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
       <Header title="TRANSFERIR DINERO" showBackButton onBackPress={() => navigation.goBack()} />
       <PaymentSourceSelector
         amount={amount}

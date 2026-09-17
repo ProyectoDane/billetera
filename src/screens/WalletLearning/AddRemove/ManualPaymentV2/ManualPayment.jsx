@@ -1,17 +1,17 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { colors } from '../../../../constants';
 import { formatNum } from '../../../../utils/functions/formatNum';
 import { SceneMap, TabBar, TabView } from 'react-native-tab-view';
 import AddRemoveMoney from '../AddRemoveMoneyV2/AddRemoveMoney';
 import { styles as commonStyles } from '../commonAddRemoveStyles';
 import { default as cardStyles } from '../../../../components/Card/styles';
 import { styles as itemWishStyles } from '../../MyWishes/components/ItemWish/styles';
-import { bottomButtonContainer, shadow } from '../../../../constants/styles';
+import { bottomButtonContainer } from '../../../../constants/styles';
 import SingleButton from '../../../../components/SingleButton';
 import { View, Text, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import SvgCash from '../../MyWallet/SvgCash';
 import SvgBills from '../../MyWallet/SvgBills';
+import { colors, shadows } from '../../../../theme';
 
 export default function ManualPayment({
   navigation,
@@ -92,7 +92,7 @@ export default function ManualPayment({
           width: 'auto',
           minHeight: 60,
           paddingVertical: 10,
-          ...shadow,
+          ...shadows.sm,
         }}
       >
         <View style={{ ...itemWishStyles.itemTextRow, flex: undefined, flexGrow: 0, flexBasis: 'auto' }}>
@@ -117,7 +117,7 @@ export default function ManualPayment({
           </View>
         )}
       </View>
-      <View style={{ ...cardStyles.card, ...shadow, flex: 15, margin: 10, width: 'auto', flexGrow: 1 }}>
+      <View style={{ ...cardStyles.card, ...shadows.sm, flex: 15, margin: 10, width: 'auto', flexGrow: 1 }}>
         <TabView
           navigationState={{ index, routes }}
           renderScene={renderScene}
@@ -131,8 +131,8 @@ export default function ManualPayment({
               renderIcon={getTabBarIcon}
               tabStyle={commonStyles.tabStyle}
               labelStyle={commonStyles.tabLabel}
-              activeColor={colors.newBlack}
-              inactiveColor={colors.newBlack}
+              activeColor={colors.textSecondary}
+              inactiveColor={colors.textSecondary}
             />
           )}
         />
@@ -148,7 +148,7 @@ export default function ManualPayment({
           style={{
             width: '100%',
             marginBottom: 10,
-            backgroundColor: totalPayment > 0 ? colors.disable : colors.primary,
+            backgroundColor: totalPayment > 0 ? colors.disabled : colors.primary,
           }}
         />
         <SingleButton

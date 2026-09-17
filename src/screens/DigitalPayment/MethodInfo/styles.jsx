@@ -1,16 +1,17 @@
 import { StyleSheet } from 'react-native';
+import { colors } from '../../../theme';
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.surface,
   },
   contentContainer: {
     flexGrow: 1,
     paddingBottom: 20,
   },
   filtersContainer: {
-    backgroundColor: '#1f4183',
+    backgroundColor: colors.brand,
     paddingVertical: 0,
     paddingBottom: 15,
   },
@@ -22,7 +23,7 @@ const styles = StyleSheet.create({
   filterChip: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.surface,
     borderRadius: 90,
     paddingVertical: 5,
     paddingHorizontal: 15,
@@ -30,9 +31,9 @@ const styles = StyleSheet.create({
     height: 28,
   },
   filterChipSelected: {
-    backgroundColor: '#d4f0e6',
+    backgroundColor: colors.successSoft,
     borderWidth: 1,
-    borderColor: '#26d496',
+    borderColor: colors.success,
   },
   filterIcon: {
     width: 18,
@@ -44,7 +45,7 @@ const styles = StyleSheet.create({
     fontFamily: 'Roboto',
     fontSize: 12,
     fontWeight: '400',
-    color: '#1f4183',
+    color: colors.brand,
     lineHeight: 14.0625,
   },
   filterTextSelected: {
@@ -60,14 +61,14 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '700',
     lineHeight: 24,
-    color: '#0c0c0c',
+    color: colors.text,
   },
   description: {
     fontFamily: 'Roboto',
     fontSize: 14,
     fontWeight: '400',
     lineHeight: 24,
-    color: '#0c0c0c',
+    color: colors.text,
   },
   illustrationAndHelpWrapper: {
     marginHorizontal: 22,
@@ -80,7 +81,7 @@ const styles = StyleSheet.create({
     bottom: 0,
     width: 316,
     height: '80%',
-    backgroundColor: '#d4f0e6',
+    backgroundColor: colors.successSoft,
     zIndex: -1,
   },
   illustrationAndHelpContent: {
@@ -105,7 +106,7 @@ const styles = StyleSheet.create({
     fontFamily: 'Roboto',
     fontSize: 14,
     fontWeight: '400',
-    color: '#1f4183',
+    color: colors.brand,
     textAlign: 'center',
   },
   helpSection: {
@@ -115,19 +116,19 @@ const styles = StyleSheet.create({
     paddingBottom: 35,
     alignItems: 'center',
     gap: 10,
-    backgroundColor: '#d4f0e6',
+    backgroundColor: colors.successSoft,
   },
   helpText: {
     fontFamily: 'Roboto',
     fontSize: 14,
     fontWeight: '700',
     lineHeight: 21,
-    color: '#1f4183',
+    color: colors.brand,
     textAlign: 'center',
     maxWidth: '100%',
   },
   helpButton: {
-    backgroundColor: '#1f4183',
+    backgroundColor: colors.brand,
     borderRadius: 57.59,
     paddingVertical: 10,
     paddingHorizontal: 20,
@@ -143,7 +144,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '500',
     lineHeight: 27.64,
-    color: '#ffffff',
+    color: colors.textOnBrand,
   },
   buttonWrapper: {
     marginTop: 30,

@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { Image, Keyboard, TouchableWithoutFeedback, useWindowDimensions, View } from 'react-native';
 import { FontAwesome5 } from '@expo/vector-icons';
+import { colors } from '../../../theme';
 
 import Layout from '../../../components/Layout';
 import Input from '../../../components/Input';
 import ImagePicker from '../../../components/ImagePicker';
 
-import { colors, labels, SCREEN_NAME } from '../../../constants';
+import { labels, SCREEN_NAME } from '../../../constants';
 
 import { getUser, updateName, updatePhoto } from '../../../dataAccess/User';
 import { User } from '../../../models/User';
@@ -86,7 +87,7 @@ const Profile = ({ navigation, route }) => {
                         style={styles.centered}
                         name="user-alt"
                         size={width / 2}
-                        color={colors.miBilletera}
+                        color={colors.accent}
                       />
                     </View>
                   )}

@@ -11,6 +11,7 @@ import LockIcon from '../../../../assets/v2-raw/fi-rs-lock.svg';
 import { PracticeContext } from '../Practice/PracticeContext';
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
+import { colors } from '../../../theme';
 const gridSize = 3;
 const dotRadius = 24;
 const touchHitPadding = 6;
@@ -278,7 +279,7 @@ const PatternEntry = ({ navigation, route }) => {
   if (mode === 'verify' && verified) {
     return (
       <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
-        <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
+        <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
         <Header title={headerTitle} showBackButton={true} onBackPress={() => navigation.goBack()} />
         <View style={styles.container}>
           <View style={styles.checkContainer}>
@@ -302,7 +303,7 @@ const PatternEntry = ({ navigation, route }) => {
 
   return (
     <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
-      <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
+      <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
       <Header title={headerTitle} showBackButton={true} onBackPress={() => navigation.goBack()} />
       <View style={styles.container}>
         <View style={styles.iconContainer}>
@@ -317,7 +318,7 @@ const PatternEntry = ({ navigation, route }) => {
               alignSelf: 'center',
               marginBottom: 32,
               position: 'relative',
-              backgroundColor: 'transparent',
+              backgroundColor: colors.transparent,
             }}
             ref={containerRef}
             onLayout={() => {
@@ -343,7 +344,7 @@ const PatternEntry = ({ navigation, route }) => {
                       y1={from.y}
                       x2={to.x}
                       y2={to.y}
-                      stroke={error ? '#e03c37' : '#1f4183'}
+                      stroke={error ? colors.dangerStrong : colors.brand}
                       strokeWidth={5}
                       strokeLinecap="round"
                     />
@@ -355,7 +356,7 @@ const PatternEntry = ({ navigation, route }) => {
                   y1={dotPositions[pattern[pattern.length - 1]].y}
                   x2={lastTouch.x}
                   y2={lastTouch.y}
-                  stroke="#1f4183"
+                  stroke={colors.brand}
                   strokeWidth={3}
                   strokeDasharray="6"
                 />
@@ -372,8 +373,8 @@ const PatternEntry = ({ navigation, route }) => {
                     cx={pos.x}
                     cy={pos.y}
                     r={dotRadius + touchHitPadding}
-                    fill="transparent"
-                    stroke={isForbidden ? '#ff5252' : '#1f4183'}
+                    fill={colors.transparent}
+                    stroke={isForbidden ? colors.danger : colors.brand}
                     strokeWidth={isForbidden ? 6 : 4}
                     strokeOpacity={isForbidden ? 0.12 : 0.06}
                   />
@@ -386,8 +387,8 @@ const PatternEntry = ({ navigation, route }) => {
                   cx={pos.x}
                   cy={pos.y}
                   r={dotRadius}
-                  fill={pattern.includes(idx) ? (error ? '#e03c37' : '#1f4183') : '#fff'}
-                  stroke={error ? '#e03c37' : '#1f4183'}
+                  fill={pattern.includes(idx) ? (error ? colors.dangerStrong : colors.brand) : colors.white}
+                  stroke={error ? colors.dangerStrong : colors.brand}
                   strokeWidth={2}
                 />
               ))}

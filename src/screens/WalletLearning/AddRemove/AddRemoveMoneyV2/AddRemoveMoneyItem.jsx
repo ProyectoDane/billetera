@@ -1,8 +1,8 @@
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { AntDesign } from '@expo/vector-icons';
+import { colors } from '../../../../theme';
 
-import { colors } from '../../../../constants';
 import ItemMoney from '../components/ItemMoney';
 
 const BUTTON_FONT_SIZE = 25;
@@ -20,7 +20,7 @@ export const AddRemoveMoneyItem = React.memo(
           <ItemMoney image={image} style={{ width: 'auto' }} />
           {isPayment && (
             <Text
-              style={{ color: remaining === 0 ? colors.orange2 : colors.newBlack }}
+              style={{ color: remaining === 0 ? colors.highlight : colors.textSecondary }}
             >{`TENES ${remaining} EN LA BILLETERA`}</Text>
           )}
         </View>
@@ -30,7 +30,7 @@ export const AddRemoveMoneyItem = React.memo(
               <AntDesign
                 name="minus-circle"
                 size={BUTTON_FONT_SIZE}
-                color={disabledSub ? colors.softCyan : colors.skyBlue}
+                color={disabledSub ? colors.accentSoft : colors.accent}
               />
             </TouchableOpacity>
             <Text style={{ fontSize: QUANTITY_FONT_SIZE, paddingHorizontal: 10, fontVariant: ['tabular-nums'] }}>
@@ -40,7 +40,7 @@ export const AddRemoveMoneyItem = React.memo(
               <AntDesign
                 name="plus-circle"
                 size={BUTTON_FONT_SIZE}
-                color={disabledAdd ? colors.softCyan : colors.skyBlue}
+                color={disabledAdd ? colors.accentSoft : colors.accent}
               />
             </TouchableOpacity>
           </View>

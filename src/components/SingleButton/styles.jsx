@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
+import { colors } from '../../theme';
 
-import { colors } from '../../constants';
 
 export const styles = StyleSheet.create({
   baseBtn: {
@@ -24,7 +24,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     marginTop: 20,
     marginBottom: 20,
-    backgroundColor: colors.secondary,
+    backgroundColor: colors.warning,
   },
   icon: {
     marginLeft: 4,

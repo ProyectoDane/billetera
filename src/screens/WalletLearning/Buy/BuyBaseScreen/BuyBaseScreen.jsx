@@ -3,6 +3,7 @@ import { Keyboard, ScrollView, Text, View } from 'react-native';
 import { FormProvider, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useNavigation } from 'expo-router/react-navigation';
+import { colors } from '../../../../theme';
 
 import InputText from '../../../../components/InputText';
 import Layout from '../../../../components/Layout';
@@ -10,7 +11,7 @@ import { BalanceSchema } from '../../../../validations/FormSchemas';
 import SingleButton from '../../../../components/SingleButton';
 
 import { styles } from './styles';
-import { colors, SCREEN_NAME } from '../../../../constants';
+import { SCREEN_NAME } from '../../../../constants';
 import { formatAmount, formatNum } from '../../../../utils/functions/formatNum';
 import { alertNotification } from '../../../../utils/functions/alertNotification';
 import pagarCon from '../../../../utils/functions/calculaComoPagar';
@@ -263,7 +264,7 @@ const BuyBaseScreen = ({
                     padding: 10,
                     ...styles.optBuyContainer,
                     borderWidth: 1,
-                    borderColor: 'lightgray',
+                    borderColor: colors.border,
                   }}
                 >
                   <View

@@ -3,7 +3,7 @@ import { colors, typography } from '../../theme';
 
 export const styles = StyleSheet.create({
   header: {
-    backgroundColor: colors.primaryBrand,
+    backgroundColor: colors.brand,
     paddingHorizontal: 22,
     paddingVertical: 20,
   },
@@ -19,7 +19,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   backIcon: {
-    color: '#ffffff',
+    color: colors.textOnBrand,
     fontSize: 32,
     fontWeight: '300',
     lineHeight: 24,
@@ -32,12 +32,12 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   menuIcon: {
-    color: '#ffffff',
+    color: colors.textOnBrand,
     fontSize: 22,
     fontWeight: '700',
   },
   headerTitle: {
-    color: '#ffffff',
+    color: colors.textOnBrand,
     fontSize: typography.size.md,
     fontFamily: typography.fontFamily,
     fontWeight: '700',

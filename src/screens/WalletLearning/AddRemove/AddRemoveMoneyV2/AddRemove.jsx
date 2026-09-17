@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { colors } from '../../../../constants';
 import SvgPiggyBank from '../../HomeScreen/SvgPiggyBank';
 import { Alert, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -8,7 +7,6 @@ import AddRemoveMoney from './AddRemoveMoney';
 import SingleButton from '../../../../components/SingleButton';
 import { styles as myWishesStyles } from '../../MyWishes/styles';
 import { default as cardStyles } from '../../../../components/Card/styles';
-import { shadow } from '../../../../constants/styles';
 import { styles as WishesStyles } from '../../WishesHome/styles';
 import { styles as commonStyles } from '../commonAddRemoveStyles';
 import Card from '../../../../components/Card/Card';
@@ -18,6 +16,7 @@ import Amount from '../../../../components/Amount/Amount';
 import SvgCash from '../../MyWallet/SvgCash';
 import SvgBills from '../../MyWallet/SvgBills';
 import SvgWallet from '../../HomeScreen/SvgWallet';
+import { colors, shadows } from '../../../../theme';
 
 export default function AddRemove({
   navigation,
@@ -101,7 +100,7 @@ export default function AddRemove({
           <Amount testID="add-remove-actual-total" align="flex-end">{actualTotal}</Amount>
         </CardSection>
       </Card>
-      <View style={{ ...cardStyles.card, ...shadow, flex: 5, margin: 10, width: 'auto' }}>
+      <View style={{ ...cardStyles.card, ...shadows.sm, flex: 5, margin: 10, width: 'auto' }}>
         <TabView
           navigationState={{ index, routes }}
           renderScene={renderScene}
@@ -109,14 +108,14 @@ export default function AddRemove({
           renderTabBar={(props) => (
             <TabBar
               {...props}
-              pressColor={'transparent'}
+              pressColor={colors.transparent}
               indicatorStyle={commonStyles.indicatorStyle}
               style={{ backgroundColor: colors.white, height: 55 }}
               renderIcon={getTabBarIcon}
               tabStyle={commonStyles.tabStyle}
               labelStyle={commonStyles.tabLabel}
-              activeColor={colors.newBlack}
-              inactiveColor={colors.newBlack}
+              activeColor={colors.textSecondary}
+              inactiveColor={colors.textSecondary}
             />
           )}
         />

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Text, StyleSheet } from 'react-native';
+import { colors } from '../../theme';
 
-import { colors } from '../../constants/colors';
 
 const TextUppercase = ({ children, style, bold, paragraph }) => {
   return (
@@ -20,7 +20,7 @@ const TextUppercase = ({ children, style, bold, paragraph }) => {
 const styles = StyleSheet.create({
   text: {
     textTransform: 'uppercase',
-    color: colors.blueText,
+    color: colors.info,
   },
 });
 

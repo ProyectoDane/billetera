@@ -1,7 +1,8 @@
 import { render, fireEvent } from 'test-utils';
 
 import ProfileButton from '..';
-import { SCREEN_NAME, colors } from '../../../constants';
+import { SCREEN_NAME } from '../../../constants';
+import { colors } from '../../../theme';
 
 const mockedNavigation = jest.fn();
 const mockedUseRoute = jest.fn(() => ({ name: 'CALCULADORA' }));
@@ -20,7 +21,7 @@ const setup = (props) =>
     ProfileButton,
     undefined,
     undefined,
-    { sizeIcon: 40, colorIcon: colors.menu, ...props },
+    { sizeIcon: 40, colorIcon: colors.brandDark, ...props },
     undefined,
     undefined,
   );
@@ -37,7 +38,7 @@ describe('Should render ProfileButton', () => {
 
     const button = getByLabelText(/boton de perfil/i);
 
-    expect(button.props.style.color).toBe(colors.menu);
+    expect(button.props.style.color).toBe(colors.brandDark);
     expect(button.props.size).toBe(40);
   });
   it('Should navigate to Profile Screen', () => {
@@ -56,7 +57,7 @@ describe('Should render ProfileButton', () => {
       ProfileButton,
       { currentUser: { photo: 'https://example.com/photo.png' } },
       undefined,
-      { sizeIcon: 40, colorIcon: colors.menu },
+      { sizeIcon: 40, colorIcon: colors.brandDark },
       undefined,
       undefined,
     );
@@ -83,7 +84,7 @@ describe('Should render ProfileButton', () => {
     );
 
     const button = getByLabelText(/boton de perfil/i);
-    expect(button.props.style.color).toBe('white');
+    expect(button.props.style.color).toBe(colors.white);
     expect(button.props.size).toBe(24);
   });
 });

@@ -1,12 +1,4 @@
-import { colors } from './colors';
-
-export const shadow = {
-  shadowColor: '#000',
-  shadowOffset: { width: 0, height: 2 },
-  shadowOpacity: 0.5,
-  shadowRadius: 2,
-  elevation: 2,
-};
+import { colors, shadows } from '../theme';
 
 export const bottomButtonContainer = {
   width: '100%',
@@ -24,5 +16,5 @@ export const bottomButtonContainer = {
   flexBasis: 80,
   flexGrow: 0,
   flexShrink: 1,
-  ...shadow
+  ...shadows.sm,
 };

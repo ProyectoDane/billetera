@@ -1,7 +1,6 @@
 import { StyleSheet } from 'react-native';
+import { colors, shadows } from '../../../theme';
 
-import { colors } from '../../../constants';
-import { shadow } from '../../../constants/styles';
 
 export const styles = StyleSheet.create({
   container: {
@@ -12,7 +11,7 @@ export const styles = StyleSheet.create({
   },
   emptyPhoto: {
     borderWidth: 1,
-    borderColor: colors.darkGray,
+    borderColor: colors.textMuted,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -35,7 +34,7 @@ export const styles = StyleSheet.create({
     margin: 15,
     padding: 5,
     borderRadius: 5,
-    ...shadow
+    ...shadows.sm
 
   }
 });

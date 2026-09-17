@@ -2,13 +2,14 @@ import React from 'react';
 import { Image, Linking, Text, TouchableOpacity, useWindowDimensions, View } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { colors } from '../../../theme';
 
 import daneLogo from '../../../../assets/dane_logo.png';
 import tincLogo from '../../../../assets/tinc_logo.png';
 import intiveLogo from '../../../../assets/intive_logo_blue.png';
 import appJson from '../../../../app.json';
 
-import { colors, labels } from '../../../constants';
+import { labels } from '../../../constants';
 import { styles } from './styles';
 import { MarkedList } from '@jsamr/react-native-li';
 import { disc } from '@jsamr/counter-style/presets';
@@ -54,7 +55,7 @@ const About = () => {
     flexDirection: 'row',
     alignItems: 'center',
     height: 1,
-    backgroundColor: colors.softGray,
+    backgroundColor: colors.divider,
     marginVertical: 15
   }}></View>;
   return (

@@ -1,9 +1,10 @@
 import { StyleSheet } from 'react-native';
+import { colors } from '../../../theme';
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.surface,
     paddingHorizontal: 24,
     paddingTop: 40,
     alignItems: 'center',
@@ -15,7 +16,7 @@ const styles = StyleSheet.create({
     width: 96,
     height: 96,
     borderRadius: 48,
-    backgroundColor: '#f7d9d7',
+    backgroundColor: colors.dangerSoft,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -23,7 +24,7 @@ const styles = StyleSheet.create({
     fontFamily: 'Roboto',
     fontSize: 20,
     fontWeight: '700',
-    color: '#1f4183',
+    color: colors.brand,
     textAlign: 'center',
     marginBottom: 12,
   },
@@ -31,7 +32,7 @@ const styles = StyleSheet.create({
     fontFamily: 'Roboto',
     fontSize: 14,
     fontWeight: '400',
-    color: '#0c0c0c',
+    color: colors.text,
     textAlign: 'center',
     marginBottom: 40,
   },

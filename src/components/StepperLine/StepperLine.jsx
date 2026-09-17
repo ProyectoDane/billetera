@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { View, Text, Animated } from 'react-native';
 import styles from './styles';
 import CheckmarkIcon from './CheckmarkIcon';
+import { colors } from '../../theme';
 
 /**
  * Stepper line component with smooth animations
@@ -86,7 +87,7 @@ const StepperLine = ({ steps = [], currentStep = 1 }) => {
                   ]}>
                     {isLast && (
                       <View style={styles.checkmarkContainer}>
-                        <CheckmarkIcon width={15} height={12} color="#ffffff" />
+                        <CheckmarkIcon width={15} height={12} color={colors.textOnBrand} />
                       </View>
                     )}
                   </View>

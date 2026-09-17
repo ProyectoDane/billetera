@@ -2,7 +2,7 @@ import { fireEvent, render } from 'test-utils';
 import { ActivityIndicator, TouchableOpacity } from 'react-native';
 
 import SingleButton from '..';
-import { colors } from '../../../constants';
+import { colors } from '../../../theme';
 
 describe('Should render SingleButton', () => {
   it('Should render the icon and label', () => {

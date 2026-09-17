@@ -11,6 +11,7 @@ import TipMessage from '../../../components/TipMessage';
 import { alertNotification } from '../../../utils/functions/alertNotification';
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
+import { colors } from '../../../theme';
 
 // Métodos aún no implementados en el flujo de práctica.
 const COMING_SOON_METHODS = [];
@@ -92,7 +93,7 @@ const MethodSelection = ({ navigation, route }) => {
 
   return (
     <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
-      <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
+      <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
       <Header
         title="INGRESAR A LA APP"
         showBackButton={true}

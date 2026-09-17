@@ -1,13 +1,13 @@
 import { StyleSheet } from 'react-native';
+import { colors } from '../../theme';
 
-import { colors } from '../../constants/colors';
 
 export const styles = StyleSheet.create({
   text: {
     flex: 1,
     fontSize: 30,
     fontWeight: 'bold',
-    color: colors.miBilletera,
+    color: colors.accent,
     marginVertical: 35,
     textAlign: 'center',
   },

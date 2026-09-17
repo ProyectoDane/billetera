@@ -1,8 +1,8 @@
 import React from 'react';
 import { Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { colors } from '../../../../theme';
 
-import { colors } from '../../../../constants';
 import { styles } from './styles';
 
 const CalcBtn = ({
@@ -23,7 +23,7 @@ const CalcBtn = ({
       }}
       onPress={onPress}>
       {arrowBackIcon ? (
-        <Ionicons name="arrow-back-outline" size={30} color={colors.darkGray} />
+        <Ionicons name="arrow-back-outline" size={30} color={colors.textMuted} />
       ) : (
         <Text style={{ ...styles.textButton, ...styleText }}>{button}</Text>
       )}

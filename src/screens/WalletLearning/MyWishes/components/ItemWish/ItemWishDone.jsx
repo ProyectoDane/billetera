@@ -1,8 +1,7 @@
 import { View, StyleSheet, Text, TouchableOpacity } from 'react-native';
 import IconContainer from './IconContainer';
+import { colors, shadows } from '../../../../../theme';
 
-import { colors } from '../../../../../constants';
-import { shadow } from '../../../../../constants/styles';
 import { formatNum } from '../../../../../utils/functions/formatNum';
 
 const ItemWishDone = ({ name, value, icon, onDelete, testID }) => {
@@ -32,7 +31,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 11,
     marginVertical: 17,
     borderRadius: 12,
-    ...shadow,
+    ...shadows.sm,
   },
   iconAndProductContainer: {
     paddingHorizontal: 11,
@@ -61,7 +60,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 16,
     letterSpacing: 0.7,
-    color: colors.orange2,
+    color: colors.highlight,
   },
   deleteButton: {
     fontSize: 13,

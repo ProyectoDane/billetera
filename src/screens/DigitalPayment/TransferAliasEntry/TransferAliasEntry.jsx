@@ -10,6 +10,7 @@ import { getPaymentSettings, DEFAULT_PAYMENT_SETTINGS } from '../../../dataAcces
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
 import { useUser } from '../../../context/MoneyContext';
+import { colors } from '../../../theme';
 
 /**
  * Paso 1 del flujo funcional de "Pagar con Transferencia" (modo práctica):
@@ -63,10 +64,10 @@ const TransferAliasEntry = ({ navigation }) => {
   if (processing) {
     return (
       <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
-        <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
+        <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
         <Header title="TRANSFERIR DINERO" showBackButton={false} />
         <View style={styles.spinnerWrapper}>
-          <Spinner size="large" color="#1f4183" />
+          <Spinner size="large" color={colors.brand} />
           <Text style={styles.processingText}>Buscando datos del destinatario...</Text>
         </View>
       </SafeAreaView>
@@ -75,7 +76,7 @@ const TransferAliasEntry = ({ navigation }) => {
 
   return (
     <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
-      <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
+      <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
       <Header
         title="TRANSFERIR DINERO"
         showBackButton
@@ -92,7 +93,7 @@ const TransferAliasEntry = ({ navigation }) => {
             onChangeText={setValue}
             onBlur={() => setTouched(true)}
             placeholder="Ej: mi.alias.cbu o 22 dígitos"
-            placeholderTextColor="#bbb"
+            placeholderTextColor={colors.placeholder}
             autoCapitalize="none"
             autoCorrect={false}
           />

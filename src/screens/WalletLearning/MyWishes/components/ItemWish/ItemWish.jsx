@@ -3,8 +3,9 @@ import { Alert, Text, TouchableOpacity, View } from 'react-native';
 import { CommonActions, useNavigation } from 'expo-router/react-navigation';
 import { FontAwesome5 } from '@expo/vector-icons';
 import * as Progress from 'react-native-progress/';
+import { colors } from '../../../../../theme';
 
-import { colors, NAVIGATION_TITLE, SCREEN_NAME } from '../../../../../constants';
+import { NAVIGATION_TITLE, SCREEN_NAME } from '../../../../../constants';
 import { deleteWish, fulfillWish } from '../../../../../dataAccess/Wish';
 import { styles } from './styles';
 import { formatNum } from '../../../../../utils/functions/formatNum';
@@ -20,10 +21,10 @@ const ItemWish = ({ name, value, wishId, testID, icon, done, onChange }) => {
   // const remainingMoney = totalMoneySavings - Number(value);
 
   const textColor = {
-    color: done === 0 ? colors.primary : colors.disable,
+    color: done === 0 ? colors.primary : colors.disabled,
   };
   const editTextColor = {
-    color: done === 1 ? colors.disable : colors.primary,
+    color: done === 1 ? colors.disabled : colors.primary,
   };
 
   const navigation = useNavigation();

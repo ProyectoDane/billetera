@@ -7,7 +7,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import CheckmarkIcon from '../StepperLine/CheckmarkIcon';
-import { colors } from '../../constants/colors';
+import { colors } from '../../theme';
 
 /**
  * Círculo verde animado con un check, usado para confirmar visualmente que el
@@ -46,7 +46,7 @@ const CheckAnimation = ({ size = 96, onDone }) => {
             width: size,
             height: size,
             borderRadius: size / 2,
-            backgroundColor: colors.misAhorros,
+            backgroundColor: colors.savings,
             alignItems: 'center',
             justifyContent: 'center',
           },

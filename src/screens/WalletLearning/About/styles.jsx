@@ -1,7 +1,6 @@
 import { StyleSheet } from 'react-native';
+import { colors, shadows } from '../../../theme';
 
-import { colors } from '../../../constants';
-import { shadow } from '../../../constants/styles';
 
 export const styles = StyleSheet.create({
   whiteContainer: {
@@ -15,7 +14,7 @@ export const styles = StyleSheet.create({
     marginBottom: 20,
     paddingHorizontal: 15,
     marginVertical: 10,
-    ...shadow,
+    ...shadows.sm,
   }, imageContainer: {
     marginVertical: 10, alignContent: 'center', justifyContent: 'center',
   }, title: {
@@ -23,7 +22,7 @@ export const styles = StyleSheet.create({
   }, version: {
     marginTop: 20,
     textAlign: 'center',
-    color: colors.darkGray,
+    color: colors.textMuted,
     fontSize: 12,
   }
 });

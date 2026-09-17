@@ -1,10 +1,10 @@
 import React from 'react';
 import { View, FlatList, Text, ActivityIndicator } from 'react-native';
+import { colors } from '../../../../../theme';
 
 import ItemWish from '../ItemWish';
 import { styles } from './styles';
 import { useGetWishes } from '../../hooks/useGetWishes';
-import { colors } from '../../../../../constants';
 
 const WishList = () => {
   const { wishes, loading, doRefresh } = useGetWishes();
@@ -36,7 +36,7 @@ const WishList = () => {
       )}
     </View>
   ) : (
-    <ActivityIndicator style={styles.spinner} size="large" color={colors.miBilletera} />
+    <ActivityIndicator style={styles.spinner} size="large" color={colors.accent} />
   );
 };
 

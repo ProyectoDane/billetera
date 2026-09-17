@@ -1,9 +1,9 @@
 import { StyleSheet } from 'react-native';
+import { colors } from '../../../theme';
 
-import { colors } from '../../../constants';
 
 const shadow2 = {
-  shadowColor: '#000',
+  shadowColor: colors.black,
   shadowOffset: { width: 0, height: 2 },
   shadowOpacity: 0.5,
   shadowRadius: 2,
@@ -23,7 +23,7 @@ export const styles = StyleSheet.create({
   },
   headerTitle: {
     paddingLeft: 20,
-    color: colors.menu2,
+    color: colors.brand,
     fontSize: 22,
     fontWeight: 'bold',
     marginTop: '13%',
@@ -34,7 +34,7 @@ export const styles = StyleSheet.create({
     height: 80,
     paddingTop: 5,
     marginBottom: -18,
-    color: colors.orange2,
+    color: colors.highlight,
     fontSize: 13,
     fontWeight: 'bold',
   },
@@ -57,7 +57,7 @@ export const styles = StyleSheet.create({
     borderRadius: 5,
     flex: 1,
     minHeight: 40,
-    backgroundColor: colors.misAhorros,
+    backgroundColor: colors.savings,
   },
   modifyBtn: {
     marginRight: 10,
@@ -66,12 +66,12 @@ export const styles = StyleSheet.create({
     borderRadius: 5,
     flex: 1,
     minHeight: 40,
-    backgroundColor: colors.blueText,
+    backgroundColor: colors.info,
     // ...shadow2,
   },
   btnText: {
     fontWeight: 'bold',
-    color: '#fffeee',
+    color: colors.textOnBrand,
   },
   shadow2: { ...shadow2 },
 });

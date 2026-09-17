@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import { colors } from '../../theme';
 
 const styles = StyleSheet.create({
   helpSection: {
@@ -8,12 +9,12 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontFamily: 'Roboto',
     fontWeight: '700',
-    color: '#000000',
+    color: colors.black,
     lineHeight: 18,
     marginBottom: 8,
   },
   helpCard: {
-    backgroundColor: '#d4f0e6',
+    backgroundColor: colors.successSoft,
     borderRadius: 16,
     padding: 15,
   },
@@ -31,7 +32,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontFamily: 'Roboto',
     fontWeight: '400',
-    color: '#0c0c0c',
+    color: colors.text,
     lineHeight: 24,
   },
 });

@@ -1,16 +1,17 @@
 import { StyleSheet } from 'react-native';
+import { colors } from '../../../theme';
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f2f5f9',
+    backgroundColor: colors.surfaceMuted,
     paddingHorizontal: 22,
   },
   title: {
     fontSize: 14,
     fontFamily: 'Roboto',
     fontWeight: '700',
-    color: '#0c0c0c',
+    color: colors.text,
     marginVertical: 25,
     textAlign: 'left',
     letterSpacing: 0.5,
@@ -20,10 +21,10 @@ const styles = StyleSheet.create({
     marginBottom: 25,
   },
   optionCard: {
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.surface,
     borderRadius: 12,
     overflow: 'hidden',
-    shadowColor: '#1f4183',
+    shadowColor: colors.brand,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.08,
     shadowRadius: 12,
@@ -46,13 +47,13 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontFamily: 'Roboto',
     fontWeight: '700',
-    color: '#1f4183',
+    color: colors.brand,
     letterSpacing: 0.5,
   },
   optionSubtitle: {
     fontSize: 12,
     fontFamily: 'Roboto',
-    color: '#666',
+    color: colors.textMuted,
     marginTop: 4,
   },
 });

@@ -1,8 +1,8 @@
 import React from 'react';
 import { View, TouchableOpacity, Text } from 'react-native';
 import { FontAwesome5 } from '@expo/vector-icons';
+import { colors } from '../../../theme';
 
-import { colors } from '../../../constants';
 import styles from './styles';
 
 const Button = ({ title, icon, mode = 'contained', onPress, testID }) => {
@@ -12,18 +12,18 @@ const Button = ({ title, icon, mode = 'contained', onPress, testID }) => {
         style={[
           styles.viewContainer,
           {
-            backgroundColor: mode === 'contained' ? colors.skyBlue : colors.white,
-            borderColor: mode === 'outlined' ? colors.skyBlue : undefined,
+            backgroundColor: mode === 'contained' ? colors.accent : colors.white,
+            borderColor: mode === 'outlined' ? colors.accent : undefined,
             borderWidth: mode === 'outlined' ? 2 : 0,
           },
         ]}>
-        <Text style={[styles.text, { color: mode === 'contained' ? colors.white : colors.skyBlue }]}>{title}</Text>
+        <Text style={[styles.text, { color: mode === 'contained' ? colors.white : colors.accent }]}>{title}</Text>
         {icon && (
           <FontAwesome5
             style={styles.icon}
             name={icon}
             size={23}
-            color={mode === 'contained' ? colors.white : colors.skyBlue}
+            color={mode === 'contained' ? colors.white : colors.accent}
           />
         )}
       </View>

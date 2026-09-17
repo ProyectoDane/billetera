@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import { colors } from '../../../theme';
 
 const styles = StyleSheet.create({
   screenContainer: {
@@ -13,7 +14,7 @@ const styles = StyleSheet.create({
     paddingBottom: 130, // Space for absolute positioned buttons
   },
   step: {
-    backgroundColor: '#D4F0E6',
+    backgroundColor: colors.successSoft,
     borderRadius: 16,
     paddingTop: 25,
     marginBottom: 15,

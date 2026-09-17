@@ -1,6 +1,7 @@
 import React from 'react';
 import { createStackNavigator } from 'expo-router/build/react-navigation/stack';
 import { NavigationContainer } from 'expo-router/react-navigation';
+import { colors } from '../../theme';
 
 import Home from '../../screens/Home';
 import ModeSelection from '../../screens/DigitalPayment/ModeSelection';
@@ -52,7 +53,7 @@ import WalletManualPayment from '../../screens/WalletLearning/AddRemove/WalletMa
 import Onboarding from '../../screens/WalletLearning/Onboarding';
 
 import SvgChevron from '../../components/Card/SvgChevron';
-import { colors, NAVIGATION_TITLE, SCREEN_NAME } from '../../constants';
+import { NAVIGATION_TITLE, SCREEN_NAME } from '../../constants';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { appNavigationScreenOptions, appNavigationTheme } from '../../constants/navigation';
 
@@ -73,7 +74,7 @@ const HomeNavigation = () => {
       screenOptions={({ route }) => ({
         ...appNavigationScreenOptions,
         headerLeft: ({ canGoBack, onPress }) => {
-          if (route.name === SCREEN_NAME.HOME) return <ProfileButton sizeIcon={18} colorIcon={colors.newBlack} />;
+          if (route.name === SCREEN_NAME.HOME) return <ProfileButton sizeIcon={18} colorIcon={colors.textSecondary} />;
           else if (canGoBack) {
             return (
               <TouchableOpacity onPress={onPress} style={{ padding: 15 }}>

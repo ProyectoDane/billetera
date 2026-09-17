@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import { colors } from '../../theme';
 
 const styles = StyleSheet.create({
   overlayAbsolute: {
@@ -7,7 +8,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: 'rgba(0, 0, 0, 0.2)',
+    backgroundColor: colors.overlaySoft,
     zIndex: 999,
   },
   overlay: {
@@ -15,7 +16,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   modalContainer: {
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.surface,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
     paddingTop: 35,
@@ -30,7 +31,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontFamily: 'Roboto',
     fontWeight: '400',
-    color: '#0c0c0c',
+    color: colors.text,
     lineHeight: 24,
     textAlign: 'left',
   },
@@ -39,7 +40,7 @@ const styles = StyleSheet.create({
     marginBottom: 63,
   },
   stepItem: {
-    backgroundColor: '#eff7ff',
+    backgroundColor: colors.brandSoft,
     borderRadius: 8,
     paddingVertical: 13,
     paddingHorizontal: 16,
@@ -58,7 +59,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontFamily: 'Roboto',
     fontWeight: '500',
-    color: '#1f4183',
+    color: colors.brand,
     lineHeight: 24,
   },
 });

@@ -8,6 +8,7 @@ import QRStep2SVG from '../../../../assets/v2-raw/qr-step2.svg';
 import QRStep3SVG from '../../../../assets/v2-raw/qr-step3.svg';
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
+import { colors } from '../../../theme';
 
 /**
  * QR Payment Step Components
@@ -51,7 +52,7 @@ const QRStep3 = () => (
 const QRPaymentFlow = ({ navigation }) => {
   return (
     <SafeAreaView style={styles.screenContainer} edges={['bottom', 'left', 'right']}>
-      <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
+      <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
       <Header title="PAGAR CON QR" showBackButton onBackPress={() => navigation.goBack()} />
       <Stepper
         steps={[

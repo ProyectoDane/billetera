@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import { colors } from '../../theme';
 
 export const styles = StyleSheet.create({
   label: {
@@ -14,7 +15,7 @@ export const styles = StyleSheet.create({
     paddingLeft: 10,
   },
   error: {
-    color: 'red',
+    color: colors.danger,
     fontSize: 12,
     paddingTop: 5,
     paddingLeft: 5,

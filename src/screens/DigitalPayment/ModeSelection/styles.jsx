@@ -4,13 +4,13 @@ import { colors, typography } from '../../../theme';
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f2f5f9',
+    backgroundColor: colors.surfaceMuted,
   },
   title: {
     fontSize: typography.size.md,
     fontFamily: typography.fontFamily,
     fontWeight: '400',
-    color: '#0c0c0c',
+    color: colors.text,
     textAlign: 'left',
     marginTop: 25,
     marginBottom: 25,
@@ -44,7 +44,7 @@ const styles = StyleSheet.create({
     fontSize: typography.size.md,
     fontFamily: typography.fontFamily,
     fontWeight: '700',
-    color: colors.primaryBrand,
+    color: colors.brand,
     lineHeight: 16.40625,
     marginBottom: 8,
     width: '100%',

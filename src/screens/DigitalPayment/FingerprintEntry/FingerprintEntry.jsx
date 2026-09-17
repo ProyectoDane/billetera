@@ -6,6 +6,7 @@ import * as LocalAuthentication from 'expo-local-authentication';
 import ActionButton from '../../../components/ActionButton';
 import styles from './styles';
 import FingerprintIcon from '../../../../assets/v2-raw/huella-digital.svg';
+import { colors } from '../../../theme';
 
 const FingerprintEntry = ({ navigation }) => {
   const [isScanning, setIsScanning] = useState(false);
@@ -145,7 +146,7 @@ const FingerprintEntry = ({ navigation }) => {
 
   return (
     <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
-      <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
+      <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
       <Header title="INGRESAR CON HUELLA" showBackButton onBackPress={() => navigation.goBack()} />
       <View style={styles.container}>
         <Text style={styles.title}>Posicioná tu dedo en el sensor</Text>

@@ -7,6 +7,7 @@ import ActionButton from '../../../components/ActionButton';
 import QRIcon from '../../../../assets/v2-raw/qr-code.svg';
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
+import { colors } from '../../../theme';
 
 /**
  * Paso 1 del flujo de práctica "Pagar con QR": escanear.
@@ -47,7 +48,7 @@ const QRPayScan = ({ navigation, route }) => {
 
   return (
     <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
-      <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
+      <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
       <Header title="PAGAR CON QR" showBackButton onBackPress={() => navigation.goBack()} />
       <View style={styles.container}>
         <Text style={styles.title}>APUNTÁ TU CÁMARA AL CÓDIGO QR</Text>

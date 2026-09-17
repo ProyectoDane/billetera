@@ -1,9 +1,9 @@
 import React, { Fragment } from 'react';
 import { Text, View, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { colors } from '../../../theme';
 
 import { styles } from './WalletCarouselItemStyles';
-import { colors } from '../../../constants';
 import ItemMoney from '../AddRemove/components/ItemMoney';
 import { formatAmount } from '../../../utils/functions/formatNum';
 
@@ -15,13 +15,13 @@ export default function WalletCarouselItem({ itemInfo, nextStep, prevStep, oneSt
       <View style={styles.wrapperMoney}>
         {oneStep ? null : (
           <TouchableOpacity onPress={prevStep}>
-            <Ionicons name="chevron-back-circle" size={34} color={colors.blueText} />
+            <Ionicons name="chevron-back-circle" size={34} color={colors.info} />
           </TouchableOpacity>
         )}
         <ItemMoney image={image} style={{ width: 200, aspectRatio: 2.4 / 1 }} />
         {oneStep ? null : (
           <TouchableOpacity onPress={nextStep}>
-            <Ionicons style={styles.horizontalReverse} name="chevron-back-circle" size={34} color={colors.blueText} />
+            <Ionicons style={styles.horizontalReverse} name="chevron-back-circle" size={34} color={colors.info} />
           </TouchableOpacity>
         )}
       </View>
