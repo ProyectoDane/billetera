@@ -2,10 +2,7 @@ import React from 'react';
 import { View, ScrollView, TouchableOpacity } from 'react-native';
 import Text from '../../../components/Text';
 import * as LocalAuthentication from 'expo-local-authentication';
-import PasswordIcon from '../../../../assets/v2-raw/fi-rs-password.svg';
-import PatternIcon from '../../../../assets/v2-raw/pattern-icon.svg';
-import FingerprintIcon from '../../../../assets/v2-raw/huella-digital.svg';
-import FaceIcon from '../../../../assets/v2-raw/fi-rs-smile.svg';
+import { AUTH_METHODS } from '../authMethods';
 import TipMessage from '../../../components/TipMessage';
 import { alertNotification } from '../../../utils/functions/alertNotification';
 import styles from './styles';
@@ -14,6 +11,7 @@ import DigitalScreen from '../../../components/DigitalScreen';
 
 // Métodos aún no implementados en el flujo de práctica.
 const COMING_SOON_METHODS = [];
+const TILE_ICON_SIZE = 57;
 
 const MethodSelection = ({ navigation, route }) => {
   const practiceMode = route?.params?.practiceMode === true;
@@ -83,13 +81,6 @@ const MethodSelection = ({ navigation, route }) => {
     navigation.navigate(SCREEN_NAME.METHOD_INFO, { selectedMethod: method });
   };
 
-  const methods = [
-    { id: 'pin', icon: PasswordIcon, title: 'PIN', iconSize: { width: 57, height: 57 } },
-    { id: 'pattern', icon: PatternIcon, title: 'PATRÓN', iconSize: { width: 57, height: 57 } },
-    { id: 'fingerprint', icon: FingerprintIcon, title: 'HUELLA', iconSize: { width: 57, height: 57 } },
-    { id: 'face', icon: FaceIcon, title: 'ROSTRO', iconSize: { width: 57, height: 57 } },
-  ];
-
   return (
     <DigitalScreen title="INGRESAR A LA APP">
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
@@ -100,7 +91,7 @@ const MethodSelection = ({ navigation, route }) => {
 
         {/* Grid de métodos */}
         <View style={styles.methodsGrid}>
-          {methods.map((method) => {
+          {AUTH_METHODS.map((method) => {
             const isComingSoon = practiceMode && COMING_SOON_METHODS.includes(method.id);
             return (
               <TouchableOpacity
@@ -111,7 +102,7 @@ const MethodSelection = ({ navigation, route }) => {
               >
                 <View style={styles.methodContent}>
                   <View style={styles.iconContainer}>
-                    <method.icon {...method.iconSize} />
+                    <method.icon width={TILE_ICON_SIZE} height={TILE_ICON_SIZE} />
                   </View>
                   <Text
                     style={styles.methodTitle}

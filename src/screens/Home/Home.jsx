@@ -108,7 +108,9 @@ const Home = () => {
                   onPress={handleMoneyLearning}
                   activeOpacity={0.8}
                 >
-                  <Text style={styles.moduleButtonText}         minimumFontScale={0.5} >COMENZAR</Text>
+                  <Text style={[styles.moduleButtonText, { backgroundColor: 'red' }]} >
+                    COMENZAR
+                  </Text>
                   <View style={styles.arrowIcon}>
                     <ChevronRight width={11} height={20} />
                   </View>
