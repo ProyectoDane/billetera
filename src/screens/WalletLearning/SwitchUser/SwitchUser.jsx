@@ -10,7 +10,7 @@ import CardText from '../../../components/Card/CardText';
 import { FontAwesome5 } from '@expo/vector-icons';
 import { styles as WishesStyles } from '../WishesHome/styles';
 import { useUser } from '../../../context/MoneyContext';
-import { colors } from '../../../theme';
+import { colors, layout } from '../../../theme';
 
 const flexrow = { flex: 1, flexDirection: 'row', alignItems: 'center' };
 
@@ -51,7 +51,7 @@ const SwitchUser = ({ navigation }) => {
         {users.map((elem) => {
           return (
             <View style={WalletStyles.container} key={`entry_for_user_${elem.id}`}>
-              <Card containerStyle={{ flex: 1 }}>
+              <Card containerStyle={layout.fill}>
                 <CardSection
                   onPress={ () => handleClick(elem.id)}>
                   <View style={flexrow}>

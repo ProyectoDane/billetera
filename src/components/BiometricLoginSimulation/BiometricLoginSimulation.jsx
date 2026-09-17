@@ -7,7 +7,7 @@ import Header from '../Header';
 import ActionButton from '../ActionButton';
 import styles from './styles';
 import { SCREEN_NAME } from '../../constants';
-import { colors } from '../../theme';
+import { colors, layout } from '../../theme';
 
 const BiometricLoginSimulation = ({
   navigation,
@@ -47,7 +47,7 @@ const BiometricLoginSimulation = ({
   };
 
   return (
-    <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
+    <SafeAreaView style={layout.fill} edges={['bottom', 'left', 'right']}>
       <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
       <Header title="INGRESAR A LA APP" showBackButton={true} onBackPress={() => navigation.goBack()} />
       <ScrollView

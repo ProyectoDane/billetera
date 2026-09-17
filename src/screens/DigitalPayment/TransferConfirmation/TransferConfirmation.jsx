@@ -8,7 +8,7 @@ import { formatNum } from '../../../utils/functions/formatNum';
 import { paymentMethodLabel } from '../PaymentSourceSelector';
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
-import { colors } from '../../../theme';
+import { colors, layout } from '../../../theme';
 
 /**
  * Paso 4 del flujo de transferencia: revisar todos los datos antes de
@@ -36,7 +36,7 @@ const TransferConfirmation = ({ navigation, route }) => {
   };
 
   return (
-    <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
+    <SafeAreaView style={layout.fill} edges={['bottom', 'left', 'right']}>
       <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
       <Header title="CONFIRMAR TRANSFERENCIA" showBackButton={false} />
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>

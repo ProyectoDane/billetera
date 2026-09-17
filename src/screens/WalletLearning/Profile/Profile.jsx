@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Image, Keyboard, TouchableWithoutFeedback, useWindowDimensions, View } from 'react-native';
 import { FontAwesome5 } from '@expo/vector-icons';
-import { colors, typography } from '../../../theme';
+import { colors, typography, layout } from '../../../theme';
 
 import Layout from '../../../components/Layout';
 import Input from '../../../components/Input';
@@ -63,7 +63,7 @@ const Profile = ({ navigation, route }) => {
   return (
     <Layout>
       <View style={styles.screen}>
-        <View style={{ flex: 1 }}>
+        <View style={layout.fill}>
           <View style={{ ...styles.card }}>
             <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
               <View>

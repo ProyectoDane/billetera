@@ -2,6 +2,7 @@ import React, { Component } from 'react';
 import { View, Button } from 'react-native';
 import Text from '../Text';
 import * as SplashScreen from 'expo-splash-screen';
+import { layout } from '../../theme';
 
 class ErrorBoundary extends Component {
   state = { hasError: false };
@@ -24,7 +25,7 @@ class ErrorBoundary extends Component {
     if (this.state.hasError) {
       // Muestra una interfaz personalizada para mostrar el error
       return (
-        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+        <View style={layout.fillCenter}>
           <Text>Algo salió mal. Vuelve a intentar.</Text>
           <Button title="Reintentar" onPress={() => this.setState({ hasError: false })} />
         </View>

@@ -12,7 +12,7 @@ import AprenderDineroIllustration from '../../../assets/v2-raw/Frame 117.svg';
 import ProfileImage from '../../../assets/v2-raw/Ellipse 3.svg';
 import ChevronRight from '../../../assets/v2-raw/chevron-right.svg';
 import { useUser } from '../../context/MoneyContext';
-import { colors, gradients } from '../../theme';
+import { colors, gradients, layout } from '../../theme';
 
 const Home = () => {
   const navigation = useNavigation();
@@ -71,7 +71,7 @@ const Home = () => {
                   width="316"
                   height="162"
                   preserveAspectRatio="xMidYMid slice"
-                  style={{ position: 'absolute', left: 0, right: 0, top: 0 }}
+                  style={layout.absoluteTop}
                 />
               </View>
               <View style={styles.moduleContent}>
@@ -97,7 +97,7 @@ const Home = () => {
                   width="316"
                   height="162"
                   preserveAspectRatio="xMidYMid slice"
-                  style={{ position: 'absolute', left: 0, right: 0, top: 0 }}
+                  style={layout.absoluteTop}
                 />
               </View>
               <View style={styles.moduleContent}>

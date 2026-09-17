@@ -40,6 +40,7 @@ module.exports = defineConfig([
       'react/jsx-wrap-multilines': 'off',
       'no-unused-vars': 'warn',
       'react-native/no-color-literals': 'error',
+      'react-native/no-inline-styles': 'warn',
       'react-native/no-unused-styles': 'warn',
       'react-hooks/rules-of-hooks': 'warn',
       'react-hooks/exhaustive-deps': 'off',

@@ -10,7 +10,7 @@ import { formatNum } from '../../../utils/functions/formatNum';
 import { paymentMethodLabel } from '../PaymentSourceSelector';
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
-import { colors } from '../../../theme';
+import { colors, layout } from '../../../theme';
 
 const formatToday = () => {
   const now = new Date();
@@ -42,7 +42,7 @@ const TransferSuccess = ({ navigation, route }) => {
   };
 
   return (
-    <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
+    <SafeAreaView style={layout.fill} edges={['bottom', 'left', 'right']}>
       <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
       <Header title="TRANSFERIR DINERO" showBackButton={false} />
       <View style={styles.container}>

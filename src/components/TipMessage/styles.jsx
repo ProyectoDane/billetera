@@ -5,6 +5,9 @@ const styles = StyleSheet.create({
   helpSection: {
     flex: 1,
   },
+  helpSectionCompact: {
+    marginBottom: spacing.xxl,
+  },
   helpTitle: {
     fontSize: typography.size.sm,
     fontFamily: typography.fontFamily,
@@ -16,16 +19,20 @@ const styles = StyleSheet.create({
   helpCard: {
     backgroundColor: colors.successSoft,
     borderRadius: radii.lg,
-    padding: 15,
+    padding: spacing.lg,
   },
   helpContent: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 9,
+    gap: spacing.sm,
   },
   tipIconContainer: {
     width: 37,
     height: 35,
+  },
+  helpTextCompact: {
+    fontSize: typography.size.sm,
+    lineHeight: 18,
   },
   helpText: {
     flex: 1,

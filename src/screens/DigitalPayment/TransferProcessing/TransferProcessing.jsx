@@ -7,7 +7,7 @@ import { deductAccountBalance } from '../../../dataAccess/PaymentSimulationSetti
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
 import { useUser } from '../../../context/MoneyContext';
-import { colors } from '../../../theme';
+import { colors, layout } from '../../../theme';
 
 /**
  * Simula el tiempo de "procesamiento" (~4 segundos) entre la confirmación de
@@ -35,7 +35,7 @@ const TransferProcessing = ({ navigation, route }) => {
   }, [navigation, route, userId]);
 
   return (
-    <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
+    <SafeAreaView style={layout.fill} edges={['bottom', 'left', 'right']}>
       <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
       <View style={styles.container}>
         <View style={styles.spinnerWrapper}>

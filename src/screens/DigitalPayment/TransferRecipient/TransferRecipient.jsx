@@ -6,7 +6,7 @@ import Header from '../../../components/Header';
 import ActionButton from '../../../components/ActionButton';
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
-import { colors } from '../../../theme';
+import { colors, layout } from '../../../theme';
 
 /**
  * Paso 2 del flujo de transferencia: muestra los datos del destinatario
@@ -36,7 +36,7 @@ const TransferRecipient = ({ navigation, route }) => {
   };
 
   return (
-    <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
+    <SafeAreaView style={layout.fill} edges={['bottom', 'left', 'right']}>
       <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
       <Header title="TRANSFERIR DINERO" showBackButton onBackPress={() => navigation.goBack()} />
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>

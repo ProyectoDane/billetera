@@ -11,7 +11,7 @@ import ActionButton from '../../../components/ActionButton';
 import StepsModal from '../../../components/StepsModal';
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
-import { colors, gradients } from '../../../theme';
+import { colors, gradients, layout } from '../../../theme';
 const ModeSelection = ({ navigation }) => {
   const [modalVisible, setModalVisible] = useState(false);
   const [practiceModalVisible, setPracticeModalVisible] = useState(false);
@@ -52,7 +52,7 @@ const ModeSelection = ({ navigation }) => {
     setPracticeModalVisible(false);
   };
   return (
-    <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
+    <SafeAreaView style={layout.fill} edges={['bottom', 'left', 'right']}>
       <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
       <Header title="PAGO DIGITAL" />
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>

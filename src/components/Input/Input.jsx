@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { View, TextInput } from 'react-native';
 
 import { styles } from './styles';
+import { layout } from '../../theme';
 
 const Input = ({ text, placeholder, onFinish, style }) => {
   const [insideText, setInsideText] = useState(text);
@@ -15,7 +16,7 @@ const Input = ({ text, placeholder, onFinish, style }) => {
   const endEditingHandler = (e) => onFinish(e.nativeEvent.text);
 
   return (
-    <View style={{ flexDirection: 'row' }}>
+    <View style={layout.row}>
       <TextInput
         style={{ ...styles.text, ...style }}
         autoCapitalize="characters"

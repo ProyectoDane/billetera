@@ -11,7 +11,7 @@ import { getPaymentSettings, DEFAULT_PAYMENT_SETTINGS } from '../../../dataAcces
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
 import { useUser } from '../../../context/MoneyContext';
-import { colors, typography } from '../../../theme';
+import { colors, layout } from '../../../theme';
 
 /**
  * Paso 1 del flujo funcional de "Pagar con Transferencia" (modo práctica):
@@ -64,7 +64,7 @@ const TransferAliasEntry = ({ navigation }) => {
 
   if (processing) {
     return (
-      <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
+      <SafeAreaView style={layout.fill} edges={['bottom', 'left', 'right']}>
         <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
         <Header title="TRANSFERIR DINERO" showBackButton={false} />
         <View style={styles.spinnerWrapper}>
@@ -76,7 +76,7 @@ const TransferAliasEntry = ({ navigation }) => {
   }
 
   return (
-    <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
+    <SafeAreaView style={layout.fill} edges={['bottom', 'left', 'right']}>
       <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
       <Header
         title="TRANSFERIR DINERO"
@@ -108,8 +108,7 @@ const TransferAliasEntry = ({ navigation }) => {
         <TipMessage
           title="¿NECESITAS AYUDA?"
           message="ESTA ES UNA TRANSFERENCIA DE PRÁCTICA: NO SE VA A DESCONTAR DINERO DE TU BILLETERA."
-          containerStyle={{ marginBottom: 25 }}
-          textStyle={{ fontSize: typography.size.sm, lineHeight: 18 }}
+          compact
         />
 
         <View style={styles.buttonWrapper}>

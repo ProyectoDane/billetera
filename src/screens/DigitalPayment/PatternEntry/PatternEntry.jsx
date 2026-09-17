@@ -12,7 +12,7 @@ import LockIcon from '../../../../assets/v2-raw/fi-rs-lock.svg';
 import { PracticeContext } from '../Practice/PracticeContext';
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
-import { colors, spacing } from '../../../theme';
+import { colors, spacing, layout } from '../../../theme';
 const gridSize = 3;
 const dotRadius = 24;
 const touchHitPadding = 6;
@@ -279,7 +279,7 @@ const PatternEntry = ({ navigation, route }) => {
 
   if (mode === 'verify' && verified) {
     return (
-      <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
+      <SafeAreaView style={layout.fill} edges={['bottom', 'left', 'right']}>
         <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
         <Header title={headerTitle} showBackButton={true} onBackPress={() => navigation.goBack()} />
         <View style={styles.container}>
@@ -303,7 +303,7 @@ const PatternEntry = ({ navigation, route }) => {
   }
 
   return (
-    <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
+    <SafeAreaView style={layout.fill} edges={['bottom', 'left', 'right']}>
       <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
       <Header title={headerTitle} showBackButton={true} onBackPress={() => navigation.goBack()} />
       <View style={styles.container}>

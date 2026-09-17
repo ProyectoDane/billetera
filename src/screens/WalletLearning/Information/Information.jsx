@@ -4,7 +4,7 @@ import Text from '../../../components/Text';
 
 import Layout from '../../../components/Layout';
 import { SCREEN_NAME } from '../../../constants';
-import { colors } from '../../../theme';
+import { colors, layout } from '../../../theme';
 
 import { styles } from './styles';
 import Card from '../../../components/Card/Card';
@@ -21,7 +21,7 @@ const Information = ({ navigation }) => {
     <Layout>
       <View style={styles.container}>
         <View style={WalletStyles.container}>
-          <Card containerStyle={{ flex: 1 }}>
+          <Card containerStyle={layout.fill}>
             <CardSection
               onPress={() => navigation.navigate(SCREEN_NAME.ABOUT)}>
               <View style={flexrow}>
@@ -38,7 +38,7 @@ const Information = ({ navigation }) => {
           </Card>
         </View>
         <View style={WalletStyles.container}>
-          <Card containerStyle={{ flex: 1 }}>
+          <Card containerStyle={layout.fill}>
             <CardSection
               onPress={() => navigation.navigate(SCREEN_NAME.SURVEY)}>
               <View style={flexrow}>
@@ -55,7 +55,7 @@ const Information = ({ navigation }) => {
           </Card>
         </View>
         <View style={WalletStyles.container}>
-          <Card containerStyle={{ flex: 1 }}>
+          <Card containerStyle={layout.fill}>
             <CardSection
               onPress={() => navigation.navigate(SCREEN_NAME.ONBOARDING_NAV)}>
               <View style={flexrow}>

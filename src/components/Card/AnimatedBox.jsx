@@ -6,6 +6,7 @@ import Animated, {
   withTiming,
   Easing,
 } from 'react-native-reanimated';
+import { layout } from '../../theme';
 
 const AnimatedBox = ({ open = false, children }) => {
   const [layoutHeight, setLayoutHeight] = useState(0);
@@ -26,7 +27,7 @@ const AnimatedBox = ({ open = false, children }) => {
     <Animated.View style={[{ overflow: 'hidden' }, animatedStyle]}>
       <View
         onLayout={onLayout}
-        style={{ position: 'absolute', top: 0, left: 0, right: 0 }}
+        style={layout.absoluteTop}
       >
         {children}
       </View>

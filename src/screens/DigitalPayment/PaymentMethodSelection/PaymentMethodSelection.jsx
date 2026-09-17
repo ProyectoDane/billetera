@@ -8,7 +8,7 @@ import Header from '../../../components/Header';
 import styles from './styles';
 import TipMessage from '../../../components/TipMessage';
 import { SCREEN_NAME } from '../../../constants';
-import { colors, typography } from '../../../theme';
+import { colors, layout } from '../../../theme';
 
 const PaymentMethodSelection = ({ navigation, route }) => {
   const practiceMode = route?.params?.practiceMode === true;
@@ -30,7 +30,7 @@ const PaymentMethodSelection = ({ navigation, route }) => {
   };
 
   return (
-    <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
+    <SafeAreaView style={layout.fill} edges={['bottom', 'left', 'right']}>
       <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
       <Header
         title="PAGO DIGITAL"
@@ -82,8 +82,7 @@ const PaymentMethodSelection = ({ navigation, route }) => {
         <TipMessage
           title="¿NECESITAS AYUDA?"
           message="PARA PAGAR VAS A NECESITAR TENER DINERO INGRESADO EN TU CUENTA O TENER CARGADAS EN LA APLICACIÓN TUS TARJETAS DE CRÉDITO O DÉBITO."
-          containerStyle={{ marginBottom: 25 }}
-          textStyle={{ fontSize: typography.size.sm, lineHeight: 18 }}
+          compact
         />
       </ScrollView>
     </SafeAreaView>

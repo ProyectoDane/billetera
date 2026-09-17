@@ -9,7 +9,7 @@ import { formatNum } from '../../../utils/functions/formatNum';
 import { paymentMethodLabel } from '../PaymentSourceSelector';
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
-import { colors } from '../../../theme';
+import { colors, layout } from '../../../theme';
 
 /**
  * Paso 5 del flujo de práctica "Pagar con QR": éxito.
@@ -29,7 +29,7 @@ const QRPaySuccess = ({ navigation, route }) => {
   };
 
   return (
-    <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
+    <SafeAreaView style={layout.fill} edges={['bottom', 'left', 'right']}>
       <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
       <Header title="PAGAR CON QR" showBackButton={false} />
       <View style={styles.container}>

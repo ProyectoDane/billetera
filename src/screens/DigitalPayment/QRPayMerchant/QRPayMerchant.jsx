@@ -12,7 +12,7 @@ import { formatNum } from '../../../utils/functions/formatNum';
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
 import { useUser } from '../../../context/MoneyContext';
-import { colors } from '../../../theme';
+import { colors, layout } from '../../../theme';
 
 const randomAmount = () => {
   // Monto random entre $1.000 y $50.000, redondeado a la centena.
@@ -69,7 +69,7 @@ const QRPayMerchant = ({ navigation, route }) => {
   };
 
   return (
-    <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
+    <SafeAreaView style={layout.fill} edges={['bottom', 'left', 'right']}>
       <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
       <Header title="PAGAR CON QR" showBackButton onBackPress={() => navigation.goBack()} />
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>

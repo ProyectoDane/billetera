@@ -8,7 +8,7 @@ import CheckAnimation from '../../../components/CheckAnimation';
 import LockIcon from '../../../../assets/v2-raw/fi-rs-lock.svg';
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
-import { colors } from '../../../theme';
+import { colors, layout } from '../../../theme';
 
 const METHOD_LABEL = {
   pin: 'PIN',
@@ -55,7 +55,7 @@ const PracticeResult = ({ navigation, route }) => {
   };
 
   return (
-    <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
+    <SafeAreaView style={layout.fill} edges={['bottom', 'left', 'right']}>
       <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
       <Header title="INGRESAR A LA APP" showBackButton={false} />
       <View style={styles.container}>

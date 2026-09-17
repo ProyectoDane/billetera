@@ -12,7 +12,7 @@ import {
 import { alertNotification } from '../../../utils/functions/alertNotification';
 import styles from './styles';
 import { useUser } from '../../../context/MoneyContext';
-import { colors } from '../../../theme';
+import { colors, layout } from '../../../theme';
 
 /**
  * Valida los campos editables de "Opciones de la simulación". Todos los
@@ -109,7 +109,7 @@ const PaymentSimulationSettings = ({ navigation }) => {
 
   if (loading) {
     return (
-      <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
+      <SafeAreaView style={layout.fill} edges={['bottom', 'left', 'right']}>
         <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
         <Header title="OPCIONES DE LA SIMULACIÓN" showBackButton onBackPress={() => navigation.goBack()} />
       </SafeAreaView>
@@ -117,7 +117,7 @@ const PaymentSimulationSettings = ({ navigation }) => {
   }
 
   return (
-    <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
+    <SafeAreaView style={layout.fill} edges={['bottom', 'left', 'right']}>
       <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
       <Header title="OPCIONES DE LA SIMULACIÓN" showBackButton onBackPress={() => navigation.goBack()} />
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>

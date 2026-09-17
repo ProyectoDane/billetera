@@ -8,6 +8,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { initialization } from './src/db/client';
 import { getUser } from './src/dataAccess/User';
 import { useUser, useMoneyActions } from './src/context/MoneyContext';
+import { layout } from './src/theme';
 
 // Keep the splash screen visible while we fetch resources
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -42,8 +43,8 @@ const Root = () => {
   if (!appIsReady) return null;
   return (
     <SafeAreaProvider>
-      <View style={{ flex: 1 }} onLayout={onLayoutRootView}>
-        <GestureHandlerRootView style={{ flex: 1 }}>
+      <View style={layout.fill} onLayout={onLayoutRootView}>
+        <GestureHandlerRootView style={layout.fill}>
           <AppNavigation />
         </GestureHandlerRootView>
       </View>

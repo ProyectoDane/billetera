@@ -11,18 +11,18 @@ import styles from './styles';
  * - title: Title text for the tip section
  * - message: The tip message to display
  */
-const TipMessage = ({ title = '¿NECESITAS AYUDA?', message, containerStyle, textStyle }) => {
+const TipMessage = ({ title = '¿NECESITAS AYUDA?', message, containerStyle, textStyle, compact = false }) => {
   if (!message) return null;
 
   return (
-    <View style={[styles.helpSection, containerStyle]}>
+    <View style={[styles.helpSection, compact && styles.helpSectionCompact, containerStyle]}>
       <Text style={styles.helpTitle}>{title}</Text>
       <View style={styles.helpCard}>
         <View style={styles.helpContent}>
           <View style={styles.tipIconContainer}>
             <QuickTipIcon width={37} height={35} />
           </View>
-          <Text style={[styles.helpText, textStyle]}>{message}</Text>
+          <Text style={[styles.helpText, compact && styles.helpTextCompact, textStyle]}>{message}</Text>
         </View>
       </View>
     </View>

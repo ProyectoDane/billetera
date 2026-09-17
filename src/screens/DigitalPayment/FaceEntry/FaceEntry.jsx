@@ -8,7 +8,7 @@ import Header from '../../../components/Header';
 import ActionButton from '../../../components/ActionButton';
 import styles from './styles';
 import FaceIcon from '../../../../assets/v2-raw/fi-rs-smile.svg';
-import { colors, typography, spacing } from '../../../theme';
+import { colors, typography, spacing, layout } from '../../../theme';
 const CM = CameraModule || {};
 const resolveComponent = (mod) => {
   if (!mod) return null;
@@ -244,7 +244,7 @@ const FaceEntry = ({ navigation }) => {
     };
   }, [cameraPermission, cameraAvailable, success, navigation, pulseAnim]);
   return (
-    <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
+    <SafeAreaView style={layout.fill} edges={['bottom', 'left', 'right']}>
       <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
       <Header title="INGRESAR CON RECONOCIMIENTO FACIAL" showBackButton onBackPress={() => navigation.goBack()} />
       <View style={styles.container}>
