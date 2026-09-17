@@ -5,7 +5,7 @@ export default StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.surfaceMuted,
-    paddingHorizontal: 22,
+    paddingHorizontal: spacing.xxl,
   },
   card: {
     backgroundColor: colors.surface,
@@ -29,7 +29,7 @@ export default StyleSheet.create({
     borderColor: colors.border,
     borderRadius: radii.sm,
     paddingHorizontal: spacing.lg,
-    paddingVertical: 14,
+    paddingVertical: spacing.lg,
     fontSize: typography.size.lg,
     fontFamily: typography.fontFamily,
     color: colors.text,

@@ -17,11 +17,11 @@ const styles = StyleSheet.create({
   },
   modalContainer: {
     backgroundColor: colors.surface,
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
+    borderTopLeftRadius: radii.xl,
+    borderTopRightRadius: radii.xl,
     paddingTop: 35,
     paddingBottom: 0,
-    paddingHorizontal: 22,
+    paddingHorizontal: spacing.xxl,
     maxHeight: '80%',
   },
   modalContent: {

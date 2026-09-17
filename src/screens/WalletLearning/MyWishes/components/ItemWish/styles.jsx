@@ -9,10 +9,10 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-evenly',
     width: '60%',
     backgroundColor: colors.primary,
-    borderBottomRightRadius: 20,
-    borderBottomLeftRadius: 20,
-    paddingVertical: 10,
-    marginBottom: 10,
+    borderBottomRightRadius: radii.xl,
+    borderBottomLeftRadius: radii.xl,
+    paddingVertical: spacing.md,
+    marginBottom: spacing.md,
   },
   container: {
     justifyContent: 'center',
@@ -70,7 +70,7 @@ export const styles = StyleSheet.create({
   itemTextRow: {
     flex: 1,
     flexDirection: 'row',
-    marginBottom: 5,
+    marginBottom: spacing.xs,
 
   },
   valueItem: {
@@ -106,16 +106,16 @@ export const styles = StyleSheet.create({
   },
   text: {
     flexDirection: 'row',
-    paddingHorizontal: 10,
-    paddingBottom: 6,
+    paddingHorizontal: spacing.md,
+    paddingBottom: spacing.sm,
   },
   collapse: {
-    borderBottomLeftRadius: 15,
-    borderBottomRightRadius: 15,
+    borderBottomLeftRadius: radii.lg,
+    borderBottomRightRadius: radii.lg,
     backgroundColor: colors.success,
     width: '80%',
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 5,
+    padding: spacing.xs,
   },
 });

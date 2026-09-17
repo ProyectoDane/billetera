@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, shadows, typography, spacing } from '../../../theme';
+import { colors, shadows, typography, spacing, radii } from '../../../theme';
 
 export const styles = StyleSheet.create({
   newWishContainer: {
@@ -13,8 +13,8 @@ export const styles = StyleSheet.create({
     paddingBottom: spacing.xl,
     paddingHorizontal: '5%',
     backgroundColor: colors.white,
-    margin: 10,
-    borderRadius: 10,
+    margin: spacing.md,
+    borderRadius: radii.md,
     ...shadows.sm
   },
   form: {

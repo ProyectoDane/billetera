@@ -5,7 +5,7 @@ export default StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.surfaceMuted,
-    paddingHorizontal: 22,
+    paddingHorizontal: spacing.xxl,
   },
   sectionTitle: {
     fontSize: typography.size.sm,
@@ -50,7 +50,7 @@ export default StyleSheet.create({
     backgroundColor: colors.surface,
     borderRadius: radii.sm,
     paddingHorizontal: spacing.lg,
-    paddingVertical: 14,
+    paddingVertical: spacing.lg,
     marginTop: spacing.sm,
   },
   switchLabel: {

@@ -21,13 +21,13 @@ export default StyleSheet.create({
     fontFamily: typography.fontFamily,
     fontSize: typography.size.md,
     color: colors.textMuted,
-    marginBottom: 28,
+    marginBottom: spacing.xxxl,
     textAlign: 'center',
   },
   sensorContainer: {
     width: '100%',
     alignItems: 'center',
-    marginBottom: 28,
+    marginBottom: spacing.xxxl,
   },
   fingerprintCircle: {
     width: 96,
@@ -38,7 +38,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     borderWidth: 2,
     borderColor: colors.brandSoft,
-    marginBottom: 18,
+    marginBottom: spacing.xl,
   },
   cameraWrapper: {
     width: '92%',
@@ -48,7 +48,7 @@ export default StyleSheet.create({
     overflow: 'hidden',
     borderWidth: 2,
     borderColor: colors.brandSoft,
-    marginBottom: 18,
+    marginBottom: spacing.xl,
     backgroundColor: colors.black,
   },
   camera: {

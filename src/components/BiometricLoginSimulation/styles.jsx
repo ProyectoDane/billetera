@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, typography, spacing } from '../../theme';
+import { colors, typography, spacing, radii } from '../../theme';
 
 export default StyleSheet.create({
   container: {
@@ -9,7 +9,7 @@ export default StyleSheet.create({
   },
   contentContainer: {
     alignItems: 'center',
-    paddingBottom: 30,
+    paddingBottom: spacing.xxxl,
   },
   walletBadge: {
     width: 72,
@@ -37,21 +37,21 @@ export default StyleSheet.create({
   },
   inputGroup: {
     width: '100%',
-    marginBottom: 18,
+    marginBottom: spacing.xl,
   },
   label: {
     fontFamily: typography.fontFamily,
     fontSize: typography.size.md,
     fontWeight: typography.weight.semibold,
     color: colors.brand,
-    marginBottom: 6,
+    marginBottom: spacing.sm,
   },
   input: {
     width: '100%',
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: 10,
-    paddingHorizontal: 14,
+    borderRadius: radii.md,
+    paddingHorizontal: spacing.lg,
     paddingVertical: spacing.md,
     fontFamily: typography.fontFamily,
     fontSize: typography.size.md,
@@ -62,7 +62,7 @@ export default StyleSheet.create({
     width: '100%',
     flexDirection: 'row',
     alignItems: 'center',
-    marginVertical: 22,
+    marginVertical: spacing.xxl,
   },
   dividerLine: {
     flex: 1,
@@ -73,7 +73,7 @@ export default StyleSheet.create({
     fontFamily: typography.fontFamily,
     fontSize: typography.size.sm,
     color: colors.textSubtle,
-    marginHorizontal: 10,
+    marginHorizontal: spacing.md,
   },
   methodCircle: {
     width: 96,

@@ -63,13 +63,13 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   modalContent: {
-    padding: 22,
+    padding: spacing.xxl,
   },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 15,
+    marginBottom: spacing.lg,
   },
   headerTitle: {
     fontFamily: typography.fontFamily,
@@ -86,7 +86,7 @@ const styles = StyleSheet.create({
   },
   content: {
     flexDirection: 'row',
-    gap: 15,
+    gap: spacing.lg,
     marginBottom: spacing.xl,
     alignItems: 'center',
   },

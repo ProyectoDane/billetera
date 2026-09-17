@@ -4,7 +4,7 @@ import { colors, typography, spacing } from '../../theme';
 export const styles = StyleSheet.create({
   header: {
     backgroundColor: colors.brand,
-    paddingHorizontal: 22,
+    paddingHorizontal: spacing.xxl,
     paddingVertical: spacing.xl,
   },
   headerContent: {

@@ -8,7 +8,7 @@ const styles = StyleSheet.create({
   },
   header: {
     backgroundColor: colors.brand,
-    paddingHorizontal: 22,
+    paddingHorizontal: spacing.xxl,
     paddingTop: 48,
     paddingBottom: spacing.xl,
     zIndex: 10,
@@ -34,7 +34,7 @@ const styles = StyleSheet.create({
     height: '100%',
   },
   headerTextContainer: {
-    marginLeft: 10,
+    marginLeft: spacing.md,
     flex: 1,
   },
   greetingText: {
@@ -78,7 +78,7 @@ const styles = StyleSheet.create({
     zIndex: 1,
   },
   modulesContainer: {
-    paddingHorizontal: 22,
+    paddingHorizontal: spacing.xxl,
     paddingTop: 0,
     paddingBottom: spacing.xl,
     zIndex: 2,
@@ -109,7 +109,7 @@ const styles = StyleSheet.create({
   },
   moduleContent: {
     paddingHorizontal: 27,
-    paddingTop: 18,
+    paddingTop: spacing.xl,
     paddingBottom: 0,
   },
   moduleTitle: {
@@ -124,7 +124,7 @@ const styles = StyleSheet.create({
   moduleButton: {
     backgroundColor: colors.success,
     borderRadius: 61.5,
-    paddingVertical: 6,
+    paddingVertical: spacing.sm,
     paddingHorizontal: spacing.xxl,
     flexDirection: 'row',
     alignItems: 'center',

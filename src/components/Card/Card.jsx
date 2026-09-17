@@ -28,8 +28,8 @@ const Card = ({ expandable = false, children, containerStyle, style }) => {
   const divider = {
     borderBottomWidth: 1,
     borderBottomColor: colors.border,
-    margin: 15,
-    marginBottom: 10,
+    margin: spacing.lg,
+    marginBottom: spacing.md,
   };
   return (
     <ToggleContext.Provider value={value}>

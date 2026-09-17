@@ -32,7 +32,7 @@ export default StyleSheet.create({
     marginBottom: spacing.lg,
   },
   row: {
-    marginBottom: 10,
+    marginBottom: spacing.md,
   },
   rowLabel: {
     fontSize: typography.size.sm,

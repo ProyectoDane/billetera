@@ -13,7 +13,7 @@ export default StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.surfaceMuted,
-    paddingHorizontal: 22,
+    paddingHorizontal: spacing.xxl,
   },
   amountSummary: {
     backgroundColor: colors.surface,
@@ -66,10 +66,10 @@ export default StyleSheet.create({
   insufficientBadge: {
     alignSelf: 'flex-start',
     backgroundColor: colors.surfaceTranslucent,
-    borderRadius: 6,
+    borderRadius: radii.sm,
     paddingHorizontal: spacing.sm,
-    paddingVertical: 3,
-    marginTop: 6,
+    paddingVertical: spacing.xs,
+    marginTop: spacing.sm,
   },
   insufficientBadgeText: {
     fontSize: typography.size.sm,
@@ -111,7 +111,7 @@ export default StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     marginTop: spacing.md,
-    gap: 6,
+    gap: spacing.sm,
   },
   dot: {
     width: 8,
@@ -132,7 +132,7 @@ export default StyleSheet.create({
   radioOuter: {
     width: 20,
     height: 20,
-    borderRadius: 10,
+    borderRadius: radii.md,
     borderWidth: 2,
     borderColor: colors.accent,
     alignItems: 'center',
@@ -142,7 +142,7 @@ export default StyleSheet.create({
   radioInner: {
     width: 10,
     height: 10,
-    borderRadius: 5,
+    borderRadius: radii.xs,
     backgroundColor: colors.accent,
   },
   radioLabel: {
@@ -175,6 +175,6 @@ export default StyleSheet.create({
     marginBottom: spacing.xxl,
   },
   skeletonTitle: {
-    marginBottom: 6,
+    marginBottom: spacing.sm,
   },
 });

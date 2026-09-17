@@ -4,9 +4,9 @@ import { spacing } from '../../theme';
 const styles = StyleSheet.create({
   indicatorContainer: {
     alignSelf: 'stretch',
-    marginTop: 15,
+    marginTop: spacing.lg,
     flexDirection: 'row',
-    paddingHorizontal: 5 ,
+    paddingHorizontal: spacing.xs ,
     flexBasis: 20,
     flexGrow: 0,
     flexShrink: 1,

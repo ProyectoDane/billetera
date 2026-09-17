@@ -5,20 +5,20 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.surfaceMuted,
-    paddingHorizontal: 22,
+    paddingHorizontal: spacing.xxl,
   },
   title: {
     fontSize: typography.size.md,
     fontFamily: typography.fontFamily,
     fontWeight: typography.weight.bold,
     color: colors.text,
-    marginVertical: 25,
+    marginVertical: spacing.xxl,
     textAlign: 'left',
     letterSpacing: 0.5,
   },
   optionsContainer: {
     gap: spacing.lg,
-    marginBottom: 25,
+    marginBottom: spacing.xxl,
   },
   optionCard: {
     backgroundColor: colors.surface,

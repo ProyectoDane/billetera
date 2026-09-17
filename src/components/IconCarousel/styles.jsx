@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 
-import { colors } from '../../theme';
+import { colors, spacing } from '../../theme';
 
 export const styles = StyleSheet.create({
   container: {
@@ -8,7 +8,7 @@ export const styles = StyleSheet.create({
     flexWrap: 'wrap',
     justifyContent: 'center',
     alignItems: 'center',
-    paddingBottom: 15,
+    paddingBottom: spacing.lg,
   },
   icon: {
     alignItems: 'center',
@@ -20,6 +20,6 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.primarySoft,
   },
   button: {
-    padding: 15,
+    padding: spacing.lg,
   },
 });

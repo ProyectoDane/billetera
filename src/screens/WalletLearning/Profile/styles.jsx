@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, shadows, spacing } from '../../../theme';
+import { colors, shadows, spacing, radii } from '../../../theme';
 
 
 export const styles = StyleSheet.create({
@@ -22,8 +22,8 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
   },
   name: {
-    padding: 5,
-    borderRadius: 5,
+    padding: spacing.xs,
+    borderRadius: radii.xs,
     borderWidth: 1,
     borderColor: colors.primary,
     borderStyle: 'solid',
@@ -33,9 +33,9 @@ export const styles = StyleSheet.create({
   },
   card: {
     backgroundColor: colors.white,
-    margin: 15,
-    padding: 5,
-    borderRadius: 5,
+    margin: spacing.lg,
+    padding: spacing.xs,
+    borderRadius: radii.xs,
     ...shadows.sm
 
   }

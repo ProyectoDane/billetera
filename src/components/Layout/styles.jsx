@@ -16,6 +16,6 @@ export const styles = StyleSheet.create({
     color: colors.white,
     fontSize: typography.size.sm,
     paddingBottom: spacing.xl,
-    paddingRight: 6,
+    paddingRight: spacing.sm,
   },
 });

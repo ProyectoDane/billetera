@@ -1,13 +1,13 @@
 import { StyleSheet } from 'react-native';
-import { colors } from '../../../theme';
+import { colors, spacing, radii } from '../../../theme';
 
 const styles = StyleSheet.create({
   indicator: {
     flex: 1,
     height: 10,
     backgroundColor: colors.accent,
-    borderRadius: 3,
-    marginHorizontal: 5,
+    borderRadius: radii.xs,
+    marginHorizontal: spacing.xs,
   },
   selected: {
     backgroundColor: colors.accent,

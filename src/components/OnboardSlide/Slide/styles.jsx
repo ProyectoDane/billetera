@@ -3,7 +3,7 @@ import { colors, typography, spacing } from '../../../theme';
 
 const styles = StyleSheet.create({
   slide: {
-    marginTop: 10,
+    marginTop: spacing.md,
     alignItems: 'center',
   },
   title: {

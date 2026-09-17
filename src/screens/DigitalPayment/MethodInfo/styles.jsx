@@ -13,21 +13,21 @@ const styles = StyleSheet.create({
   filtersContainer: {
     backgroundColor: colors.brand,
     paddingVertical: 0,
-    paddingBottom: 15,
+    paddingBottom: spacing.lg,
   },
   filtersContent: {
     paddingHorizontal: spacing.xl,
     paddingVertical: 0,
-    gap: 10,
+    gap: spacing.md,
   },
   filterChip: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: colors.surface,
     borderRadius: 90,
-    paddingVertical: 5,
-    paddingHorizontal: 15,
-    gap: 6,
+    paddingVertical: spacing.xs,
+    paddingHorizontal: spacing.lg,
+    gap: spacing.sm,
     height: 28,
   },
   filterChipSelected: {
@@ -52,8 +52,8 @@ const styles = StyleSheet.create({
     fontWeight: typography.weight.bold,
   },
   textSection: {
-    paddingHorizontal: 22,
-    paddingTop: 25,
+    paddingHorizontal: spacing.xxl,
+    paddingTop: spacing.xxl,
     gap: 0,
   },
   title: {
@@ -71,8 +71,8 @@ const styles = StyleSheet.create({
     color: colors.text,
   },
   illustrationAndHelpWrapper: {
-    marginHorizontal: 22,
-    marginTop: 25,
+    marginHorizontal: spacing.xxl,
+    marginTop: spacing.xxl,
     position: 'relative',
     alignItems: 'center',
   },
@@ -113,11 +113,11 @@ const styles = StyleSheet.create({
   },
   helpSection: {
     width: 316,
-    paddingVertical: 15,
-    paddingHorizontal: 15,
+    paddingVertical: spacing.lg,
+    paddingHorizontal: spacing.lg,
     paddingBottom: 35,
     alignItems: 'center',
-    gap: 10,
+    gap: spacing.md,
     backgroundColor: colors.successSoft,
   },
   helpText: {
@@ -132,11 +132,11 @@ const styles = StyleSheet.create({
   helpButton: {
     backgroundColor: colors.brand,
     borderRadius: 57.59,
-    paddingVertical: 10,
+    paddingVertical: spacing.md,
     paddingHorizontal: spacing.xl,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    gap: spacing.md,
     height: 48,
     minWidth: 286,
     justifyContent: 'center',
@@ -149,8 +149,8 @@ const styles = StyleSheet.create({
     color: colors.textOnBrand,
   },
   buttonWrapper: {
-    marginTop: 30,
-    paddingHorizontal: 22,
+    marginTop: spacing.xxxl,
+    paddingHorizontal: spacing.xxl,
     alignItems: 'center',
   },
 });

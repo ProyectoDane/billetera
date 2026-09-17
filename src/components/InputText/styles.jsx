@@ -1,23 +1,23 @@
 import { StyleSheet } from 'react-native';
-import { colors, typography } from '../../theme';
+import { colors, typography, spacing, radii } from '../../theme';
 
 export const styles = StyleSheet.create({
   label: {
     fontWeight: typography.weight.bold,
     fontSize: typography.size.xl,
-    paddingVertical: 15,
+    paddingVertical: spacing.lg,
   },
   mainView: {},
   input: {
     height: 50,
-    borderRadius: 3,
+    borderRadius: radii.xs,
     borderWidth: 1,
-    paddingLeft: 10,
+    paddingLeft: spacing.md,
   },
   error: {
     color: colors.danger,
     fontSize: typography.size.sm,
-    paddingTop: 5,
-    paddingLeft: 5,
+    paddingTop: spacing.xs,
+    paddingLeft: spacing.xs,
   },
 });

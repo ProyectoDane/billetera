@@ -10,7 +10,7 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     paddingHorizontal: spacing.xl,
     paddingTop: 40,
-    paddingBottom: 30,
+    paddingBottom: spacing.xxxl,
     alignItems: 'center',
   },
   iconContainer: {
@@ -29,13 +29,13 @@ const styles = StyleSheet.create({
     lineHeight: 24,
     color: colors.text,
     textAlign: 'center',
-    marginBottom: 30,
+    marginBottom: spacing.xxxl,
   },
   pinIndicators: {
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    gap: 15,
+    gap: spacing.lg,
     marginBottom: 40,
   },
   pinDot: {
@@ -64,7 +64,7 @@ const styles = StyleSheet.create({
     color: colors.dangerStrong,
     textAlign: 'center',
     marginTop: -25,
-    marginBottom: 25,
+    marginBottom: spacing.xxl,
   },
   checkContainer: {
     marginTop: spacing.xl,
@@ -78,7 +78,7 @@ const styles = StyleSheet.create({
   keyboardRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 15,
+    marginBottom: spacing.lg,
   },
   keyButton: {
     width: 70,
@@ -109,7 +109,7 @@ const styles = StyleSheet.create({
     color: colors.brand,
   },
   buttonWrapper: {
-    marginTop: 30,
+    marginTop: spacing.xxxl,
     paddingHorizontal: 0,
     width: '100%',
     flexDirection: 'row',

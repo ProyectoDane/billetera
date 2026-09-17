@@ -1,7 +1,7 @@
 import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import Text from '../../../../../components/Text';
 import IconContainer from './IconContainer';
-import { colors, shadows, typography, radii } from '../../../../../theme';
+import { colors, shadows, typography, radii, spacing } from '../../../../../theme';
 
 import { formatNum } from '../../../../../utils/functions/formatNum';
 
@@ -43,20 +43,20 @@ const styles = StyleSheet.create({
     width: 100,
     flexWrap: 'wrap',
     marginLeft: 17,
-    marginTop: 18,
+    marginTop: spacing.xl,
     fontWeight: typography.weight.medium,
     fontSize: typography.size.sm,
     lineHeight: 14,
     letterSpacing: 0.7,
   },
   moneyAndButtonContainer: {
-    paddingHorizontal: 28,
+    paddingHorizontal: spacing.xxxl,
     paddingVertical: 19,
     flexDirection: 'column',
     alignItems: 'flex-end',
   },
   moneyText: {
-    marginVertical: 18,
+    marginVertical: spacing.xl,
     fontWeight: typography.weight.bold,
     fontSize: typography.size.md,
     lineHeight: 16,
@@ -65,7 +65,7 @@ const styles = StyleSheet.create({
   },
   deleteButton: {
     fontSize: typography.size.md,
-    paddingBottom: 15,
+    paddingBottom: spacing.lg,
     fontWeight: typography.weight.bold,
     color: colors.primary,
   },

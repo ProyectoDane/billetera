@@ -16,8 +16,8 @@ const styles = StyleSheet.create({
   step: {
     backgroundColor: colors.successSoft,
     borderRadius: radii.lg,
-    paddingTop: 25,
-    marginBottom: 15,
+    paddingTop: spacing.xxl,
+    marginBottom: spacing.lg,
   },
   stepActions: {
     position: 'absolute',

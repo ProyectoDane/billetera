@@ -21,7 +21,7 @@ export const styles = StyleSheet.create({
     color: colors.info,
   },
   textWithoutMoney: {
-    marginLeft: 10,
+    marginLeft: spacing.md,
     color: colors.info,
     fontWeight: typography.weight.bold,
   },
