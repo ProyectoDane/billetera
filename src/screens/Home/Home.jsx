@@ -102,15 +102,8 @@ const Home = () => {
               </View>
               <View style={styles.moduleContent}>
                 <Text style={styles.moduleTitle}>APRENDÉ A {'\n'}USAR TU DINERO</Text>
-                <TouchableOpacity
-                  testID="home-money-learning-button"
-                  style={styles.moduleButton}
-                  onPress={handleMoneyLearning}
-                  activeOpacity={0.8}
-                >
-                  <Text style={[styles.moduleButtonText, { backgroundColor: 'red' }]} >
-                    COMENZAR
-                  </Text>
+                <TouchableOpacity testID="home-money-learning-button" style={styles.moduleButton} onPress={handleMoneyLearning} activeOpacity={0.8}>
+                  <Text style={styles.moduleButtonText}>COMENZAR</Text>
                   <View style={styles.arrowIcon}>
                     <ChevronRight width={11} height={20} />
                   </View>
