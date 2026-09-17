@@ -3,8 +3,6 @@ import { formatNum } from '../../../../utils/functions/formatNum';
 import { SceneMap, TabBar, TabView } from 'react-native-tab-view';
 import AddRemoveMoney from '../AddRemoveMoneyV2/AddRemoveMoney';
 import { styles as commonStyles } from '../commonAddRemoveStyles';
-import { default as cardStyles } from '../../../../components/Card/styles';
-import { styles as itemWishStyles } from '../../MyWishes/components/ItemWish/styles';
 import BottomActions from '../../../../components/BottomActions';
 import SingleButton from '../../../../components/SingleButton';
 import { View, useWindowDimensions } from 'react-native';
@@ -12,7 +10,7 @@ import Text from '../../../../components/Text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import SvgCash from '../../MyWallet/SvgCash';
 import SvgBills from '../../MyWallet/SvgBills';
-import { colors, shadows } from '../../../../theme';
+import { colors } from '../../../../theme';
 
 export default function ManualPayment({
   navigation,
@@ -73,52 +71,41 @@ export default function ManualPayment({
     [initialTotal],
   );
 
-  const svgTabicon = { width: 30, aspectRatio: 1 / 1, marginRight: 0 };
-
   const getTabBarIcon = useMemo(
     () =>
       SceneMap({
-        first: () => <SvgCash style={svgTabicon} />,
-        second: () => <SvgBills style={svgTabicon} />,
+        first: () => <SvgCash style={commonStyles.tabIcon} />,
+        second: () => <SvgBills style={commonStyles.tabIcon} />,
       }),
     [],
   );
 
   return (
-    <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
-      <View
-        style={{
-          ...cardStyles.card,
-          margin: 10,
-          width: 'auto',
-          minHeight: 60,
-          paddingVertical: 10,
-          ...shadows.sm,
-        }}
-      >
-        <View style={{ ...itemWishStyles.itemTextRow, flex: undefined, flexGrow: 0, flexBasis: 'auto' }}>
-          <Text style={{ ...itemWishStyles.itemLabel }}>TOTAL</Text>
-          <Text style={{ ...itemWishStyles.valueItem }}>{formatNum(totalFreeze)}</Text>
+    <SafeAreaView style={commonStyles.screen} edges={['bottom', 'left', 'right']}>
+      <View style={commonStyles.summaryCard}>
+        <View style={commonStyles.summaryRow}>
+          <Text style={commonStyles.summaryLabel}>TOTAL</Text>
+          <Text style={commonStyles.summaryValue}>{formatNum(totalFreeze)}</Text>
         </View>
         {totalPayment > 0 ? (
-          <View style={{ ...itemWishStyles.itemTextRow, flex: undefined, flexGrow: 0, flexBasis: 'auto' }}>
-            <Text style={{ ...itemWishStyles.itemLabel }}>TE FALTA PAGAR</Text>
-            <Text style={{ ...itemWishStyles.valueItem }}>{formatNum(totalPayment)}</Text>
+          <View style={commonStyles.summaryRow}>
+            <Text style={commonStyles.summaryLabel}>TE FALTA PAGAR</Text>
+            <Text style={commonStyles.summaryValue}>{formatNum(totalPayment)}</Text>
           </View>
         ) : totalPayment === 0 ? (
-          <View style={{ ...itemWishStyles.itemTextRow, flex: undefined, flexGrow: 0, flexBasis: 'auto' }}>
-            <Text style={{ ...itemWishStyles.itemLabel }}>PAGASTE JUSTO</Text>
+          <View style={commonStyles.summaryRow}>
+            <Text style={commonStyles.summaryLabel}>PAGASTE JUSTO</Text>
           </View>
         ) : (
-          <View style={{ ...itemWishStyles.itemTextRow, flex: undefined, flexGrow: 0, flexBasis: 'auto' }}>
-            <Text style={{ ...itemWishStyles.itemLabel }}>TU VUELTO ES </Text>
-            <Text style={{ ...itemWishStyles.valueItem, ...itemWishStyles.valueItemSpecial }}>
+          <View style={commonStyles.summaryRow}>
+            <Text style={commonStyles.summaryLabel}>TU VUELTO ES </Text>
+            <Text style={[commonStyles.summaryValue, commonStyles.summaryValueSpecial]}>
               {formatNum(Math.abs(totalPayment))}
             </Text>
           </View>
         )}
       </View>
-      <View style={{ ...cardStyles.card, ...shadows.sm, flex: 15, margin: 10, width: 'auto', flexGrow: 1 }}>
+      <View style={commonStyles.tabsCard}>
         <TabView
           navigationState={{ index, routes }}
           renderScene={renderScene}
@@ -128,7 +115,7 @@ export default function ManualPayment({
             <TabBar
               {...props}
               indicatorStyle={commonStyles.indicatorStyle}
-              style={{ backgroundColor: colors.white }}
+              style={commonStyles.tabBar}
               renderIcon={getTabBarIcon}
               tabStyle={commonStyles.tabStyle}
               labelStyle={commonStyles.tabLabel}

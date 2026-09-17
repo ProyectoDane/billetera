@@ -5,7 +5,6 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { SceneMap, TabBar, TabView } from 'react-native-tab-view';
 import AddRemoveMoney from './AddRemoveMoney';
 import SingleButton from '../../../../components/SingleButton';
-import { default as cardStyles } from '../../../../components/Card/styles';
 import BottomActions from '../../../../components/BottomActions';
 import { styles as commonStyles } from '../commonAddRemoveStyles';
 import Card from '../../../../components/Card/Card';
@@ -15,7 +14,7 @@ import Amount from '../../../../components/Amount/Amount';
 import SvgCash from '../../MyWallet/SvgCash';
 import SvgBills from '../../MyWallet/SvgBills';
 import SvgWallet from '../../HomeScreen/SvgWallet';
-import { colors, shadows, spacing } from '../../../../theme';
+import { colors } from '../../../../theme';
 
 export default function AddRemove({
   navigation,
@@ -75,31 +74,27 @@ export default function AddRemove({
     [initialTotal],
   );
 
-  const svgicon = { width: 58, aspectRatio: 1 / 1, marginRight: spacing.md };
-  const svgTabicon = { width: 30, aspectRatio: 1 / 1, marginRight: 0 };
-  const flexrow = { flex: 1, flexDirection: 'row', alignItems: 'center' };
-
   const getTabBarIcon = useMemo(
     () =>
       SceneMap({
-        first: () => <SvgCash style={svgTabicon} />,
-        second: () => <SvgBills style={svgTabicon} />,
+        first: () => <SvgCash style={commonStyles.tabIcon} />,
+        second: () => <SvgBills style={commonStyles.tabIcon} />,
       }),
     [],
   );
 
   return (
-    <SafeAreaView style={{ flex: 1, justifyContent: 'center', flexBasis: 60 }} edges={['bottom', 'left', 'right']}>
-      <Card containerStyle={{ flex: 2, maxHeight: 100 }}>
+    <SafeAreaView style={commonStyles.screen} edges={['bottom', 'left', 'right']}>
+      <Card containerStyle={commonStyles.headerCard}>
         <CardSection>
-          <View style={flexrow}>
-            {isWallet ? <SvgWallet style={svgicon} /> : <SvgPiggyBank style={svgicon} />}
+          <View style={commonStyles.headerRow}>
+            {isWallet ? <SvgWallet style={commonStyles.headerIcon} /> : <SvgPiggyBank style={commonStyles.headerIcon} />}
             <CardText>{title}</CardText>
           </View>
           <Amount testID="add-remove-actual-total" align="flex-end">{actualTotal}</Amount>
         </CardSection>
       </Card>
-      <View style={{ ...cardStyles.card, ...shadows.sm, flex: 5, margin: 10, width: 'auto' }}>
+      <View style={commonStyles.tabsCard}>
         <TabView
           navigationState={{ index, routes }}
           renderScene={renderScene}
@@ -109,7 +104,7 @@ export default function AddRemove({
               {...props}
               pressColor={colors.transparent}
               indicatorStyle={commonStyles.indicatorStyle}
-              style={{ backgroundColor: colors.white, height: 55 }}
+              style={commonStyles.tabBar}
               renderIcon={getTabBarIcon}
               tabStyle={commonStyles.tabStyle}
               labelStyle={commonStyles.tabLabel}

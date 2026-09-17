@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { ScrollView, View } from 'react-native';
+import { ScrollView, StyleSheet } from 'react-native';
 import Text from '../../../../components/Text';
 import { AddRemoveMoneyItem } from './AddRemoveMoneyItem';
 import { colors, spacing } from '../../../../theme';
@@ -48,30 +48,33 @@ const AddRemoveMoney = ({ money, setActual, setTotal, isPayment = false, kind = 
   const kindAsText = kind === 'bills' ? 'BILLETES' : 'MONEDAS';
 
   return (
-    <View>
-      <ScrollView contentContainerStyle={{ paddingVertical: 10, paddingHorizontal: 10 }}>
-        {moneyItems.map((item) => {
-          return (
-            <AddRemoveMoneyItem
-              key={`name: ${item.image} - amount: ${item.amount} - ${item.id}`}
-              onAdd={handleAdd}
-              onSub={handleSub}
-              quantity={moneyMap[item.image]}
-              image={item.image}
-              amount={item.amount}
-              isPayment={isPayment}
-              remaining={item.quantity - moneyMap[item.image]}
-            />
-          );
-        })}
-        {moneyItems.length === 0 ? (
-          <View style={{ marginTop: spacing.xl }}>
-            <Text style={{ width: '100%', textAlign: 'center', color: colors.textSecondary }}>NO TENES {kindAsText}</Text>
-          </View>
-        ) : null}
-      </ScrollView>
-    </View>
+    <ScrollView contentContainerStyle={styles.list}>
+      {moneyItems.map((item) => (
+        <AddRemoveMoneyItem
+          key={`name: ${item.image} - amount: ${item.amount} - ${item.id}`}
+          onAdd={handleAdd}
+          onSub={handleSub}
+          quantity={moneyMap[item.image]}
+          image={item.image}
+          amount={item.amount}
+          isPayment={isPayment}
+          remaining={item.quantity - moneyMap[item.image]}
+        />
+      ))}
+      {moneyItems.length === 0 ? <Text style={styles.empty}>NO TENES {kindAsText}</Text> : null}
+    </ScrollView>
   );
 };
+
+const styles = StyleSheet.create({
+  list: {
+    padding: spacing.sm,
+  },
+  empty: {
+    marginTop: spacing.xl,
+    textAlign: 'center',
+    color: colors.textSecondary,
+  },
+});
 
 export default AddRemoveMoney;
