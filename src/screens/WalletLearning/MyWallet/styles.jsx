@@ -1,31 +1,34 @@
 import { StyleSheet } from 'react-native';
-import { colors, shadows, typography } from '../../../theme';
-
-const shadow2 = {
-  shadowColor: colors.overlay,
-  shadowOpacity: 0.5,
-  elevation: 3,
-  shadowRadius: 3,
-  shadowOffset: { width: 4, height: 4 },
-};
+import { colors, shadows, spacing } from '../../../theme';
 
 export const styles = StyleSheet.create({
   cardGroup: {
-    flexDirection: 'column',
-    justifyContent: 'flex-start',
     alignItems: 'center',
   },
   container: {
-    marginBottom: 10,
+    marginBottom: spacing.sm,
     flexDirection: 'row',
     width: '100%',
     minHeight: 100,
-    ...shadows.sm
+    ...shadows.sm,
   },
-
-  btnText: {
-    fontWeight: typography.weight.bold,
-    color: colors.textOnBrand,
+  containerTight: {
+    marginTop: -spacing.xs,
   },
-  shadow2: { ...shadow2 },
+  cardContainer: {
+    flex: 1,
+  },
+  row: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  icon: {
+    width: 58,
+    aspectRatio: 1,
+    marginRight: spacing.md,
+  },
+  collapse: {
+    backgroundColor: colors.surface,
+  },
 });

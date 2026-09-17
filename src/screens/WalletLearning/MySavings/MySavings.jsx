@@ -1,82 +1,18 @@
 import React from 'react';
-import { ScrollView, View } from 'react-native';
-import { colors, spacing } from '../../../theme';
 
-import Layout from '../../../components/Layout';
-import { styles } from '../MyWallet/styles';
+import HoldingsScreen from '../MyWallet/HoldingsScreen';
 import SvgPiggyBank from '../HomeScreen/SvgPiggyBank';
-import SvgBills from '../MyWallet/SvgBills';
-import CardSection from '../../../components/Card/CardSection';
-import Card from '../../../components/Card/Card';
-import Amount from '../../../components/Amount/Amount';
-import CardText from '../../../components/Card/CardText';
-import CardCollapse from '../../../components/Card/CardCollapse';
-import WalletCarousel from '../MyWallet/WalletCarousel';
-import SvgCash from '../MyWallet/SvgCash';
 import { useSavingsMoney } from '../../../context/MoneyContext';
-
-const totalize = (list) =>
-  list.reduce((prevTotal, item) => {
-    return prevTotal + item.amount * item.quantity;
-  }, 0);
-
-const withQuantity = (list) => list.filter((item) => item.quantity > 0);
 
 export default function MySavings() {
   const { totalMoneySavings, initialBillsMoneySavings, initialCoinsMoneySavings } = useSavingsMoney();
-  const bills = withQuantity(initialBillsMoneySavings);
-  const coins = withQuantity(initialCoinsMoneySavings);
-  const totalBills = totalize(bills);
-  const totalCoins = totalize(coins);
-  const flexrow = { flex: 1, flexDirection: 'row', alignItems: 'center' };
-  const svgicon = { width: 58, aspectRatio: 1 / 1, marginRight: spacing.md };
   return (
-    <Layout>
-      <ScrollView contentContainerStyle={styles.cardGroup}>
-        <View style={styles.container}>
-          <Card containerStyle={{ flex: 1 }}>
-            <CardSection>
-              <View style={flexrow}>
-                <SvgPiggyBank style={svgicon} />
-                <CardText>En ahorros</CardText>
-              </View>
-              <Amount>{totalMoneySavings}</Amount>
-            </CardSection>
-          </Card>
-        </View>
-        <View style={[styles.container, { marginTop: -5 }]}>
-          <Card expandable>
-            <CardSection>
-              <View style={flexrow}>
-                <SvgCash style={svgicon} />
-                <CardText>Billetes</CardText>
-              </View>
-              <Amount>{totalBills}</Amount>
-            </CardSection>
-            <CardCollapse>
-              <View style={{ backgroundColor: colors.surface }}>
-                <WalletCarousel moneyType="billetes" dataCarousel={bills} />
-              </View>
-            </CardCollapse>
-          </Card>
-        </View>
-        <View style={[styles.container, { marginTop: -5 }]}>
-          <Card expandable>
-            <CardSection>
-              <View style={flexrow}>
-                <SvgBills style={svgicon} />
-                <CardText>Monedas</CardText>
-              </View>
-              <Amount>{totalCoins}</Amount>
-            </CardSection>
-            <CardCollapse>
-              <View style={{ backgroundColor: colors.surface }}>
-                <WalletCarousel moneyType="monedas" dataCarousel={coins} />
-              </View>
-            </CardCollapse>
-          </Card>
-        </View>
-      </ScrollView>
-    </Layout>
+    <HoldingsScreen
+      total={totalMoneySavings}
+      allBills={initialBillsMoneySavings}
+      allCoins={initialCoinsMoneySavings}
+      Icon={SvgPiggyBank}
+      label="En ahorros"
+    />
   );
 }
