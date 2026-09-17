@@ -57,6 +57,13 @@ module.exports = defineConfig([
     },
   },
   {
+    files: ['**/__test__/**', '**/*.test.{js,jsx}'],
+    rules: {
+      'react-native/no-inline-styles': 'off',
+      'react-native/no-color-literals': 'off',
+    },
+  },
+  {
     files: ['e2e/**/*.js'],
     languageOptions: {
       globals: {

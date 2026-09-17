@@ -141,7 +141,7 @@ const MethodSelection = ({ navigation, route }) => {
         <TipMessage
           title="¿NECESITAS AYUDA?"
           message="RECUERDA EL MÉTODO DE INGRESO QUE ELEGISTE AL DAR DE ALTA EL USUARIO."
-          containerStyle={{ paddingHorizontal: 22, marginTop: 25, marginBottom: 30 }}
+          containerStyle={styles.tip}
         />
       </ScrollView>
     </SafeAreaView>

@@ -89,7 +89,9 @@ const styles = StyleSheet.create({
   },
   illustrationSection: {
     width: '100%',
-    height: 333,
+    maxWidth: 316,
+    aspectRatio: 316 / 333,
+    alignSelf: 'center',
     justifyContent: 'center',
     alignItems: 'center',
   },

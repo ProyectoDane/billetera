@@ -12,7 +12,7 @@ import LockIcon from '../../../../assets/v2-raw/fi-rs-lock.svg';
 import { PracticeContext } from '../Practice/PracticeContext';
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
-import { colors, spacing, layout } from '../../../theme';
+import { colors, layout } from '../../../theme';
 const gridSize = 3;
 const dotRadius = 24;
 const touchHitPadding = 6;
@@ -313,14 +313,7 @@ const PatternEntry = ({ navigation, route }) => {
         <Text style={styles.title}>{bodyTitle}</Text>
         <GestureDetector gesture={gesture}>
           <View
-            style={{
-              width: gridSizePx,
-              height: gridSizePx,
-              alignSelf: 'center',
-              marginBottom: spacing.xxxl,
-              position: 'relative',
-              backgroundColor: colors.transparent,
-            }}
+            style={[styles.grid, { width: gridSizePx, height: gridSizePx }]}
             ref={containerRef}
             onLayout={() => {
               if (containerRef.current && containerRef.current.measureInWindow) {

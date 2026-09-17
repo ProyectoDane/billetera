@@ -73,6 +73,11 @@ const styles = StyleSheet.create({
     lineHeight: 24,
     paddingHorizontal: spacing.sm,
   },
+  tip: {
+    paddingHorizontal: spacing.xl,
+    marginTop: spacing.xxl,
+    marginBottom: spacing.xxxl,
+  },
 });
 
 export default styles;

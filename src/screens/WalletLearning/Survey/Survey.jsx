@@ -75,7 +75,7 @@ const Survey = ({ navigation, route }) => {
       <Text paragraph bold>
         {text}
       </Text>
-      <View style={{ alignSelf: 'center' }}>
+      <View style={styles.retryWrapper}>
         <SingleButton
           label={again}
           icon="redo-alt"

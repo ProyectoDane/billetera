@@ -28,4 +28,7 @@ export const styles = StyleSheet.create({
     width: 160,
     height: 70,
   },
+  retryWrapper: {
+    alignSelf: 'center',
+  },
 });

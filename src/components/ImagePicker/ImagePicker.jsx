@@ -6,7 +6,7 @@ import * as ImagePickerExpo from 'expo-image-picker';
 import IconButton from '../IconButton';
 
 import { labels } from '../../constants';
-import { colors, spacing } from '../../theme';
+import { colors } from '../../theme';
 import { styles } from './styles';
 
 const ImagePicker = ({ setImage }) => {
@@ -48,14 +48,9 @@ const ImagePicker = ({ setImage }) => {
   const size = useWindowDimensions().width > 360 ? 32 : 24;
 
   return (
-    <View style={{ marginTop: spacing.xl }}>
-      <View style={{ alignSelf: 'center' }}><Text>CAMBIAR LA IMAGEN</Text></View>
-      <View
-        style={{
-          flexDirection: 'row',
-          justifyContent: 'space-evenly',
-          marginTop: 10,
-        }}>
+    <View style={styles.container}>
+      <Text style={styles.title}>CAMBIAR LA IMAGEN</Text>
+      <View style={styles.actions}>
         <View>
           <IconButton
             icon="image"

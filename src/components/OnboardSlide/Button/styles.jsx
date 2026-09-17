@@ -1,21 +1,30 @@
 import { StyleSheet } from 'react-native';
-import { typography, spacing } from '../../../theme';
+import { colors, radii, spacing, typography } from '../../../theme';
 
 const styles = StyleSheet.create({
   viewContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
-    borderRadius: 5
+    alignItems: 'center',
+    minHeight: 48,
+    borderRadius: radii.xs,
+  },
+  contained: {
+    backgroundColor: colors.accent,
+  },
+  outlined: {
+    backgroundColor: colors.white,
+    borderColor: colors.accent,
+    borderWidth: 2,
   },
   text: {
-    paddingVertical: spacing.xl,
+    paddingVertical: spacing.lg,
     fontWeight: typography.weight.bold,
     fontSize: typography.size.md,
-    lineHeight: 15,
-    letterSpacing: 1
+    letterSpacing: 1,
   },
   icon: {
-    paddingLeft: 13,
+    paddingLeft: spacing.md,
     alignSelf: 'center',
     textAlign: 'center',
   },

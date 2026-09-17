@@ -43,4 +43,8 @@ export default StyleSheet.create({
   checkContainer: {
     marginBottom: spacing.xl,
   },
+  grid: {
+    alignSelf: 'center',
+    marginBottom: spacing.xxxl,
+  },
 });

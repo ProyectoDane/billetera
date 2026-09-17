@@ -36,6 +36,9 @@ const styles = StyleSheet.create({
   illustrationContainer: {
     alignSelf: 'center',
   },
+  illustrationFirst: {
+    marginTop: 40,
+  },
 });
 
 export default styles;

@@ -38,7 +38,7 @@ describe('Should render ProfileButton', () => {
 
     const button = getByLabelText(/boton de perfil/i);
 
-    expect(button.props.style.color).toBe(colors.brandDark);
+    expect(button.props.color).toBe(colors.brandDark);
     expect(button.props.size).toBe(40);
   });
   it('Should navigate to Profile Screen', () => {
@@ -84,7 +84,7 @@ describe('Should render ProfileButton', () => {
     );
 
     const button = getByLabelText(/boton de perfil/i);
-    expect(button.props.style.color).toBe(colors.white);
+    expect(button.props.color).toBe(colors.white);
     expect(button.props.size).toBe(24);
   });
 });

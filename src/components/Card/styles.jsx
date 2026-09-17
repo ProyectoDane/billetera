@@ -13,6 +13,16 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     paddingHorizontal: spacing.md,
   },
+  cardFixed: {
+    flex: 0,
+  },
+  cardFill: {
+    flex: 1,
+  },
+  cardBody: {
+    flex: 1,
+    paddingHorizontal: spacing.xs,
+  },
   cardContainer: {
     flexDirection: 'column',
     alignItems: 'center',

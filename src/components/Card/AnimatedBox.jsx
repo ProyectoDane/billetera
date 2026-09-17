@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
@@ -24,7 +24,7 @@ const AnimatedBox = ({ open = false, children }) => {
   const onLayout = useCallback((event) => setLayoutHeight(event.nativeEvent.layout.height),[]);
 
   return (
-    <Animated.View style={[{ overflow: 'hidden' }, animatedStyle]}>
+    <Animated.View style={[styles.clip, animatedStyle]}>
       <View
         onLayout={onLayout}
         style={layout.absoluteTop}
@@ -34,5 +34,11 @@ const AnimatedBox = ({ open = false, children }) => {
     </Animated.View>
   );
 };
+
+const styles = StyleSheet.create({
+  clip: {
+    overflow: 'hidden',
+  },
+});
 
 export default AnimatedBox;

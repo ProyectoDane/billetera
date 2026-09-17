@@ -1,22 +1,21 @@
 import React from 'react';
-import { View, ActivityIndicator } from 'react-native';
+import { View, ActivityIndicator, StyleSheet } from 'react-native';
 
 const Spinner = ({ size, color }) => (
-  <View
-    style={{
-      flex: 1,
-      width: 40,
-      alignItems: 'center',
-    }}>
-    <ActivityIndicator
-      style={{
-        flex: 1,
-      }}
-      accessibilityHint="loading"
-      size={size}
-      color={color}
-    />
+  <View style={styles.container}>
+    <ActivityIndicator style={styles.indicator} accessibilityHint="loading" size={size} color={color} />
   </View>
 );
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    width: 40,
+    alignItems: 'center',
+  },
+  indicator: {
+    flex: 1,
+  },
+});
 
 export default Spinner;

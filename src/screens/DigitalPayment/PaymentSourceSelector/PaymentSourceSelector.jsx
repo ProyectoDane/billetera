@@ -167,7 +167,7 @@ const PaymentSourceSelector = ({
                 <View key={n} style={styles.skeletonRow}>
                   <Skeleton width={20} height={20} borderRadius={10} style={{ marginRight: spacing.md }} />
                   <View style={layout.fill}>
-                    <Skeleton width={'70%'} height={14} style={{ marginBottom: 6 }} />
+                    <Skeleton width={'70%'} height={14} style={styles.skeletonTitle} />
                     <Skeleton width={'50%'} height={12} />
                   </View>
                 </View>

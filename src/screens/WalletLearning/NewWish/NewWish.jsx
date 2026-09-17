@@ -84,11 +84,8 @@ const NuevoDeseo = ({ navigation, route }) => {
     <Layout>
       <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
         <View style={{ ...styles.newWishContainer }}>
-          <View style={{
-            flexBasis: 400,
-            flexGrow: 1,
-          }}>
-            <ScrollView ref={scrollRef} contentContainerStyle={{ paddingBottom: isKeyboardAnnoying ? 100 : 0 }}>
+          <View style={styles.body}>
+            <ScrollView ref={scrollRef} contentContainerStyle={isKeyboardAnnoying && styles.keyboardPadding}>
               <View style={styles.card}>
                 <Text style={styles.title}>ELEGIR ICONO</Text>
                 <FormProvider {...methods}>

@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
@@ -41,17 +41,7 @@ const CheckAnimation = ({ size = 96, onDone }) => {
   return (
     <View style={layout.center}>
       <Animated.View
-        style={[
-          {
-            width: size,
-            height: size,
-            borderRadius: size / 2,
-            backgroundColor: colors.savings,
-            alignItems: 'center',
-            justifyContent: 'center',
-          },
-          animatedStyle,
-        ]}
+        style={[styles.circle, { width: size, height: size, borderRadius: size / 2 }, animatedStyle]}
       >
         <CheckmarkIcon width={size * 0.4} height={size * 0.35} color={colors.white} />
       </Animated.View>
@@ -60,3 +50,11 @@ const CheckAnimation = ({ size = 96, onDone }) => {
 };
 
 export default CheckAnimation;
+
+const styles = StyleSheet.create({
+  circle: {
+    backgroundColor: colors.savings,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+});

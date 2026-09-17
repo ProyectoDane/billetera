@@ -34,7 +34,7 @@ const Card = ({ expandable = false, children, containerStyle, style }) => {
   return (
     <ToggleContext.Provider value={value}>
       <View style={cardWrapper}>
-        <View style={[styles.card, expandable ? { flex: 0 } : { flex: 1 }]}>
+        <View style={[styles.card, expandable ? styles.cardFixed : styles.cardFill]}>
           <TouchableWithoutFeedback onPress={expandable ? toggle : null}>
             <View style={styles2}>{children}</View>
           </TouchableWithoutFeedback>

@@ -57,6 +57,20 @@ import { NAVIGATION_TITLE, SCREEN_NAME } from '../../constants';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { appNavigationScreenOptions, appNavigationTheme } from '../../constants/navigation';
 
+const navStyles = StyleSheet.create({
+  backButton: {
+    minWidth: 44,
+    minHeight: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  backIcon: {
+    width: 16,
+    height: 16,
+    transform: [{ rotate: '180deg' }],
+  },
+});
+
 const HomeStack = createStackNavigator();
 const MyWishesStack = createStackNavigator();
 const InformationStack = createStackNavigator();
@@ -77,8 +91,8 @@ const HomeNavigation = () => {
           if (route.name === SCREEN_NAME.HOME) return <ProfileButton sizeIcon={18} colorIcon={colors.textSecondary} />;
           else if (canGoBack) {
             return (
-              <TouchableOpacity onPress={onPress} style={{ padding: 15 }}>
-                <SvgChevron style={{ width: 16, height: 16, transform: [{ rotate: '180deg' }], marginLeft: 0 }} />
+              <TouchableOpacity onPress={onPress} style={navStyles.backButton}>
+                <SvgChevron style={navStyles.backIcon} />
               </TouchableOpacity>
             );
           }

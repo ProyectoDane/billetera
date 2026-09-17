@@ -1,28 +1,25 @@
 import React from 'react';
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+
 import Text from '../Text';
-import { formatAmount as formatAmount } from '../../utils/functions/formatNum';
+import { formatAmount } from '../../utils/functions/formatNum';
 import { colors, typography } from '../../theme';
 
-const Amount = ({ children, showDecimals = null, align = 'center', testID }) => {
-  let withDecimals = showDecimals !== null ? showDecimals : null;
-  return (
-    <View
-      testID={testID}
-      style={{
-        flex: 1,
-        alignItems: align,
-      }}>
-      <Text
-        style={{
-          fontSize: typography.size.lg,
-          fontWeight: typography.weight.bold,
-          color: colors.highlight,
-        }}>
-        {formatAmount(children, withDecimals, withDecimals)}
-      </Text>
-    </View>
-  );
-};
+const Amount = ({ children, showDecimals = null, align = 'center', testID }) => (
+  <View testID={testID} style={[styles.container, { alignItems: align }]}>
+    <Text style={styles.amount}>{formatAmount(children, showDecimals, showDecimals)}</Text>
+  </View>
+);
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  amount: {
+    fontSize: typography.size.lg,
+    fontWeight: typography.weight.bold,
+    color: colors.highlight,
+  },
+});
 
 export default Amount;

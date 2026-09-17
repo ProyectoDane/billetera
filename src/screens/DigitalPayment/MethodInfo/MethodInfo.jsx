@@ -160,7 +160,7 @@ const MethodInfo = ({ navigation, route }) => {
         <View style={styles.illustrationAndHelpWrapper}>
           {/* Contenido sobre el fondo */}
           <View style={styles.illustrationAndHelpContent}>
-            <View style={[styles.illustrationSection, { width: 316, alignSelf: 'center' }]}>
+            <View style={styles.illustrationSection}>
               {currentMethod.illustration ? (
                 typeof currentMethod.illustration === 'function' ||
                 currentMethod.illustration.default ? (

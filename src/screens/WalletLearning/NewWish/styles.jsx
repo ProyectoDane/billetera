@@ -29,4 +29,10 @@ export const styles = StyleSheet.create({
     paddingBottom: spacing.xl,
 
   },
+  body: {
+    flex: 1,
+  },
+  keyboardPadding: {
+    paddingBottom: 100,
+  },
 });

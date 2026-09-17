@@ -174,4 +174,7 @@ export default StyleSheet.create({
     marginTop: spacing.xxxl,
     marginBottom: spacing.xxl,
   },
+  skeletonTitle: {
+    marginBottom: 6,
+  },
 });

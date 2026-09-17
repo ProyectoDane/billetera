@@ -19,7 +19,7 @@ const QRStep1 = () => (
     <Text style={styles.instructionText}>
       TOCÁ BOTÓN QR.{'\n'}APUNTÁ TU CELULAR AL QR.
     </Text>
-    <View style={[styles.illustrationContainer, { marginTop: 40 }]} >
+    <View style={[styles.illustrationContainer, styles.illustrationFirst]}>
       <QRStep1SVG  />
     </View>
   </View>
