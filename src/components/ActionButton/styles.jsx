@@ -32,7 +32,7 @@ export const styles = StyleSheet.create({
   text_primary: {
     color: colors.brand,
     fontFamily: typography.fontFamilyMedium,
-    fontSize: typography.size.sm,
+    fontSize: typography.size.md,
     fontWeight: typography.weight.medium,
     letterSpacing: 0,
   },
