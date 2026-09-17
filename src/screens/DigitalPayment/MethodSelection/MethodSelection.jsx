@@ -1,18 +1,16 @@
 import React from 'react';
-import { View, ScrollView, StatusBar, TouchableOpacity } from 'react-native';
+import { View, ScrollView, TouchableOpacity } from 'react-native';
 import Text from '../../../components/Text';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import * as LocalAuthentication from 'expo-local-authentication';
 import PasswordIcon from '../../../../assets/v2-raw/fi-rs-password.svg';
 import PatternIcon from '../../../../assets/v2-raw/pattern-icon.svg';
 import FingerprintIcon from '../../../../assets/v2-raw/huella-digital.svg';
 import FaceIcon from '../../../../assets/v2-raw/fi-rs-smile.svg';
-import Header from '../../../components/Header';
 import TipMessage from '../../../components/TipMessage';
 import { alertNotification } from '../../../utils/functions/alertNotification';
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
-import { colors, layout } from '../../../theme';
+import DigitalScreen from '../../../components/DigitalScreen';
 
 // Métodos aún no implementados en el flujo de práctica.
 const COMING_SOON_METHODS = [];
@@ -93,13 +91,7 @@ const MethodSelection = ({ navigation, route }) => {
   ];
 
   return (
-    <SafeAreaView style={layout.fillMuted} edges={['bottom', 'left', 'right']}>
-      <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
-      <Header
-        title="INGRESAR A LA APP"
-        showBackButton={true}
-        onBackPress={() => navigation.goBack()}
-      />
+    <DigitalScreen title="INGRESAR A LA APP">
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
         {/* Título */}
         <Text style={styles.title}>
@@ -144,7 +136,7 @@ const MethodSelection = ({ navigation, route }) => {
           containerStyle={styles.tip}
         />
       </ScrollView>
-    </SafeAreaView>
+    </DigitalScreen>
   );
 };
 

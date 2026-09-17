@@ -1,13 +1,12 @@
 import React, { useState } from 'react';
-import { View, ScrollView, StatusBar, TextInput } from 'react-native';
+import { View, ScrollView, TextInput } from 'react-native';
 import Text from '../Text';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import * as LocalAuthentication from 'expo-local-authentication';
-import Header from '../Header';
 import ActionButton from '../ActionButton';
 import styles from './styles';
 import { SCREEN_NAME } from '../../constants';
-import { colors, layout } from '../../theme';
+import { colors } from '../../theme';
+import DigitalScreen from '../DigitalScreen';
 
 const BiometricLoginSimulation = ({
   navigation,
@@ -47,9 +46,7 @@ const BiometricLoginSimulation = ({
   };
 
   return (
-    <SafeAreaView style={layout.fillSurface} edges={['bottom', 'left', 'right']}>
-      <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
-      <Header title="INGRESAR A LA APP" showBackButton={true} onBackPress={() => navigation.goBack()} />
+    <DigitalScreen title="INGRESAR A LA APP" muted={false}>
       <ScrollView
         style={styles.container}
         contentContainerStyle={styles.contentContainer}
@@ -113,7 +110,7 @@ const BiometricLoginSimulation = ({
           />
         </View>
       </ScrollView>
-    </SafeAreaView>
+    </DigitalScreen>
   );
 };
 

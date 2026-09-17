@@ -1,14 +1,12 @@
 import React from 'react';
-import { View, StatusBar } from 'react-native';
+import { View } from 'react-native';
 import Text from '../../../components/Text';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import Header from '../../../components/Header';
 import ActionButton from '../../../components/ActionButton';
 import CheckAnimation from '../../../components/CheckAnimation';
 import LockIcon from '../../../../assets/v2-raw/fi-rs-lock.svg';
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
-import { colors, layout } from '../../../theme';
+import DigitalScreen from '../../../components/DigitalScreen';
 
 const METHOD_LABEL = {
   pin: 'PIN',
@@ -55,9 +53,7 @@ const PracticeResult = ({ navigation, route }) => {
   };
 
   return (
-    <SafeAreaView style={layout.fillSurface} edges={['bottom', 'left', 'right']}>
-      <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
-      <Header title="INGRESAR A LA APP" showBackButton={false} />
+    <DigitalScreen title="INGRESAR A LA APP" showBackButton={false} muted={false}>
       <View style={styles.container}>
         <View style={styles.iconContainer}>
           {isSuccess ? (
@@ -99,7 +95,7 @@ const PracticeResult = ({ navigation, route }) => {
           />
         </View>
       </View>
-    </SafeAreaView>
+    </DigitalScreen>
   );
 };
 

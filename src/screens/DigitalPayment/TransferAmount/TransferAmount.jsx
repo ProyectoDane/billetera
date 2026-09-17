@@ -1,13 +1,12 @@
 import React, { useMemo, useState } from 'react';
-import { View, TextInput, ScrollView, StatusBar } from 'react-native';
+import { View, TextInput, ScrollView } from 'react-native';
 import Text from '../../../components/Text';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import Header from '../../../components/Header';
 import ActionButton from '../../../components/ActionButton';
 import TipMessage from '../../../components/TipMessage';
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
-import { colors, layout } from '../../../theme';
+import { colors } from '../../../theme';
+import DigitalScreen from '../../../components/DigitalScreen';
 
 /**
  * Paso 3 del flujo de transferencia: el usuario ingresa el importe a
@@ -47,9 +46,7 @@ const TransferAmount = ({ navigation, route }) => {
   };
 
   return (
-    <SafeAreaView style={layout.fillMuted} edges={['bottom', 'left', 'right']}>
-      <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
-      <Header title="TRANSFERIR DINERO" showBackButton onBackPress={() => navigation.goBack()} />
+    <DigitalScreen title="TRANSFERIR DINERO">
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
         <View style={styles.card}>
           <Text style={styles.label}>MONTO A TRANSFERIR</Text>
@@ -89,7 +86,7 @@ const TransferAmount = ({ navigation, route }) => {
           />
         </View>
       </ScrollView>
-    </SafeAreaView>
+    </DigitalScreen>
   );
 };
 

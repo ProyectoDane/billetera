@@ -1,14 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, Pressable, StatusBar, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Animated, Easing, Pressable, View } from 'react-native';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 
 import Text from '../../../components/Text';
-import Header from '../../../components/Header';
 import ActionButton from '../../../components/ActionButton';
 import FaceIcon from '../../../../assets/v2-raw/fi-rs-smile.svg';
-import { colors, layout } from '../../../theme';
+import { layout } from '../../../theme';
 import styles from './styles';
+import DigitalScreen from '../../../components/DigitalScreen';
 
 const HOLD_MS = 700;
 const SCAN_MS = 700;
@@ -92,9 +91,7 @@ const FaceEntry = ({ navigation }) => {
   const pulseStyle = { transform: [{ scale: pulse }] };
 
   return (
-    <SafeAreaView style={layout.fillSurface} edges={['bottom', 'left', 'right']}>
-      <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
-      <Header title="INGRESAR CON RECONOCIMIENTO FACIAL" showBackButton onBackPress={() => navigation.goBack()} />
+    <DigitalScreen title="INGRESAR CON RECONOCIMIENTO FACIAL" muted={false}>
       <View style={styles.container}>
         <Text style={styles.title}>Posicioná tu rostro en el cuadro</Text>
         <Text style={styles.subtitle}>Mantené la cara dentro hasta que termine el escaneo</Text>
@@ -137,7 +134,7 @@ const FaceEntry = ({ navigation }) => {
           <ActionButton variant="outline" text="CANCELAR" onPress={() => navigation.goBack()} grow />
         </View>
       </View>
-    </SafeAreaView>
+    </DigitalScreen>
   );
 };
 

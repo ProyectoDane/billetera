@@ -1,17 +1,17 @@
 import React, { useState } from 'react';
-import { View, ScrollView, StatusBar } from 'react-native';
+import { View, ScrollView } from 'react-native';
 import Text from '../../../components/Text';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import LearnIcon from '../../../../assets/v2-raw/Frame 124.svg';
 import PracticeIcon from '../../../../assets/v2-raw/Frame 125.svg';
 import ChevronRight from '../../../../assets/v2-raw/chevron-right-blue.svg';
-import Header from '../../../components/Header';
 import ActionButton from '../../../components/ActionButton';
 import StepsModal from '../../../components/StepsModal';
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
-import { colors, gradients, layout } from '../../../theme';
+import { gradients } from '../../../theme';
+import DigitalScreen from '../../../components/DigitalScreen';
+
 const ModeSelection = ({ navigation }) => {
   const [modalVisible, setModalVisible] = useState(false);
   const [practiceModalVisible, setPracticeModalVisible] = useState(false);
@@ -52,9 +52,7 @@ const ModeSelection = ({ navigation }) => {
     setPracticeModalVisible(false);
   };
   return (
-    <SafeAreaView style={layout.fillMuted} edges={['bottom', 'left', 'right']}>
-      <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
-      <Header title="PAGO DIGITAL" />
+    <DigitalScreen title="PAGO DIGITAL">
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
         <Text style={styles.title}>SELECCIONA QUE DESEAS HACER</Text>
         <View style={styles.optionsContainer}>
@@ -130,7 +128,7 @@ const ModeSelection = ({ navigation }) => {
         steps={practiceSteps}
         description="ELEGÍ QUÉ QUERÉS SIMULAR."
       />
-    </SafeAreaView>
+    </DigitalScreen>
   );
 };
 export default ModeSelection;

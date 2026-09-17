@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
-import { View, TextInput, ScrollView, StatusBar, Alert } from 'react-native';
+import { View, TextInput, ScrollView, Alert } from 'react-native';
 import Text from '../../../components/Text';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import Header from '../../../components/Header';
 import ActionButton from '../../../components/ActionButton';
 import Spinner from '../../../components/Spinner';
 import TipMessage from '../../../components/TipMessage';
@@ -11,7 +9,8 @@ import { getPaymentSettings, DEFAULT_PAYMENT_SETTINGS } from '../../../dataAcces
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
 import { useUser } from '../../../context/MoneyContext';
-import { colors, layout } from '../../../theme';
+import { colors } from '../../../theme';
+import DigitalScreen from '../../../components/DigitalScreen';
 
 /**
  * Paso 1 del flujo funcional de "Pagar con Transferencia" (modo práctica):
@@ -64,26 +63,17 @@ const TransferAliasEntry = ({ navigation }) => {
 
   if (processing) {
     return (
-      <SafeAreaView style={layout.fillMuted} edges={['bottom', 'left', 'right']}>
-        <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
-        <Header title="TRANSFERIR DINERO" showBackButton={false} />
+      <DigitalScreen title="TRANSFERIR DINERO" showBackButton={false}>
         <View style={styles.spinnerWrapper}>
           <Spinner size="large" color={colors.brand} />
           <Text style={styles.processingText}>Buscando datos del destinatario...</Text>
         </View>
-      </SafeAreaView>
+      </DigitalScreen>
     );
   }
 
   return (
-    <SafeAreaView style={layout.fillMuted} edges={['bottom', 'left', 'right']}>
-      <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
-      <Header
-        title="TRANSFERIR DINERO"
-        showBackButton
-        onBackPress={() => navigation.goBack()}
-        onMenuPress={handleMenuPress}
-      />
+    <DigitalScreen title="TRANSFERIR DINERO" onMenuPress={handleMenuPress}>
       <ScrollView style={styles.container} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.card}>
           <Text style={styles.label}>INGRESÁ EL CBU O ALIAS DE LA CUENTA DESTINO</Text>
@@ -122,7 +112,7 @@ const TransferAliasEntry = ({ navigation }) => {
           />
         </View>
       </ScrollView>
-    </SafeAreaView>
+    </DigitalScreen>
   );
 };
 

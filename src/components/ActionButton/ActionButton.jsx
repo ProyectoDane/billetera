@@ -67,7 +67,6 @@ const ActionButton = ({
       <Text
         style={textStyles}
         numberOfLines={1}
-        adjustsFontSizeToFit
         minimumFontScale={0.5}
       >
         {text}

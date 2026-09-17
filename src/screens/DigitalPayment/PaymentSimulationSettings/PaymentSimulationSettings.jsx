@@ -1,8 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { View, TextInput, ScrollView, StatusBar, Switch } from 'react-native';
+import { View, TextInput, ScrollView, Switch } from 'react-native';
 import Text from '../../../components/Text';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import Header from '../../../components/Header';
 import ActionButton from '../../../components/ActionButton';
 import {
   DEFAULT_PAYMENT_SETTINGS,
@@ -12,7 +10,8 @@ import {
 import { alertNotification } from '../../../utils/functions/alertNotification';
 import styles from './styles';
 import { useUser } from '../../../context/MoneyContext';
-import { colors, layout } from '../../../theme';
+import { colors } from '../../../theme';
+import DigitalScreen from '../../../components/DigitalScreen';
 
 /**
  * Valida los campos editables de "Opciones de la simulación". Todos los
@@ -109,17 +108,13 @@ const PaymentSimulationSettings = ({ navigation }) => {
 
   if (loading) {
     return (
-      <SafeAreaView style={layout.fillMuted} edges={['bottom', 'left', 'right']}>
-        <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
-        <Header title="OPCIONES DE LA SIMULACIÓN" showBackButton onBackPress={() => navigation.goBack()} />
-      </SafeAreaView>
+      <DigitalScreen title="OPCIONES DE LA SIMULACIÓN">
+      </DigitalScreen>
     );
   }
 
   return (
-    <SafeAreaView style={layout.fillMuted} edges={['bottom', 'left', 'right']}>
-      <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
-      <Header title="OPCIONES DE LA SIMULACIÓN" showBackButton onBackPress={() => navigation.goBack()} />
+    <DigitalScreen title="OPCIONES DE LA SIMULACIÓN">
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
         <Text style={styles.sectionTitle}>Nombre del comercio</Text>
         <TextInput
@@ -250,7 +245,7 @@ const PaymentSimulationSettings = ({ navigation }) => {
           <ActionButton variant="primaryFull" text="GUARDAR" onPress={handleSave} fullWidth={true} />
         </View>
       </ScrollView>
-    </SafeAreaView>
+    </DigitalScreen>
   );
 };
 

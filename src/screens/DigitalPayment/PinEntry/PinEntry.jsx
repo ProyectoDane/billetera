@@ -1,15 +1,13 @@
 import React, { useContext, useState } from 'react';
-import { View, ScrollView, StatusBar, TouchableOpacity } from 'react-native';
+import { View, ScrollView, TouchableOpacity } from 'react-native';
 import Text from '../../../components/Text';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import Header from '../../../components/Header';
 import ActionButton from '../../../components/ActionButton';
 import CheckAnimation from '../../../components/CheckAnimation';
 import LockIcon from '../../../../assets/v2-raw/fi-rs-lock.svg';
 import { PracticeContext } from '../Practice/PracticeContext';
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
-import { colors, layout } from '../../../theme';
+import DigitalScreen from '../../../components/DigitalScreen';
 
 const PIN_LENGTH = 4;
 const MAX_ATTEMPTS = 3;
@@ -97,13 +95,7 @@ const PinEntry = ({ navigation, route }) => {
 
   if (mode === 'verify' && verified) {
     return (
-      <SafeAreaView style={layout.fillSurface} edges={['bottom', 'left', 'right']}>
-        <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
-        <Header
-          title={headerTitle}
-          showBackButton={true}
-          onBackPress={() => navigation.goBack()}
-        />
+      <DigitalScreen title={headerTitle} muted={false}>
         <ScrollView
           style={styles.container}
           contentContainerStyle={styles.contentContainer}
@@ -124,18 +116,12 @@ const PinEntry = ({ navigation, route }) => {
             </View>
           )}
         </ScrollView>
-      </SafeAreaView>
+      </DigitalScreen>
     );
   }
 
   return (
-    <SafeAreaView style={layout.fillSurface} edges={['bottom', 'left', 'right']}>
-      <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
-      <Header
-        title={headerTitle}
-        showBackButton={true}
-        onBackPress={() => navigation.goBack()}
-      />
+    <DigitalScreen title={headerTitle} muted={false}>
       <ScrollView
         style={styles.container}
         contentContainerStyle={styles.contentContainer}
@@ -219,7 +205,7 @@ const PinEntry = ({ navigation, route }) => {
           />
         </View>
       </ScrollView>
-    </SafeAreaView>
+    </DigitalScreen>
   );
 };
 export default PinEntry;

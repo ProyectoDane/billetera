@@ -1,14 +1,13 @@
 import React from 'react';
-import { View, ScrollView, StatusBar, Pressable } from 'react-native';
+import { View, ScrollView, Pressable } from 'react-native';
 import Text from '../../../components/Text';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import QRIcon from '../../../../assets/v2-raw/qr-code.svg';
 import TransferIcon from '../../../../assets/v2-raw/transfer.svg';
-import Header from '../../../components/Header';
 import styles from './styles';
 import TipMessage from '../../../components/TipMessage';
 import { SCREEN_NAME } from '../../../constants';
-import { colors, layout } from '../../../theme';
+import { colors } from '../../../theme';
+import DigitalScreen from '../../../components/DigitalScreen';
 
 const PaymentMethodSelection = ({ navigation, route }) => {
   const practiceMode = route?.params?.practiceMode === true;
@@ -30,13 +29,7 @@ const PaymentMethodSelection = ({ navigation, route }) => {
   };
 
   return (
-    <SafeAreaView style={layout.fillMuted} edges={['bottom', 'left', 'right']}>
-      <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
-      <Header
-        title="PAGO DIGITAL"
-        showBackButton={true}
-        onBackPress={() => navigation.goBack()}
-      />
+    <DigitalScreen title="PAGO DIGITAL">
 
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
         <Text style={styles.title}>PODÉS PAGAR A TRAVÉS DE:</Text>
@@ -85,7 +78,7 @@ const PaymentMethodSelection = ({ navigation, route }) => {
           compact
         />
       </ScrollView>
-    </SafeAreaView>
+    </DigitalScreen>
   );
 };
 

@@ -1,8 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { View, TextInput, ScrollView, StatusBar } from 'react-native';
+import { View, TextInput, ScrollView } from 'react-native';
 import Text from '../../../components/Text';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import Header from '../../../components/Header';
 import ActionButton from '../../../components/ActionButton';
 import {
   getPaymentSettings,
@@ -12,7 +10,8 @@ import { formatNum } from '../../../utils/functions/formatNum';
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
 import { useUser } from '../../../context/MoneyContext';
-import { colors, layout } from '../../../theme';
+import { colors } from '../../../theme';
+import DigitalScreen from '../../../components/DigitalScreen';
 
 const randomAmount = () => {
   // Monto random entre $1.000 y $50.000, redondeado a la centena.
@@ -69,9 +68,7 @@ const QRPayMerchant = ({ navigation, route }) => {
   };
 
   return (
-    <SafeAreaView style={layout.fillMuted} edges={['bottom', 'left', 'right']}>
-      <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
-      <Header title="PAGAR CON QR" showBackButton onBackPress={() => navigation.goBack()} />
+    <DigitalScreen title="PAGAR CON QR">
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
         <View style={styles.card}>
           <Text style={styles.merchantLabel}>LE VAS A PAGAR A:</Text>
@@ -111,7 +108,7 @@ const QRPayMerchant = ({ navigation, route }) => {
           />
         </View>
       </ScrollView>
-    </SafeAreaView>
+    </DigitalScreen>
   );
 };
 

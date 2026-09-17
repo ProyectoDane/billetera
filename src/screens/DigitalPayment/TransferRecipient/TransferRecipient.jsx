@@ -1,12 +1,10 @@
 import React from 'react';
-import { View, ScrollView, StatusBar } from 'react-native';
+import { View, ScrollView } from 'react-native';
 import Text from '../../../components/Text';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import Header from '../../../components/Header';
 import ActionButton from '../../../components/ActionButton';
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
-import { colors, layout } from '../../../theme';
+import DigitalScreen from '../../../components/DigitalScreen';
 
 /**
  * Paso 2 del flujo de transferencia: muestra los datos del destinatario
@@ -36,9 +34,7 @@ const TransferRecipient = ({ navigation, route }) => {
   };
 
   return (
-    <SafeAreaView style={layout.fillMuted} edges={['bottom', 'left', 'right']}>
-      <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
-      <Header title="TRANSFERIR DINERO" showBackButton onBackPress={() => navigation.goBack()} />
+    <DigitalScreen title="TRANSFERIR DINERO">
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
         <View style={styles.card}>
           <Text style={styles.rowLabel}>NOMBRE</Text>
@@ -66,7 +62,7 @@ const TransferRecipient = ({ navigation, route }) => {
           />
         </View>
       </ScrollView>
-    </SafeAreaView>
+    </DigitalScreen>
   );
 };
 

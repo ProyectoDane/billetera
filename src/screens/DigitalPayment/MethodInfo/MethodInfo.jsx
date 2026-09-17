@@ -1,8 +1,6 @@
 import React, { useRef, useState } from 'react';
-import { View, ScrollView, StatusBar, TouchableOpacity, Image } from 'react-native';
+import { View, ScrollView, TouchableOpacity, Image } from 'react-native';
 import Text from '../../../components/Text';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import Header from '../../../components/Header';
 import ActionButton from '../../../components/ActionButton';
 import PasswordIcon from '../../../../assets/v2-raw/fi-rs-password.svg';
 import PatternIcon from '../../../../assets/v2-raw/pattern-icon.svg';
@@ -16,7 +14,8 @@ import HelpIcon from '../../../../assets/v2-raw/help-icon.svg';
 import HelpModal from './HelpModal';
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
-import { colors, layout, spacing } from '../../../theme';
+import { spacing } from '../../../theme';
+import DigitalScreen from '../../../components/DigitalScreen';
 
 const MethodInfo = ({ navigation, route }) => {
   const [selectedMethod, setSelectedMethod] = useState(route?.params?.selectedMethod ?? 'pin');
@@ -104,13 +103,7 @@ const MethodInfo = ({ navigation, route }) => {
   };
 
   return (
-    <SafeAreaView style={layout.fillSurface} edges={['bottom', 'left', 'right']}>
-      <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
-      <Header
-        title="INGRESAR A LA APP"
-        showBackButton={true}
-        onBackPress={() => navigation.goBack()}
-      />
+    <DigitalScreen title="INGRESAR A LA APP" muted={false}>
 
       <HelpModal
         visible={modalVisible}
@@ -224,7 +217,7 @@ const MethodInfo = ({ navigation, route }) => {
           />
         </View>
       </ScrollView>
-    </SafeAreaView>
+    </DigitalScreen>
   );
 };
 

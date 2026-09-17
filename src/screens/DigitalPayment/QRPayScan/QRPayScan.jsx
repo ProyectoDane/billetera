@@ -1,14 +1,12 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { View, StatusBar } from 'react-native';
+import { View } from 'react-native';
 import Text from '../../../components/Text';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { CameraView, useCameraPermissions } from 'expo-camera';
-import Header from '../../../components/Header';
 import ActionButton from '../../../components/ActionButton';
 import QRIcon from '../../../../assets/v2-raw/qr-code.svg';
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
-import { colors, layout } from '../../../theme';
+import DigitalScreen from '../../../components/DigitalScreen';
 
 /**
  * Paso 1 del flujo de práctica "Pagar con QR": escanear.
@@ -48,9 +46,7 @@ const QRPayScan = ({ navigation, route }) => {
   }, [permission, requestPermission]);
 
   return (
-    <SafeAreaView style={layout.fillSurface} edges={['bottom', 'left', 'right']}>
-      <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
-      <Header title="PAGAR CON QR" showBackButton onBackPress={() => navigation.goBack()} />
+    <DigitalScreen title="PAGAR CON QR" muted={false}>
       <View style={styles.container}>
         <Text style={styles.title}>APUNTÁ TU CÁMARA AL CÓDIGO QR</Text>
         <Text style={styles.subtitle}>
@@ -95,7 +91,7 @@ const QRPayScan = ({ navigation, route }) => {
           />
         </View>
       </View>
-    </SafeAreaView>
+    </DigitalScreen>
   );
 };
 

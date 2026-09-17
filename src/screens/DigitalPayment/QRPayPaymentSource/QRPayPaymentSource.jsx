@@ -1,11 +1,8 @@
 import React from 'react';
-import { StatusBar } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import Header from '../../../components/Header';
 import PaymentSourceSelector from '../PaymentSourceSelector';
 import { DEFAULT_PAYMENT_SETTINGS } from '../../../dataAccess/PaymentSimulationSettings';
 import { SCREEN_NAME } from '../../../constants';
-import { colors, layout } from '../../../theme';
+import DigitalScreen from '../../../components/DigitalScreen';
 
 /**
  * Nuevo paso del flujo de práctica "Pagar con QR": una vez escaneado el
@@ -32,9 +29,7 @@ const QRPayPaymentSource = ({ navigation, route }) => {
   };
 
   return (
-    <SafeAreaView style={layout.fillMuted} edges={['bottom', 'left', 'right']}>
-      <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
-      <Header title="PAGAR CON QR" showBackButton onBackPress={() => navigation.goBack()} />
+    <DigitalScreen title="PAGAR CON QR">
       <PaymentSourceSelector
         amount={amount}
         settings={settings}
@@ -43,7 +38,7 @@ const QRPayPaymentSource = ({ navigation, route }) => {
         sectionTitle="CÓMO QUERÉS PAGAR"
         onContinue={handleContinue}
       />
-    </SafeAreaView>
+    </DigitalScreen>
   );
 };
 

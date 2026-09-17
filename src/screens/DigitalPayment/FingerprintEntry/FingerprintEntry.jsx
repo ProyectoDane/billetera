@@ -1,13 +1,11 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { View, StatusBar, Animated, Easing, Pressable } from 'react-native';
+import { View, Animated, Easing, Pressable } from 'react-native';
 import Text from '../../../components/Text';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import Header from '../../../components/Header';
 import * as LocalAuthentication from 'expo-local-authentication';
 import ActionButton from '../../../components/ActionButton';
 import styles from './styles';
 import FingerprintIcon from '../../../../assets/v2-raw/huella-digital.svg';
-import { colors, layout } from '../../../theme';
+import DigitalScreen from '../../../components/DigitalScreen';
 
 const FingerprintEntry = ({ navigation }) => {
   const [isScanning, setIsScanning] = useState(false);
@@ -146,9 +144,7 @@ const FingerprintEntry = ({ navigation }) => {
   };
 
   return (
-    <SafeAreaView style={layout.fillSurface} edges={['bottom', 'left', 'right']}>
-      <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
-      <Header title="INGRESAR CON HUELLA" showBackButton onBackPress={() => navigation.goBack()} />
+    <DigitalScreen title="INGRESAR CON HUELLA" muted={false}>
       <View style={styles.container}>
         <Text style={styles.title}>Posicioná tu dedo en el sensor</Text>
         <Text style={styles.subtitle}>Mantené el dedo hasta que termine el escaneo</Text>
@@ -189,7 +185,7 @@ const FingerprintEntry = ({ navigation }) => {
           />
         </View>
       </View>
-    </SafeAreaView>
+    </DigitalScreen>
   );
 };
 

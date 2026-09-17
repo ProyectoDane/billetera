@@ -1,14 +1,12 @@
 import React from 'react';
-import { View, ScrollView, StatusBar } from 'react-native';
+import { View, ScrollView } from 'react-native';
 import Text from '../../../components/Text';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import Header from '../../../components/Header';
 import ActionButton from '../../../components/ActionButton';
 import { formatNum } from '../../../utils/functions/formatNum';
 import { paymentMethodLabel } from '../PaymentSourceSelector';
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
-import { colors, layout } from '../../../theme';
+import DigitalScreen from '../../../components/DigitalScreen';
 
 /**
  * Paso 4 del flujo de práctica "Pagar con QR": revisar los datos del pago,
@@ -27,9 +25,7 @@ const QRPayConfirmation = ({ navigation, route }) => {
   };
 
   return (
-    <SafeAreaView style={layout.fillMuted} edges={['bottom', 'left', 'right']}>
-      <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
-      <Header title="CONFIRMAR PAGO" showBackButton={false} />
+    <DigitalScreen title="CONFIRMAR PAGO" showBackButton={false}>
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
         <View style={styles.card}>
           <Text style={styles.rowLabel}>LE VAS A PAGAR A:</Text>
@@ -65,7 +61,7 @@ const QRPayConfirmation = ({ navigation, route }) => {
           />
         </View>
       </ScrollView>
-    </SafeAreaView>
+    </DigitalScreen>
   );
 };
 

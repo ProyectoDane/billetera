@@ -1,14 +1,13 @@
 import React from 'react';
-import { View, ScrollView, StatusBar, Pressable, Alert } from 'react-native';
+import { View, ScrollView, Pressable, Alert } from 'react-native';
 import Text from '../../../components/Text';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import Header from '../../../components/Header';
 import QRIcon from '../../../../assets/v2-raw/qr-code.svg';
 import ChevronRight from '../../../../assets/v2-raw/chevron-right-blue.svg';
 import TipMessage from '../../../components/TipMessage';
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
-import { colors, layout } from '../../../theme';
+import { colors } from '../../../theme';
+import DigitalScreen from '../../../components/DigitalScreen';
 
 /**
  * Pantalla para elegir el sub-flujo de práctica de "Pagar con QR".
@@ -36,14 +35,7 @@ const QRPayFlowSelection = ({ navigation }) => {
   };
 
   return (
-    <SafeAreaView style={layout.fillMuted} edges={['bottom', 'left', 'right']}>
-      <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
-      <Header
-        title="PAGAR CON QR"
-        showBackButton
-        onBackPress={() => navigation.goBack()}
-        onMenuPress={handleMenuPress}
-      />
+    <DigitalScreen title="PAGAR CON QR" onMenuPress={handleMenuPress}>
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
         <Text style={styles.title}>ELEGÍ CÓMO QUERÉS PRACTICAR</Text>
         <View style={styles.optionsContainer}>
@@ -87,7 +79,7 @@ const QRPayFlowSelection = ({ navigation }) => {
           compact
         />
       </ScrollView>
-    </SafeAreaView>
+    </DigitalScreen>
   );
 };
 

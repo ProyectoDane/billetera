@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
-import { View, StatusBar } from 'react-native';
+import { View } from 'react-native';
 import Text from '../../../components/Text';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import Header from '../../../components/Header';
 import ActionButton from '../../../components/ActionButton';
 import CheckAnimation from '../../../components/CheckAnimation';
 import TransferReceiptModal from '../../../components/TransferReceiptModal';
@@ -10,7 +8,7 @@ import { formatNum } from '../../../utils/functions/formatNum';
 import { paymentMethodLabel } from '../PaymentSourceSelector';
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
-import { colors, layout } from '../../../theme';
+import DigitalScreen from '../../../components/DigitalScreen';
 
 const formatToday = () => {
   const now = new Date();
@@ -42,9 +40,7 @@ const TransferSuccess = ({ navigation, route }) => {
   };
 
   return (
-    <SafeAreaView style={layout.fillSurface} edges={['bottom', 'left', 'right']}>
-      <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
-      <Header title="TRANSFERIR DINERO" showBackButton={false} />
+    <DigitalScreen title="TRANSFERIR DINERO" showBackButton={false} muted={false}>
       <View style={styles.container}>
         <View style={styles.iconContainer}>
           <CheckAnimation size={110} />
@@ -90,7 +86,7 @@ const TransferSuccess = ({ navigation, route }) => {
           date: formatToday(),
         }}
       />
-    </SafeAreaView>
+    </DigitalScreen>
   );
 };
 

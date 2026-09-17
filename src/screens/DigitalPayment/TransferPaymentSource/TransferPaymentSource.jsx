@@ -1,11 +1,8 @@
 import React from 'react';
-import { StatusBar } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import Header from '../../../components/Header';
 import PaymentSourceSelector from '../PaymentSourceSelector';
 import { DEFAULT_PAYMENT_SETTINGS } from '../../../dataAccess/PaymentSimulationSettings';
 import { SCREEN_NAME } from '../../../constants';
-import { colors, layout } from '../../../theme';
+import DigitalScreen from '../../../components/DigitalScreen';
 
 /**
  * Paso 3.5 del flujo de transferencia: el usuario elige, mediante el
@@ -37,9 +34,7 @@ const TransferPaymentSource = ({ navigation, route }) => {
   };
 
   return (
-    <SafeAreaView style={layout.fillMuted} edges={['bottom', 'left', 'right']}>
-      <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
-      <Header title="TRANSFERIR DINERO" showBackButton onBackPress={() => navigation.goBack()} />
+    <DigitalScreen title="TRANSFERIR DINERO">
       <PaymentSourceSelector
         amount={amount}
         settings={settings}
@@ -48,7 +43,7 @@ const TransferPaymentSource = ({ navigation, route }) => {
         sectionTitle="CUENTA DE ORIGEN"
         onContinue={handleContinue}
       />
-    </SafeAreaView>
+    </DigitalScreen>
   );
 };
 

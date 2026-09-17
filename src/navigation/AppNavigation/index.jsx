@@ -54,7 +54,7 @@ import Onboarding from '../../screens/WalletLearning/Onboarding';
 
 import SvgChevron from '../../components/Card/SvgChevron';
 import { NAVIGATION_TITLE, SCREEN_NAME } from '../../constants';
-import { TouchableOpacity } from 'react-native-gesture-handler';
+import { Pressable } from 'react-native-gesture-handler';
 import { appNavigationScreenOptions, appNavigationTheme } from '../../constants/navigation';
 
 const navStyles = StyleSheet.create({
@@ -91,9 +91,9 @@ const HomeNavigation = () => {
           if (route.name === SCREEN_NAME.HOME) return <ProfileButton sizeIcon={18} colorIcon={colors.textSecondary} />;
           else if (canGoBack) {
             return (
-              <TouchableOpacity onPress={onPress} style={navStyles.backButton}>
+              <Pressable onPress={onPress} style={navStyles.backButton}>
                 <SvgChevron style={navStyles.backIcon} />
-              </TouchableOpacity>
+              </Pressable>
             );
           }
         },

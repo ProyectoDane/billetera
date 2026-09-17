@@ -1,18 +1,17 @@
 import React, { useContext, useEffect, useRef, useState } from 'react';
-import { View, StatusBar, Dimensions } from 'react-native';
+import { View, Dimensions } from 'react-native';
 import Text from '../../../components/Text';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import { useSharedValue, runOnJS } from 'react-native-reanimated';
 import Svg, { Circle, Line } from 'react-native-svg';
-import Header from '../../../components/Header';
 import ActionButton from '../../../components/ActionButton';
 import CheckAnimation from '../../../components/CheckAnimation';
 import LockIcon from '../../../../assets/v2-raw/fi-rs-lock.svg';
 import { PracticeContext } from '../Practice/PracticeContext';
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
-import { colors, layout } from '../../../theme';
+import { colors } from '../../../theme';
+import DigitalScreen from '../../../components/DigitalScreen';
 const gridSize = 3;
 const dotRadius = 24;
 const touchHitPadding = 6;
@@ -279,9 +278,7 @@ const PatternEntry = ({ navigation, route }) => {
 
   if (mode === 'verify' && verified) {
     return (
-      <SafeAreaView style={layout.fillSurface} edges={['bottom', 'left', 'right']}>
-        <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
-        <Header title={headerTitle} showBackButton={true} onBackPress={() => navigation.goBack()} />
+      <DigitalScreen title={headerTitle} muted={false}>
         <View style={styles.container}>
           <View style={styles.checkContainer}>
             <CheckAnimation onDone={handleCheckDone} />
@@ -298,14 +295,12 @@ const PatternEntry = ({ navigation, route }) => {
             </View>
           )}
         </View>
-      </SafeAreaView>
+      </DigitalScreen>
     );
   }
 
   return (
-    <SafeAreaView style={layout.fillSurface} edges={['bottom', 'left', 'right']}>
-      <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
-      <Header title={headerTitle} showBackButton={true} onBackPress={() => navigation.goBack()} />
+    <DigitalScreen title={headerTitle} muted={false}>
       <View style={styles.container}>
         <View style={styles.iconContainer}>
           <LockIcon width={48} height={48} />
@@ -418,7 +413,7 @@ const PatternEntry = ({ navigation, route }) => {
           )}
         </View>
       </View>
-    </SafeAreaView>
+    </DigitalScreen>
   );
 };
 export default PatternEntry;
