@@ -1,22 +1,49 @@
 import { StyleSheet } from 'react-native';
-import { colors, spacing } from '../../../theme';
+import { colors, radii, shadows, spacing } from '../../../theme';
 
 export const styles = StyleSheet.create({
-  icon: {
-    alignSelf: 'center',
-    padding: 15,
-    backgroundColor: colors.primarySoft,
-    marginRight: spacing.xl,
-    borderRadius: 50,
-    aspectRatio: 1,
-    overflow: 'visible'
-
+  list: {
+    alignItems: 'center',
   },
-  container: {
-    marginBottom: 10,
+  tip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    width: '100%',
+    padding: spacing.sm,
+    marginTop: spacing.sm,
+    marginBottom: spacing.sm,
+  },
+  tipIcon: {
+    marginRight: spacing.sm,
+  },
+  tipText: {
+    flex: 1,
+    color: colors.primary,
+  },
+  cardRow: {
     flexDirection: 'row',
     width: '100%',
-    padding: 10,
-    // minHeight: 100,
+    minHeight: 100,
+    marginBottom: spacing.sm,
+    ...shadows.sm,
+  },
+  cardContainer: {
+    flex: 1,
+  },
+  cardBody: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  cardLabel: {
+    flex: 1,
+  },
+  icon: {
+    alignSelf: 'center',
+    padding: spacing.lg,
+    backgroundColor: colors.primarySoft,
+    marginRight: spacing.xl,
+    borderRadius: radii.pill,
+    aspectRatio: 1,
   },
 });

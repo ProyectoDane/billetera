@@ -1,28 +1,46 @@
 import { StyleSheet } from 'react-native';
-import { colors, shadows, typography, spacing } from '../../../theme';
-
+import { colors, radii, shadows, spacing, typography } from '../../../theme';
 
 export const styles = StyleSheet.create({
-  whiteContainer: {
-    backgroundColor: colors.white,
-  }, container: {
+  screen: {
     flex: 1,
-    marginHorizontal: 10,
-    backgroundColor: colors.white,
-    borderRadius: 15,
-    paddingVertical: spacing.xl,
+  },
+  container: {
+    flex: 1,
+    margin: spacing.sm,
     marginBottom: spacing.xl,
-    paddingHorizontal: 15,
-    marginVertical: 10,
+    backgroundColor: colors.surface,
+    borderRadius: radii.lg,
+    paddingVertical: spacing.xl,
+    paddingHorizontal: spacing.lg,
     ...shadows.sm,
-  }, imageContainer: {
-    marginVertical: 10, alignContent: 'center', justifyContent: 'center',
-  }, title: {
-    marginTop: 0, marginBottom: 10
-  }, version: {
+  },
+  imageContainer: {
+    marginVertical: spacing.sm,
+    justifyContent: 'center',
+  },
+  title: {
+    marginBottom: spacing.sm,
+  },
+  description: {
+    marginTop: spacing.sm,
+  },
+  hr: {
+    height: 1,
+    backgroundColor: colors.divider,
+    marginVertical: spacing.lg,
+  },
+  person: {
+    flexShrink: 1,
+    marginVertical: spacing.xs,
+  },
+  link: {
+    textTransform: 'lowercase',
+  },
+  version: {
     marginTop: spacing.xl,
     textAlign: 'center',
     color: colors.textMuted,
     fontSize: typography.size.sm,
-  }
+  },
 });
