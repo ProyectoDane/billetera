@@ -2,6 +2,7 @@
 const { defineConfig } = require('eslint/config');
 const expoConfig = require('eslint-config-expo/flat');
 const globals = require('globals');
+const reactNative = require('eslint-plugin-react-native');
 
 module.exports = defineConfig([
   expoConfig,
@@ -9,6 +10,7 @@ module.exports = defineConfig([
     ignores: ['dist/*', 'coverage/*', '.expo/*'],
   },
   {
+    plugins: { 'react-native': reactNative },
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: 'module',
@@ -37,6 +39,8 @@ module.exports = defineConfig([
       'react/jsx-closing-bracket-location': 'off',
       'react/jsx-wrap-multilines': 'off',
       'no-unused-vars': 'warn',
+      'react-native/no-color-literals': 'error',
+      'react-native/no-unused-styles': 'warn',
       'react-hooks/rules-of-hooks': 'warn',
       'react-hooks/exhaustive-deps': 'off',
       'react-hooks/set-state-in-effect': 'warn',
