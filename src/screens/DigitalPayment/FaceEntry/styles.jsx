@@ -42,7 +42,8 @@ export default StyleSheet.create({
   },
   cameraWrapper: {
     width: '92%',
-    height: 360,
+    aspectRatio: 0.9,
+    maxHeight: 360,
     borderRadius: radii.lg,
     overflow: 'hidden',
     borderWidth: 2,
@@ -105,6 +106,7 @@ export default StyleSheet.create({
   },
   progressBarFill: {
     height: '100%',
+    width: '100%',
     backgroundColor: colors.brand,
   },
   progressText: {
@@ -130,5 +132,23 @@ export default StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     paddingTop: spacing.md,
+  },
+  cameraFallback: {
+    backgroundColor: colors.black,
+  },
+  unavailable: {
+    alignItems: 'center',
+  },
+  unavailableText: {
+    fontFamily: typography.fontFamily,
+    fontSize: typography.size.sm,
+    color: colors.textMuted,
+    marginTop: spacing.sm,
+    textAlign: 'center',
+  },
+  unavailableActions: {
+    flexDirection: 'row',
+    gap: spacing.md,
+    marginTop: spacing.md,
   },
 });

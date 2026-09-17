@@ -1,18 +1,12 @@
 import Layout from '../../../components/Layout';
-import { styles as WalletStyles } from '../MyWallet/styles';
-import { Image, ScrollView, View } from 'react-native';
+import { Image, ScrollView, StyleSheet } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import { SCREEN_NAME } from '../../../constants';
 import { getAllUsers } from '../../../dataAccess/User';
-import Card from '../../../components/Card/Card';
-import CardSection from '../../../components/Card/CardSection';
-import CardText from '../../../components/Card/CardText';
+import MenuCard from '../../../components/MenuCard';
 import { FontAwesome5 } from '@expo/vector-icons';
-import { styles as WishesStyles } from '../WishesHome/styles';
 import { useUser } from '../../../context/MoneyContext';
-import { colors, layout } from '../../../theme';
-
-const flexrow = { flex: 1, flexDirection: 'row', alignItems: 'center' };
+import { colors, radii } from '../../../theme';
 
 const SwitchUser = ({ navigation }) => {
 
@@ -47,45 +41,30 @@ const SwitchUser = ({ navigation }) => {
 
   return (
     <Layout>
-      <ScrollView contentContainerStyle={WalletStyles.cardGroup}>
-        {users.map((elem) => {
-          return (
-            <View style={WalletStyles.container} key={`entry_for_user_${elem.id}`}>
-              <Card containerStyle={layout.fill}>
-                <CardSection
-                  onPress={ () => handleClick(elem.id)}>
-                  <View style={flexrow}>
-                    <View style={{ ...WishesStyles.icon, padding: 5 }}>
-                      {elem.photo ? (
-                        <Image
-                          accessibilityRole="image"
-                          source={{ uri: elem.photo }}
-                          style={{
-                            width: 34,
-                            height: 34,
-                            borderRadius: 35,
-                            // marginLeft: 0,
-                            borderColor: colors.brand,
-                          }}
-                        />
-                      ) :  <FontAwesome5
-                        name={'user-circle'}
-                        size={34}
-                        color={colors.primary}
-                      /> }
-
-                    </View>
-                    <CardText>{elem.name || `USUARIO ${elem.id}`}</CardText>
-                  </View>
-                </CardSection>
-              </Card>
-            </View>
-
-          );
-        })}
+      <ScrollView contentContainerStyle={styles.list}>
+        {users.map((elem) => (
+          <MenuCard key={`entry_for_user_${elem.id}`} label={elem.name || `USUARIO ${elem.id}`} onPress={() => handleClick(elem.id)}>
+            {elem.photo ? (
+              <Image accessibilityRole="image" source={{ uri: elem.photo }} style={styles.photo} />
+            ) : (
+              <FontAwesome5 name="user-circle" size={34} color={colors.primary} />
+            )}
+          </MenuCard>
+        ))}
       </ScrollView>
     </Layout>
   );
 };
 
-export default  SwitchUser;
+const styles = StyleSheet.create({
+  list: {
+    alignItems: 'center',
+  },
+  photo: {
+    width: 44,
+    height: 44,
+    borderRadius: radii.pill,
+  },
+});
+
+export default SwitchUser;

@@ -8,7 +8,7 @@ import Header from '../../../components/Header';
 import ActionButton from '../../../components/ActionButton';
 import styles from './styles';
 import FaceIcon from '../../../../assets/v2-raw/fi-rs-smile.svg';
-import { colors, typography, spacing, layout } from '../../../theme';
+import { colors, layout } from '../../../theme';
 const CM = CameraModule || {};
 const resolveComponent = (mod) => {
   if (!mod) return null;
@@ -278,7 +278,7 @@ const FaceEntry = ({ navigation }) => {
                     />
                   </Pressable>
                 ) : (
-                  <View style={[styles.camera, { backgroundColor: colors.black }]} />
+                  <View style={[styles.camera, styles.cameraFallback]} />
                 )}
                 <Animated.View style={[styles.overlayIcon, success && styles.successBorder, { transform: [{ scale: pulseAnim }] }]}>
                 </Animated.View>
@@ -288,23 +288,23 @@ const FaceEntry = ({ navigation }) => {
               {}
             </>
           ) : (
-            <View style={{ alignItems: 'center' }}>
-              <View style={[styles.cameraWrapper, { justifyContent: 'center', alignItems: 'center' }]}>
+            <View style={styles.unavailable}>
+              <View style={[styles.cameraWrapper, layout.center]}>
                 <Animated.View style={[styles.fingerprintCircle, success && styles.successBorder, { transform: [{ scale: pulseAnim }] }]}>
                   <ResolvedFaceIcon width={72} height={72} />
                 </Animated.View>
               </View>
-              <Text style={{ fontFamily: typography.fontFamily, fontSize: typography.size.sm, color: colors.textMuted, marginTop: 10, textAlign: 'center' }}>
+              <Text style={styles.unavailableText}>
                 La cámara no está disponible para vista previa en este runtime. Podés simular la detección o verificar permisos.
               </Text>
-              <View style={{ flexDirection: 'row', gap: spacing.md, marginTop: spacing.md }}>
+              <View style={styles.unavailableActions}>
                 <ActionButton variant="tertiary" text="Reintentar permisos" onPress={() => requestCameraPermission()} fullWidth={false} />
               </View>
             </View>
           )}
           <View style={styles.progressArea}>
             {success && (
-              <View style={styles.progressBarBackground}><View style={[styles.progressBarFill, { width: `100%` }]} /></View>
+              <View style={styles.progressBarBackground}><View style={styles.progressBarFill} /></View>
             )}
             <Text style={styles.progressText}>{isScanning ? 'Escaneando...' : success ? 'Autenticado' : ''}</Text>
             {!cameraPermission && !success && (<Text style={styles.errorText}>Permisos de cámara denegados. Activá la cámara para usar la simulación.</Text>)}
