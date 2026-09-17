@@ -84,7 +84,7 @@ const TransferAliasEntry = ({ navigation }) => {
         onBackPress={() => navigation.goBack()}
         onMenuPress={handleMenuPress}
       />
-      <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
+      <ScrollView style={styles.container} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.card}>
           <Text style={styles.label}>INGRESÁ EL CBU O ALIAS DE LA CUENTA DESTINO</Text>
           <TextInput

@@ -62,7 +62,7 @@ const HomeScreen = ({ navigation }) => {
 
   return (
     <SafeAreaView style={styles.screen} edges={['bottom', 'left', 'right']}>
-      <ScrollView>
+      <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.headerContainer}>
           <LinearGradient style={styles.hero} colors={gradients.heroCard}>
             <View style={styles.heroText}>

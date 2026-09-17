@@ -45,6 +45,8 @@ const OnboardSlide = ({ slides = [], onDone, navigation }) => {
       <View style={styles.container}>
         <FlatList
           ref={flatListRef}
+          style={styles.slides}
+          contentContainerStyle={styles.slidesContent}
           horizontal
           pagingEnabled
           data={slides}

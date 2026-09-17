@@ -6,8 +6,10 @@ export const styles = StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
+    paddingRight: spacing.xl,
   },
   text: {
-    margin: spacing.sm,
+    flexShrink: 1,
+    marginHorizontal: spacing.sm,
   },
 });

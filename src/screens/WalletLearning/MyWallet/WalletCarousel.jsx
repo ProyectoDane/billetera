@@ -40,7 +40,9 @@ export default function WalletCarousel({ moneyType, dataCarousel }) {
       ) : (
         <View style={styles.viewWithoutMoney}>
           <FontAwesome5 accessibilityLabel="Info icon" name="info-circle" size={22} color={colors.info} />
-          <Text style={styles.textWithoutMoney}>AÚN NO SE HAN AGREGADO {moneyType.toUpperCase()}</Text>
+          <Text style={styles.textWithoutMoney} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
+            AÚN NO SE HAN AGREGADO {moneyType.toUpperCase()}
+          </Text>
         </View>
       )}
     </View>

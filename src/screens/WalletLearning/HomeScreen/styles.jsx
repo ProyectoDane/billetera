@@ -5,6 +5,9 @@ export const styles = StyleSheet.create({
   screen: {
     flex: 1,
   },
+  content: {
+    flexGrow: 1,
+  },
   greeting: {
     textTransform: 'uppercase',
   },
@@ -13,20 +16,16 @@ export const styles = StyleSheet.create({
   },
   headerContainer: {
     backgroundColor: colors.white,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderBottomLeftRadius: radii.md,
-    borderBottomRightRadius: radii.md,
     marginBottom: spacing.sm,
-    paddingBottom: spacing.sm,
-    overflow: 'hidden',
     ...shadows.sm,
   },
   hero: {
-    width: '96%',
-    borderRadius: radii.md,
+    width: '100%',
+    borderBottomLeftRadius: radii.lg,
+    borderBottomRightRadius: radii.lg,
     minHeight: 140,
     flexDirection: 'row',
+    overflow: 'hidden',
   },
   heroText: {
     flex: 0.6,
@@ -68,8 +67,8 @@ export const styles = StyleSheet.create({
     ...shadows.sm,
   },
   cardRow: {
-    flex: 1,
     flexDirection: 'row',
+    marginTop: 'auto',
     ...shadows.sm,
   },
   cardPadding: {
@@ -106,8 +105,9 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: radii.xs,
-    flex: 1,
+    flex: 2,
     minHeight: 44,
+    paddingHorizontal: spacing.sm,
     backgroundColor: colors.savings,
   },
   modifyBtn: {
@@ -115,8 +115,9 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: radii.xs,
-    flex: 1,
+    flex: 3,
     minHeight: 44,
+    paddingHorizontal: spacing.sm,
     backgroundColor: colors.info,
   },
   btnText: {

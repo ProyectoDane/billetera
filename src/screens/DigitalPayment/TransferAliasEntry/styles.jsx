@@ -12,6 +12,7 @@ export default StyleSheet.create({
     borderRadius: radii.md,
     padding: spacing.xl,
     marginTop: spacing.xxl,
+    marginBottom: spacing.xxl,
     shadowColor: colors.brand,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.08,
@@ -44,8 +45,12 @@ export default StyleSheet.create({
     marginTop: spacing.sm,
   },
   buttonWrapper: {
-    marginTop: spacing.xxxl,
+    marginTop: 'auto',
+    paddingTop: spacing.xxl,
     marginBottom: spacing.xxl,
+  },
+  content: {
+    flexGrow: 1,
   },
   spinnerWrapper: {
     marginTop: 40,

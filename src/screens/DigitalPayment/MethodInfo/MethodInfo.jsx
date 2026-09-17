@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { View, ScrollView, StatusBar, TouchableOpacity, Image } from 'react-native';
 import Text from '../../../components/Text';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -16,11 +16,19 @@ import HelpIcon from '../../../../assets/v2-raw/help-icon.svg';
 import HelpModal from './HelpModal';
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
-import { colors, layout } from '../../../theme';
+import { colors, layout, spacing } from '../../../theme';
 
 const MethodInfo = ({ navigation, route }) => {
   const [selectedMethod, setSelectedMethod] = useState(route?.params?.selectedMethod ?? 'pin');
   const [modalVisible, setModalVisible] = useState(false);
+  const filtersRef = useRef(null);
+  const chipOffsets = useRef({});
+
+  const revealChip = (id) => {
+    const x = chipOffsets.current[id];
+    if (x === undefined) return;
+    filtersRef.current?.scrollTo({ x: Math.max(0, x - spacing.xl), animated: false });
+  };
 
   const methodsConfig = {
     pin: {
@@ -114,6 +122,7 @@ const MethodInfo = ({ navigation, route }) => {
       {/* Filtros de métodos */}
       <View style={styles.filtersContainer}>
         <ScrollView
+          ref={filtersRef}
           horizontal
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={styles.filtersContent}
@@ -123,6 +132,10 @@ const MethodInfo = ({ navigation, route }) => {
             return (
               <TouchableOpacity
                 key={method.id}
+                onLayout={(e) => {
+                  chipOffsets.current[method.id] = e.nativeEvent.layout.x;
+                  if (isSelected) revealChip(method.id);
+                }}
                 style={[
                   styles.filterChip,
                   isSelected && styles.filterChipSelected

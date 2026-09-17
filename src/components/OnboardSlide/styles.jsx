@@ -23,6 +23,12 @@ const styles = StyleSheet.create({
   gap: {
     marginTop: spacing.md,
   },
+  slides: {
+    flex: 1,
+  },
+  slidesContent: {
+    alignItems: 'center',
+  },
 });
 
 export default styles;
