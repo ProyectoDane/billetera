@@ -10,6 +10,8 @@ export const styles = StyleSheet.create({
   mainView: {},
   input: {
     height: 50,
+    color: colors.text,
+    backgroundColor: colors.surface,
     borderRadius: radii.xs,
     borderWidth: 1,
     paddingLeft: spacing.md,

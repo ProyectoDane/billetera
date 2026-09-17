@@ -4,7 +4,7 @@ import { colors, typography, spacing, radii } from '../../theme';
 export default StyleSheet.create({
   container: {
     flex: 1,
-    padding: spacing.xxl,
+    padding: spacing.lg,
     backgroundColor: colors.surface,
   },
   contentContainer: {
@@ -12,14 +12,14 @@ export default StyleSheet.create({
     paddingBottom: spacing.xxxl,
   },
   walletBadge: {
-    width: 72,
-    height: 72,
-    borderRadius: 36,
+    width: 56,
+    height: 56,
+    borderRadius: 28,
     backgroundColor: colors.surfaceMuted,
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: spacing.md,
-    marginBottom: spacing.lg,
+    marginTop: spacing.sm,
+    marginBottom: spacing.md,
     borderWidth: 2,
     borderColor: colors.brandSoft,
   },
@@ -28,7 +28,7 @@ export default StyleSheet.create({
     fontSize: typography.size.xl,
     fontWeight: typography.weight.bold,
     color: colors.brand,
-    marginBottom: spacing.xxl,
+    marginBottom: spacing.lg,
     textAlign: 'center',
   },
   formWrapper: {
@@ -37,7 +37,7 @@ export default StyleSheet.create({
   },
   inputGroup: {
     width: '100%',
-    marginBottom: spacing.xl,
+    marginBottom: spacing.md,
   },
   label: {
     fontFamily: typography.fontFamily,
@@ -62,7 +62,7 @@ export default StyleSheet.create({
     width: '100%',
     flexDirection: 'row',
     alignItems: 'center',
-    marginVertical: spacing.xxl,
+    marginVertical: spacing.lg,
   },
   dividerLine: {
     flex: 1,
@@ -76,15 +76,15 @@ export default StyleSheet.create({
     marginHorizontal: spacing.md,
   },
   methodCircle: {
-    width: 96,
-    height: 96,
-    borderRadius: 48,
+    width: 80,
+    height: 80,
+    borderRadius: 40,
     backgroundColor: colors.surfaceMuted,
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 2,
     borderColor: colors.brandSoft,
-    marginBottom: spacing.lg,
+    marginBottom: spacing.md,
   },
   scanningCircle: {
     borderColor: colors.brand,
@@ -99,7 +99,7 @@ export default StyleSheet.create({
   },
   buttonWrapper: {
     width: '100%',
-    alignItems: 'center',
+    flexDirection: 'row',
     gap: spacing.md,
     marginTop: spacing.xs,
   },

@@ -208,11 +208,12 @@ const PinEntry = ({ navigation, route }) => {
             text={continueLabel}
             onPress={handleContinue}
             disabled={pin.length !== PIN_LENGTH}
-            fullWidth={false}
+            grow
           />
           <ActionButton
             variant="tertiary"
             text="CERRAR"
+            grow
             onPress={() => navigation.goBack()}
             fullWidth={false}
           />

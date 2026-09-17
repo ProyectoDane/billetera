@@ -78,14 +78,15 @@ const styles = StyleSheet.create({
     zIndex: 1,
   },
   modulesContainer: {
+    flex: 1,
     paddingHorizontal: spacing.xxl,
     paddingTop: 0,
     paddingBottom: spacing.xl,
+    gap: spacing.xxl,
     zIndex: 2,
   },
   moduleCard: {
     marginTop: 0,
-    marginBottom: 26,
     borderRadius: radii.xl,
     overflow: 'hidden',
     elevation: 4,
@@ -96,14 +97,18 @@ const styles = StyleSheet.create({
     },
     shadowOpacity: 0.15,
     shadowRadius: 6,
-    height: 316,
+    flex: 1,
+    minHeight: 240,
+    maxHeight: 316,
   },
   moduleBackground: {
     flex: 1,
     overflow: 'hidden',
   },
   illustrationContainer: {
-    height: 161,
+    flex: 1,
+    minHeight: 100,
+    maxHeight: 161,
     width: '100%',
     overflow: 'hidden',
   },
@@ -156,6 +161,9 @@ const styles = StyleSheet.create({
     height: 29.5,
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  scrollContent: {
+    flexGrow: 1,
   },
 });
 

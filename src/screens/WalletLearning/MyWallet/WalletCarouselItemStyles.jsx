@@ -32,9 +32,7 @@ export const styles = StyleSheet.create({
   },
   columnText: {
     flex: 1,
-  },
-  columnWide: {
-    flex: 2,
+    alignItems: 'center',
   },
   value: {
     fontSize: typography.size.md,

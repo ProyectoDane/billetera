@@ -60,6 +60,9 @@ const styles = StyleSheet.create({
     right: 10,
     width: '8%',
   },
+  chevronIcon: {
+    aspectRatio: 1,
+  },
   cardChevron: {
     position: 'absolute',
     right: 10,

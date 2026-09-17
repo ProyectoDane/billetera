@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { View, TextInput } from 'react-native';
 
 import { styles } from './styles';
-import { layout } from '../../theme';
+import { colors, layout } from '../../theme';
 
 const Input = ({ text, placeholder, onFinish, style }) => {
   const [insideText, setInsideText] = useState(text);
@@ -20,6 +20,7 @@ const Input = ({ text, placeholder, onFinish, style }) => {
       <TextInput
         style={{ ...styles.text, ...style }}
         autoCapitalize="characters"
+        placeholderTextColor={colors.placeholder}
         value={insideText}
         onChangeText={setInsideText}
         onEndEditing={endEditingHandler}

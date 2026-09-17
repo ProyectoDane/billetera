@@ -35,7 +35,7 @@ const Home = () => {
 
   return (
     <Layout>
-      <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
+      <ScrollView style={styles.container} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
           <View style={styles.headerContent}>
             <View style={styles.headerLeftContent}>

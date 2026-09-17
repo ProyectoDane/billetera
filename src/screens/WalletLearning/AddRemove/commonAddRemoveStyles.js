@@ -9,7 +9,8 @@ export const styles = StyleSheet.create({
     flex: 1,
   },
   headerCard: {
-    flexGrow: 0,
+    flex: 0,
+    minHeight: 100,
   },
   headerRow: {
     flex: 1,

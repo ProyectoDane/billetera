@@ -34,6 +34,7 @@ const ActionButton = ({
   iconLeft = null,
   iconRight = null,
   fullWidth = false,
+  grow = false,
   style,
   textStyle,
   testID,
@@ -42,6 +43,7 @@ const ActionButton = ({
     styles.button,
     styles[`button_${variant}`],
     fullWidth ? styles.buttonFullWidth : styles.buttonMinWidth,
+    grow && styles.buttonGrow,
     disabled && styles.buttonDisabled,
     style,  // Custom styles last to override
   ];

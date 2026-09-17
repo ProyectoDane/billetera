@@ -14,8 +14,12 @@ export const styles = StyleSheet.create({
 
   // Ancho del botón
   buttonMinWidth: {
-    minWidth: 169,
+    minWidth: 120,
+    flexShrink: 1,
     alignSelf: 'center',
+  },
+  buttonGrow: {
+    flex: 1,
   },
   buttonFullWidth: {
     width: '100%',

@@ -22,7 +22,6 @@ import CardSection from '../../../components/Card/CardSection';
 import CardText from '../../../components/Card/CardText';
 import Amount from '../../../components/Amount/Amount';
 import CardActions from '../../../components/Card/CardActions';
-import CardContent from '../../../components/Card/CardContent';
 import { appNavigationScreenOptions } from '../../../constants/navigation';
 import { useWalletMoney, useSavingsMoney, useUser } from '../../../context/MoneyContext';
 
@@ -98,53 +97,51 @@ const HomeScreen = ({ navigation }) => {
             </CardActions>
           </Card>
           <Card style={styles.cardPadding}>
-            <CardContent>
-              <CardSection testID="home-savings-card" onPress={() => navigation.navigate(SCREEN_NAME.MY_SAVINGS)} style={styles.cardSection}>
-                <View style={styles.flexRow}>
-                  <SvgPiggyBank style={styles.cardIcon} />
-                  <CardText>Mis Ahorros</CardText>
-                </View>
-                <Amount testID="home-savings-amount">{totalMoneySavings}</Amount>
-              </CardSection>
-              <CardActions>
-                <TouchableOpacity
-                  testID="home-savings-add-remove-button"
-                  style={styles.modifyBtn}
-                  onPress={() => navigation.navigate(SCREEN_NAME.ADD_REMOVE_SAVINGS, { from: 'savings' })}>
-                  <Text style={styles.btnText}>AGREGAR / QUITAR</Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                  testID="home-savings-buy-button"
-                  style={styles.buyBtn}
-                  onPress={() => navigation.navigate(SCREEN_NAME.SAVINGS_BUY, { isWallet: false })}>
-                  <Text style={styles.btnText}>COMPRAR</Text>
-                </TouchableOpacity>
-              </CardActions>
-            </CardContent>
+            <CardSection testID="home-savings-card" onPress={() => navigation.navigate(SCREEN_NAME.MY_SAVINGS)} style={styles.cardSection}>
+              <View style={styles.flexRow}>
+                <SvgPiggyBank style={styles.cardIcon} />
+                <CardText>Mis Ahorros</CardText>
+              </View>
+              <Amount testID="home-savings-amount">{totalMoneySavings}</Amount>
+            </CardSection>
+            <CardActions>
+              <TouchableOpacity
+                testID="home-savings-add-remove-button"
+                style={styles.modifyBtn}
+                onPress={() => navigation.navigate(SCREEN_NAME.ADD_REMOVE_SAVINGS, { from: 'savings' })}>
+                <Text style={styles.btnText}>AGREGAR / QUITAR</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                testID="home-savings-buy-button"
+                style={styles.buyBtn}
+                onPress={() => navigation.navigate(SCREEN_NAME.SAVINGS_BUY, { isWallet: false })}>
+                <Text style={styles.btnText}>COMPRAR</Text>
+              </TouchableOpacity>
+            </CardActions>
           </Card>
         </View>
         <View style={styles.cardRow}>
           <Card>
-            <CardSection testID="home-wishes-card" onPress={() => navigation.navigate(SCREEN_NAME.WISHES_NAV)}>
+            <CardSection testID="home-wishes-card" onPress={() => navigation.navigate(SCREEN_NAME.WISHES_NAV)} hideChevron>
               <View style={styles.flexCol}>
                 <SvgWishes style={styles.bottomIcon} />
-                <CardText style={styles.cardText}>DESEOS</CardText>
+                <CardText style={styles.cardText} numberOfLines={1} adjustsFontSizeToFit>DESEOS</CardText>
               </View>
             </CardSection>
           </Card>
           <Card>
-            <CardSection testID="home-calculator-card" onPress={() => navigation.navigate(SCREEN_NAME.CALCULATOR_NAV)}>
+            <CardSection testID="home-calculator-card" onPress={() => navigation.navigate(SCREEN_NAME.CALCULATOR_NAV)} hideChevron>
               <View style={styles.flexCol}>
                 <SvgCalculator style={styles.bottomIcon} />
-                <CardText style={styles.cardText}>CALCULADORA</CardText>
+                <CardText style={styles.cardText} numberOfLines={1} adjustsFontSizeToFit>CALCULADORA</CardText>
               </View>
             </CardSection>
           </Card>
           <Card>
-            <CardSection testID="home-information-card" onPress={() => navigation.navigate(SCREEN_NAME.INFORMATION_NAV)}>
+            <CardSection testID="home-information-card" onPress={() => navigation.navigate(SCREEN_NAME.INFORMATION_NAV)} hideChevron>
               <View style={[styles.flexCol, styles.infoPadding]}>
                 <SvgInformation style={styles.bottomIcon} />
-                <CardText style={styles.cardText}>INFORMACION</CardText>
+                <CardText style={styles.cardText} numberOfLines={1} adjustsFontSizeToFit>INFORMACION</CardText>
               </View>
             </CardSection>
           </Card>

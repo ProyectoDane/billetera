@@ -9,7 +9,7 @@ import QRStep2SVG from '../../../../assets/v2-raw/qr-step2.svg';
 import QRStep3SVG from '../../../../assets/v2-raw/qr-step3.svg';
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
-import { colors, spacing } from '../../../theme';
+import { colors } from '../../../theme';
 
 /**
  * QR Payment Step Components
@@ -19,8 +19,8 @@ const QRStep1 = () => (
     <Text style={styles.instructionText}>
       TOCÁ BOTÓN QR.{'\n'}APUNTÁ TU CELULAR AL QR.
     </Text>
-    <View style={[styles.illustrationContainer, styles.illustrationFirst]}>
-      <QRStep1SVG  />
+    <View style={styles.illustrationContainer}>
+      <QRStep1SVG width="100%" height={260} />
     </View>
   </View>
 );
@@ -30,8 +30,8 @@ const QRStep2 = () => (
     <Text style={styles.instructionText}>
       REVISÁ O ESCRIBÍ EL PRECIO.
     </Text>
-    <View style={[styles.illustrationContainer, { marginTop: spacing.xl }]}>
-      <QRStep2SVG width={328} height={326} />
+    <View style={styles.illustrationContainer}>
+      <QRStep2SVG width="100%" height={260} />
     </View>
   </View>
 );
@@ -41,8 +41,8 @@ const QRStep3 = () => (
     <Text style={styles.instructionText}>
       ELEGÍ CÓMO PAGAR.{'\n'}APRETÁ EL BOTÓN CONFIRMAR.
     </Text>
-    <View style={[styles.illustrationContainer, { marginTop: spacing.lg }]  }>
-      <QRStep3SVG width={326} height={306} />
+    <View style={styles.illustrationContainer}>
+      <QRStep3SVG width="100%" height={260} />
     </View>
   </View>
 );

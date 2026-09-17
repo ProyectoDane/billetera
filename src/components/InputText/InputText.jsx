@@ -3,6 +3,7 @@ import { TextInput, View } from 'react-native';
 import Text from '../Text';
 import { Controller } from 'react-hook-form';
 
+import { colors } from '../../theme';
 import { styles } from './styles';
 
 const InputText = ({
@@ -25,6 +26,7 @@ const InputText = ({
               {...rest}
               testID={testID}
               placeholder={placeholder}
+              placeholderTextColor={colors.placeholder}
               style={{ ...styles.input, ...inputStyle }}
               onChangeText={(e) => onChange(e)}
               editable={editable}

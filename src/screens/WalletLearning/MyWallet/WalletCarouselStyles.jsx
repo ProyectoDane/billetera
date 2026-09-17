@@ -18,9 +18,10 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    color: colors.info,
+    paddingHorizontal: spacing.md,
   },
   textWithoutMoney: {
+    flexShrink: 1,
     marginLeft: spacing.md,
     color: colors.info,
     fontWeight: typography.weight.bold,

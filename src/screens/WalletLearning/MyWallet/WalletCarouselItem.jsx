@@ -31,7 +31,7 @@ export default function WalletCarouselItem({ itemInfo, nextStep, prevStep, oneSt
           <Text style={styles.value}>VALOR</Text>
           <Text style={styles.figure}>{formatAmount(amount, amount !== 1000)}</Text>
         </View>
-        <View style={[styles.columnText, styles.columnWide]}>
+        <View style={styles.columnText}>
           <Text style={styles.value}>CANTIDAD</Text>
           <Text style={styles.figure}>{quantity}</Text>
         </View>

@@ -10,9 +10,9 @@ import { styles } from './styles';
 
 const KEYPAD = [
   [
-    { key: 'C', flex: 3, isNumber: true },
-    { key: 'DEL', flex: 3, isNumber: true, arrowBackIcon: true },
-    { key: '/', flex: 2 },
+    { key: 'C', isNumber: true },
+    { key: 'DEL', flex: 2, isNumber: true, arrowBackIcon: true },
+    { key: '/' },
   ],
   [{ key: '7', isNumber: true }, { key: '8', isNumber: true }, { key: '9', isNumber: true }, { key: 'x' }],
   [{ key: '4', isNumber: true }, { key: '5', isNumber: true }, { key: '6', isNumber: true }, { key: '-' }],

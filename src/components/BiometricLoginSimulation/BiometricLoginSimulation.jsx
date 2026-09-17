@@ -66,6 +66,7 @@ const BiometricLoginSimulation = ({
             <TextInput
               style={styles.input}
               placeholder="Ingresá tu usuario"
+              placeholderTextColor={colors.placeholder}
               value={username}
               onChangeText={setUsername}
               autoCapitalize="none"
@@ -76,6 +77,7 @@ const BiometricLoginSimulation = ({
             <TextInput
               style={styles.input}
               placeholder="Ingresá tu contraseña"
+              placeholderTextColor={colors.placeholder}
               value={password}
               onChangeText={setPassword}
               secureTextEntry
@@ -101,13 +103,13 @@ const BiometricLoginSimulation = ({
             text={buttonText}
             onPress={handleAuthenticate}
             disabled={isScanning}
-            fullWidth={false}
+            grow
           />
           <ActionButton
             variant="tertiary"
             text="CERRAR"
             onPress={() => navigation.goBack()}
-            fullWidth={false}
+            grow
           />
         </View>
       </ScrollView>

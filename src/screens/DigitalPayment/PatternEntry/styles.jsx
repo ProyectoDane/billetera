@@ -29,7 +29,7 @@ export default StyleSheet.create({
   // Note: lines and dots are now rendered with Svg, so these styles are no longer used here.
   buttonWrapper: {
     flexDirection: 'row',
-    justifyContent: 'space-around',
+    gap: spacing.md,
     marginTop: spacing.lg,
   },
   errorText: {

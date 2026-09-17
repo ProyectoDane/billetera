@@ -5,15 +5,14 @@ import { colors, spacing } from '../../theme';
 export const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'center',
+    justifyContent: 'space-evenly',
     alignItems: 'center',
     paddingBottom: spacing.lg,
   },
   icon: {
     alignItems: 'center',
     justifyContent: 'center',
-    marginHorizontal: 40,
+    marginHorizontal: spacing.lg,
     borderRadius: 50,
     height: 80,
     width: 80,

@@ -398,7 +398,7 @@ const PatternEntry = ({ navigation, route }) => {
             text="VOLVER A INTENTAR"
             onPress={handleReset}
             disabled={pattern.length === 0}
-            fullWidth={false}
+            grow
           />
           {mode === 'define' ? (
             <ActionButton
@@ -406,14 +406,14 @@ const PatternEntry = ({ navigation, route }) => {
               text="SIGUIENTE"
               onPress={handleContinueDefine}
               disabled={pattern.length < MIN_PATTERN_LENGTH}
-              fullWidth={false}
+              grow
             />
           ) : (
             <ActionButton
               variant="tertiary"
               text="CERRAR"
               onPress={handleClose}
-              fullWidth={false}
+              grow
             />
           )}
         </View>

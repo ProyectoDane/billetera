@@ -9,9 +9,9 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   scrollContent: {
-    flex: 1,
+    flexGrow: 1,
     paddingHorizontal: spacing.lg,
-    paddingBottom: 130, // Space for absolute positioned buttons
+    paddingBottom: spacing.sm,
   },
   step: {
     backgroundColor: colors.successSoft,
@@ -20,12 +20,8 @@ const styles = StyleSheet.create({
     marginBottom: spacing.lg,
   },
   stepActions: {
-    position: 'absolute',
-    bottom: 15,
-    left: 0,
-    right: 0,
     paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.lg,
+    paddingVertical: spacing.md,
     gap: spacing.md,
   },
   instructionText: {
@@ -35,9 +31,8 @@ const styles = StyleSheet.create({
   },
   illustrationContainer: {
     alignSelf: 'center',
-  },
-  illustrationFirst: {
-    marginTop: 40,
+    width: '100%',
+    marginTop: spacing.lg,
   },
 });
 
