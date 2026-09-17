@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { ScrollView, TouchableOpacity, View } from 'react-native';
 import Text from '../../../components/Text';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { gradients, typography, spacing } from '../../../theme';
+import { gradients } from '../../../theme';
 
 
 import { SCREEN_NAME } from '../../../constants';
@@ -49,51 +49,35 @@ const HomeScreen = ({ navigation }) => {
   }, [currentUser.id]);
 
   useEffect(() => {
-    let name = currentUser.name;
+    const name = currentUser.name;
     if (name)
       navigation.setOptions({
         headerTitle: () => (
-          <Text style={{ textTransform: 'uppercase' }}>
-            HOLA, <Text style={{ fontWeight: typography.weight.bold }}>{name}</Text>
+          <Text style={styles.greeting}>
+            HOLA, <Text style={styles.greetingName}>{name}</Text>
           </Text>
         ),
       });
     else navigation.setOptions({ ...appNavigationScreenOptions, headerTitle: 'INICIO' });
   }, [currentUser]);
 
-  const marginTop = { marginTop: hasPurchase ? 10 : 5 };
-  const flexRow = { flex: 1, flexDirection: 'row', alignItems: 'center' };
-  const flexCol = { flex: 1, flexDirection: 'column', alignItems: 'center' };
-
-  let cardTextStyle = { fontSize: typography.size.xs };
-  let bottomIconsStyles = { marginBottom: 15 };
   return (
-    <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
-      <ScrollView hideTextFooter>
-        <View style={{ overflow: 'hidden' }}>
-          <View style={styles.headerContainer}>
-            <LinearGradient
-              style={{ marginTop: 0, width: '96%', borderRadius: 10, height: 140 }}
-              colors={gradients.heroCard}>
-              <View style={{ flex: 1, flexDirection: 'row' }}>
-                <View style={{ flex: 0.6, marginRight: 10 }}>
-                  <View style={{ flex: 1 }}>
-                    <Text style={styles.headerTitle}>COMO PAGO</Text>
-                    <Text style={[styles.headerSubtitle, marginTop]}>
-                      APRENDE A USAR TU DINERO
-                    </Text>
-                  </View>
-                </View>
-                {hasPurchase ? <HomeHappyImg /> : <HomeInitImg />}
-              </View>
-            </LinearGradient>
-          </View>
+    <SafeAreaView style={styles.screen} edges={['bottom', 'left', 'right']}>
+      <ScrollView>
+        <View style={styles.headerContainer}>
+          <LinearGradient style={styles.hero} colors={gradients.heroCard}>
+            <View style={styles.heroText}>
+              <Text style={styles.headerTitle}>COMO PAGO</Text>
+              <Text style={[styles.headerSubtitle, hasPurchase && styles.headerSubtitleHappy]}>APRENDE A USAR TU DINERO</Text>
+            </View>
+            {hasPurchase ? <HomeHappyImg /> : <HomeInitImg />}
+          </LinearGradient>
         </View>
-        <View style={{ ...styles.cardGroup, flex: 1 }}>
-          <Card  style={{ paddingVertical: 5 }}>
-            <CardSection testID="home-wallet-card" onPress={() => navigation.navigate(SCREEN_NAME.MY_WALLET)} style={{ marginBottom: 5 }}>
-              <View style={flexRow}>
-                <SvgWallet style={{ height: 58, aspectRatio: 1 / 1, marginRight: spacing.md }} />
+        <View style={styles.cardGroup}>
+          <Card style={styles.cardPadding}>
+            <CardSection testID="home-wallet-card" onPress={() => navigation.navigate(SCREEN_NAME.MY_WALLET)} style={styles.cardSection}>
+              <View style={styles.flexRow}>
+                <SvgWallet style={styles.cardIcon} />
                 <CardText>Mi Billetera</CardText>
               </View>
               <Amount testID="home-wallet-amount">{totalMoneyWallet}</Amount>
@@ -113,11 +97,11 @@ const HomeScreen = ({ navigation }) => {
               </TouchableOpacity>
             </CardActions>
           </Card>
-          <Card style={{ paddingVertical: 5 }}>
+          <Card style={styles.cardPadding}>
             <CardContent>
-              <CardSection testID="home-savings-card" onPress={() => navigation.navigate(SCREEN_NAME.MY_SAVINGS)} style={{ marginBottom: 5 }}>
-                <View style={flexRow}>
-                  <SvgPiggyBank style={{ width: 58, aspectRatio: 1 / 1, marginRight: spacing.md }} />
+              <CardSection testID="home-savings-card" onPress={() => navigation.navigate(SCREEN_NAME.MY_SAVINGS)} style={styles.cardSection}>
+                <View style={styles.flexRow}>
+                  <SvgPiggyBank style={styles.cardIcon} />
                   <CardText>Mis Ahorros</CardText>
                 </View>
                 <Amount testID="home-savings-amount">{totalMoneySavings}</Amount>
@@ -139,33 +123,32 @@ const HomeScreen = ({ navigation }) => {
             </CardContent>
           </Card>
         </View>
-        <View style={{ ...styles.cardGroup, flex: 1, flexDirection: 'row' }}>
-          <Card style={{}}>
+        <View style={styles.cardRow}>
+          <Card>
             <CardSection testID="home-wishes-card" onPress={() => navigation.navigate(SCREEN_NAME.WISHES_NAV)}>
-              <View style={flexCol}>
-                <SvgWishes style={bottomIconsStyles} />
-                <CardText style={cardTextStyle}>DESEOS</CardText>
+              <View style={styles.flexCol}>
+                <SvgWishes style={styles.bottomIcon} />
+                <CardText style={styles.cardText}>DESEOS</CardText>
               </View>
             </CardSection>
           </Card>
-          <Card style={{}}>
+          <Card>
             <CardSection testID="home-calculator-card" onPress={() => navigation.navigate(SCREEN_NAME.CALCULATOR_NAV)}>
-              <View style={flexCol}>
-                <SvgCalculator style={bottomIconsStyles} />
-                <CardText style={cardTextStyle}>CALCULADORA</CardText>
+              <View style={styles.flexCol}>
+                <SvgCalculator style={styles.bottomIcon} />
+                <CardText style={styles.cardText}>CALCULADORA</CardText>
               </View>
             </CardSection>
           </Card>
-          <Card style={{}}>
+          <Card>
             <CardSection testID="home-information-card" onPress={() => navigation.navigate(SCREEN_NAME.INFORMATION_NAV)}>
-              <View style={{ ...flexCol, paddingVertical: 15 }}>
-                <SvgInformation style={bottomIconsStyles} />
-                <CardText style={cardTextStyle}>INFORMACION</CardText>
+              <View style={[styles.flexCol, styles.infoPadding]}>
+                <SvgInformation style={styles.bottomIcon} />
+                <CardText style={styles.cardText}>INFORMACION</CardText>
               </View>
             </CardSection>
           </Card>
         </View>
-        {/*<Button title="Press me" onPress={() => { throw new Error('Hello, again, Sentry!'); }}/>*/}
       </ScrollView>
     </SafeAreaView>
   );
@@ -173,31 +156,14 @@ const HomeScreen = ({ navigation }) => {
 
 export default HomeScreen;
 
-export const HomeHappyImg = () => {
-  return (
-    <View
-      style={{
-        flex: 0.3,
-        justifyContent: 'center',
-        alignItems: 'center',
-      }}>
-      <SvgHome2 height={120} width={120} />
-    </View>
-  );
-};
+export const HomeHappyImg = () => (
+  <View style={styles.heroImage}>
+    <SvgHome2 height={120} width={120} />
+  </View>
+);
 
-export const HomeInitImg = () => {
-  return (
-    <View
-      style={{
-        flex: 0.3,
-        justifyContent: 'center',
-        alignItems: 'center',
-        marginLeft: 10,
-        paddingRight: 10,
-        marginTop: -20,
-      }}>
-      <SvgHome width="200%" style={{ aspectRatio: 1 / 1 }} />
-    </View>
-  );
-};
+export const HomeInitImg = () => (
+  <View style={[styles.heroImage, styles.heroImageInit]}>
+    <SvgHome width="200%" style={styles.square} />
+  </View>
+);

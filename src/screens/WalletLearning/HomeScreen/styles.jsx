@@ -1,77 +1,126 @@
 import { StyleSheet } from 'react-native';
-import { colors, typography, spacing } from '../../../theme';
-
-
-const shadow2 = {
-  shadowColor: colors.black,
-  shadowOffset: { width: 0, height: 2 },
-  shadowOpacity: 0.5,
-  shadowRadius: 2,
-  elevation: 2,
-};
+import { colors, radii, shadows, spacing, typography } from '../../../theme';
 
 export const styles = StyleSheet.create({
+  screen: {
+    flex: 1,
+  },
+  greeting: {
+    textTransform: 'uppercase',
+  },
+  greetingName: {
+    fontWeight: typography.weight.bold,
+  },
   headerContainer: {
     backgroundColor: colors.white,
     alignItems: 'center',
     justifyContent: 'center',
-    borderBottomLeftRadius: 10,
-    borderBottomRightRadius: 10,
-    marginBottom: 10,
-    paddingBottom: 10,
-    ...shadow2
+    borderBottomLeftRadius: radii.md,
+    borderBottomRightRadius: radii.md,
+    marginBottom: spacing.sm,
+    paddingBottom: spacing.sm,
+    overflow: 'hidden',
+    ...shadows.sm,
+  },
+  hero: {
+    width: '96%',
+    borderRadius: radii.md,
+    minHeight: 140,
+    flexDirection: 'row',
+  },
+  heroText: {
+    flex: 0.6,
+    marginRight: spacing.sm,
+  },
+  heroImage: {
+    flex: 0.3,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  heroImageInit: {
+    marginLeft: spacing.sm,
+    paddingRight: spacing.sm,
+    marginTop: -spacing.xl,
+  },
+  square: {
+    aspectRatio: 1,
   },
   headerTitle: {
     paddingLeft: spacing.xl,
     color: colors.brand,
     fontSize: typography.size.h2,
     fontWeight: typography.weight.bold,
-    marginTop: '13%',
+    marginTop: spacing.xl,
   },
   headerSubtitle: {
-    paddingLeft: spacing.xl,
-    paddingRight: spacing.xl,
-    height: 80,
-    paddingTop: 5,
-    marginBottom: -18,
+    paddingHorizontal: spacing.xl,
+    paddingTop: spacing.xs,
+    marginTop: spacing.xs,
     color: colors.highlight,
     fontSize: typography.size.md,
     fontWeight: typography.weight.bold,
   },
+  headerSubtitleHappy: {
+    marginTop: spacing.sm,
+  },
   cardGroup: {
     flex: 1,
-    flexDirection: 'column',
-    // flexWrap: 'wrap',
-    justifyContent: 'flex-start',
-    ...shadow2
+    ...shadows.sm,
   },
-  cardContainer: {
-    // flex: 0.42,
-    // padding: spacing.md,
-    // width: '100%',
+  cardRow: {
+    flex: 1,
+    flexDirection: 'row',
+    ...shadows.sm,
+  },
+  cardPadding: {
+    paddingVertical: spacing.xs,
+  },
+  cardSection: {
+    marginBottom: spacing.xs,
+  },
+  cardIcon: {
+    height: 58,
+    aspectRatio: 1,
+    marginRight: spacing.md,
+  },
+  flexRow: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  flexCol: {
+    flex: 1,
+    flexDirection: 'column',
+    alignItems: 'center',
+  },
+  infoPadding: {
+    paddingVertical: spacing.lg,
+  },
+  bottomIcon: {
+    marginBottom: spacing.lg,
+  },
+  cardText: {
+    fontSize: typography.size.xs,
   },
   buyBtn: {
-    // ...shadow2,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 5,
+    borderRadius: radii.xs,
     flex: 1,
-    minHeight: 40,
+    minHeight: 44,
     backgroundColor: colors.savings,
   },
   modifyBtn: {
-    marginRight: 10,
+    marginRight: spacing.sm,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 5,
+    borderRadius: radii.xs,
     flex: 1,
-    minHeight: 40,
+    minHeight: 44,
     backgroundColor: colors.info,
-    // ...shadow2,
   },
   btnText: {
     fontWeight: typography.weight.bold,
     color: colors.textOnBrand,
   },
-  shadow2: { ...shadow2 },
 });

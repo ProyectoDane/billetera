@@ -4,7 +4,6 @@ import Text from '../../../../components/Text';
 import { FormProvider, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useNavigation } from 'expo-router/react-navigation';
-import { colors, typography, spacing } from '../../../../theme';
 
 import InputText from '../../../../components/InputText';
 import Layout from '../../../../components/Layout';
@@ -166,166 +165,59 @@ const BuyBaseScreen = ({
   };
 
   return (
-    <Layout style={{}}>
-      <View
-        container
-        style={{
-          flex: 1, // flexBasis: 50,
-          // flexGrow: 0,
-          // flexShrink: 1,
-          flexDirection: 'column', // alignItems: 'flex-start',
-        }}
-      >
-        <View style={{}}>
-          <FormProvider {...methods}>
-            <View
-              style={{
-                marginBottom: 10,
-                paddingHorizontal: spacing.xl,
-              }}
-            >
-              <View style={{ flexDirection: 'row', marginTop: 10 }}>
-                <Text
-                  style={{
-                    ...styles.resultTextLabel,
-                    fontWeight: typography.weight.bold,
-                  }}
-                >
-                  TENES:
-                </Text>
-                <Text style={styles.resultTextAmount}>{initialTotal > 0 ? formatNum(initialTotal) : `$0`}</Text>
-              </View>
+    <Layout>
+      <View style={styles.screen}>
+        <FormProvider {...methods}>
+          <View style={styles.balanceRow}>
+            <Text style={styles.resultTextLabelBold}>TENES:</Text>
+            <Text style={styles.resultTextAmount}>{initialTotal > 0 ? formatNum(initialTotal) : `$0`}</Text>
+          </View>
+          <View style={styles.form}>
+            <View style={styles.inputColumn}>
+              <InputText
+                name="amount"
+                placeholder="¿CUÁNTO CUESTA? "
+                keyboardType="numeric"
+                required
+                inputStyle={styles.buyInputText}
+                onSubmitEditing={handleSubmit(onSubmit)}
+              />
             </View>
-            <View
-              style={{
-                // flex: 1,
-                flexDirection: 'row',
-                alignItems: 'flex-start',
-                ...styles.form,
-                paddingHorizontal: 10,
-                marginBottom: 10,
-              }}
-            >
-              <View style={{ flex: 7 }}>
-                <InputText
-                  name="amount"
-                  //label="IMPORTE DEL PRODUCTO A COMPRAR"
-                  placeholder="¿CUÁNTO CUESTA? "
-                  keyboardType="numeric"
-                  required
-                  inputStyle={styles.buyInputText}
-                  onSubmitEditing={handleSubmit(onSubmit)}
-                />
-              </View>
-              <View style={{ flex: 2, flexDirection: 'row' }}>
-                <SingleButton
-                  icon="calculator"
-                  sizeIcon={22}
-                  style={{
-                    flex: 1,
-                    height: 50,
-                    borderRadius: 10,
-                    borderTopLeftRadius: 0,
-                    borderBottomLeftRadius: 0,
-                  }}
-                  onPress={handleSubmit(onSubmit)}
-                />
-              </View>
-            </View>
-          </FormProvider>
-        </View>
+            <SingleButton icon="calculator" sizeIcon={22} style={styles.calcButton} onPress={handleSubmit(onSubmit)} />
+          </View>
+        </FormProvider>
         {valueBuy ? (
-          <View
-            style={{
-              flex: 1,
-              flexDirection: 'column',
-              justifyContent: 'flex-start',
-              flexGrow: 1,
-            }}
-          >
-            <View
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                flex: 10,
-                justifyContent: 'flex-start',
-              }}
-            >
-              <View
-                style={{
-                  flexGrow: 1,
-                  flexShrink: 0,
-                  flex: 1,
-                  padding: 10,
-                }}
-              >
-                <View
-                  style={{
-                    borderRadius: 10,
-                    padding: 10,
-                    ...styles.optBuyContainer,
-                    borderWidth: 1,
-                    borderColor: colors.border,
-                  }}
-                >
-                  <View
-                    style={{
-                      flexDirection: 'row',
-                      marginTop: 10,
-                    }}
-                  >
-                    <Text style={styles.resultTextLabel}>VALOR DE LA COMPRA:</Text>
-                    <Text style={styles.resultTextAmount}>{formatNum(valueBuy)}</Text>
-                  </View>
-                  <View
-                    style={{
-                      flexDirection: 'row',
-                      marginBottom: 10,
-                    }}
-                  >
-                    <Text style={styles.resultTextLabel}>FORMA DE PAGO SUGERIDA:</Text>
-                    <Text style={styles.resultTextAmount}>{formatNum(cantidadPagar)}</Text>
-                  </View>
-                  {optionBill ? (
-                    <ScrollView persistentScrollbar={true}>
-                      <View style={{ marginRight: 10 }}>
-                        {optionBill.map((item, index) => (
-                          <View key={index} style={styles.itemOptBuy}>
-                            <Text style={{ flex: 5, ...styles.text }}>{item}</Text>
-                            <ItemMoney
-                              key={'money_' + index}
-                              {...optPay[index]}
-                              style={{
-                                flex: 3,
-                                width: null,
-                                height: 60,
-                                resizeMode: 'contain',
-                              }}
-                            />
-                          </View>
-                        ))}
-                      </View>
-                    </ScrollView>
-                  ) : null}
-                  {vuelto ? (
-                    <View
-                      style={{
-                        flexDirection: 'row',
-                        marginTop: 10,
-                      }}
-                    >
-                      <Text style={{ ...styles.resultTextLabel, fontWeight: typography.weight.bold }}>TU VUELTO:</Text>
-                      <Text style={styles.resultTextAmountVuelto}>{vuelto}</Text>
-                    </View>
-                  ) : null}
-                </View>
+          <View style={styles.result}>
+            <View style={styles.optBuyContainer}>
+              <View style={styles.resultRow}>
+                <Text style={styles.resultTextLabel}>VALOR DE LA COMPRA:</Text>
+                <Text style={styles.resultTextAmount}>{formatNum(valueBuy)}</Text>
               </View>
-
-              <BottomActions>
-                <SingleButton label="USAR SUGERIDO" isLoading={isLoading} disabled={isLoading} onPress={handleContinue} fullWidth />
-                <SingleButton variant="outline" label="ELEGIR YO" onPress={() => handleManualPay(valueBuy)} fullWidth />
-              </BottomActions>
+              <View style={styles.resultRow}>
+                <Text style={styles.resultTextLabel}>FORMA DE PAGO SUGERIDA:</Text>
+                <Text style={styles.resultTextAmount}>{formatNum(cantidadPagar)}</Text>
+              </View>
+              {optionBill ? (
+                <ScrollView persistentScrollbar contentContainerStyle={styles.optionList}>
+                  {optionBill.map((item, index) => (
+                    <View key={index} style={styles.itemOptBuy}>
+                      <Text style={styles.text}>{item}</Text>
+                      <ItemMoney {...optPay[index]} style={styles.itemImage} />
+                    </View>
+                  ))}
+                </ScrollView>
+              ) : null}
+              {vuelto ? (
+                <View style={styles.resultRow}>
+                  <Text style={styles.resultTextLabelBold}>TU VUELTO:</Text>
+                  <Text style={styles.resultTextAmountVuelto}>{vuelto}</Text>
+                </View>
+              ) : null}
             </View>
+            <BottomActions>
+              <SingleButton label="USAR SUGERIDO" isLoading={isLoading} disabled={isLoading} onPress={handleContinue} fullWidth />
+              <SingleButton variant="outline" label="ELEGIR YO" onPress={() => handleManualPay(valueBuy)} fullWidth />
+            </BottomActions>
           </View>
         ) : null}
       </View>

@@ -1,31 +1,61 @@
 import { StyleSheet } from 'react-native';
-import { colors, shadows, typography, spacing } from '../../../../theme';
+import { colors, radii, shadows, spacing, typography } from '../../../../theme';
 
 export const styles = StyleSheet.create({
+  screen: {
+    flex: 1,
+  },
+  balanceRow: {
+    flexDirection: 'row',
+    paddingHorizontal: spacing.xl,
+    marginVertical: spacing.sm,
+  },
   form: {
-    alignContent: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: '5%',
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    paddingHorizontal: spacing.md,
+    marginBottom: spacing.sm,
   },
-  title: {
-    textAlign: 'center',
-    fontWeight: typography.weight.bold,
-    fontSize: typography.size.xl,
-    paddingBottom: 30,
-    paddingTop: 60,
+  inputColumn: {
+    flex: 1,
   },
-  amountAvaible: {
-    fontSize: typography.size.xl,
-    fontWeight: typography.weight.bold,
-    textAlign: 'center',
-    color: colors.black,
-    // paddingTop: 25,
+  calcButton: {
+    minWidth: 0,
+    width: 72,
+    height: 50,
+    borderRadius: radii.md,
+    borderTopLeftRadius: 0,
+    borderBottomLeftRadius: 0,
+  },
+  result: {
+    flex: 1,
+  },
+  optBuyContainer: {
+    flex: 1,
+    margin: spacing.md,
+    padding: spacing.md,
+    borderRadius: radii.md,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+    ...shadows.sm,
+  },
+  resultRow: {
+    flexDirection: 'row',
+    marginVertical: spacing.xs,
   },
   resultTextLabel: {
     flex: 3,
     fontSize: typography.size.lg,
     color: colors.textSecondary,
     textAlign: 'left',
+  },
+  resultTextLabelBold: {
+    flex: 3,
+    fontSize: typography.size.lg,
+    color: colors.textSecondary,
+    textAlign: 'left',
+    fontWeight: typography.weight.bold,
   },
   resultTextAmount: {
     flex: 2,
@@ -41,59 +71,30 @@ export const styles = StyleSheet.create({
     fontWeight: typography.weight.bold,
     textAlign: 'right',
   },
-  optBuyContainer: {
-    flexDirection: 'column',
-    justifyContent: 'space-evenly',
-    backgroundColor: colors.white,
-    ...shadows.sm
-  },
-  optBuy: {
-    fontSize: typography.size.lg,
-    textAlign: 'right',
-    paddingBottom: spacing.xl,
+  optionList: {
+    paddingRight: spacing.sm,
   },
   itemOptBuy: {
-    flex: 1,
     flexDirection: 'row',
-    paddingBottom: 3,
-    marginBottom: 10,
+    alignItems: 'center',
+    paddingBottom: spacing.xs,
+    marginBottom: spacing.sm,
   },
-
   text: {
+    flex: 5,
     fontSize: typography.size.lg,
-    alignSelf: 'center',
-    color: colors.textSecondary
+    color: colors.textSecondary,
   },
-  vuelto: {
-    marginTop: 5,
-    fontSize: typography.size.lg,
-    fontWeight: typography.weight.bold,
-    paddingTop: 10,
-    paddingBottom: 10,
-    borderRadius: 3,
-    textAlign: 'right',
-  },
-  error: {
-    fontSize: typography.size.lg,
-    fontWeight: typography.weight.bold,
-    padding: spacing.xl,
-    textAlign: 'center',
-    color: colors.danger,
-  },
-  icon: {
-    alignSelf: 'center',
-    padding: 5,
-  },
-  buttonsContainer: {
-    flex: 1,
-    paddingTop: spacing.xl,
-    flexDirection: 'row',
-    justifyContent: 'space-around',
+  itemImage: {
+    flex: 3,
+    width: null,
+    height: 60,
+    resizeMode: 'contain',
   },
   buyInputText: {
-    borderRadius: 10,
+    borderRadius: radii.md,
     borderTopRightRadius: 0,
     borderBottomRightRadius: 0,
-    borderColor: colors.primary
+    borderColor: colors.primary,
   },
 });

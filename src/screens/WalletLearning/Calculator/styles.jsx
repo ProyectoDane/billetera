@@ -1,32 +1,38 @@
 import { StyleSheet } from 'react-native';
-import { colors, typography } from '../../../theme';
+import { colors, spacing, typography } from '../../../theme';
 
 export const styles = StyleSheet.create({
+  screen: {
+    flex: 1,
+  },
   results: {
+    flex: 1,
     backgroundColor: colors.surfaceMuted,
-    maxWidth: '100%',
-    minHeight: '34%',
     alignItems: 'center',
     justifyContent: 'flex-end',
+    paddingHorizontal: spacing.lg,
   },
   resultText: {
-    maxHeight: 60,
     color: colors.accent,
-    margin: 15,
+    marginVertical: spacing.lg,
     fontSize: 50,
-    // alignSelf: "center"
-
   },
   historyText: {
     color: colors.textMuted,
     fontSize: typography.size.xxl,
-    marginRight: 10,
     alignSelf: 'flex-end',
   },
-  buttons: {
-    width: '100%',
-    height: '35%',
+  keypad: {
+    flex: 2,
+  },
+  row: {
+    flex: 1,
     flexDirection: 'row',
-    flexWrap: 'wrap',
+  },
+  equalsButton: {
+    backgroundColor: colors.primary,
+  },
+  equalsText: {
+    color: colors.white,
   },
 });
