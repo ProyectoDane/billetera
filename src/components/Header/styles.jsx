@@ -13,8 +13,8 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   backButton: {
-    padding: 5,
-    width: 40,
+    minWidth: 44,
+    minHeight: 44,
     alignItems: 'flex-start',
     justifyContent: 'center',
   },
@@ -26,8 +26,8 @@ export const styles = StyleSheet.create({
     marginTop: -4,
   },
   menuButton: {
-    padding: 5,
-    width: 32,
+    minWidth: 44,
+    minHeight: 44,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -46,8 +46,9 @@ export const styles = StyleSheet.create({
     flexShrink: 1,
   },
   homeButton: {
-    padding: 5,
-    width: 40,
+    minWidth: 44,
+    minHeight: 44,
     alignItems: 'flex-end',
+    justifyContent: 'center',
   },
 });

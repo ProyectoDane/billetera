@@ -5,7 +5,7 @@ import AddRemoveMoney from '../AddRemoveMoneyV2/AddRemoveMoney';
 import { styles as commonStyles } from '../commonAddRemoveStyles';
 import { default as cardStyles } from '../../../../components/Card/styles';
 import { styles as itemWishStyles } from '../../MyWishes/components/ItemWish/styles';
-import { bottomButtonContainer } from '../../../../constants/styles';
+import BottomActions from '../../../../components/BottomActions';
 import SingleButton from '../../../../components/SingleButton';
 import { View, useWindowDimensions } from 'react-native';
 import Text from '../../../../components/Text';
@@ -138,7 +138,7 @@ export default function ManualPayment({
           )}
         />
       </View>
-      <View style={{ ...bottomButtonContainer, flexBasis: 130, paddingBottom: 40, paddingTop: 15 }}>
+      <BottomActions>
         <SingleButton
           icon="money-bill-wave"
           sizeIcon={22}
@@ -146,24 +146,10 @@ export default function ManualPayment({
           isLoading={isLoading}
           disabled={isLoading || totalPayment > 0}
           onPress={handleSave}
-          style={{
-            width: '100%',
-            marginBottom: 10,
-            backgroundColor: totalPayment > 0 ? colors.disabled : colors.primary,
-          }}
+          fullWidth
         />
-        <SingleButton
-          style={{
-            width: '100%',
-            backgroundColor: colors.white,
-            borderWidth: 2,
-            borderColor: colors.primary,
-            color: colors.primary,
-          }}
-          label="VOLVER"
-          onPress={() => navigation.goBack()}
-        />
-      </View>
+        <SingleButton variant="outline" label="VOLVER" onPress={() => navigation.goBack()} fullWidth />
+      </BottomActions>
     </SafeAreaView>
   );
 }

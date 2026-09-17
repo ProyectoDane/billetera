@@ -1,5 +1,5 @@
 import { fireEvent, render } from 'test-utils';
-import { ActivityIndicator, TouchableOpacity } from 'react-native';
+import { ActivityIndicator, StyleSheet, TouchableOpacity } from 'react-native';
 
 import SingleButton from '..';
 import { colors } from '../../../theme';
@@ -59,6 +59,18 @@ describe('Should render SingleButton', () => {
     expect(UNSAFE_getByType(TouchableOpacity).props.disabled).toBe(true);
   });
 
+  it('Should render the outline variant with primary text and icon', () => {
+    const { getByText, UNSAFE_getByProps } = render(SingleButton, undefined, undefined, {
+      icon: 'wallet',
+      label: 'BORDE',
+      sizeIcon: 20,
+      variant: 'outline',
+    });
+
+    expect(StyleSheet.flatten(getByText('BORDE').props.style).color).toBe(colors.primary);
+    expect(UNSAFE_getByProps({ name: 'wallet' }).props.color).toBe(colors.primary);
+  });
+
   it('Should use custom style color for icon and label when provided', () => {
     const { getByText, UNSAFE_getByProps } = render(SingleButton, undefined, undefined, {
       icon: 'wallet',
@@ -67,7 +79,7 @@ describe('Should render SingleButton', () => {
       style: { color: colors.primary },
     });
 
-    expect(getByText('ROJO').props.style.color).toBe(colors.primary);
+    expect(StyleSheet.flatten(getByText('ROJO').props.style).color).toBe(colors.primary);
     expect(UNSAFE_getByProps({ name: 'wallet' }).props.color).toBe(colors.primary);
   });
 });

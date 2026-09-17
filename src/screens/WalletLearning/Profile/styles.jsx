@@ -3,8 +3,10 @@ import { colors, shadows, spacing } from '../../../theme';
 
 
 export const styles = StyleSheet.create({
+  screen: {
+    flex: 1,
+  },
   container: {
-    // paddingTop: 50,
     justifyContent: 'center',
     alignItems: 'center',
     marginHorizontal: spacing.xl,

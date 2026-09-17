@@ -8,13 +8,13 @@ import InputText from '../../../components/InputText';
 import Layout from '../../../components/Layout';
 import SingleButton from '../../../components/SingleButton';
 import IconCarousel from '../../../components/IconCarousel';
+import BottomActions from '../../../components/BottomActions';
 
 import { styles } from './styles';
 import { WishSchema } from '../../../validations/FormSchemas';
 import { insertWish, updateWish } from '../../../dataAccess/Wish';
 import { Wish } from '../../../models/Wish';
 import { NAVIGATION_TITLE } from '../../../constants';
-import { colors } from '../../../theme';
 import { alertNotification } from '../../../utils/functions/alertNotification';
 import { useCarousel } from '../../../components/IconCarousel/hooks/useCarousel';
 import { whishesList } from '../../../mockData/deseos';
@@ -35,6 +35,7 @@ const NuevoDeseo = ({ navigation, route }) => {
     resolver: yupResolver(WishSchema),
   });
   const { handleSubmit, reset, setValue } = methods;
+  const isEditing = route.params !== undefined;
 
   useEffect(() => {
     setValue('name', item.name);
@@ -107,31 +108,24 @@ const NuevoDeseo = ({ navigation, route }) => {
               </View>
             </ScrollView>
           </View>
-          <View style={styles.bottomButtonContainer}>
-            <View>
-              <SingleButton
-                // icon="magic"
-                // sizeIcon={22}
-                testID="new-wish-submit-button"
-                style={{  width: '100%', marginBottom: 10 }}
-                label={route.params === undefined ? 'AGREGAR DESEO' : 'EDITAR DESEO'}
-                isLoading={isLoading}
-                disabled={isLoading}
-                onPress={route.params === undefined ? handleSubmit(onSubmitNew) : handleSubmit(onSubmitEdit)}
-              />
-              <SingleButton
-                // icon="magic"
-                // sizeIcon={22}
-                testID="new-wish-cancel-button"
-                style={{  width: '100%', backgroundColor: colors.white, borderWidth: 2,
-                  borderColor: colors.primary, color: colors.primary }}
-                label={'CANCELAR'}
-                isLoading={isLoading}
-                disabled={isLoading}
-                onPress={navigation.goBack}
-              />
-            </View>
-          </View>
+          <BottomActions>
+            <SingleButton
+              testID="new-wish-submit-button"
+              label={isEditing ? 'EDITAR DESEO' : 'AGREGAR DESEO'}
+              isLoading={isLoading}
+              disabled={isLoading}
+              onPress={handleSubmit(isEditing ? onSubmitEdit : onSubmitNew)}
+              fullWidth
+            />
+            <SingleButton
+              testID="new-wish-cancel-button"
+              variant="outline"
+              label="CANCELAR"
+              disabled={isLoading}
+              onPress={navigation.goBack}
+              fullWidth
+            />
+          </BottomActions>
         </View>
       </TouchableWithoutFeedback>
     </Layout>

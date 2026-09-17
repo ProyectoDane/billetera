@@ -17,7 +17,7 @@ import { formatAmount, formatNum } from '../../../../utils/functions/formatNum';
 import { alertNotification } from '../../../../utils/functions/alertNotification';
 import pagarCon from '../../../../utils/functions/calculaComoPagar';
 import ItemMoney from '../../AddRemove/components/ItemMoney';
-import { bottomButtonContainer } from '../../../../constants/styles';
+import BottomActions from '../../../../components/BottomActions';
 import { useUser, useMoneyActions } from '../../../../context/MoneyContext';
 
 const BuyBaseScreen = ({
@@ -321,37 +321,10 @@ const BuyBaseScreen = ({
                 </View>
               </View>
 
-              <View style={{ ...bottomButtonContainer }}>
-                <View>
-                  <SingleButton
-                    // icon="magic"
-                    // sizeIcon={22}
-                    style={{
-                      width: '100%',
-                      marginBottom: 10,
-                    }}
-                    label="USAR SUGERIDO"
-                    isLoading={isLoading}
-                    disabled={isLoading}
-                    onPress={handleContinue}
-                  />
-                  <SingleButton
-                    // icon="magic"
-                    // sizeIcon={22}
-                    style={{
-                      width: '100%',
-                      backgroundColor: colors.white,
-                      borderWidth: 2,
-                      borderColor: colors.primary,
-                      color: colors.primary,
-                    }}
-                    label="ELEGIR YO"
-                    onPress={() => {
-                      handleManualPay(valueBuy);
-                    }}
-                  />
-                </View>
-              </View>
+              <BottomActions>
+                <SingleButton label="USAR SUGERIDO" isLoading={isLoading} disabled={isLoading} onPress={handleContinue} fullWidth />
+                <SingleButton variant="outline" label="ELEGIR YO" onPress={() => handleManualPay(valueBuy)} fullWidth />
+              </BottomActions>
             </View>
           </View>
         ) : null}

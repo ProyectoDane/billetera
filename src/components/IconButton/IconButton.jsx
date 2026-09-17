@@ -6,29 +6,15 @@ import Touchable from '../Touchable';
 
 import { styles } from './styles';
 
+const MIN_TARGET = 44;
+
 const IconButton = ({ icon, sizeIcon, color, backgroundColor, onPress }) => {
+  const side = Math.max(2 * sizeIcon, MIN_TARGET);
   return (
-    <View
-      accessibilityRole="button"
-      style={{
-        borderRadius: 1.5 * sizeIcon,
-        overflow: 'hidden',
-      }}>
+    <View accessibilityRole="button" style={[styles.wrapper, { borderRadius: side / 2 }]}>
       <Touchable onPress={onPress}>
-        <View
-          style={{
-            width: 2 * sizeIcon,
-            height: 2 * sizeIcon,
-            alignSelf: 'center',
-            justifyContent: 'center',
-            backgroundColor,
-          }}>
-          <FontAwesome5
-            style={styles.icon}
-            name={icon}
-            size={sizeIcon}
-            color={color}
-          />
+        <View style={[styles.target, { width: side, height: side, backgroundColor }]}>
+          <FontAwesome5 style={styles.icon} name={icon} size={sizeIcon} color={color} />
         </View>
       </Touchable>
     </View>

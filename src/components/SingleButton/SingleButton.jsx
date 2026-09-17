@@ -1,12 +1,12 @@
 import React from 'react';
 import { TouchableOpacity, View } from 'react-native';
-import Text from '../Text';
+import { FontAwesome5 } from '@expo/vector-icons';
 
+import Text from '../Text';
 import Spinner from '../Spinner/Spinner';
 
 import { colors } from '../../theme';
 import { styles } from './styles';
-import { FontAwesome5 } from '@expo/vector-icons';
 
 const SingleButton = ({
   style,
@@ -17,33 +17,26 @@ const SingleButton = ({
   disabled,
   isLoading,
   testID,
+  variant = 'primary',
+  fullWidth = false,
 }) => {
+  const buttonStyle = [
+    styles.baseBtn,
+    variant === 'outline' && styles.outlineBtn,
+    fullWidth && styles.fullWidth,
+    style,
+    disabled && !isLoading && styles.disabled,
+  ];
+  const contentColor = style?.color ?? (variant === 'outline' ? colors.primary : colors.white);
 
-  style = style || {};
   return (
-    <TouchableOpacity
-      testID={testID}
-      style={{ ...styles.baseBtn, ...style, ...(disabled && !isLoading? { opacity: 0.4 } : {}) }}
-      onPress={onPress}
-      disabled={disabled}>
+    <TouchableOpacity testID={testID} style={buttonStyle} onPress={onPress} disabled={disabled}>
       {isLoading ? (
-        <Spinner color={colors.white} size={26} />
+        <Spinner color={contentColor} size={26} />
       ) : (
-        <View style={{ flex: 1,
-          flexDirection: 'row',
-          alignContent: 'center' }}
-        >
-          <View style={styles.textContainer}>
-            <FontAwesome5
-              style={styles.icon}
-              name={icon}
-              size={sizeIcon}
-              color={style.color ? style.color : colors.white}
-            />
-            {label? (
-              <Text style={{ ...styles.text, ...(style.color ? { color: style.color } : {}) }}>{label}</Text>
-            ):null}
-          </View>
+        <View style={styles.textContainer}>
+          {icon ? <FontAwesome5 style={styles.icon} name={icon} size={sizeIcon} color={contentColor} /> : null}
+          {label ? <Text style={[styles.text, { color: contentColor }]}>{label}</Text> : null}
         </View>
       )}
     </TouchableOpacity>

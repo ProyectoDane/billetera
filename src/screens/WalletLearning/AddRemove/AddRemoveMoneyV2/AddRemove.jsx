@@ -5,9 +5,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { SceneMap, TabBar, TabView } from 'react-native-tab-view';
 import AddRemoveMoney from './AddRemoveMoney';
 import SingleButton from '../../../../components/SingleButton';
-import { styles as myWishesStyles } from '../../MyWishes/styles';
 import { default as cardStyles } from '../../../../components/Card/styles';
-import { styles as WishesStyles } from '../../WishesHome/styles';
+import BottomActions from '../../../../components/BottomActions';
 import { styles as commonStyles } from '../commonAddRemoveStyles';
 import Card from '../../../../components/Card/Card';
 import CardSection from '../../../../components/Card/CardSection';
@@ -120,7 +119,7 @@ export default function AddRemove({
           )}
         />
       </View>
-      <View style={{ ...myWishesStyles.bottomButtonContainer, paddingVertical: 0 }}>
+      <BottomActions>
         <SingleButton
           testID="add-remove-save-button"
           icon="money-bill-wave"
@@ -129,9 +128,9 @@ export default function AddRemove({
           isLoading={isLoading}
           disabled={!hasUnsavedChanges}
           onPress={handleSave}
-          style={{ ...WishesStyles.container, width: '100%', marginBottom: 10 }}
+          fullWidth
         />
-      </View>
+      </BottomActions>
     </SafeAreaView>
   );
 }

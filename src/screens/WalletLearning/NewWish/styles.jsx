@@ -1,6 +1,5 @@
 import { StyleSheet } from 'react-native';
 import { colors, shadows, typography, spacing } from '../../../theme';
-import { bottomButtonContainer } from '../../../constants/styles';
 
 export const styles = StyleSheet.create({
   newWishContainer: {
@@ -29,8 +28,5 @@ export const styles = StyleSheet.create({
     fontSize: typography.size.xl,
     paddingBottom: spacing.xl,
 
-  },
-  bottomButtonContainer: {
-    ...bottomButtonContainer
   },
 });

@@ -1,46 +1,41 @@
 import { StyleSheet } from 'react-native';
-import { colors, typography, spacing } from '../../theme';
-
+import { colors, radii, spacing, typography } from '../../theme';
 
 export const styles = StyleSheet.create({
   baseBtn: {
     flexDirection: 'row',
-    width: 175,
-    height: 40,
-    borderRadius: 3,
+    minWidth: 175,
+    minHeight: 48,
+    borderRadius: radii.xs,
     alignSelf: 'center',
     justifyContent: 'center',
-    // marginTop: spacing.xl,
-    // marginBottom: spacing.xl,
+    paddingHorizontal: spacing.lg,
     backgroundColor: colors.primary,
   },
-
-  deseoBtn: {
-    flexDirection: 'row',
-    width: 175,
-    height: 40,
-    borderRadius: 3,
-    alignSelf: 'center',
-    justifyContent: 'center',
-    marginTop: spacing.xl,
-    marginBottom: spacing.xl,
-    backgroundColor: colors.warning,
+  outlineBtn: {
+    backgroundColor: colors.surface,
+    borderWidth: 2,
+    borderColor: colors.primary,
+  },
+  fullWidth: {
+    width: '100%',
+    alignSelf: 'stretch',
+  },
+  disabled: {
+    opacity: 0.4,
   },
   icon: {
-    marginLeft: spacing.xs,
-    marginRight: spacing.xs,
+    marginHorizontal: spacing.xs,
   },
   textContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    flexDirection: 'row'
-
+    flexDirection: 'row',
   },
   text: {
     fontWeight: typography.weight.bold,
     fontSize: typography.size.md,
-    color: colors.white,
     textAlign: 'center',
   },
 });

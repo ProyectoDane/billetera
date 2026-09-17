@@ -9,7 +9,7 @@ export const styles = StyleSheet.create({
     borderRadius: 50,
     paddingVertical: 5,
     paddingHorizontal: spacing.xl,
-    minHeight: 34,
+    minHeight: 48,
   },
 
   // Ancho del botón

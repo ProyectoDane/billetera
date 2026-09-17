@@ -13,9 +13,9 @@ import { getUser, updateName, updatePhoto } from '../../../dataAccess/User';
 import { User } from '../../../models/User';
 
 import { styles } from './styles';
-import { styles as wishStyle } from '../MyWishes/styles';
 
 import SingleButton from '../../../components/SingleButton';
+import BottomActions from '../../../components/BottomActions';
 import { useUser } from '../../../context/MoneyContext';
 
 const Profile = ({ navigation, route }) => {
@@ -62,7 +62,7 @@ const Profile = ({ navigation, route }) => {
 
   return (
     <Layout>
-      <View style={wishStyle.myWishesContainer}>
+      <View style={styles.screen}>
         <View style={{ flex: 1 }}>
           <View style={{ ...styles.card }}>
             <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
@@ -97,13 +97,9 @@ const Profile = ({ navigation, route }) => {
             </TouchableWithoutFeedback>
           </View>
         </View>
-        <View style={{ ...wishStyle.bottomButtonContainer }}>
-          <SingleButton
-            style={{  width: '100%', marginBottom: 10 }}
-            label={'CAMBIAR DE USUARIO'}
-            onPress={() => navigation.navigate(SCREEN_NAME.SWITCH_USER)}
-          />
-        </View>
+        <BottomActions>
+          <SingleButton label="CAMBIAR DE USUARIO" onPress={() => navigation.navigate(SCREEN_NAME.SWITCH_USER)} fullWidth />
+        </BottomActions>
       </View>
     </Layout>
   );
