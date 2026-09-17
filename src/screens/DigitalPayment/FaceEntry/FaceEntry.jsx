@@ -7,6 +7,47 @@ import Header from '../../../components/Header';
 import ActionButton from '../../../components/ActionButton';
 import styles from './styles';
 import FaceIcon from '../../../../assets/v2-raw/fi-rs-smile.svg';
+const CM = CameraModule || {};
+const resolveComponent = (mod) => {
+  if (!mod) return null;
+  if (typeof mod === 'function') return mod;
+  if (mod.default && typeof mod.default === 'function') return mod.default;
+  if (mod.Camera && typeof mod.Camera === 'function') return mod.Camera;
+  if (mod.CameraView && typeof mod.CameraView === 'function') return mod.CameraView;
+  try {
+    for (const [k, v] of Object.entries(mod)) {
+      if (!k || !v || typeof v !== 'function') continue;
+      if (/permission|permissions|request|get|scan|microphone|microfone/i.test(k)) continue;
+      if (k === 'Camera' || k === 'CameraView') return v;
+      const fnName = (v && v.name) || '';
+      if (/^[A-Z]/.test(fnName) || /^[A-Z]/.test(k)) return v;
+    }
+  } catch (_e) {
+  }
+  return null;
+};
+const CameraComponent = resolveComponent(
+  (CM && CM.CameraView) ||
+  (CM && CM.Camera) ||
+  (CM && CM.default && CM.default.CameraView) ||
+  (CM && CM.default && CM.default.Camera) ||
+  CM
+);
+const cameraAvailable = Boolean(CameraComponent && typeof CameraComponent === 'function');
+const ResolvedFaceIcon = resolveComponent(FaceIcon) || FaceIcon;
+const cameraFrontType = (CM['CameraType'] && CM['CameraType'].front)
+  || (CM['Constants'] && CM['Constants'].Type && CM['Constants'].Type.front)
+  || (CM.Camera && CM.Camera.Constants && CM.Camera.Constants.Type && CM.Camera.Constants.Type.front)
+  || 'front';
+const resolveCameraModule = (mod) => {
+  if (!mod) return null;
+  if (typeof mod.requestCameraPermissionsAsync === 'function') return mod;
+  if (mod.default && typeof mod.default.requestCameraPermissionsAsync === 'function') return mod.default;
+  if (mod.Camera && typeof mod.Camera.requestCameraPermissionsAsync === 'function') return mod.Camera;
+  return null;
+};
+const cameraModule = resolveCameraModule(CameraModule);
+
 const FaceEntry = ({ navigation }) => {
   const [isScanning, setIsScanning] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -18,46 +59,6 @@ const FaceEntry = ({ navigation }) => {
   const holdTimer = useRef(null);
   const holdThreshold = 700;
   const autoStarted = useRef(false);
-  const CM = useMemo(() => CameraModule || {}, []);
-  const resolveComponent = (mod) => {
-    if (!mod) return null;
-    if (typeof mod === 'function') return mod;
-    if (mod.default && typeof mod.default === 'function') return mod.default;
-    if (mod.Camera && typeof mod.Camera === 'function') return mod.Camera;
-    if (mod.CameraView && typeof mod.CameraView === 'function') return mod.CameraView;
-    try {
-      for (const [k, v] of Object.entries(mod)) {
-        if (!k || !v || typeof v !== 'function') continue;
-        if (/permission|permissions|request|get|scan|microphone|microfone/i.test(k)) continue;
-        if (k === 'Camera' || k === 'CameraView') return v;
-        const fnName = (v && v.name) || '';
-        if (/^[A-Z]/.test(fnName) || /^[A-Z]/.test(k)) return v;
-      }
-    } catch (_e) {
-    }
-    return null;
-  };
-  const CameraComponent = useMemo(() => resolveComponent(
-    (CM && CM.CameraView) ||
-    (CM && CM.Camera) ||
-    (CM && CM.default && CM.default.CameraView) ||
-    (CM && CM.default && CM.default.Camera) ||
-    CM
-  ), [CM]);
-  const cameraAvailable = Boolean(CameraComponent && typeof CameraComponent === 'function');
-  const ResolvedFaceIcon = useMemo(() => resolveComponent(FaceIcon) || FaceIcon, []);
-  const cameraFrontType = (CM['CameraType'] && CM['CameraType'].front)
-    || (CM['Constants'] && CM['Constants'].Type && CM['Constants'].Type.front)
-    || (CM.Camera && CM.Camera.Constants && CM.Camera.Constants.Type && CM.Camera.Constants.Type.front)
-    || 'front';
-  const resolveCameraModule = (mod) => {
-    if (!mod) return null;
-    if (typeof mod.requestCameraPermissionsAsync === 'function') return mod;
-    if (mod.default && typeof mod.default.requestCameraPermissionsAsync === 'function') return mod.default;
-    if (mod.Camera && typeof mod.Camera.requestCameraPermissionsAsync === 'function') return mod.Camera;
-    return null;
-  };
-  const cameraModule = resolveCameraModule(CameraModule);
   const [hookPermission] = useCameraPermissions();
   const STABILITY_MS = 700;
   const [cameraType, setCameraType] = useState(cameraFrontType);
