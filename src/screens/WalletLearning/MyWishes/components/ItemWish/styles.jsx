@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, shadows, typography } from '../../../../../theme';
+import { colors, radii, shadows, spacing, typography } from '../../../../../theme';
 
 
 export const styles = StyleSheet.create({
@@ -15,31 +15,28 @@ export const styles = StyleSheet.create({
     marginBottom: 10,
   },
   container: {
-    flexDirection: 'column',
     justifyContent: 'center',
     alignItems: 'center',
-    // width: '100%',
-    padding: 10,
-    color: colors.dangerStrong
+    padding: spacing.sm,
   },
   itemTopSection: {
     flexDirection: 'row',
-    flex: 1,
     width: '100%',
-    paddingRight: 10,
-    paddingVertical: 10,
-    height: 70,
+    paddingRight: spacing.sm,
+    paddingVertical: spacing.sm,
+    minHeight: 70,
     justifyContent: 'center',
     alignItems: 'center',
-    borderRadius: 10,
-    marginBottom: 10
+    marginBottom: spacing.sm,
+  },
+  iconColumn: {
+    flex: 0.2,
   },
   item: {
-    flexDirection: 'column',
     width: '100%',
-    flex: 1,
+    padding: spacing.sm,
     backgroundColor: colors.white,
-    borderRadius: 10,
+    borderRadius: radii.md,
     ...shadows.sm
   },
   iconItem: {
@@ -56,8 +53,8 @@ export const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   dataItem: {
-    flex: 0.8,
-    // alignItems: 'center',
+    flex: 1.2,
+    paddingLeft: spacing.xxl,
   },
   chevron: {
     flex: 0.1,
@@ -95,15 +92,16 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     width: '100%',
     justifyContent: 'space-around',
-    color: colors.white,
+  },
+  action: {
+    flex: 1,
+    minHeight: 44,
+    justifyContent: 'center',
   },
   actionBtn: {
     fontWeight: typography.weight.bold,
-    flex: 1,
-    // width: 80,
     color: colors.primary,
     textAlign: 'center',
-    paddingTop: 6,
     fontSize: typography.size.md,
   },
   text: {

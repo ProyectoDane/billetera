@@ -21,13 +21,6 @@ const ItemWish = ({ name, value, wishId, testID, icon, done, onChange }) => {
   const missingMoney = value - totalMoneySavings < 0 ? 0 : value - totalMoneySavings;
   // const remainingMoney = totalMoneySavings - Number(value);
 
-  const textColor = {
-    color: done === 0 ? colors.primary : colors.disabled,
-  };
-  const editTextColor = {
-    color: done === 1 ? colors.disabled : colors.primary,
-  };
-
   const navigation = useNavigation();
   const jumpToWishesFullfilled = CommonActions.navigate({
     name: NAVIGATION_TITLE.WISHES_FULLFILLED,
@@ -78,71 +71,54 @@ const ItemWish = ({ name, value, wishId, testID, icon, done, onChange }) => {
     ]);
   };
 
-  return (
-    <>
-      {!done ? (
-        <View testID={testID} style={{ ...styles.container, padding: 10 }}>
-          <View style={{ ...styles.item, flex: 1, padding: 10 }}>
-            <View style={styles.itemTopSection}>
-              <View style={{ flex: 0.2 }}>
-                <View style={styles.iconItem}>
-                  <FontAwesome5 name={icon} size={25} color={colors.primary} />
-                </View>
-              </View>
-              <View style={{ ...styles.dataItem, flex: 1.2, paddingLeft: 25 }}>
-                <Progress.Bar
-                  color={colors.primary}
-                  unfilledColor={colors.primarySoft}
-                  progress={progress}
-                  width={null}
-                  height={15}
-                  borderWidth={0}
-                  borderRadius={10}
-                />
-              </View>
-            </View>
-
-            <View style={{ flexDirection: 'column', flex: 1 }}>
-              <View style={styles.itemTextRow}>
-                <Text style={styles.itemLabel}>{name}</Text>
-                <Text style={styles.valueItem}>{formatNum(value)}</Text>
-              </View>
-              {!done ? (
-                <>
-                  <View style={styles.itemTextRow}>
-                    <Text style={styles.itemLabel}>TENES AHORRADO:</Text>
-                    <Text style={styles.valueItem}>{formatNum(totalMoneySavings)}</Text>
-                  </View>
-                  <View style={styles.itemTextRow}>
-                    <Text style={styles.itemLabel}>TE FALTAN:</Text>
-                    <Text style={{ ...styles.valueItem, ...styles.valueItemSpecial }}>{formatNum(missingMoney)}</Text>
-                  </View>
-                </>
-              ) : null}
-            </View>
-            <View>
-              <View style={{ ...styles.actionsContainer, ...(done ? { justifyContent: 'flex-end' } : {}) }}>
-                {!done ? (
-                  <TouchableOpacity testID={`fulfill-wish-${wishId}`} onPress={handleAchieve}>
-                    <Text style={{ ...styles.actionBtn, ...textColor }}>CUMPLIR</Text>
-                  </TouchableOpacity>
-                ) : null}
-                {!done ? (
-                  <TouchableOpacity onPress={handleEdit}>
-                    <Text style={{ ...styles.actionBtn, ...editTextColor }}>EDITAR</Text>
-                  </TouchableOpacity>
-                ) : null}
-                <TouchableOpacity onPress={handleDelete}>
-                  <Text style={{ ...styles.actionBtn }}>ELIMINAR</Text>
-                </TouchableOpacity>
-              </View>
+  return done ? (
+    <ItemWishDone testID={testID} name={name} value={value} icon={icon} onDelete={handleDelete} />
+  ) : (
+    <View testID={testID} style={styles.container}>
+      <View style={styles.item}>
+        <View style={styles.itemTopSection}>
+          <View style={styles.iconColumn}>
+            <View style={styles.iconItem}>
+              <FontAwesome5 name={icon} size={25} color={colors.primary} />
             </View>
           </View>
+          <View style={styles.dataItem}>
+            <Progress.Bar
+              color={colors.primary}
+              unfilledColor={colors.primarySoft}
+              progress={progress}
+              width={null}
+              height={15}
+              borderWidth={0}
+              borderRadius={10}
+            />
+          </View>
         </View>
-      ) : (
-        <ItemWishDone testID={testID} name={name} value={value} icon={icon} onDelete={handleDelete} />
-      )}
-    </>
+        <View style={styles.itemTextRow}>
+          <Text style={styles.itemLabel}>{name}</Text>
+          <Text style={styles.valueItem}>{formatNum(value)}</Text>
+        </View>
+        <View style={styles.itemTextRow}>
+          <Text style={styles.itemLabel}>TENES AHORRADO:</Text>
+          <Text style={styles.valueItem}>{formatNum(totalMoneySavings)}</Text>
+        </View>
+        <View style={styles.itemTextRow}>
+          <Text style={styles.itemLabel}>TE FALTAN:</Text>
+          <Text style={[styles.valueItem, styles.valueItemSpecial]}>{formatNum(missingMoney)}</Text>
+        </View>
+        <View style={styles.actionsContainer}>
+          <TouchableOpacity testID={`fulfill-wish-${wishId}`} style={styles.action} onPress={handleAchieve}>
+            <Text style={styles.actionBtn}>CUMPLIR</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.action} onPress={handleEdit}>
+            <Text style={styles.actionBtn}>EDITAR</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.action} onPress={handleDelete}>
+            <Text style={styles.actionBtn}>ELIMINAR</Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+    </View>
   );
 };
 
