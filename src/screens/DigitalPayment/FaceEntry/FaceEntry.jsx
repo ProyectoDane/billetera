@@ -244,7 +244,7 @@ const FaceEntry = ({ navigation }) => {
     };
   }, [cameraPermission, cameraAvailable, success, navigation, pulseAnim]);
   return (
-    <SafeAreaView style={layout.fill} edges={['bottom', 'left', 'right']}>
+    <SafeAreaView style={layout.fillSurface} edges={['bottom', 'left', 'right']}>
       <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
       <Header title="INGRESAR CON RECONOCIMIENTO FACIAL" showBackButton onBackPress={() => navigation.goBack()} />
       <View style={styles.container}>

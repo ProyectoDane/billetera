@@ -64,7 +64,7 @@ const TransferAliasEntry = ({ navigation }) => {
 
   if (processing) {
     return (
-      <SafeAreaView style={layout.fill} edges={['bottom', 'left', 'right']}>
+      <SafeAreaView style={layout.fillMuted} edges={['bottom', 'left', 'right']}>
         <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
         <Header title="TRANSFERIR DINERO" showBackButton={false} />
         <View style={styles.spinnerWrapper}>
@@ -76,7 +76,7 @@ const TransferAliasEntry = ({ navigation }) => {
   }
 
   return (
-    <SafeAreaView style={layout.fill} edges={['bottom', 'left', 'right']}>
+    <SafeAreaView style={layout.fillMuted} edges={['bottom', 'left', 'right']}>
       <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
       <Header
         title="TRANSFERIR DINERO"

@@ -52,7 +52,7 @@ const ModeSelection = ({ navigation }) => {
     setPracticeModalVisible(false);
   };
   return (
-    <SafeAreaView style={layout.fill} edges={['bottom', 'left', 'right']}>
+    <SafeAreaView style={layout.fillMuted} edges={['bottom', 'left', 'right']}>
       <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
       <Header title="PAGO DIGITAL" />
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>

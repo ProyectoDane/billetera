@@ -279,7 +279,7 @@ const PatternEntry = ({ navigation, route }) => {
 
   if (mode === 'verify' && verified) {
     return (
-      <SafeAreaView style={layout.fill} edges={['bottom', 'left', 'right']}>
+      <SafeAreaView style={layout.fillSurface} edges={['bottom', 'left', 'right']}>
         <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
         <Header title={headerTitle} showBackButton={true} onBackPress={() => navigation.goBack()} />
         <View style={styles.container}>
@@ -303,7 +303,7 @@ const PatternEntry = ({ navigation, route }) => {
   }
 
   return (
-    <SafeAreaView style={layout.fill} edges={['bottom', 'left', 'right']}>
+    <SafeAreaView style={layout.fillSurface} edges={['bottom', 'left', 'right']}>
       <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
       <Header title={headerTitle} showBackButton={true} onBackPress={() => navigation.goBack()} />
       <View style={styles.container}>

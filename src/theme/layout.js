@@ -1,8 +1,18 @@
 import { StyleSheet } from 'react-native';
 
+import { colors } from './colors';
+
 export const layout = StyleSheet.create({
   fill: {
     flex: 1,
+  },
+  fillSurface: {
+    flex: 1,
+    backgroundColor: colors.surface,
+  },
+  fillMuted: {
+    flex: 1,
+    backgroundColor: colors.surfaceMuted,
   },
   row: {
     flexDirection: 'row',

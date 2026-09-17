@@ -4,7 +4,8 @@ import { colors, typography, spacing } from '../../theme';
 
 export const styles = StyleSheet.create({
   container: {
-    flex: 10,
+    flex: 1,
+    backgroundColor: colors.surface,
   },
   text: {
     color: colors.white,

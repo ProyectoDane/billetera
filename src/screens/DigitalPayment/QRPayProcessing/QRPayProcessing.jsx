@@ -37,7 +37,7 @@ const QRPayProcessing = ({ navigation, route }) => {
   }, [navigation, route, userId]);
 
   return (
-    <SafeAreaView style={layout.fill} edges={['bottom', 'left', 'right']}>
+    <SafeAreaView style={layout.fillSurface} edges={['bottom', 'left', 'right']}>
       <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
       <View style={styles.container}>
         <View style={styles.spinnerWrapper}>

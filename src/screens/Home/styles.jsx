@@ -2,6 +2,9 @@ import { StyleSheet } from 'react-native';
 import { colors, typography, spacing, radii } from '../../theme';
 
 const styles = StyleSheet.create({
+  screen: {
+    backgroundColor: colors.brandLight,
+  },
   container: {
     flex: 1,
     backgroundColor: colors.brandLight, // Azul medio claro como fondo base (en vez del oscuro)

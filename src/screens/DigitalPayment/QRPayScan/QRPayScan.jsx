@@ -48,7 +48,7 @@ const QRPayScan = ({ navigation, route }) => {
   }, [permission, requestPermission]);
 
   return (
-    <SafeAreaView style={layout.fill} edges={['bottom', 'left', 'right']}>
+    <SafeAreaView style={layout.fillSurface} edges={['bottom', 'left', 'right']}>
       <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
       <Header title="PAGAR CON QR" showBackButton onBackPress={() => navigation.goBack()} />
       <View style={styles.container}>

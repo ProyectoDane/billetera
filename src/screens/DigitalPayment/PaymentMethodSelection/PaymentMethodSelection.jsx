@@ -30,7 +30,7 @@ const PaymentMethodSelection = ({ navigation, route }) => {
   };
 
   return (
-    <SafeAreaView style={layout.fill} edges={['bottom', 'left', 'right']}>
+    <SafeAreaView style={layout.fillMuted} edges={['bottom', 'left', 'right']}>
       <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
       <Header
         title="PAGO DIGITAL"

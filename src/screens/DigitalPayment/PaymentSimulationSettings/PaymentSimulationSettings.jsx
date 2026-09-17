@@ -109,7 +109,7 @@ const PaymentSimulationSettings = ({ navigation }) => {
 
   if (loading) {
     return (
-      <SafeAreaView style={layout.fill} edges={['bottom', 'left', 'right']}>
+      <SafeAreaView style={layout.fillMuted} edges={['bottom', 'left', 'right']}>
         <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
         <Header title="OPCIONES DE LA SIMULACIÓN" showBackButton onBackPress={() => navigation.goBack()} />
       </SafeAreaView>
@@ -117,7 +117,7 @@ const PaymentSimulationSettings = ({ navigation }) => {
   }
 
   return (
-    <SafeAreaView style={layout.fill} edges={['bottom', 'left', 'right']}>
+    <SafeAreaView style={layout.fillMuted} edges={['bottom', 'left', 'right']}>
       <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
       <Header title="OPCIONES DE LA SIMULACIÓN" showBackButton onBackPress={() => navigation.goBack()} />
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>

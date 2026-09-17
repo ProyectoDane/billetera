@@ -146,7 +146,7 @@ const FingerprintEntry = ({ navigation }) => {
   };
 
   return (
-    <SafeAreaView style={layout.fill} edges={['bottom', 'left', 'right']}>
+    <SafeAreaView style={layout.fillSurface} edges={['bottom', 'left', 'right']}>
       <StatusBar barStyle="light-content" backgroundColor={colors.brand} />
       <Header title="INGRESAR CON HUELLA" showBackButton onBackPress={() => navigation.goBack()} />
       <View style={styles.container}>
