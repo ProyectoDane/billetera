@@ -9,45 +9,11 @@ import {
   UserContext,
   WalletMoneyContext,
 } from '../context/MoneyContext';
-import { ManualPaymentContext } from '../screens/WalletLearning/AddRemove/ManualPaymentContext';
 
-// Default value used to satisfy screens/components that read from
-// the money contexts without every test needing to build the full shape.
+export const defaultWalletValue = { bills: [], coins: [], total: 1000 };
+export const defaultSavingsValue = { bills: [], coins: [], total: 1500 };
+
 export const defaultMoneyContextValue = {
-  actualBillsSavings: [],
-  setActualBillsSavings: jest.fn(),
-  actualCoinsSavings: [],
-  setActualCoinsSavings: jest.fn(),
-  totalMoneySavings: 1500,
-  setTotalMoneySavings: jest.fn(),
-  actualMoneySavings: 0,
-  setActualMoneySavings: jest.fn(),
-  initialBillsMoneySavings: [],
-  setInitialBillsMoneySavings: jest.fn(),
-  actualBillsMoneySavings: [],
-  setActualBillsMoneySavings: jest.fn(),
-  initialCoinsMoneySavings: [],
-  setInitialCoinsMoneySavings: jest.fn(),
-  actualCoinsMoneySavings: [],
-  setActualCoinsMoneySavings: jest.fn(),
-
-  actualBills: [],
-  setActualBills: jest.fn(),
-  actualCoins: [],
-  setActualCoins: jest.fn(),
-  totalMoneyWallet: 1000,
-  setTotalMoneyWallet: jest.fn(),
-  actualMoneyWallet: 0,
-  setActualMoneyWallet: jest.fn(),
-  initialBillsMoneyWallet: [],
-  setInitialBillsMoneyWallet: jest.fn(),
-  actualBillsMoneyWallet: [],
-  setActualBillsMoneyWallet: jest.fn(),
-  initialCoinsMoneyWallet: [],
-  setInitialCoinsMoneyWallet: jest.fn(),
-  actualCoinsMoneyWallet: [],
-  setActualCoinsMoneyWallet: jest.fn(),
-
   currentUser: {},
   setCurrentUser: jest.fn(),
 
@@ -57,50 +23,32 @@ export const defaultMoneyContextValue = {
   reloadMoney: jest.fn(async () => {}),
   forceRefresh: jest.fn(),
   waitRefresh: jest.fn(async () => {}),
-  wait: jest.fn(async () => {}),
 };
 
-export const defaultManualPaymentContextValue = {};
-
 const getWrapper =
-  (addRemoveContextValue, manualPaymentContextValue) =>
+  (shared, wallet, savings) =>
     ({ children }) => (
-      <MoneyActionsContext.Provider value={addRemoveContextValue}>
-        <UserContext.Provider value={addRemoveContextValue}>
-          <WalletMoneyContext.Provider value={addRemoveContextValue}>
-            <SavingsMoneyContext.Provider value={addRemoveContextValue}>
-              <ManualPaymentContext.Provider value={manualPaymentContextValue}>
-                {children}
-              </ManualPaymentContext.Provider>
-            </SavingsMoneyContext.Provider>
+      <MoneyActionsContext.Provider value={shared}>
+        <UserContext.Provider value={shared}>
+          <WalletMoneyContext.Provider value={wallet}>
+            <SavingsMoneyContext.Provider value={savings}>{children}</SavingsMoneyContext.Provider>
           </WalletMoneyContext.Provider>
         </UserContext.Provider>
       </MoneyActionsContext.Provider>
     );
 
 /**
- *  This function, inject to the component the navigation context and props.
+ * Renders a screen with mocked navigation and the four money contexts.
  *
- * @param ui Component we want to test example: Component.
- * @param state Overrides merged into the default money context value, which is
- *   handed to every money context (wallet, savings, user, actions). Pass
- *   `false`/`null` to skip wrapping entirely.
- * @param params Params to pass inside of route params.
- * @param props Custom props to be pass to the component.
- * @param customNavigationProps Custom props to pass to the navigation.
- * @param route Route to be passed to the mocked navigation.
- * @param manualPaymentState Overrides merged into ManualPaymentContext value.
- * @returns all the props and the render api.
+ * @param ui Component under test.
+ * @param state Overrides for the user/actions contexts. `state.wallet` and
+ *   `state.savings` override the holdings snapshots (`{ bills, coins, total }`).
+ * @param params Route params.
+ * @param props Extra props for the component.
+ * @param customNavigationProps Overrides for the navigation mock.
+ * @param route Route object for the navigation mock.
  */
-export const renderWithMockNavigation = (
-  ui,
-  state,
-  params,
-  props,
-  customNavigationProps,
-  route,
-  manualPaymentState,
-) => {
+export const renderWithMockNavigation = (ui, state, params, props, customNavigationProps, route) => {
   const withMock = getWithMockNavigation({
     Component: ui,
     props,
@@ -109,17 +57,9 @@ export const renderWithMockNavigation = (
     route,
   });
 
-  const addRemoveContextValue =
-    state === false || state === null
-      ? defaultMoneyContextValue
-      : { ...defaultMoneyContextValue, ...state };
-
-  const manualPaymentContextValue = {
-    ...defaultManualPaymentContextValue,
-    ...manualPaymentState,
-  };
-
-  const Wrapper = getWrapper(addRemoveContextValue, manualPaymentContextValue);
+  const { wallet, savings, ...overrides } = state || {};
+  const shared = { ...defaultMoneyContextValue, ...overrides };
+  const Wrapper = getWrapper(shared, { ...defaultWalletValue, ...wallet }, { ...defaultSavingsValue, ...savings });
   const renderApi = render(withMock.ui, { wrapper: Wrapper });
 
   return {

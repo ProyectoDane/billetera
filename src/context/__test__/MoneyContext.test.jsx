@@ -4,7 +4,9 @@ import { act, render, renderHook } from '@testing-library/react-native';
 
 import getMoney from '../../utils/functions/loadMoneyToContext';
 import {
+  EMPTY_HOLDINGS,
   MoneyProvider,
+  useHoldings,
   useMoneyActions,
   useSavingsMoney,
   useUser,
@@ -14,12 +16,8 @@ import {
 jest.mock('../../utils/functions/loadMoneyToContext');
 
 const SNAPSHOT = {
-  totalBilletesWallet: [{ id: 1, quantity: 2 }],
-  totalCoinsWallet: [{ id: 2, quantity: 5 }],
-  totalWallet: 220,
-  totalBilletesSavings: [{ id: 3, quantity: 1 }],
-  totalCoinsSavings: [{ id: 4, quantity: 4 }],
-  totalSavings: 140,
+  wallet: { bills: [{ id: 1, quantity: 2 }], coins: [{ id: 2, quantity: 5 }], total: 220 },
+  savings: { bills: [{ id: 3, quantity: 1 }], coins: [{ id: 4, quantity: 4 }], total: 140 },
 };
 
 const renders = { wallet: 0, savings: 0, user: 0, actions: 0 };
@@ -63,22 +61,11 @@ beforeEach(() => {
 });
 
 describe('MoneyProvider render isolation', () => {
-  it('a wallet update re-renders only wallet consumers', () => {
+  it('starts every holdings domain empty', () => {
     mountAll();
-    const before = snapshotRenders();
 
-    act(() => api.wallet.setTotalMoneyWallet(999));
-
-    expect(delta(before)).toEqual({ wallet: 1, savings: 0, user: 0, actions: 0 });
-  });
-
-  it('a savings update re-renders only savings consumers', () => {
-    mountAll();
-    const before = snapshotRenders();
-
-    act(() => api.savings.setTotalMoneySavings(999));
-
-    expect(delta(before)).toEqual({ wallet: 0, savings: 1, user: 0, actions: 0 });
+    expect(api.wallet).toBe(EMPTY_HOLDINGS);
+    expect(api.savings).toBe(EMPTY_HOLDINGS);
   });
 
   it('a user change re-renders only user consumers, never the actions', () => {
@@ -100,17 +87,16 @@ describe('MoneyProvider render isolation', () => {
 
     expect(getMoney).toHaveBeenCalledWith(1);
     expect(delta(before)).toEqual({ wallet: 1, savings: 1, user: 0, actions: 0 });
-    expect(api.wallet.totalMoneyWallet).toBe(220);
-    expect(api.savings.totalMoneySavings).toBe(140);
+    expect(api.wallet).toEqual(SNAPSHOT.wallet);
+    expect(api.savings).toEqual(SNAPSHOT.savings);
   });
 
   it('keeps action identities stable across every kind of update', () => {
     mountAll();
     const first = api.actions;
 
-    act(() => api.wallet.setTotalMoneyWallet(1));
-    act(() => api.savings.setTotalMoneySavings(2));
     act(() => api.user.setCurrentUser({ id: 3 }));
+    act(() => api.user.setPurchase(true));
 
     expect(api.actions.reloadMoney).toBe(first.reloadMoney);
     expect(api.actions.forceRefresh).toBe(first.forceRefresh);
@@ -136,6 +122,21 @@ describe('MoneyProvider render isolation', () => {
     });
 
     expect(getMoney).not.toHaveBeenCalled();
+  });
+});
+
+describe('useHoldings', () => {
+  it('reads the wallet or the savings snapshot by kind', async () => {
+    const { result } = renderHook(() => [useHoldings('wallet'), useHoldings('savings'), useMoneyActions()], {
+      wrapper: MoneyProvider,
+    });
+
+    await act(async () => {
+      await result.current[2].reloadMoney(1);
+    });
+
+    expect(result.current[0]).toEqual(SNAPSHOT.wallet);
+    expect(result.current[1]).toEqual(SNAPSHOT.savings);
   });
 });
 

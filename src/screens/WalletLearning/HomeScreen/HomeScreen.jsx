@@ -26,8 +26,8 @@ import { appNavigationScreenOptions } from '../../../constants/navigation';
 import { useWalletMoney, useSavingsMoney, useUser } from '../../../context/MoneyContext';
 
 const HomeScreen = ({ navigation }) => {
-  const { totalMoneyWallet } = useWalletMoney();
-  const { totalMoneySavings } = useSavingsMoney();
+  const { total: totalMoneyWallet } = useWalletMoney();
+  const { total: totalMoneySavings } = useSavingsMoney();
   const { currentUser, hasPurchase } = useUser();
 
   useEffect(() => {
@@ -85,13 +85,13 @@ const HomeScreen = ({ navigation }) => {
               <TouchableOpacity
                 testID="home-wallet-add-remove-button"
                 style={styles.modifyBtn}
-                onPress={() => navigation.navigate(SCREEN_NAME.ADD_REMOVE, { from: 'wallet' })}>
+                onPress={() => navigation.navigate(SCREEN_NAME.ADD_REMOVE)}>
                 <Text style={styles.btnText}>AGREGAR / QUITAR</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 testID="home-wallet-buy-button"
                 style={styles.buyBtn}
-                onPress={() => navigation.navigate(SCREEN_NAME.WALLET_BUY, { isWallet: true })}>
+                onPress={() => navigation.navigate(SCREEN_NAME.WALLET_BUY)}>
                 <Text style={styles.btnText}>COMPRAR</Text>
               </TouchableOpacity>
             </CardActions>
@@ -108,13 +108,13 @@ const HomeScreen = ({ navigation }) => {
               <TouchableOpacity
                 testID="home-savings-add-remove-button"
                 style={styles.modifyBtn}
-                onPress={() => navigation.navigate(SCREEN_NAME.ADD_REMOVE_SAVINGS, { from: 'savings' })}>
+                onPress={() => navigation.navigate(SCREEN_NAME.ADD_REMOVE_SAVINGS)}>
                 <Text style={styles.btnText}>AGREGAR / QUITAR</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 testID="home-savings-buy-button"
                 style={styles.buyBtn}
-                onPress={() => navigation.navigate(SCREEN_NAME.SAVINGS_BUY, { isWallet: false })}>
+                onPress={() => navigation.navigate(SCREEN_NAME.SAVINGS_BUY)}>
                 <Text style={styles.btnText}>COMPRAR</Text>
               </TouchableOpacity>
             </CardActions>

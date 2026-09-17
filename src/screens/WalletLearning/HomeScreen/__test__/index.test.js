@@ -50,7 +50,7 @@ describe('Should render HomeScreen', () => {
 
       fireEvent.press(getByTestId('home-wallet-add-remove-button'));
 
-      expect(navigation.navigate).toBeCalledWith('AddRemove', { from: 'wallet' });
+      expect(navigation.navigate).toBeCalledWith('AddRemove');
     });
 
     it('Should navigate to WalletBuy', () => {
@@ -58,7 +58,7 @@ describe('Should render HomeScreen', () => {
 
       fireEvent.press(getByTestId('home-wallet-buy-button'));
 
-      expect(navigation.navigate).toBeCalledWith('WalletBuy', { isWallet: true });
+      expect(navigation.navigate).toBeCalledWith('WalletBuy');
     });
 
     it('Should navigate to AddRemoveSavings', () => {
@@ -66,7 +66,7 @@ describe('Should render HomeScreen', () => {
 
       fireEvent.press(getByTestId('home-savings-add-remove-button'));
 
-      expect(navigation.navigate).toBeCalledWith('AddRemoveSavings', { from: 'savings' });
+      expect(navigation.navigate).toBeCalledWith('AddRemoveSavings');
     });
 
     it('Should navigate to SavingsBuy', () => {
@@ -74,7 +74,7 @@ describe('Should render HomeScreen', () => {
 
       fireEvent.press(getByTestId('home-savings-buy-button'));
 
-      expect(navigation.navigate).toBeCalledWith('SavingsBuy', { isWallet: false });
+      expect(navigation.navigate).toBeCalledWith('SavingsBuy');
     });
 
     it('Should navigate to WishesNav', () => {

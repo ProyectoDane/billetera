@@ -5,14 +5,6 @@ import SvgPiggyBank from '../HomeScreen/SvgPiggyBank';
 import { useSavingsMoney } from '../../../context/MoneyContext';
 
 export default function MySavings() {
-  const { totalMoneySavings, initialBillsMoneySavings, initialCoinsMoneySavings } = useSavingsMoney();
-  return (
-    <HoldingsScreen
-      total={totalMoneySavings}
-      allBills={initialBillsMoneySavings}
-      allCoins={initialCoinsMoneySavings}
-      Icon={SvgPiggyBank}
-      label="En ahorros"
-    />
-  );
+  const { total, bills, coins } = useSavingsMoney();
+  return <HoldingsScreen total={total} allBills={bills} allCoins={coins} Icon={SvgPiggyBank} label="En ahorros" />;
 }

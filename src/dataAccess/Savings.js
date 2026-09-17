@@ -1,7 +1,6 @@
-import { createHoldingAccess } from './moneyHolding';
-import { HOLDING_KIND } from '../db/schema';
+import { HOLDINGS, holdingsAccess } from './holdings';
 
-const saving = createHoldingAccess(HOLDING_KIND.SAVING);
+const saving = holdingsAccess[HOLDINGS.SAVINGS];
 
 export const getDineroSaving = saving.getDinero;
 export const insertMoneyToSaving = saving.insertDinero;

@@ -1,7 +1,6 @@
-import { createHoldingAccess } from './moneyHolding';
-import { HOLDING_KIND } from '../db/schema';
+import { HOLDINGS, holdingsAccess } from './holdings';
 
-const wallet = createHoldingAccess(HOLDING_KIND.WALLET);
+const wallet = holdingsAccess[HOLDINGS.WALLET];
 
 export const getDineroWallet = wallet.getDinero;
 export const insertMoneyToWallet = wallet.insertDinero;

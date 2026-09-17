@@ -15,7 +15,7 @@ import ItemWishDone from './ItemWishDone';
 import { useSavingsMoney } from '../../../../../context/MoneyContext';
 
 const ItemWish = ({ name, value, wishId, testID, icon, done, onChange }) => {
-  const { totalMoneySavings } = useSavingsMoney();
+  const { total: totalMoneySavings } = useSavingsMoney();
 
   const progress = totalMoneySavings ? totalMoneySavings / value : 0;
   const missingMoney = value - totalMoneySavings < 0 ? 0 : value - totalMoneySavings;

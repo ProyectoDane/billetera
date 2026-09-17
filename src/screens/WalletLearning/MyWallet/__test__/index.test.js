@@ -4,7 +4,7 @@ import MyWallet from '../index';
 
 describe('Should render MyWallet screen', () => {
   it('Should render the total wallet amount', () => {
-    const { getByText } = render(MyWallet, { totalMoneyWallet: 1000 });
+    const { getByText } = render(MyWallet, { wallet: { total: 1000 } });
 
     expect(getByText('En billetera')).toBeTruthy();
     expect(getByText(/1000/)).toBeTruthy();
@@ -13,10 +13,7 @@ describe('Should render MyWallet screen', () => {
   it('Should render bills and coins totals when there is money with quantity', () => {
     const bills = [{ id: 1, amount: 100, quantity: 2 }];
     const coins = [{ id: 2, amount: 5, quantity: 3 }];
-    const { getByText, getAllByText } = render(MyWallet, {
-      initialBillsMoneyWallet: bills,
-      initialCoinsMoneyWallet: coins,
-    });
+    const { getByText, getAllByText } = render(MyWallet, { wallet: { bills, coins: coins } });
 
     expect(getByText('Billetes')).toBeTruthy();
     expect(getByText('Monedas')).toBeTruthy();
@@ -27,10 +24,7 @@ describe('Should render MyWallet screen', () => {
 
   it('Should render zero totals when there is no money with quantity', () => {
     const bills = [{ id: 1, amount: 100, quantity: 0 }];
-    const { getAllByText } = render(MyWallet, {
-      initialBillsMoneyWallet: bills,
-      initialCoinsMoneyWallet: [],
-    });
+    const { getAllByText } = render(MyWallet, { wallet: { bills, coins: [] } });
 
     expect(getAllByText('$0').length).toBeGreaterThan(0);
   });

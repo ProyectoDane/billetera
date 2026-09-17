@@ -46,11 +46,10 @@ import About from '../../screens/WalletLearning/About/About';
 import Information from '../../screens/WalletLearning/Information';
 import WishesFulfilled from '../../screens/WalletLearning/WishesFulfilled';
 import NavTitle from '../../components/NavTitle';
-import WalletBuy from '../../screens/WalletLearning/Buy/WalletBuy';
-import SavingsBuy from '../../screens/WalletLearning/Buy/SavingsBuy';
-import SavingsManualPayment from '../../screens/WalletLearning/AddRemove/SavingsManualPayment';
-import { AddRemoveWallet, AddRemoveSavings } from '../../screens/WalletLearning/AddRemove/AddRemoveMoneyV2';
-import WalletManualPayment from '../../screens/WalletLearning/AddRemove/WalletManualPayment/WalletManualPayment';
+import BuyScreen from '../../screens/WalletLearning/Buy/BuyScreen';
+import AddRemoveScreen from '../../screens/WalletLearning/AddRemove/AddRemoveScreen';
+import ManualPaymentScreen from '../../screens/WalletLearning/AddRemove/ManualPaymentScreen';
+import { HOLDINGS } from '../../dataAccess/holdings';
 import Onboarding from '../../screens/WalletLearning/Onboarding';
 
 import SvgChevron from '../../components/Card/SvgChevron';
@@ -339,42 +338,48 @@ const HomeNavigation = () => {
       />
       <HomeStack.Screen
         name={SCREEN_NAME.WALLET_BUY}
-        component={WalletBuy}
+        component={BuyScreen}
+        initialParams={{ kind: HOLDINGS.WALLET }}
         options={{
           headerTitle: () => <NavTitle title={NAVIGATION_TITLE.WALLET_BUY} iconName={'wallet'} />,
         }}
       />
       <HomeStack.Screen
         name={SCREEN_NAME.SAVINGS_BUY}
-        component={SavingsBuy}
+        component={BuyScreen}
+        initialParams={{ kind: HOLDINGS.SAVINGS }}
         options={{
           headerTitle: () => <NavTitle title={NAVIGATION_TITLE.SAVINGS_BUY} iconName={'piggy-bank'} />,
         }}
       />
       <HomeStack.Screen
         name={SCREEN_NAME.ADD_REMOVE}
-        component={MoneyTab}
+        component={AddRemoveScreen}
+        initialParams={{ kind: HOLDINGS.WALLET }}
         options={{
           headerTitle: () => <NavTitle title={NAVIGATION_TITLE.ADD_REMOVE_WALLET} iconName={'wallet'} />,
         }}
       />
       <HomeStack.Screen
         name={SCREEN_NAME.ADD_REMOVE_SAVINGS}
-        component={MoneyTabSavings}
+        component={AddRemoveScreen}
+        initialParams={{ kind: HOLDINGS.SAVINGS }}
         options={{
           headerTitle: () => <NavTitle title={NAVIGATION_TITLE.ADD_REMOVE_SAVINGS} iconName={'piggy-bank'} />,
         }}
       />
       <HomeStack.Screen
         name={SCREEN_NAME.WALLET_MANUAL_PAYMENT}
-        component={ManualMoneyTab}
+        component={ManualPaymentScreen}
+        initialParams={{ kind: HOLDINGS.WALLET }}
         options={{
           headerTitle: () => <NavTitle title={NAVIGATION_TITLE.WALLET_MANUAL_PAYMENT} iconName={'wallet'} />,
         }}
       />
       <HomeStack.Screen
         name={SCREEN_NAME.SAVINGS_MANUAL_PAYMENT}
-        component={ManualMoneyTabSavings}
+        component={ManualPaymentScreen}
+        initialParams={{ kind: HOLDINGS.SAVINGS }}
         options={{
           headerTitle: () => <NavTitle title={NAVIGATION_TITLE.SAVINGS_MANUAL_PAYMENT}  iconName={'piggy-bank'} />,
         }}
@@ -460,14 +465,6 @@ const MyWishesNavigation = () => (
     />
   </MyWishesStack.Navigator>
 );
-
-const ManualMoneyTab = ({ navigation }) => <WalletManualPayment navigation={navigation} />;
-
-const ManualMoneyTabSavings = ({ navigation }) => <SavingsManualPayment navigation={navigation} />;
-
-const MoneyTab = ({ navigation }) => <AddRemoveWallet navigation={navigation} />;
-
-const MoneyTabSavings = ({ navigation }) => <AddRemoveSavings navigation={navigation} />;
 
 const InformationNavigation = () => (
   <InformationStack.Navigator

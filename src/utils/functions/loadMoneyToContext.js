@@ -1,9 +1,6 @@
 import { getBills, getCoins } from '../../dataAccess/Money';
-import { getDineroWallet } from '../../dataAccess/Wallet';
-import { getDineroSaving } from '../../dataAccess/Savings';
-
-const sumHoldings = (holdings) =>
-  holdings.reduce((total, { amount, quantity }) => total + amount * quantity, 0);
+import { HOLDINGS, holdingsAccess } from '../../dataAccess/holdings';
+import { sumHoldings } from './diffHoldings';
 
 const mergeQuantities = (denominations, holdings) => {
   const quantityByMoneyId = new Map(holdings.map(({ moneyId, quantity }) => [moneyId, quantity]));
@@ -14,24 +11,23 @@ const mergeQuantities = (denominations, holdings) => {
   }));
 };
 
+const toSnapshot = (bills, coins, holdings = []) => ({
+  bills: mergeQuantities(bills, holdings),
+  coins: mergeQuantities(coins, holdings),
+  total: sumHoldings(holdings),
+});
+
 async function getMoney(userId) {
   const [bills, coins, wallet, savings] = await Promise.all([
     getBills(),
     getCoins(),
-    getDineroWallet(userId),
-    getDineroSaving(userId),
+    holdingsAccess[HOLDINGS.WALLET].getDinero(userId),
+    holdingsAccess[HOLDINGS.SAVINGS].getDinero(userId),
   ]);
 
-  const moneyWallet = wallet ?? [];
-  const moneySavings = savings ?? [];
-
   return {
-    totalBilletesWallet: mergeQuantities(bills, moneyWallet),
-    totalCoinsWallet: mergeQuantities(coins, moneyWallet),
-    totalBilletesSavings: mergeQuantities(bills, moneySavings),
-    totalCoinsSavings: mergeQuantities(coins, moneySavings),
-    totalWallet: sumHoldings(moneyWallet),
-    totalSavings: sumHoldings(moneySavings),
+    wallet: toSnapshot(bills, coins, wallet ?? []),
+    savings: toSnapshot(bills, coins, savings ?? []),
   };
 }
 

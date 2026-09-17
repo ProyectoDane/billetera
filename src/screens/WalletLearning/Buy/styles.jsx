@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, radii, shadows, spacing, typography } from '../../../../theme';
+import { colors, radii, shadows, spacing, typography } from '../../../theme';
 
 export const styles = StyleSheet.create({
   screen: {
