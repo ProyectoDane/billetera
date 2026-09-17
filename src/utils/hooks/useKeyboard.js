@@ -1,5 +1,5 @@
-import {useEffect, useState} from 'react';
-import {Keyboard} from 'react-native';
+import { useEffect, useState } from 'react';
+import { Keyboard } from 'react-native';
 
 const emptyCoordinates = Object.freeze({
   screenX: 0,
@@ -18,20 +18,20 @@ export function useKeyboard() {
   const [keyboardHeight, setKeyboardHeight] = useState(0);
 
   const handleKeyboardWillShow = (e) => {
-    setCoordinates({start: e.startCoordinates, end: e.endCoordinates});
+    setCoordinates({ start: e.startCoordinates, end: e.endCoordinates });
   };
   const handleKeyboardDidShow = (e) => {
     setShown(true);
-    setCoordinates({start: e.startCoordinates, end: e.endCoordinates});
+    setCoordinates({ start: e.startCoordinates, end: e.endCoordinates });
     setKeyboardHeight(e.endCoordinates.height);
   };
   const handleKeyboardWillHide = (e) => {
-    setCoordinates({start: e.startCoordinates, end: e.endCoordinates});
+    setCoordinates({ start: e.startCoordinates, end: e.endCoordinates });
   };
   const handleKeyboardDidHide = (e) => {
     setShown(false);
     if (e) {
-      setCoordinates({start: e.startCoordinates, end: e.endCoordinates});
+      setCoordinates({ start: e.startCoordinates, end: e.endCoordinates });
     } else {
       setCoordinates(initialValue);
       setKeyboardHeight(0);

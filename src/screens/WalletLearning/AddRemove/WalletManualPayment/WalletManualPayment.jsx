@@ -1,18 +1,18 @@
-import React, {useContext} from 'react';
-import {SCREEN_NAME} from '../../../../constants';
-import {formatNum} from '../../../../utils/functions/formatNum';
-import {toastNotification} from '../../../../utils/functions/toastNotifcation';
-import {ManualPaymentContext} from '../ManualPaymentContext';
-import {innerSaveManualPayment} from '../utils';
+import React, { useContext } from 'react';
+import { SCREEN_NAME } from '../../../../constants';
+import { formatNum } from '../../../../utils/functions/formatNum';
+import { toastNotification } from '../../../../utils/functions/toastNotifcation';
+import { ManualPaymentContext } from '../ManualPaymentContext';
+import { innerSaveManualPayment } from '../utils';
 import ManualPayment from '../ManualPaymentV2/ManualPayment';
 import { useWalletMoney, useUser, useMoneyActions } from '../../../../context/MoneyContext';
 
-export default function WalletManualPayment({navigation}) {
+export default function WalletManualPayment({ navigation }) {
   const { actualBills, setActualBills, actualCoins, setActualCoins, totalMoneyWallet: initialTotal, setActualMoneyWallet: setActualTotal, initialBillsMoneyWallet: initialBills, initialCoinsMoneyWallet: initialCoins } = useWalletMoney();
   const { currentUser } = useUser();
   const { waitRefresh } = useMoneyActions();
 
-  const {totalPaymentWallet, setTotalPaymentWallet} = useContext(ManualPaymentContext);
+  const { totalPaymentWallet, setTotalPaymentWallet } = useContext(ManualPaymentContext);
 
   const handleSave = async () => {
     await innerSaveManualPayment(currentUser.id, initialCoins, actualCoins, initialBills, actualBills);

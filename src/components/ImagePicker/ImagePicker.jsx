@@ -1,13 +1,13 @@
 import React from 'react';
-import {View, Alert, useWindowDimensions, Text} from 'react-native';
+import { View, Alert, useWindowDimensions, Text } from 'react-native';
 import * as ImagePickerExpo from 'expo-image-picker';
 
 import IconButton from '../IconButton';
 
-import {colors, labels} from '../../constants';
-import {styles} from './styles';
+import { colors, labels } from '../../constants';
+import { styles } from './styles';
 
-const ImagePicker = ({setImage}) => {
+const ImagePicker = ({ setImage }) => {
   const pickImage = async () => {
     const permission =
             await ImagePickerExpo.requestMediaLibraryPermissionsAsync();
@@ -46,8 +46,8 @@ const ImagePicker = ({setImage}) => {
   const size = useWindowDimensions().width > 360 ? 32 : 24;
 
   return (
-    <View style={{marginTop: 20}}>
-      <View style={{alignSelf: 'center'}}><Text>CAMBIAR LA IMAGEN</Text></View>
+    <View style={{ marginTop: 20 }}>
+      <View style={{ alignSelf: 'center' }}><Text>CAMBIAR LA IMAGEN</Text></View>
       <View
         style={{
           flexDirection: 'row',

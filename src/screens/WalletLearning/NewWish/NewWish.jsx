@@ -1,21 +1,21 @@
-import React, {useEffect, useRef, useState} from 'react';
-import {Keyboard, Text, TouchableWithoutFeedback, View} from 'react-native';
-import {FormProvider, useForm} from 'react-hook-form';
-import {yupResolver} from '@hookform/resolvers/yup';
+import React, { useEffect, useRef, useState } from 'react';
+import { Keyboard, Text, TouchableWithoutFeedback, View } from 'react-native';
+import { FormProvider, useForm } from 'react-hook-form';
+import { yupResolver } from '@hookform/resolvers/yup';
 
 import InputText from '../../../components/InputText';
 import Layout from '../../../components/Layout';
 import SingleButton from '../../../components/SingleButton';
 import IconCarousel from '../../../components/IconCarousel';
 
-import {styles} from './styles';
-import {WishSchema} from '../../../validations/FormSchemas';
-import {insertWish, updateWish} from '../../../dataAccess/Wish';
-import {Wish} from '../../../models/Wish';
-import {colors, NAVIGATION_TITLE } from '../../../constants';
-import {toastNotification} from '../../../utils/functions/toastNotifcation';
-import {useCarousel} from '../../../components/IconCarousel/hooks/useCarousel';
-import {whishesList} from '../../../mockData/deseos';
+import { styles } from './styles';
+import { WishSchema } from '../../../validations/FormSchemas';
+import { insertWish, updateWish } from '../../../dataAccess/Wish';
+import { Wish } from '../../../models/Wish';
+import { colors, NAVIGATION_TITLE } from '../../../constants';
+import { toastNotification } from '../../../utils/functions/toastNotifcation';
+import { useCarousel } from '../../../components/IconCarousel/hooks/useCarousel';
+import { whishesList } from '../../../mockData/deseos';
 import { useKeyboard } from '../../../utils/hooks/useKeyboard';
 import { ScrollView } from 'react-native-gesture-handler';
 
@@ -25,7 +25,7 @@ const NuevoDeseo = ({ navigation, route }) => {
   const scrollRef = useRef();
   const [isLoading, setIsLoading] = useState(false);
   const { item, nextStep, prevStep } = useCarousel(icons);
-  const {keyboardHeight, keyboardShown} = useKeyboard();
+  const { keyboardHeight, keyboardShown } = useKeyboard();
   const isKeyboardAnnoying = keyboardShown && keyboardHeight > 190 && keyboardHeight < 290;
 
   const methods = useForm({
@@ -80,12 +80,12 @@ const NuevoDeseo = ({ navigation, route }) => {
   return (
     <Layout>
       <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
-        <View style={{...styles.newWishContainer}}>
+        <View style={{ ...styles.newWishContainer }}>
           <View style={{
             flexBasis: 400,
             flexGrow: 1,
           }}>
-            <ScrollView ref={scrollRef} contentContainerStyle={{paddingBottom: isKeyboardAnnoying ? 100 : 0}}>
+            <ScrollView ref={scrollRef} contentContainerStyle={{ paddingBottom: isKeyboardAnnoying ? 100 : 0 }}>
               <View style={styles.card}>
                 <Text style={styles.title}>ELEGIR ICONO</Text>
                 <FormProvider {...methods}>

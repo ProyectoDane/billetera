@@ -1,15 +1,15 @@
-import React, {useCallback, useEffect, useMemo, useState} from 'react';
-import {colors} from '../../../../constants';
-import {formatNum} from '../../../../utils/functions/formatNum';
-import {SceneMap, TabBar, TabView} from 'react-native-tab-view';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { colors } from '../../../../constants';
+import { formatNum } from '../../../../utils/functions/formatNum';
+import { SceneMap, TabBar, TabView } from 'react-native-tab-view';
 import AddRemoveMoney from '../AddRemoveMoneyV2/AddRemoveMoney';
-import {styles as commonStyles} from '../commonAddRemoveStyles';
-import {default as cardStyles} from '../../../../components/Card/styles';
-import {styles as itemWishStyles} from '../../MyWishes/components/ItemWish/styles';
-import {bottomButtonContainer, shadow} from '../../../../constants/styles';
+import { styles as commonStyles } from '../commonAddRemoveStyles';
+import { default as cardStyles } from '../../../../components/Card/styles';
+import { styles as itemWishStyles } from '../../MyWishes/components/ItemWish/styles';
+import { bottomButtonContainer, shadow } from '../../../../constants/styles';
 import SingleButton from '../../../../components/SingleButton';
-import {View, Text, useWindowDimensions} from 'react-native';
-import {SafeAreaView} from 'react-native-safe-area-context';
+import { View, Text, useWindowDimensions } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import SvgCash from '../../MyWallet/SvgCash';
 import SvgBills from '../../MyWallet/SvgBills';
 
@@ -30,8 +30,8 @@ export default function ManualPayment({
   const [totalFreeze] = useState(() => totalPayment);
   const [index, setIndex] = useState(0);
   const [routes] = useState([
-    {key: 'first', title: 'BILLETES'},
-    {key: 'second', title: 'MONEDAS'},
+    { key: 'first', title: 'BILLETES' },
+    { key: 'second', title: 'MONEDAS' },
   ]);
 
   const handleSave = async () => {
@@ -72,7 +72,7 @@ export default function ManualPayment({
     [initialTotal],
   );
 
-  const svgTabicon = {width: 30, aspectRatio: 1 / 1, marginRight: 0};
+  const svgTabicon = { width: 30, aspectRatio: 1 / 1, marginRight: 0 };
 
   const getTabBarIcon = useMemo(
     () =>
@@ -84,7 +84,7 @@ export default function ManualPayment({
   );
 
   return (
-    <SafeAreaView style={{flex: 1}} edges={['bottom', 'left', 'right']}>
+    <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
       <View
         style={{
           ...cardStyles.card,
@@ -95,39 +95,39 @@ export default function ManualPayment({
           ...shadow,
         }}
       >
-        <View style={{...itemWishStyles.itemTextRow, flex: undefined, flexGrow: 0, flexBasis: 'auto'}}>
-          <Text style={{...itemWishStyles.itemLabel}}>TOTAL</Text>
-          <Text style={{...itemWishStyles.valueItem}}>{formatNum(totalFreeze)}</Text>
+        <View style={{ ...itemWishStyles.itemTextRow, flex: undefined, flexGrow: 0, flexBasis: 'auto' }}>
+          <Text style={{ ...itemWishStyles.itemLabel }}>TOTAL</Text>
+          <Text style={{ ...itemWishStyles.valueItem }}>{formatNum(totalFreeze)}</Text>
         </View>
         {totalPayment > 0 ? (
-          <View style={{...itemWishStyles.itemTextRow, flex: undefined, flexGrow: 0, flexBasis: 'auto'}}>
-            <Text style={{...itemWishStyles.itemLabel}}>TE FALTA PAGAR</Text>
-            <Text style={{...itemWishStyles.valueItem}}>{formatNum(totalPayment)}</Text>
+          <View style={{ ...itemWishStyles.itemTextRow, flex: undefined, flexGrow: 0, flexBasis: 'auto' }}>
+            <Text style={{ ...itemWishStyles.itemLabel }}>TE FALTA PAGAR</Text>
+            <Text style={{ ...itemWishStyles.valueItem }}>{formatNum(totalPayment)}</Text>
           </View>
         ) : totalPayment === 0 ? (
-          <View style={{...itemWishStyles.itemTextRow, flex: undefined, flexGrow: 0, flexBasis: 'auto'}}>
-            <Text style={{...itemWishStyles.itemLabel}}>PAGASTE JUSTO</Text>
+          <View style={{ ...itemWishStyles.itemTextRow, flex: undefined, flexGrow: 0, flexBasis: 'auto' }}>
+            <Text style={{ ...itemWishStyles.itemLabel }}>PAGASTE JUSTO</Text>
           </View>
         ) : (
-          <View style={{...itemWishStyles.itemTextRow, flex: undefined, flexGrow: 0, flexBasis: 'auto'}}>
-            <Text style={{...itemWishStyles.itemLabel}}>TU VUELTO ES </Text>
-            <Text style={{...itemWishStyles.valueItem, ...itemWishStyles.valueItemSpecial}}>
+          <View style={{ ...itemWishStyles.itemTextRow, flex: undefined, flexGrow: 0, flexBasis: 'auto' }}>
+            <Text style={{ ...itemWishStyles.itemLabel }}>TU VUELTO ES </Text>
+            <Text style={{ ...itemWishStyles.valueItem, ...itemWishStyles.valueItemSpecial }}>
               {formatNum(Math.abs(totalPayment))}
             </Text>
           </View>
         )}
       </View>
-      <View style={{...cardStyles.card, ...shadow, flex: 15, margin: 10, width: 'auto', flexGrow: 1}}>
+      <View style={{ ...cardStyles.card, ...shadow, flex: 15, margin: 10, width: 'auto', flexGrow: 1 }}>
         <TabView
-          navigationState={{index, routes}}
+          navigationState={{ index, routes }}
           renderScene={renderScene}
           onIndexChange={setIndex}
-          initialLayout={{width: layout.width}}
+          initialLayout={{ width: layout.width }}
           renderTabBar={(props) => (
             <TabBar
               {...props}
               indicatorStyle={commonStyles.indicatorStyle}
-              style={{backgroundColor: colors.white}}
+              style={{ backgroundColor: colors.white }}
               renderIcon={getTabBarIcon}
               tabStyle={commonStyles.tabStyle}
               labelStyle={commonStyles.tabLabel}
@@ -137,7 +137,7 @@ export default function ManualPayment({
           )}
         />
       </View>
-      <View style={{...bottomButtonContainer, flexBasis: 130, paddingBottom: 40, paddingTop: 15}}>
+      <View style={{ ...bottomButtonContainer, flexBasis: 130, paddingBottom: 40, paddingTop: 15 }}>
         <SingleButton
           icon="money-bill-wave"
           sizeIcon={22}

@@ -1,6 +1,6 @@
 import React from 'react';
-import {StatusBar, Text, useWindowDimensions} from 'react-native';
-import {SafeAreaView} from 'react-native-safe-area-context';
+import { StatusBar, Text, useWindowDimensions } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import OnboardSlide from '../../../components/OnboardSlide';
 
@@ -10,7 +10,7 @@ import styles from './styles';
 import Pic01 from './assets/pic01.svg';
 import Pic02 from './assets/pic02.svg';
 import Pic03 from './assets/pic03.svg';
-import {FontAwesome5} from '@expo/vector-icons';
+import { FontAwesome5 } from '@expo/vector-icons';
 
 const Onboarding = (props) => {
   const screenWidth = useWindowDimensions().width * 0.66;

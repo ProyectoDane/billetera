@@ -17,7 +17,7 @@ const QRStep1 = () => (
     <Text style={styles.instructionText}>
       TOCÁ BOTÓN QR.{'\n'}APUNTÁ TU CELULAR AL QR.
     </Text>
-    <View style={[styles.illustrationContainer, {marginTop: 40}]} >
+    <View style={[styles.illustrationContainer, { marginTop: 40 }]} >
       <QRStep1SVG  />
     </View>
   </View>
@@ -28,7 +28,7 @@ const QRStep2 = () => (
     <Text style={styles.instructionText}>
       REVISÁ O ESCRIBÍ EL PRECIO.
     </Text>
-    <View style={[styles.illustrationContainer, {marginTop: 20}]}>
+    <View style={[styles.illustrationContainer, { marginTop: 20 }]}>
       <QRStep2SVG width={328} height={326} />
     </View>
   </View>
@@ -39,7 +39,7 @@ const QRStep3 = () => (
     <Text style={styles.instructionText}>
       ELEGÍ CÓMO PAGAR.{'\n'}APRETÁ EL BOTÓN CONFIRMAR.
     </Text>
-    <View style={[styles.illustrationContainer, {marginTop: 16}]  }>
+    <View style={[styles.illustrationContainer, { marginTop: 16 }]  }>
       <QRStep3SVG width={326} height={306} />
     </View>
   </View>

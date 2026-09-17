@@ -3,7 +3,7 @@ import { FontAwesome5 } from '@expo/vector-icons';
 
 import { colors } from '../../../../../constants';
 
-const IconContainer = ({iconName = 'bicycle'}) => (
+const IconContainer = ({ iconName = 'bicycle' }) => (
   <View style={styles.container}>
     <FontAwesome5 name={iconName} size={25} color={colors.primary} />
   </View>

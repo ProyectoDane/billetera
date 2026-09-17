@@ -1,11 +1,11 @@
-import React, {useCallback, useState} from 'react';
-import {ScrollView, Text, View} from 'react-native';
+import React, { useCallback, useState } from 'react';
+import { ScrollView, Text, View } from 'react-native';
 import { AddRemoveMoneyItem } from './AddRemoveMoneyItem';
-import {colors} from '../../../../constants';
+import { colors } from '../../../../constants';
 
-const AddRemoveMoney = ({money, setActual, setTotal, isPayment = false, kind = 'bills'}) => {
+const AddRemoveMoney = ({ money, setActual, setTotal, isPayment = false, kind = 'bills' }) => {
   const moneyItems = isPayment ? money.filter((i) => i.quantity > 0) : money;
-  const moneyDict = money.reduce((dict, {image, quantity}) => {
+  const moneyDict = money.reduce((dict, { image, quantity }) => {
     dict[image] = isPayment ? 0 : quantity;
     return dict;
   }, {});
@@ -20,10 +20,10 @@ const AddRemoveMoney = ({money, setActual, setTotal, isPayment = false, kind = '
 
   const handleAdd = useCallback(
     (key, amount) => {
-      setMoneyMap((prevMoney) => ({...prevMoney, [key]: prevMoney[key] + 1}));
+      setMoneyMap((prevMoney) => ({ ...prevMoney, [key]: prevMoney[key] + 1 }));
       setActual((prevMoney) =>
         prevMoney.map((item) =>
-          item.image === key ? {...item, quantity: item.quantity + (isPayment ? -1 : 1)} : item,
+          item.image === key ? { ...item, quantity: item.quantity + (isPayment ? -1 : 1) } : item,
         ),
       );
       setTotal((prevTotal) => prevTotal + (isPayment ? -amount : amount));
@@ -33,10 +33,10 @@ const AddRemoveMoney = ({money, setActual, setTotal, isPayment = false, kind = '
 
   const handleSub = useCallback(
     (key, amount) => {
-      setMoneyMap((prevMoney) => ({...prevMoney, [key]: prevMoney[key] - 1}));
+      setMoneyMap((prevMoney) => ({ ...prevMoney, [key]: prevMoney[key] - 1 }));
       setActual((prevMoney) =>
         prevMoney.map((item) =>
-          item.image === key ? {...item, quantity: item.quantity + (isPayment ? 1 : -1)} : item,
+          item.image === key ? { ...item, quantity: item.quantity + (isPayment ? 1 : -1) } : item,
         ),
       );
       setTotal((prevTotal) => prevTotal + (isPayment ? amount : -amount));
@@ -48,7 +48,7 @@ const AddRemoveMoney = ({money, setActual, setTotal, isPayment = false, kind = '
 
   return (
     <View>
-      <ScrollView contentContainerStyle={{paddingVertical: 10, paddingHorizontal: 10}}>
+      <ScrollView contentContainerStyle={{ paddingVertical: 10, paddingHorizontal: 10 }}>
         {moneyItems.map((item) => {
           return (
             <AddRemoveMoneyItem
@@ -64,8 +64,8 @@ const AddRemoveMoney = ({money, setActual, setTotal, isPayment = false, kind = '
           );
         })}
         {moneyItems.length === 0 ? (
-          <View style={{marginTop: 20}}>
-            <Text style={{width: '100%', textAlign: 'center', color: colors.newBlack}}>NO TENES {kindAsText}</Text>
+          <View style={{ marginTop: 20 }}>
+            <Text style={{ width: '100%', textAlign: 'center', color: colors.newBlack }}>NO TENES {kindAsText}</Text>
           </View>
         ) : null}
       </ScrollView>

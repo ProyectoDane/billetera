@@ -1,25 +1,25 @@
 import React from 'react';
-import {Text, View} from 'react-native';
+import { Text, View } from 'react-native';
 
 import Layout from '../../../components/Layout';
-import {colors, SCREEN_NAME} from '../../../constants';
+import { colors, SCREEN_NAME } from '../../../constants';
 
-import {styles} from './styles';
+import { styles } from './styles';
 import Card from '../../../components/Card/Card';
 import CardSection from '../../../components/Card/CardSection';
-import {FontAwesome5} from '@expo/vector-icons';
+import { FontAwesome5 } from '@expo/vector-icons';
 import CardText from '../../../components/Card/CardText';
-import {styles as WalletStyles} from '../MyWallet/styles';
-import {styles as WhisestStyles} from '../WishesHome/styles';
+import { styles as WalletStyles } from '../MyWallet/styles';
+import { styles as WhisestStyles } from '../WishesHome/styles';
 const pkg = require('../../../../app.json');
 
-const flexrow = {flex: 1, flexDirection: 'row', alignItems: 'center'};
-const Information = ({navigation}) => {
+const flexrow = { flex: 1, flexDirection: 'row', alignItems: 'center' };
+const Information = ({ navigation }) => {
   return (
     <Layout>
       <View style={styles.container}>
         <View style={WalletStyles.container}>
-          <Card containerStyle={{flex: 1}}>
+          <Card containerStyle={{ flex: 1 }}>
             <CardSection
               onPress={() => navigation.navigate(SCREEN_NAME.ABOUT)}>
               <View style={flexrow}>
@@ -36,7 +36,7 @@ const Information = ({navigation}) => {
           </Card>
         </View>
         <View style={WalletStyles.container}>
-          <Card containerStyle={{flex: 1}}>
+          <Card containerStyle={{ flex: 1 }}>
             <CardSection
               onPress={() => navigation.navigate(SCREEN_NAME.SURVEY)}>
               <View style={flexrow}>
@@ -53,7 +53,7 @@ const Information = ({navigation}) => {
           </Card>
         </View>
         <View style={WalletStyles.container}>
-          <Card containerStyle={{flex: 1}}>
+          <Card containerStyle={{ flex: 1 }}>
             <CardSection
               onPress={() => navigation.navigate(SCREEN_NAME.ONBOARDING_NAV)}>
               <View style={flexrow}>
@@ -69,7 +69,7 @@ const Information = ({navigation}) => {
             </CardSection>
           </Card>
         </View>
-        <View style={{...styles.container, paddingHorizontal: 15}}>
+        <View style={{ ...styles.container, paddingHorizontal: 15 }}>
           <Text>Versión de la app: {pkg.expo.version}</Text>
         </View>
       </View>

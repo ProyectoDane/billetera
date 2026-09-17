@@ -1,16 +1,16 @@
-import React, {useEffect, useMemo, useState} from 'react';
-import {colors} from '../../../../constants';
+import React, { useEffect, useMemo, useState } from 'react';
+import { colors } from '../../../../constants';
 import SvgPiggyBank from '../../HomeScreen/SvgPiggyBank';
-import {Alert, View} from 'react-native';
-import {SafeAreaView} from 'react-native-safe-area-context';
-import {SceneMap, TabBar, TabView} from 'react-native-tab-view';
+import { Alert, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { SceneMap, TabBar, TabView } from 'react-native-tab-view';
 import AddRemoveMoney from './AddRemoveMoney';
 import SingleButton from '../../../../components/SingleButton';
-import {styles as myWishesStyles} from '../../MyWishes/styles';
-import {default as cardStyles} from '../../../../components/Card/styles';
-import {shadow} from '../../../../constants/styles';
-import {styles as WishesStyles} from '../../WishesHome/styles';
-import {styles as commonStyles} from '../commonAddRemoveStyles';
+import { styles as myWishesStyles } from '../../MyWishes/styles';
+import { default as cardStyles } from '../../../../components/Card/styles';
+import { shadow } from '../../../../constants/styles';
+import { styles as WishesStyles } from '../../WishesHome/styles';
+import { styles as commonStyles } from '../commonAddRemoveStyles';
 import Card from '../../../../components/Card/Card';
 import CardSection from '../../../../components/Card/CardSection';
 import CardText from '../../../../components/Card/CardText';
@@ -35,8 +35,8 @@ export default function AddRemove({
   const [isLoading, setIsLoading] = useState(false);
   const [index, setIndex] = useState(0);
   const [routes] = useState([
-    {key: 'first', title: 'BILLETES'},
-    {key: 'second', title: 'MONEDAS'},
+    { key: 'first', title: 'BILLETES' },
+    { key: 'second', title: 'MONEDAS' },
   ]);
 
   const handleSave = async () => {
@@ -77,9 +77,9 @@ export default function AddRemove({
     [initialTotal],
   );
 
-  const svgicon = {width: 58, aspectRatio: 1 / 1, marginRight: 12};
-  const svgTabicon = {width: 30, aspectRatio: 1 / 1, marginRight: 0};
-  const flexrow = {flex: 1, flexDirection: 'row', alignItems: 'center'};
+  const svgicon = { width: 58, aspectRatio: 1 / 1, marginRight: 12 };
+  const svgTabicon = { width: 30, aspectRatio: 1 / 1, marginRight: 0 };
+  const flexrow = { flex: 1, flexDirection: 'row', alignItems: 'center' };
 
   const getTabBarIcon = useMemo(
     () =>
@@ -91,8 +91,8 @@ export default function AddRemove({
   );
 
   return (
-    <SafeAreaView style={{flex: 1, justifyContent: 'center', flexBasis: 60}} edges={['bottom', 'left', 'right']}>
-      <Card containerStyle={{flex: 2, maxHeight: 100}}>
+    <SafeAreaView style={{ flex: 1, justifyContent: 'center', flexBasis: 60 }} edges={['bottom', 'left', 'right']}>
+      <Card containerStyle={{ flex: 2, maxHeight: 100 }}>
         <CardSection>
           <View style={flexrow}>
             {isWallet ? <SvgWallet style={svgicon} /> : <SvgPiggyBank style={svgicon} />}
@@ -101,9 +101,9 @@ export default function AddRemove({
           <Amount testID="add-remove-actual-total" align="flex-end">{actualTotal}</Amount>
         </CardSection>
       </Card>
-      <View style={{...cardStyles.card, ...shadow, flex: 5, margin: 10, width: 'auto'}}>
+      <View style={{ ...cardStyles.card, ...shadow, flex: 5, margin: 10, width: 'auto' }}>
         <TabView
-          navigationState={{index, routes}}
+          navigationState={{ index, routes }}
           renderScene={renderScene}
           onIndexChange={setIndex}
           renderTabBar={(props) => (
@@ -111,7 +111,7 @@ export default function AddRemove({
               {...props}
               pressColor={'transparent'}
               indicatorStyle={commonStyles.indicatorStyle}
-              style={{backgroundColor: colors.white, height: 55}}
+              style={{ backgroundColor: colors.white, height: 55 }}
               renderIcon={getTabBarIcon}
               tabStyle={commonStyles.tabStyle}
               labelStyle={commonStyles.tabLabel}
@@ -121,7 +121,7 @@ export default function AddRemove({
           )}
         />
       </View>
-      <View style={{...myWishesStyles.bottomButtonContainer, paddingVertical: 0}}>
+      <View style={{ ...myWishesStyles.bottomButtonContainer, paddingVertical: 0 }}>
         <SingleButton
           testID="add-remove-save-button"
           icon="money-bill-wave"
@@ -130,7 +130,7 @@ export default function AddRemove({
           isLoading={isLoading}
           disabled={!hasUnsavedChanges}
           onPress={handleSave}
-          style={{...WishesStyles.container, width: '100%', marginBottom: 10}}
+          style={{ ...WishesStyles.container, width: '100%', marginBottom: 10 }}
         />
       </View>
     </SafeAreaView>
@@ -144,8 +144,8 @@ export const promptAlert = (total, actual, onPress) => {
      Saldo actual: ${total}
      Saldo sin guardar: ${actual}`.toUpperCase(),
     [
-      {text: 'Quedarme aquí'.toUpperCase(), style: 'cancel', onPress: () => {}},
-      {text: 'Descartar'.toUpperCase(), style: 'destructive', onPress},
+      { text: 'Quedarme aquí'.toUpperCase(), style: 'cancel', onPress: () => {} },
+      { text: 'Descartar'.toUpperCase(), style: 'destructive', onPress },
     ],
   );
 };

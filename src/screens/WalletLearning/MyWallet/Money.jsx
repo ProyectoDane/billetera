@@ -9,12 +9,12 @@ export default function Money({ src, name }){
       <Text style={{
         position: 'absolute',
         zIndex: 10,
-        transform: [{translateX: 120}],
+        transform: [{ translateX: 120 }],
         fontWeight: 'bold',
         color: '#ffff0f',
         fontSize: 20,
         textShadowColor: 'black',
-        textShadowOffset: {width: 10, height: 2},
+        textShadowOffset: { width: 10, height: 2 },
         textShadowRadius: 30,
       }}
       >{name}</Text>

@@ -1,12 +1,12 @@
-import React, {useCallback, useEffect, useState} from 'react';
-import {View} from 'react-native';
+import React, { useCallback, useEffect, useState } from 'react';
+import { View } from 'react-native';
 import * as SplashScreen from 'expo-splash-screen';
-import {SafeAreaProvider} from 'react-native-safe-area-context';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import AppNavigation from './src/navigation/AppNavigation';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import {initialization} from './src/db/client';
-import {getUser} from './src/dataAccess/User';
+import { initialization } from './src/db/client';
+import { getUser } from './src/dataAccess/User';
 import { useUser, useMoneyActions } from './src/context/MoneyContext';
 
 // Keep the splash screen visible while we fetch resources

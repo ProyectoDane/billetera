@@ -1,4 +1,4 @@
-import {Alert} from 'react-native';
+import { Alert } from 'react-native';
 
 // Blocking native alerts, on purpose: floating toasts were not being noticed by
 // the users this app targets. See c8b690f, which moved bottom/3.5s toasts to
@@ -12,5 +12,5 @@ const TITLES = {
 };
 
 export const toastNotification = (message, type) => {
-  Alert.alert(TITLES[type] ?? null, message, [{text: 'OK'}]);
+  Alert.alert(TITLES[type] ?? null, message, [{ text: 'OK' }]);
 };

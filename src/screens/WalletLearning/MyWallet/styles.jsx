@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import {shadow} from '../../../constants/styles';
+import { shadow } from '../../../constants/styles';
 
 const shadow2 = {
   shadowColor: 'rgba(0, 0, 0, 0.5)',

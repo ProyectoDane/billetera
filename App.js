@@ -2,7 +2,7 @@ import React from 'react';
 import Root from './Root';
 
 import { MoneyProvider } from './src/context/MoneyContext';
-import {ManualPaymentProvider} from './src/screens/WalletLearning/AddRemove/ManualPaymentContext';
+import { ManualPaymentProvider } from './src/screens/WalletLearning/AddRemove/ManualPaymentContext';
 import ErrorBoundary from './src/components/ErrorBoundary/ErrorBoundary';
 //import * as ErrorRecovery from "expo-error-recovery";
 // import * as Sentry from 'sentry-expo';
@@ -35,7 +35,7 @@ const defaultErrorHandler = ErrorUtils.getGlobalHandler();
 
 // ErrorUtils.setGlobalHandler(globalErrorHandler);
 
-const App = ({exp}) => {
+const App = ({ exp }) => {
   return (
     <ErrorBoundary>
       <MoneyProvider>

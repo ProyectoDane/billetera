@@ -1,6 +1,6 @@
 import React from 'react';
 import { FlatList, Text, View, ActivityIndicator } from 'react-native';
-import {SafeAreaView} from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import ItemWish from '../MyWishes/components/ItemWish';
 

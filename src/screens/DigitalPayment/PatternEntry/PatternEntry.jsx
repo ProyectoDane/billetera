@@ -1,14 +1,14 @@
-import React, {useContext, useEffect, useRef, useState} from 'react';
-import {View, Text, StatusBar, Dimensions} from 'react-native';
-import {SafeAreaView} from 'react-native-safe-area-context';
-import {Gesture, GestureDetector} from 'react-native-gesture-handler';
-import {useSharedValue, runOnJS} from 'react-native-reanimated';
-import Svg, {Circle, Line} from 'react-native-svg';
+import React, { useContext, useEffect, useRef, useState } from 'react';
+import { View, Text, StatusBar, Dimensions } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { Gesture, GestureDetector } from 'react-native-gesture-handler';
+import { useSharedValue, runOnJS } from 'react-native-reanimated';
+import Svg, { Circle, Line } from 'react-native-svg';
 import Header from '../../../components/Header';
 import ActionButton from '../../../components/ActionButton';
 import CheckAnimation from '../../../components/CheckAnimation';
 import LockIcon from '../../../../assets/v2-raw/fi-rs-lock.svg';
-import {PracticeContext} from '../Practice/PracticeContext';
+import { PracticeContext } from '../Practice/PracticeContext';
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
 const gridSize = 3;
@@ -25,9 +25,9 @@ const MAX_ATTEMPTS = 3;
 const arraysEqual = (a, b) =>
   Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((v, i) => v === b[i]);
 
-const PatternEntry = ({navigation, route}) => {
+const PatternEntry = ({ navigation, route }) => {
   const mode = route?.params?.mode || 'learn';
-  const {pattern: storedPattern, setPattern: setStoredPattern} = useContext(PracticeContext);
+  const { pattern: storedPattern, setPattern: setStoredPattern } = useContext(PracticeContext);
 
   const [pattern, setPattern] = useState([]);
   const [isDrawing, setIsDrawing] = useState(false);
@@ -39,7 +39,7 @@ const PatternEntry = ({navigation, route}) => {
   const [showContinue, setShowContinue] = useState(false);
   const attemptsRef = useRef(0);
   const maxPatternLength = 9;
-  const dotPositions = Array.from({length: gridSize * gridSize}, (_, i) => {
+  const dotPositions = Array.from({ length: gridSize * gridSize }, (_, i) => {
     const row = Math.floor(i / gridSize);
     const col = i % gridSize;
     return {
@@ -73,7 +73,7 @@ const PatternEntry = ({navigation, route}) => {
       }
       attemptsRef.current += 1;
       if (attemptsRef.current >= MAX_ATTEMPTS) {
-        navigation.replace(SCREEN_NAME.PRACTICE_RESULT, {method: 'pattern', outcome: 'locked'});
+        navigation.replace(SCREEN_NAME.PRACTICE_RESULT, { method: 'pattern', outcome: 'locked' });
       } else {
         setError(true);
         setTimeout(() => {
@@ -124,7 +124,7 @@ const PatternEntry = ({navigation, route}) => {
           runOnJS(console.error)('[PatternGesture] runOnJS startPattern error', err);
         }
       }
-      runOnJS(setLastTouch)({x: locationX, y: locationY});
+      runOnJS(setLastTouch)({ x: locationX, y: locationY });
       lastSharedX.value = locationX;
       lastSharedY.value = locationY;
       runOnJS(setIsDrawing)(true);
@@ -207,7 +207,7 @@ const PatternEntry = ({navigation, route}) => {
       moveCounter.value += 1;
       if (found !== -1 || moveCounter.value % 3 === 0) {
         try {
-          runOnJS(setLastTouch)({x: locationX, y: locationY});
+          runOnJS(setLastTouch)({ x: locationX, y: locationY });
         } catch (err) {
           runOnJS(console.error)('[PatternGesture] runOnJS setLastTouch error', err);
         }
@@ -265,11 +265,11 @@ const PatternEntry = ({navigation, route}) => {
     // pasar a mode="verify" (ya está en el stack), así que limpiamos el
     // patrón dibujado para que la pantalla de verificación arranque en blanco.
     handleReset();
-    navigation.navigate(SCREEN_NAME.PATTERN_ENTRY, {mode: 'verify'});
+    navigation.navigate(SCREEN_NAME.PATTERN_ENTRY, { mode: 'verify' });
   };
   const handleCheckDone = () => setShowContinue(true);
   const handleGoToResult = () => {
-    navigation.replace(SCREEN_NAME.PRACTICE_RESULT, {method: 'pattern', outcome: 'success'});
+    navigation.replace(SCREEN_NAME.PRACTICE_RESULT, { method: 'pattern', outcome: 'success' });
   };
 
   const headerTitle = mode === 'define' ? 'CREAR PATRÓN' : 'INGRESAR PATRÓN';
@@ -277,7 +277,7 @@ const PatternEntry = ({navigation, route}) => {
 
   if (mode === 'verify' && verified) {
     return (
-      <SafeAreaView style={{flex: 1}} edges={['bottom', 'left', 'right']}>
+      <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
         <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
         <Header title={headerTitle} showBackButton={true} onBackPress={() => navigation.goBack()} />
         <View style={styles.container}>
@@ -301,7 +301,7 @@ const PatternEntry = ({navigation, route}) => {
   }
 
   return (
-    <SafeAreaView style={{flex: 1}} edges={['bottom', 'left', 'right']}>
+    <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
       <StatusBar barStyle="light-content" backgroundColor="#1f4183" />
       <Header title={headerTitle} showBackButton={true} onBackPress={() => navigation.goBack()} />
       <View style={styles.container}>

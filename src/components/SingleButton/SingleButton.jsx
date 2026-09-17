@@ -5,7 +5,7 @@ import Spinner from '../Spinner/Spinner';
 
 import { colors } from '../../constants';
 import { styles } from './styles';
-import {FontAwesome5} from '@expo/vector-icons';
+import { FontAwesome5 } from '@expo/vector-icons';
 
 const SingleButton = ({
   style,
@@ -28,9 +28,9 @@ const SingleButton = ({
       {isLoading ? (
         <Spinner color={colors.white} size={26} />
       ) : (
-        <View style={{flex: 1,
+        <View style={{ flex: 1,
           flexDirection: 'row',
-          alignContent: 'center'}}
+          alignContent: 'center' }}
         >
           <View style={styles.textContainer}>
             <FontAwesome5
@@ -40,7 +40,7 @@ const SingleButton = ({
               color={style.color ? style.color : colors.white}
             />
             {label? (
-              <Text style={{...styles.text, ...(style.color ? {color: style.color} : {})}}>{label}</Text>
+              <Text style={{ ...styles.text, ...(style.color ? { color: style.color } : {}) }}>{label}</Text>
             ):null}
           </View>
         </View>
