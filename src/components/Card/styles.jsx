@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors } from '../../theme';
+import { colors, typography } from '../../theme';
 
 const styles = StyleSheet.create({
   card: {
@@ -26,7 +26,6 @@ const styles = StyleSheet.create({
     flex: 1,
     flexDirection: 'column',
     justifyContent: 'space-around',
-    // backgroundColor: colors.success,
     // height: 300,
   },
   cardSection: {
@@ -34,7 +33,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     // width: '100%',
-    // backgroundColor: colors.danger,
   },
   cardActions: {
     flexDirection: 'row',
@@ -59,12 +57,12 @@ const styles = StyleSheet.create({
   },
   label: {
     color: colors.text,
-    fontSize: 14,
+    fontSize: typography.size.md,
     textTransform: 'uppercase',
   },
   amount: {
-    fontSize: 16,
-    fontWeight: 'bold',
+    fontSize: typography.size.lg,
+    fontWeight: typography.weight.bold,
     color: colors.highlight,
   },
   cardButtons: {

@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors } from '../../../theme';
+import { colors, typography } from '../../../theme';
 
 const styles = StyleSheet.create({
   container: {
@@ -42,14 +42,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   filterText: {
-    fontFamily: 'Roboto',
-    fontSize: 12,
-    fontWeight: '400',
+    fontFamily: typography.fontFamily,
+    fontSize: typography.size.sm,
+    fontWeight: typography.weight.regular,
     color: colors.brand,
     lineHeight: 14.0625,
   },
   filterTextSelected: {
-    fontWeight: '700',
+    fontWeight: typography.weight.bold,
   },
   textSection: {
     paddingHorizontal: 22,
@@ -57,16 +57,16 @@ const styles = StyleSheet.create({
     gap: 0,
   },
   title: {
-    fontFamily: 'Roboto',
-    fontSize: 14,
-    fontWeight: '700',
+    fontFamily: typography.fontFamily,
+    fontSize: typography.size.md,
+    fontWeight: typography.weight.bold,
     lineHeight: 24,
     color: colors.text,
   },
   description: {
-    fontFamily: 'Roboto',
-    fontSize: 14,
-    fontWeight: '400',
+    fontFamily: typography.fontFamily,
+    fontSize: typography.size.md,
+    fontWeight: typography.weight.regular,
     lineHeight: 24,
     color: colors.text,
   },
@@ -103,9 +103,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   illustrationPlaceholderText: {
-    fontFamily: 'Roboto',
-    fontSize: 14,
-    fontWeight: '400',
+    fontFamily: typography.fontFamily,
+    fontSize: typography.size.md,
+    fontWeight: typography.weight.regular,
     color: colors.brand,
     textAlign: 'center',
   },
@@ -119,9 +119,9 @@ const styles = StyleSheet.create({
     backgroundColor: colors.successSoft,
   },
   helpText: {
-    fontFamily: 'Roboto',
-    fontSize: 14,
-    fontWeight: '700',
+    fontFamily: typography.fontFamily,
+    fontSize: typography.size.md,
+    fontWeight: typography.weight.bold,
     lineHeight: 21,
     color: colors.brand,
     textAlign: 'center',
@@ -140,9 +140,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   helpButtonText: {
-    fontFamily: 'Roboto',
-    fontSize: 14,
-    fontWeight: '500',
+    fontFamily: typography.fontFamily,
+    fontSize: typography.size.md,
+    fontWeight: typography.weight.medium,
     lineHeight: 27.64,
     color: colors.textOnBrand,
   },

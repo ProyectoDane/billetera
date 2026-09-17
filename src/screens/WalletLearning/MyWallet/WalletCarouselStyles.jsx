@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors } from '../../../theme';
+import { colors, typography } from '../../../theme';
 
 export const styles = StyleSheet.create({
   wrapperQuestion: {
@@ -7,9 +7,9 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   question: {
-    fontWeight: 'bold',
+    fontWeight: typography.weight.bold,
     marginBottom: 20,
-    fontSize: 18,
+    fontSize: typography.size.xl,
   },
   carrouselItem: {
     paddingVertical: 20,
@@ -23,6 +23,6 @@ export const styles = StyleSheet.create({
   textWithoutMoney: {
     marginLeft: 10,
     color: colors.info,
-    fontWeight: 'bold',
+    fontWeight: typography.weight.bold,
   },
 });

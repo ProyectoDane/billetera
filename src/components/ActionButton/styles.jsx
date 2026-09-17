@@ -29,7 +29,7 @@ export const styles = StyleSheet.create({
     color: colors.brand,
     fontFamily: typography.fontFamilyMedium,
     fontSize: typography.size.sm,
-    fontWeight: '500',
+    fontWeight: typography.weight.medium,
     letterSpacing: 0,
   },
 
@@ -41,7 +41,7 @@ export const styles = StyleSheet.create({
     color: colors.textOnBrand,
     fontFamily: typography.fontFamilyMedium,
     fontSize: typography.size.md,
-    fontWeight: '500',
+    fontWeight: typography.weight.medium,
     letterSpacing: 0,
   },
 
@@ -53,7 +53,7 @@ export const styles = StyleSheet.create({
     color: colors.textOnBrand,
     fontFamily: typography.fontFamilyMedium,
     fontSize: typography.size.md,
-    fontWeight: '500',
+    fontWeight: typography.weight.medium,
     letterSpacing: 0,
   },
 
@@ -65,7 +65,7 @@ export const styles = StyleSheet.create({
     color: colors.textOnBrand,
     fontFamily: typography.fontFamilyMedium,
     fontSize: typography.size.md,
-    fontWeight: '500',
+    fontWeight: typography.weight.medium,
     letterSpacing: 0,
   },
 
@@ -79,7 +79,7 @@ export const styles = StyleSheet.create({
     color: colors.brand,
     fontFamily: typography.fontFamilyMedium,
     fontSize: typography.size.md,
-    fontWeight: '500',
+    fontWeight: typography.weight.medium,
     letterSpacing: 0,
   },
 
@@ -91,7 +91,7 @@ export const styles = StyleSheet.create({
     color: colors.brand,
     fontFamily: typography.fontFamilyMedium,
     fontSize: typography.size.md,
-    fontWeight: '500',
+    fontWeight: typography.weight.medium,
     letterSpacing: 0,
   },
 
@@ -103,7 +103,7 @@ export const styles = StyleSheet.create({
     color: colors.textOnBrand,
     fontFamily: typography.fontFamilyMedium,
     fontSize: typography.size.md,
-    fontWeight: '500',
+    fontWeight: typography.weight.medium,
     letterSpacing: 0,
   },
 

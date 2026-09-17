@@ -1,6 +1,6 @@
 import React from 'react';
 import { Text, StyleSheet } from 'react-native';
-import { colors } from '../../theme';
+import { colors, typography } from '../../theme';
 
 
 const TextUppercase = ({ children, style, bold, paragraph }) => {
@@ -9,7 +9,7 @@ const TextUppercase = ({ children, style, bold, paragraph }) => {
       style={{
         ...styles.text,
         ...style,
-        ...{ fontWeight: bold ? 'bold' : 'normal' },
+        fontWeight: bold ? typography.weight.bold : typography.weight.regular,
       }}>
       {children}
       {paragraph ? '\n' : ''}

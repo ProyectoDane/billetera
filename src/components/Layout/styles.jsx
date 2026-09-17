@@ -1,21 +1,20 @@
 import { StyleSheet } from 'react-native';
-import { colors } from '../../theme';
+import { colors, typography } from '../../theme';
 
 
 export const styles = StyleSheet.create({
   container: {
-    // backgroundColor: colors.success,
     flex: 10,
   },
   text: {
     color: colors.white,
-    fontSize: 17,
+    fontSize: typography.size.lg,
     paddingBottom: 4,
     paddingRight: 8,
   },
   text2: {
     color: colors.white,
-    fontSize: 12,
+    fontSize: typography.size.sm,
     paddingBottom: 20,
     paddingRight: 6,
   },

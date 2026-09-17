@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors } from '../../../theme';
+import { colors, typography } from '../../../theme';
 
 const styles = StyleSheet.create({
   screenContainer: {
@@ -29,7 +29,7 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   instructionText: {
-    fontSize: 14,
+    fontSize: typography.size.md,
     lineHeight: 24,
     paddingHorizontal: 16,
   },

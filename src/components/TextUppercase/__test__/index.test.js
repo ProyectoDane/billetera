@@ -1,6 +1,7 @@
 import { render } from 'test-utils';
 
 import TextUppercase from '..';
+import { typography } from '../../../theme';
 
 describe('Should render TextUppercase', () => {
   it('Should render children text', () => {
@@ -18,7 +19,7 @@ describe('Should render TextUppercase', () => {
     });
 
     const text = getByText('texto');
-    expect(text.props.style.fontWeight).toBe('bold');
+    expect(text.props.style.fontWeight).toBe(typography.weight.bold);
   });
 
   it('Should apply normal font weight when bold is falsy', () => {
@@ -27,7 +28,7 @@ describe('Should render TextUppercase', () => {
     });
 
     const text = getByText('texto');
-    expect(text.props.style.fontWeight).toBe('normal');
+    expect(text.props.style.fontWeight).toBe(typography.weight.regular);
   });
 
   it('Should append a newline when paragraph is true', () => {

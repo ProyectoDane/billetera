@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, shadows } from '../../../theme';
+import { colors, shadows, typography } from '../../../theme';
 import { bottomButtonContainer } from '../../../constants/styles';
 
 export const styles = StyleSheet.create({
@@ -25,8 +25,8 @@ export const styles = StyleSheet.create({
   },
   title: {
     textAlign: 'left',
-    fontWeight: 'bold',
-    fontSize: 18,
+    fontWeight: typography.weight.bold,
+    fontSize: typography.size.xl,
     paddingBottom: 20,
 
   },

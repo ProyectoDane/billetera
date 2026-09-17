@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors } from '../../../theme';
+import { colors, typography } from '../../../theme';
 
 const styles = StyleSheet.create({
   slide: {
@@ -7,26 +7,26 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   title: {
-    fontWeight: '700',
-    fontSize: 25,
+    fontWeight: typography.weight.bold,
+    fontSize: typography.size.h2,
     color: colors.textSecondary,
     lineHeight: 29,
   },
   subtitle1: {
     fontWeight: '800',
-    fontSize: 28,
+    fontSize: typography.size.h1,
     color: colors.brand,
     lineHeight: 33,
   },
   subtitle2: {
-    fontWeight: '400',
-    fontSize: 18,
+    fontWeight: typography.weight.regular,
+    fontSize: typography.size.xl,
     color: colors.textSecondary,
     lineHeight: 21,
   },
   subtitle3: {
-    fontWeight: '700',
-    fontSize: 18,
+    fontWeight: typography.weight.bold,
+    fontSize: typography.size.xl,
     color: colors.textSecondary,
     lineHeight: 21,
   },

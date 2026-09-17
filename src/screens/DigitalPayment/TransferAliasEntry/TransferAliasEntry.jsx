@@ -10,7 +10,7 @@ import { getPaymentSettings, DEFAULT_PAYMENT_SETTINGS } from '../../../dataAcces
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
 import { useUser } from '../../../context/MoneyContext';
-import { colors } from '../../../theme';
+import { colors, typography } from '../../../theme';
 
 /**
  * Paso 1 del flujo funcional de "Pagar con Transferencia" (modo práctica):
@@ -108,7 +108,7 @@ const TransferAliasEntry = ({ navigation }) => {
           title="¿NECESITAS AYUDA?"
           message="ESTA ES UNA TRANSFERENCIA DE PRÁCTICA: NO SE VA A DESCONTAR DINERO DE TU BILLETERA."
           containerStyle={{ marginBottom: 25 }}
-          textStyle={{ fontSize: 12, lineHeight: 18 }}
+          textStyle={{ fontSize: typography.size.sm, lineHeight: 18 }}
         />
 
         <View style={styles.buttonWrapper}>

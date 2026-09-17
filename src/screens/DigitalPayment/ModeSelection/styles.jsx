@@ -9,7 +9,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: typography.size.md,
     fontFamily: typography.fontFamily,
-    fontWeight: '400',
+    fontWeight: typography.weight.regular,
     color: colors.text,
     textAlign: 'left',
     marginTop: 25,
@@ -43,7 +43,7 @@ const styles = StyleSheet.create({
   optionTitle: {
     fontSize: typography.size.md,
     fontFamily: typography.fontFamily,
-    fontWeight: '700',
+    fontWeight: typography.weight.bold,
     color: colors.brand,
     lineHeight: 16.40625,
     marginBottom: 8,

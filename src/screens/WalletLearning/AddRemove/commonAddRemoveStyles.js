@@ -6,7 +6,6 @@ export const styles = StyleSheet.create({
     flex: 1,
   },
   tabLabel: {
-    // backgroundColor: colors.danger
     color: colors.textSecondary,
   },
   tabStyle: {

@@ -1,14 +1,14 @@
 import { StyleSheet } from 'react-native';
-import { colors } from '../../theme';
+import { colors, typography } from '../../theme';
 
 const styles = StyleSheet.create({
   helpSection: {
     flex: 1,
   },
   helpTitle: {
-    fontSize: 12,
-    fontFamily: 'Roboto',
-    fontWeight: '700',
+    fontSize: typography.size.sm,
+    fontFamily: typography.fontFamily,
+    fontWeight: typography.weight.bold,
     color: colors.black,
     lineHeight: 18,
     marginBottom: 8,
@@ -29,9 +29,9 @@ const styles = StyleSheet.create({
   },
   helpText: {
     flex: 1,
-    fontSize: 14,
-    fontFamily: 'Roboto',
-    fontWeight: '400',
+    fontSize: typography.size.md,
+    fontFamily: typography.fontFamily,
+    fontWeight: typography.weight.regular,
     color: colors.text,
     lineHeight: 24,
   },

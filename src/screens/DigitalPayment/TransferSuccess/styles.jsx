@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors } from '../../../theme';
+import { colors, typography } from '../../../theme';
 
 export default StyleSheet.create({
   container: {
@@ -12,23 +12,23 @@ export default StyleSheet.create({
     marginBottom: 24,
   },
   title: {
-    fontSize: 22,
-    fontFamily: 'Roboto',
-    fontWeight: '700',
+    fontSize: typography.size.h2,
+    fontFamily: typography.fontFamily,
+    fontWeight: typography.weight.bold,
     color: colors.brand,
     textAlign: 'center',
   },
   subtitle: {
-    fontSize: 14,
-    fontFamily: 'Roboto',
+    fontSize: typography.size.md,
+    fontFamily: typography.fontFamily,
     color: colors.textMuted,
     textAlign: 'center',
     marginTop: 8,
   },
   amount: {
-    fontSize: 32,
-    fontFamily: 'Roboto',
-    fontWeight: '700',
+    fontSize: typography.size.display,
+    fontFamily: typography.fontFamily,
+    fontWeight: typography.weight.bold,
     color: colors.text,
     marginTop: 16,
   },

@@ -15,6 +15,7 @@ export const typography = {
   weight: {
     regular: '400',
     medium: '500',
+    semibold: '600',
     bold: '700',
   },
   maxFontSizeMultiplier: 1.3,

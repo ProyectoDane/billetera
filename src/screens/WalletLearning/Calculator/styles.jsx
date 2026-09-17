@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors } from '../../../theme';
+import { colors, typography } from '../../../theme';
 
 export const styles = StyleSheet.create({
   results: {
@@ -19,7 +19,7 @@ export const styles = StyleSheet.create({
   },
   historyText: {
     color: colors.textMuted,
-    fontSize: 20,
+    fontSize: typography.size.xxl,
     marginRight: 10,
     alignSelf: 'flex-end',
   },

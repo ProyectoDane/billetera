@@ -7,7 +7,7 @@ import Header from '../../../components/Header';
 import styles from './styles';
 import TipMessage from '../../../components/TipMessage';
 import { SCREEN_NAME } from '../../../constants';
-import { colors } from '../../../theme';
+import { colors, typography } from '../../../theme';
 
 const PaymentMethodSelection = ({ navigation, route }) => {
   const practiceMode = route?.params?.practiceMode === true;
@@ -82,7 +82,7 @@ const PaymentMethodSelection = ({ navigation, route }) => {
           title="¿NECESITAS AYUDA?"
           message="PARA PAGAR VAS A NECESITAR TENER DINERO INGRESADO EN TU CUENTA O TENER CARGADAS EN LA APLICACIÓN TUS TARJETAS DE CRÉDITO O DÉBITO."
           containerStyle={{ marginBottom: 25 }}
-          textStyle={{ fontSize: 12, lineHeight: 18 }}
+          textStyle={{ fontSize: typography.size.sm, lineHeight: 18 }}
         />
       </ScrollView>
     </SafeAreaView>

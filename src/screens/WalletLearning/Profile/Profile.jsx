@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Image, Keyboard, TouchableWithoutFeedback, useWindowDimensions, View } from 'react-native';
 import { FontAwesome5 } from '@expo/vector-icons';
-import { colors } from '../../../theme';
+import { colors, typography } from '../../../theme';
 
 import Layout from '../../../components/Layout';
 import Input from '../../../components/Input';
@@ -72,7 +72,7 @@ const Profile = ({ navigation, route }) => {
                     text={user.name.toUpperCase()}
                     onFinish={changeName}
                     placeholder={labels.insertName}
-                    style={{ ...styles.name, fontSize: 25 }}
+                    style={{ ...styles.name, fontSize: typography.size.h2 }}
                   />
 
                   {user.photo ? (

@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors } from '../../theme';
+import { colors, typography } from '../../theme';
 
 
 export const styles = StyleSheet.create({
@@ -38,8 +38,8 @@ export const styles = StyleSheet.create({
 
   },
   text: {
-    fontWeight: 'bold',
-    fontSize: 14,
+    fontWeight: typography.weight.bold,
+    fontSize: typography.size.md,
     color: colors.white,
     textAlign: 'center',
   },

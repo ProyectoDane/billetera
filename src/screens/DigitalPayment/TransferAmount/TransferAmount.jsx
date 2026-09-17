@@ -6,7 +6,7 @@ import ActionButton from '../../../components/ActionButton';
 import TipMessage from '../../../components/TipMessage';
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
-import { colors } from '../../../theme';
+import { colors, typography } from '../../../theme';
 
 /**
  * Paso 3 del flujo de transferencia: el usuario ingresa el importe a
@@ -75,7 +75,7 @@ const TransferAmount = ({ navigation, route }) => {
           title="¿NECESITAS AYUDA?"
           message="EN EL SIGUIENTE PASO ELEGÍS DESDE DÓNDE SALEN LOS FONDOS."
           containerStyle={{ marginBottom: 25 }}
-          textStyle={{ fontSize: 12, lineHeight: 18 }}
+          textStyle={{ fontSize: typography.size.sm, lineHeight: 18 }}
         />
 
         <View style={styles.buttonWrapper}>

@@ -24,7 +24,6 @@ const Calculator = () => {
               key="C"
               button="C"
               style={{ flex: 3 }}
-              // styleText={{color: colors.white, fontSize: 28}}
               onPress={() => handleInput('C')}
               isNumber={true}
             />
@@ -33,7 +32,6 @@ const Calculator = () => {
               button="DEL"
               arrowBackIcon={true}
               style={{ flex: 3 }}
-              // styleText={{color: colors.white, fontSize: 28}}
               onPress={() => handleInput('DEL')}
               isNumber={true}
             />
@@ -42,7 +40,6 @@ const Calculator = () => {
               key="/"
               button="/"
               style={{ flex: 2 }}
-              // styleText={{color: colors.white, fontSize: 28}}
               onPress={() => handleInput('/')}
             />
           </View>

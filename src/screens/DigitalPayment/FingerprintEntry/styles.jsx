@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors } from '../../../theme';
+import { colors, typography } from '../../../theme';
 
 export default StyleSheet.create({
   container: {
@@ -10,16 +10,16 @@ export default StyleSheet.create({
     justifyContent: 'flex-start',
   },
   title: {
-    fontFamily: 'Roboto',
-    fontSize: 18,
-    fontWeight: '700',
+    fontFamily: typography.fontFamily,
+    fontSize: typography.size.xl,
+    fontWeight: typography.weight.bold,
     color: colors.brand,
     marginTop: 12,
     marginBottom: 8,
   },
   subtitle: {
-    fontFamily: 'Roboto',
-    fontSize: 14,
+    fontFamily: typography.fontFamily,
+    fontSize: typography.size.md,
     color: colors.textMuted,
     marginBottom: 28,
     textAlign: 'center',
@@ -64,13 +64,13 @@ export default StyleSheet.create({
     backgroundColor: colors.brand,
   },
   progressText: {
-    fontFamily: 'Roboto',
-    fontSize: 12,
+    fontFamily: typography.fontFamily,
+    fontSize: typography.size.sm,
     color: colors.textMuted,
   },
   errorText: {
-    fontFamily: 'Roboto',
-    fontSize: 12,
+    fontFamily: typography.fontFamily,
+    fontSize: typography.size.sm,
     color: colors.danger,
     marginTop: 8,
   },

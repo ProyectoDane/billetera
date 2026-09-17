@@ -1,10 +1,10 @@
 import { StyleSheet } from 'react-native';
-import { colors } from '../../theme';
+import { colors, typography } from '../../theme';
 
 export const styles = StyleSheet.create({
   label: {
-    fontWeight: 'bold',
-    fontSize: 18,
+    fontWeight: typography.weight.bold,
+    fontSize: typography.size.xl,
     paddingVertical: 15,
   },
   mainView: {},
@@ -16,7 +16,7 @@ export const styles = StyleSheet.create({
   },
   error: {
     color: colors.danger,
-    fontSize: 12,
+    fontSize: typography.size.sm,
     paddingTop: 5,
     paddingLeft: 5,
   },

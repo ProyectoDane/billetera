@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import { typography } from '../../../theme';
 
 const styles = StyleSheet.create({
   viewContainer: {
@@ -8,8 +9,8 @@ const styles = StyleSheet.create({
   },
   text: {
     paddingVertical: 20,
-    fontWeight: '700',
-    fontSize: 13,
+    fontWeight: typography.weight.bold,
+    fontSize: typography.size.md,
     lineHeight: 15,
     letterSpacing: 1
   },

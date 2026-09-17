@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors } from '../../theme';
+import { colors, typography } from '../../theme';
 
 export default StyleSheet.create({
   backdrop: {
@@ -24,9 +24,9 @@ export default StyleSheet.create({
     marginBottom: 16,
   },
   title: {
-    fontSize: 16,
-    fontFamily: 'Roboto',
-    fontWeight: '700',
+    fontSize: typography.size.lg,
+    fontFamily: typography.fontFamily,
+    fontWeight: typography.weight.bold,
     color: colors.brand,
     textAlign: 'center',
     marginBottom: 16,
@@ -35,14 +35,14 @@ export default StyleSheet.create({
     marginBottom: 10,
   },
   rowLabel: {
-    fontSize: 11,
-    fontFamily: 'Roboto',
+    fontSize: typography.size.sm,
+    fontFamily: typography.fontFamily,
     color: colors.textMuted,
   },
   rowValue: {
-    fontSize: 14,
-    fontFamily: 'Roboto',
-    fontWeight: '700',
+    fontSize: typography.size.md,
+    fontFamily: typography.fontFamily,
+    fontWeight: typography.weight.bold,
     color: colors.text,
     marginTop: 2,
   },
@@ -58,9 +58,9 @@ export default StyleSheet.create({
     borderTopColor: colors.divider,
   },
   watermarkText: {
-    fontSize: 11,
-    fontFamily: 'Roboto',
-    fontWeight: '700',
+    fontSize: typography.size.sm,
+    fontFamily: typography.fontFamily,
+    fontWeight: typography.weight.bold,
     color: colors.danger,
     textAlign: 'center',
     lineHeight: 16,

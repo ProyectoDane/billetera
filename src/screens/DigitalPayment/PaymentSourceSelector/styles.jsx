@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors } from '../../../theme';
+import { colors, typography } from '../../../theme';
 
 export const CARD_SPACING = 16;
 
@@ -27,21 +27,21 @@ export default StyleSheet.create({
     elevation: 6,
   },
   amountSummaryLabel: {
-    fontSize: 12,
-    fontFamily: 'Roboto',
+    fontSize: typography.size.sm,
+    fontFamily: typography.fontFamily,
     color: colors.textMuted,
   },
   amountSummaryValue: {
-    fontSize: 28,
-    fontFamily: 'Roboto',
-    fontWeight: '700',
+    fontSize: typography.size.h1,
+    fontFamily: typography.fontFamily,
+    fontWeight: typography.weight.bold,
     color: colors.text,
     marginTop: 4,
   },
   sectionTitle: {
-    fontSize: 12,
-    fontFamily: 'Roboto',
-    fontWeight: '700',
+    fontSize: typography.size.sm,
+    fontFamily: typography.fontFamily,
+    fontWeight: typography.weight.bold,
     color: colors.textMuted,
     marginTop: 24,
     marginBottom: 8,
@@ -72,9 +72,9 @@ export default StyleSheet.create({
     marginTop: 6,
   },
   insufficientBadgeText: {
-    fontSize: 11,
-    fontFamily: 'Roboto',
-    fontWeight: '700',
+    fontSize: typography.size.sm,
+    fontFamily: typography.fontFamily,
+    fontWeight: typography.weight.bold,
     color: colors.danger,
   },
   cardTopRow: {
@@ -83,27 +83,27 @@ export default StyleSheet.create({
     alignItems: 'flex-start',
   },
   cardTitle: {
-    fontSize: 16,
-    fontFamily: 'Roboto',
-    fontWeight: '700',
+    fontSize: typography.size.lg,
+    fontFamily: typography.fontFamily,
+    fontWeight: typography.weight.bold,
     color: colors.textOnBrand,
   },
   cardBrand: {
-    fontSize: 18,
-    fontFamily: 'Roboto',
-    fontWeight: '700',
+    fontSize: typography.size.xl,
+    fontFamily: typography.fontFamily,
+    fontWeight: typography.weight.bold,
     color: colors.textOnBrand,
     fontStyle: 'italic',
   },
   cardSubtitle: {
-    fontSize: 13,
-    fontFamily: 'Roboto',
+    fontSize: typography.size.md,
+    fontFamily: typography.fontFamily,
     color: colors.textOnBrandMuted,
   },
   cardNumber: {
-    fontSize: 16,
-    fontFamily: 'Roboto',
-    fontWeight: '700',
+    fontSize: typography.size.lg,
+    fontFamily: typography.fontFamily,
+    fontWeight: typography.weight.bold,
     color: colors.textOnBrand,
     letterSpacing: 2,
   },
@@ -146,14 +146,14 @@ export default StyleSheet.create({
     backgroundColor: colors.accent,
   },
   radioLabel: {
-    fontSize: 14,
-    fontFamily: 'Roboto',
-    fontWeight: '700',
+    fontSize: typography.size.md,
+    fontFamily: typography.fontFamily,
+    fontWeight: typography.weight.bold,
     color: colors.text,
   },
   radioValue: {
-    fontSize: 13,
-    fontFamily: 'Roboto',
+    fontSize: typography.size.md,
+    fontFamily: typography.fontFamily,
     color: colors.textMuted,
     marginTop: 2,
   },
@@ -165,8 +165,8 @@ export default StyleSheet.create({
     borderBottomColor: colors.divider,
   },
   legalText: {
-    fontSize: 11,
-    fontFamily: 'Roboto',
+    fontSize: typography.size.sm,
+    fontFamily: typography.fontFamily,
     color: colors.textSubtle,
     marginTop: 16,
   },

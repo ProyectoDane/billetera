@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors } from '../../../theme';
+import { colors, typography } from '../../../theme';
 
 const styles = StyleSheet.create({
   container: {
@@ -23,9 +23,9 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   title: {
-    fontFamily: 'Roboto',
-    fontSize: 16,
-    fontWeight: '400',
+    fontFamily: typography.fontFamily,
+    fontSize: typography.size.lg,
+    fontWeight: typography.weight.regular,
     lineHeight: 24,
     color: colors.text,
     textAlign: 'center',
@@ -49,18 +49,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   pinAsterisk: {
-    fontFamily: 'Roboto',
-    fontSize: 32,
-    fontWeight: '700',
+    fontFamily: typography.fontFamily,
+    fontSize: typography.size.display,
+    fontWeight: typography.weight.bold,
     color: colors.brand,
     lineHeight: 55,
     textAlignVertical: 'center',
     textAlign: 'center',
   },
   errorText: {
-    fontFamily: 'Roboto',
-    fontSize: 14,
-    fontWeight: '400',
+    fontFamily: typography.fontFamily,
+    fontSize: typography.size.md,
+    fontWeight: typography.weight.regular,
     color: colors.dangerStrong,
     textAlign: 'center',
     marginTop: -25,
@@ -97,15 +97,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   keyText: {
-    fontFamily: 'Roboto',
-    fontSize: 24,
-    fontWeight: '400',
+    fontFamily: typography.fontFamily,
+    fontSize: typography.size.h2,
+    fontWeight: typography.weight.regular,
     color: colors.brand,
   },
   deleteText: {
-    fontFamily: 'Roboto',
-    fontSize: 28,
-    fontWeight: '400',
+    fontFamily: typography.fontFamily,
+    fontSize: typography.size.h1,
+    fontWeight: typography.weight.regular,
     color: colors.brand,
   },
   buttonWrapper: {

@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors } from '../../theme';
+import { colors, typography } from '../../theme';
 
 export default StyleSheet.create({
   container: {
@@ -24,9 +24,9 @@ export default StyleSheet.create({
     borderColor: colors.brandSoft,
   },
   title: {
-    fontFamily: 'Roboto',
-    fontSize: 18,
-    fontWeight: '700',
+    fontFamily: typography.fontFamily,
+    fontSize: typography.size.xl,
+    fontWeight: typography.weight.bold,
     color: colors.brand,
     marginBottom: 24,
     textAlign: 'center',
@@ -40,9 +40,9 @@ export default StyleSheet.create({
     marginBottom: 18,
   },
   label: {
-    fontFamily: 'Roboto',
-    fontSize: 13,
-    fontWeight: '600',
+    fontFamily: typography.fontFamily,
+    fontSize: typography.size.md,
+    fontWeight: typography.weight.semibold,
     color: colors.brand,
     marginBottom: 6,
   },
@@ -53,8 +53,8 @@ export default StyleSheet.create({
     borderRadius: 10,
     paddingHorizontal: 14,
     paddingVertical: 12,
-    fontFamily: 'Roboto',
-    fontSize: 14,
+    fontFamily: typography.fontFamily,
+    fontSize: typography.size.md,
     color: colors.text,
     backgroundColor: colors.surfaceMuted,
   },
@@ -70,8 +70,8 @@ export default StyleSheet.create({
     backgroundColor: colors.border,
   },
   dividerText: {
-    fontFamily: 'Roboto',
-    fontSize: 12,
+    fontFamily: typography.fontFamily,
+    fontSize: typography.size.sm,
     color: colors.textSubtle,
     marginHorizontal: 10,
   },
@@ -90,8 +90,8 @@ export default StyleSheet.create({
     borderColor: colors.brand,
   },
   errorText: {
-    fontFamily: 'Roboto',
-    fontSize: 12,
+    fontFamily: typography.fontFamily,
+    fontSize: typography.size.sm,
     color: colors.danger,
     marginTop: 4,
     marginBottom: 12,

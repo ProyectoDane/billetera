@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, shadows } from '../../../theme';
+import { colors, shadows, typography } from '../../../theme';
 
 const shadow2 = {
   shadowColor: colors.overlay,
@@ -24,7 +24,7 @@ export const styles = StyleSheet.create({
   },
 
   btnText: {
-    fontWeight: 'bold',
+    fontWeight: typography.weight.bold,
     color: colors.textOnBrand,
   },
   shadow2: { ...shadow2 },

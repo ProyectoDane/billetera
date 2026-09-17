@@ -1,12 +1,12 @@
 import { StyleSheet } from 'react-native';
-import { colors } from '../../theme';
+import { colors, typography } from '../../theme';
 
 const styles = StyleSheet.create({
   container: {
     paddingVertical: 20,
   },
   title: {
-    fontSize: 14,
+    fontSize: typography.size.md,
     color: colors.text,
     marginBottom: 20,
     letterSpacing: 0.5,
@@ -18,12 +18,12 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   labelText: {
-    fontSize: 14,
+    fontSize: typography.size.md,
     color: colors.textSubtle,
   },
   labelTextActive: {
     color: colors.text,
-    fontWeight: '700',
+    fontWeight: typography.weight.bold,
   },
   labelTextPastStep: {
     color: colors.text,

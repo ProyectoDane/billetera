@@ -20,7 +20,7 @@ export const styles = StyleSheet.create({
   },
   backIcon: {
     color: colors.textOnBrand,
-    fontSize: 32,
+    fontSize: typography.size.display,
     fontWeight: '300',
     lineHeight: 24,
     marginTop: -4,
@@ -33,14 +33,14 @@ export const styles = StyleSheet.create({
   },
   menuIcon: {
     color: colors.textOnBrand,
-    fontSize: 22,
-    fontWeight: '700',
+    fontSize: typography.size.h2,
+    fontWeight: typography.weight.bold,
   },
   headerTitle: {
     color: colors.textOnBrand,
     fontSize: typography.size.md,
     fontFamily: typography.fontFamily,
-    fontWeight: '700',
+    fontWeight: typography.weight.bold,
     textAlign: 'left',
     flex: 1,
     flexShrink: 1,

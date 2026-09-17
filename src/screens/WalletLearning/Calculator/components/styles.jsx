@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors } from '../../../../theme';
+import { colors, typography } from '../../../../theme';
 
 
 export const styles = StyleSheet.create({
@@ -18,7 +18,7 @@ export const styles = StyleSheet.create({
   },
   textButton: {
     color: colors.textMuted,
-    fontSize: 28,
-    fontWeight:'bold'
+    fontSize: typography.size.h1,
+    fontWeight: typography.weight.bold
   },
 });

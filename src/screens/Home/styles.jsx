@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors } from '../../theme';
+import { colors, typography } from '../../theme';
 
 const styles = StyleSheet.create({
   container: {
@@ -39,17 +39,17 @@ const styles = StyleSheet.create({
   },
   greetingText: {
     color: colors.textOnBrand,
-    fontSize: 12,
-    fontFamily: 'Roboto',
-    fontWeight: '400',
+    fontSize: typography.size.sm,
+    fontFamily: typography.fontFamily,
+    fontWeight: typography.weight.regular,
     letterSpacing: 0,
     lineHeight: 14,
   },
   nameText: {
     color: colors.textOnBrand,
-    fontSize: 16,
-    fontFamily: 'Roboto',
-    fontWeight: '700',
+    fontSize: typography.size.lg,
+    fontFamily: typography.fontFamily,
+    fontWeight: typography.weight.bold,
     letterSpacing: 0,
     lineHeight: 19,
     marginTop: 4,
@@ -114,9 +114,9 @@ const styles = StyleSheet.create({
   },
   moduleTitle: {
     color: colors.text,
-    fontSize: 19.22,
-    fontFamily: 'Roboto',
-    fontWeight: '700',
+    fontSize: typography.size.xxl,
+    fontFamily: typography.fontFamily,
+    fontWeight: typography.weight.bold,
     letterSpacing: 0,
     lineHeight: 22.5,
     marginBottom: 12,
@@ -143,9 +143,9 @@ const styles = StyleSheet.create({
   },
   moduleButtonText: {
     color: colors.textOnBrand,
-    fontSize: 14.95,
-    fontFamily: 'Roboto',
-    fontWeight: '500',
+    fontSize: typography.size.lg,
+    fontFamily: typography.fontFamily,
+    fontWeight: typography.weight.medium,
     letterSpacing: 0,
     lineHeight: 29.5,
     textAlign: 'center',

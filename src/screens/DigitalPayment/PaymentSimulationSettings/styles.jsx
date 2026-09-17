@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors } from '../../../theme';
+import { colors, typography } from '../../../theme';
 
 export default StyleSheet.create({
   container: {
@@ -8,9 +8,9 @@ export default StyleSheet.create({
     paddingHorizontal: 22,
   },
   sectionTitle: {
-    fontSize: 12,
-    fontFamily: 'Roboto',
-    fontWeight: '700',
+    fontSize: typography.size.sm,
+    fontFamily: typography.fontFamily,
+    fontWeight: typography.weight.bold,
     color: colors.textMuted,
     marginTop: 24,
     marginBottom: 8,
@@ -23,13 +23,13 @@ export default StyleSheet.create({
     borderRadius: 8,
     paddingHorizontal: 16,
     paddingVertical: 12,
-    fontSize: 14,
-    fontFamily: 'Roboto',
+    fontSize: typography.size.md,
+    fontFamily: typography.fontFamily,
     color: colors.text,
   },
   helperText: {
-    fontSize: 11,
-    fontFamily: 'Roboto',
+    fontSize: typography.size.sm,
+    fontFamily: typography.fontFamily,
     color: colors.textSubtle,
     marginTop: 4,
   },
@@ -37,9 +37,9 @@ export default StyleSheet.create({
     borderColor: colors.danger,
   },
   errorText: {
-    fontSize: 11,
-    fontFamily: 'Roboto',
-    fontWeight: '700',
+    fontSize: typography.size.sm,
+    fontFamily: typography.fontFamily,
+    fontWeight: typography.weight.bold,
     color: colors.danger,
     marginTop: 4,
   },
@@ -54,9 +54,9 @@ export default StyleSheet.create({
     marginTop: 8,
   },
   switchLabel: {
-    fontSize: 14,
-    fontFamily: 'Roboto',
-    fontWeight: '700',
+    fontSize: typography.size.md,
+    fontFamily: typography.fontFamily,
+    fontWeight: typography.weight.bold,
     color: colors.text,
     flex: 1,
     marginRight: 12,

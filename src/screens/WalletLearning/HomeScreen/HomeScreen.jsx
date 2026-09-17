@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { gradients } from '../../../theme';
+import { gradients, typography } from '../../../theme';
 
 
 import { SCREEN_NAME } from '../../../constants';
@@ -53,7 +53,7 @@ const HomeScreen = ({ navigation }) => {
       navigation.setOptions({
         headerTitle: () => (
           <Text style={{ textTransform: 'uppercase' }}>
-            HOLA, <Text style={{ fontWeight: 'bold' }}>{name}</Text>
+            HOLA, <Text style={{ fontWeight: typography.weight.bold }}>{name}</Text>
           </Text>
         ),
       });
@@ -64,7 +64,7 @@ const HomeScreen = ({ navigation }) => {
   const flexRow = { flex: 1, flexDirection: 'row', alignItems: 'center' };
   const flexCol = { flex: 1, flexDirection: 'column', alignItems: 'center' };
 
-  let cardTextStyle = { fontSize: 10 };
+  let cardTextStyle = { fontSize: typography.size.xs };
   let bottomIconsStyles = { marginBottom: 15 };
   return (
     <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>

@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, shadows } from '../../../theme';
+import { colors, shadows, typography } from '../../../theme';
 
 
 export const styles = StyleSheet.create({
@@ -23,6 +23,6 @@ export const styles = StyleSheet.create({
     marginTop: 20,
     textAlign: 'center',
     color: colors.textMuted,
-    fontSize: 12,
+    fontSize: typography.size.sm,
   }
 });

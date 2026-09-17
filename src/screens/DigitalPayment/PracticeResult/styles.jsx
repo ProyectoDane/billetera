@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors } from '../../../theme';
+import { colors, typography } from '../../../theme';
 
 const styles = StyleSheet.create({
   container: {
@@ -21,17 +21,17 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   title: {
-    fontFamily: 'Roboto',
-    fontSize: 20,
-    fontWeight: '700',
+    fontFamily: typography.fontFamily,
+    fontSize: typography.size.xxl,
+    fontWeight: typography.weight.bold,
     color: colors.brand,
     textAlign: 'center',
     marginBottom: 12,
   },
   subtitle: {
-    fontFamily: 'Roboto',
-    fontSize: 14,
-    fontWeight: '400',
+    fontFamily: typography.fontFamily,
+    fontSize: typography.size.md,
+    fontWeight: typography.weight.regular,
     color: colors.text,
     textAlign: 'center',
     marginBottom: 40,

@@ -1,7 +1,7 @@
 import React, { Fragment } from 'react';
 import { Text, View, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors } from '../../../theme';
+import { colors, typography } from '../../../theme';
 
 import { styles } from './WalletCarouselItemStyles';
 import ItemMoney from '../AddRemove/components/ItemMoney';
@@ -28,15 +28,15 @@ export default function WalletCarouselItem({ itemInfo, nextStep, prevStep, oneSt
       <View style={styles.wrapperValues}>
         <View style={[styles.columnText, { flex: 1 }]}>
           <Text style={styles.value}>VALOR</Text>
-          <Text style={{ lineHeight: 24, fontWeight: 'bold' }}>{formatAmount(amount, amount !== 1000)}</Text>
+          <Text style={{ lineHeight: 24, fontWeight: typography.weight.bold }}>{formatAmount(amount, amount !== 1000)}</Text>
         </View>
         <View style={[styles.columnText, { flex: 2 }]}>
           <Text style={styles.value}>CANTIDAD</Text>
-          <Text style={{ lineHeight: 24, fontWeight: 'bold' }}>{quantity}</Text>
+          <Text style={{ lineHeight: 24, fontWeight: typography.weight.bold }}>{quantity}</Text>
         </View>
         <View style={(styles.columnText, { flex: 1 })}>
           <Text style={styles.value}>TOTAL</Text>
-          <Text style={{ lineHeight: 24, fontWeight: 'bold' }}>{formatAmount(total, total < 1000)}</Text>
+          <Text style={{ lineHeight: 24, fontWeight: typography.weight.bold }}>{formatAmount(total, total < 1000)}</Text>
         </View>
       </View>
     </Fragment>

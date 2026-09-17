@@ -8,8 +8,5 @@ export const styles = StyleSheet.create({
   },
   text: {
     margin: 8,
-    // fontSize: 16,
-    // color: colors.white,
-    // fontWeight: 'normal',
   },
 });

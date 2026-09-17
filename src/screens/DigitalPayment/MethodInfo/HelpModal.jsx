@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, Modal, TouchableOpacity, StyleSheet } from 'react-native';
 import QuickTipIcon from '../../../../assets/v2-raw/quick-tip.svg';
 import IconClose from '../../../components/IconClose/IconClose';
-import { colors } from '../../../theme';
+import { colors, typography } from '../../../theme';
 
 const HelpModal = ({ visible, onClose, methodTitle, helpContent }) => {
   return (
@@ -71,9 +71,9 @@ const styles = StyleSheet.create({
     marginBottom: 15,
   },
   headerTitle: {
-    fontFamily: 'Roboto',
-    fontSize: 14,
-    fontWeight: '700',
+    fontFamily: typography.fontFamily,
+    fontSize: typography.size.md,
+    fontWeight: typography.weight.bold,
     lineHeight: 24,
     color: colors.black,
   },
@@ -99,9 +99,9 @@ const styles = StyleSheet.create({
   },
   helpText: {
     flex: 1,
-    fontFamily: 'Roboto',
-    fontSize: 14,
-    fontWeight: '400',
+    fontFamily: typography.fontFamily,
+    fontSize: typography.size.md,
+    fontWeight: typography.weight.regular,
     lineHeight: 24,
     color: colors.text,
   },
@@ -113,9 +113,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   buttonText: {
-    fontFamily: 'Roboto',
-    fontSize: 14,
-    fontWeight: '500',
+    fontFamily: typography.fontFamily,
+    fontSize: typography.size.md,
+    fontWeight: typography.weight.medium,
     lineHeight: 27.64,
     color: colors.textOnBrand,
   },

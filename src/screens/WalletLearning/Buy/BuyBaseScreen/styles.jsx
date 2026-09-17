@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, shadows } from '../../../../theme';
+import { colors, shadows, typography } from '../../../../theme';
 
 export const styles = StyleSheet.create({
   form: {
@@ -9,36 +9,36 @@ export const styles = StyleSheet.create({
   },
   title: {
     textAlign: 'center',
-    fontWeight: 'bold',
-    fontSize: 18,
+    fontWeight: typography.weight.bold,
+    fontSize: typography.size.xl,
     paddingBottom: 30,
     paddingTop: 60,
   },
   amountAvaible: {
-    fontSize: 18,
-    fontWeight: 'bold',
+    fontSize: typography.size.xl,
+    fontWeight: typography.weight.bold,
     textAlign: 'center',
     color: colors.black,
     // paddingTop: 25,
   },
   resultTextLabel: {
     flex: 3,
-    fontSize: 17,
+    fontSize: typography.size.lg,
     color: colors.textSecondary,
     textAlign: 'left',
   },
   resultTextAmount: {
     flex: 2,
-    fontSize: 17,
+    fontSize: typography.size.lg,
     color: colors.textSecondary,
-    fontWeight: 'bold',
+    fontWeight: typography.weight.bold,
     textAlign: 'right',
   },
   resultTextAmountVuelto: {
     flex: 1,
-    fontSize: 17,
+    fontSize: typography.size.lg,
     color: colors.highlightSoft,
-    fontWeight: 'bold',
+    fontWeight: typography.weight.bold,
     textAlign: 'right',
   },
   optBuyContainer: {
@@ -48,7 +48,7 @@ export const styles = StyleSheet.create({
     ...shadows.sm
   },
   optBuy: {
-    fontSize: 17,
+    fontSize: typography.size.lg,
     textAlign: 'right',
     paddingBottom: 20,
   },
@@ -60,23 +60,22 @@ export const styles = StyleSheet.create({
   },
 
   text: {
-    fontSize: 17,
+    fontSize: typography.size.lg,
     alignSelf: 'center',
     color: colors.textSecondary
   },
   vuelto: {
     marginTop: 5,
-    fontSize: 17,
-    fontWeight: 'bold',
+    fontSize: typography.size.lg,
+    fontWeight: typography.weight.bold,
     paddingTop: 10,
     paddingBottom: 10,
     borderRadius: 3,
-    // backgroundColor: colors.success,
     textAlign: 'right',
   },
   error: {
-    fontSize: 17,
-    fontWeight: 'bold',
+    fontSize: typography.size.lg,
+    fontWeight: typography.weight.bold,
     padding: 20,
     textAlign: 'center',
     color: colors.danger,

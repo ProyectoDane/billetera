@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors } from '../../../theme';
+import { colors, typography } from '../../../theme';
 
 export default StyleSheet.create({
   container: {
@@ -19,8 +19,8 @@ export default StyleSheet.create({
     elevation: 6,
   },
   label: {
-    fontSize: 12,
-    fontFamily: 'Roboto',
+    fontSize: typography.size.sm,
+    fontFamily: typography.fontFamily,
     color: colors.textMuted,
     marginBottom: 8,
   },
@@ -30,16 +30,16 @@ export default StyleSheet.create({
     borderRadius: 8,
     paddingHorizontal: 16,
     paddingVertical: 14,
-    fontSize: 16,
-    fontFamily: 'Roboto',
+    fontSize: typography.size.lg,
+    fontFamily: typography.fontFamily,
     color: colors.text,
   },
   inputError: {
     borderColor: colors.danger,
   },
   errorText: {
-    fontSize: 12,
-    fontFamily: 'Roboto',
+    fontSize: typography.size.sm,
+    fontFamily: typography.fontFamily,
     color: colors.danger,
     marginTop: 8,
   },
@@ -53,8 +53,8 @@ export default StyleSheet.create({
   },
   processingText: {
     marginTop: 16,
-    fontSize: 14,
-    fontFamily: 'Roboto',
+    fontSize: typography.size.md,
+    fontFamily: typography.fontFamily,
     color: colors.textMuted,
     textAlign: 'center',
   },

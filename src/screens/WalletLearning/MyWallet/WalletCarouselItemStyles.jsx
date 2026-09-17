@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import { typography } from '../../../theme';
 
 export const styles = StyleSheet.create({
   wrapperMoney: {
@@ -22,6 +23,6 @@ export const styles = StyleSheet.create({
     flexDirection: 'column',
   },
   value: {
-    fontSize: 14,
+    fontSize: typography.size.md,
   },
 });

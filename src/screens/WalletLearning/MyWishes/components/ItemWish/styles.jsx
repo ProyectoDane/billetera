@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, shadows } from '../../../../../theme';
+import { colors, shadows, typography } from '../../../../../theme';
 
 
 export const styles = StyleSheet.create({
@@ -67,7 +67,7 @@ export const styles = StyleSheet.create({
     flex: 0.7,
     textAlign: 'left',
     color: colors.white,
-    fontWeight: 'bold',
+    fontWeight: typography.weight.bold,
     alignSelf: 'center',
   },
   itemTextRow: {
@@ -88,7 +88,7 @@ export const styles = StyleSheet.create({
   },
   itemLabel: {
     flex: 1,
-    fontWeight: 'bold',
+    fontWeight: typography.weight.bold,
     color: colors.textSecondary
   },
   actionsContainer: {
@@ -98,13 +98,13 @@ export const styles = StyleSheet.create({
     color: colors.white,
   },
   actionBtn: {
-    fontWeight: 'bold',
+    fontWeight: typography.weight.bold,
     flex: 1,
     // width: 80,
     color: colors.primary,
     textAlign: 'center',
     paddingTop: 6,
-    fontSize: 13,
+    fontSize: typography.size.md,
   },
   text: {
     flexDirection: 'row',

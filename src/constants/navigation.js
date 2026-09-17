@@ -1,5 +1,5 @@
 import { DefaultTheme } from 'expo-router/react-navigation';
-import { colors } from '../theme';
+import { colors, typography } from '../theme';
 
 export const appNavigationTheme = {
   ...DefaultTheme,
@@ -17,7 +17,7 @@ export const appNavigationScreenOptions = {
     shadowOpacity: 0,
     borderBottomColor: colors.white },
   headerTintColor: colors.textSecondary,
-  headerTitleStyle: { fontWeight: 'normal', fontSize: 14 },
+  headerTitleStyle: { fontWeight: typography.weight.regular, fontSize: typography.size.md },
   headerTitleAlign: 'center',
   headerBackTitle: ' '
 };

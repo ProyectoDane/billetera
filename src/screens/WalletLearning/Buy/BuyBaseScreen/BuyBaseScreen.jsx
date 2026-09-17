@@ -3,7 +3,7 @@ import { Keyboard, ScrollView, Text, View } from 'react-native';
 import { FormProvider, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useNavigation } from 'expo-router/react-navigation';
-import { colors } from '../../../../theme';
+import { colors, typography } from '../../../../theme';
 
 import InputText from '../../../../components/InputText';
 import Layout from '../../../../components/Layout';
@@ -187,7 +187,7 @@ const BuyBaseScreen = ({
                 <Text
                   style={{
                     ...styles.resultTextLabel,
-                    fontWeight: 'bold',
+                    fontWeight: typography.weight.bold,
                   }}
                 >
                   TENES:
@@ -313,7 +313,7 @@ const BuyBaseScreen = ({
                         marginTop: 10,
                       }}
                     >
-                      <Text style={{ ...styles.resultTextLabel, fontWeight: 'bold' }}>TU VUELTO:</Text>
+                      <Text style={{ ...styles.resultTextLabel, fontWeight: typography.weight.bold }}>TU VUELTO:</Text>
                       <Text style={styles.resultTextAmountVuelto}>{vuelto}</Text>
                     </View>
                   ) : null}

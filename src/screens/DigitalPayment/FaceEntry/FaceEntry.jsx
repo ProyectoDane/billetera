@@ -7,7 +7,7 @@ import Header from '../../../components/Header';
 import ActionButton from '../../../components/ActionButton';
 import styles from './styles';
 import FaceIcon from '../../../../assets/v2-raw/fi-rs-smile.svg';
-import { colors } from '../../../theme';
+import { colors, typography } from '../../../theme';
 const CM = CameraModule || {};
 const resolveComponent = (mod) => {
   if (!mod) return null;
@@ -293,7 +293,7 @@ const FaceEntry = ({ navigation }) => {
                   <ResolvedFaceIcon width={72} height={72} />
                 </Animated.View>
               </View>
-              <Text style={{ fontFamily: 'Roboto', fontSize: 12, color: colors.textMuted, marginTop: 10, textAlign: 'center' }}>
+              <Text style={{ fontFamily: typography.fontFamily, fontSize: typography.size.sm, color: colors.textMuted, marginTop: 10, textAlign: 'center' }}>
                 La cámara no está disponible para vista previa en este runtime. Podés simular la detección o verificar permisos.
               </Text>
               <View style={{ flexDirection: 'row', gap: 12, marginTop: 12 }}>

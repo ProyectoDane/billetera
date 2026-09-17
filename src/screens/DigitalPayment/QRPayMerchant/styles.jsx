@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors } from '../../../theme';
+import { colors, typography } from '../../../theme';
 
 export default StyleSheet.create({
   container: {
@@ -19,28 +19,28 @@ export default StyleSheet.create({
     elevation: 6,
   },
   merchantLabel: {
-    fontSize: 12,
-    fontFamily: 'Roboto',
+    fontSize: typography.size.sm,
+    fontFamily: typography.fontFamily,
     color: colors.textMuted,
     marginBottom: 4,
   },
   merchantName: {
-    fontSize: 18,
-    fontFamily: 'Roboto',
-    fontWeight: '700',
+    fontSize: typography.size.xl,
+    fontFamily: typography.fontFamily,
+    fontWeight: typography.weight.bold,
     color: colors.brand,
   },
   amountLabel: {
-    fontSize: 12,
-    fontFamily: 'Roboto',
+    fontSize: typography.size.sm,
+    fontFamily: typography.fontFamily,
     color: colors.textMuted,
     marginTop: 20,
     marginBottom: 8,
   },
   amountFixed: {
-    fontSize: 32,
-    fontFamily: 'Roboto',
-    fontWeight: '700',
+    fontSize: typography.size.display,
+    fontFamily: typography.fontFamily,
+    fontWeight: typography.weight.bold,
     color: colors.text,
   },
   amountInputWrapper: {
@@ -52,23 +52,23 @@ export default StyleSheet.create({
     paddingHorizontal: 16,
   },
   amountPrefix: {
-    fontSize: 28,
-    fontFamily: 'Roboto',
-    fontWeight: '700',
+    fontSize: typography.size.h1,
+    fontFamily: typography.fontFamily,
+    fontWeight: typography.weight.bold,
     color: colors.text,
   },
   amountInput: {
     flex: 1,
-    fontSize: 28,
-    fontFamily: 'Roboto',
-    fontWeight: '700',
+    fontSize: typography.size.h1,
+    fontFamily: typography.fontFamily,
+    fontWeight: typography.weight.bold,
     color: colors.text,
     paddingVertical: 12,
     paddingLeft: 8,
   },
   errorText: {
-    fontSize: 12,
-    fontFamily: 'Roboto',
+    fontSize: typography.size.sm,
+    fontFamily: typography.fontFamily,
     color: colors.danger,
     marginTop: 8,
   },

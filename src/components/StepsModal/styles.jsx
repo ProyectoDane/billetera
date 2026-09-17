@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors } from '../../theme';
+import { colors, typography } from '../../theme';
 
 const styles = StyleSheet.create({
   overlayAbsolute: {
@@ -28,9 +28,9 @@ const styles = StyleSheet.create({
     gap: 17,
   },
   description: {
-    fontSize: 14,
-    fontFamily: 'Roboto',
-    fontWeight: '400',
+    fontSize: typography.size.md,
+    fontFamily: typography.fontFamily,
+    fontWeight: typography.weight.regular,
     color: colors.text,
     lineHeight: 24,
     textAlign: 'left',
@@ -56,9 +56,9 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   stepTitle: {
-    fontSize: 14,
-    fontFamily: 'Roboto',
-    fontWeight: '500',
+    fontSize: typography.size.md,
+    fontFamily: typography.fontFamily,
+    fontWeight: typography.weight.medium,
     color: colors.brand,
     lineHeight: 24,
   },

@@ -7,7 +7,7 @@ import ChevronRight from '../../../../assets/v2-raw/chevron-right-blue.svg';
 import TipMessage from '../../../components/TipMessage';
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
-import { colors } from '../../../theme';
+import { colors, typography } from '../../../theme';
 
 /**
  * Pantalla para elegir el sub-flujo de práctica de "Pagar con QR".
@@ -84,7 +84,7 @@ const QRPayFlowSelection = ({ navigation }) => {
           title="¿NECESITAS AYUDA?"
           message="ESTE ES UN PAGO DE PRÁCTICA: NO SE VA A DESCONTAR DINERO DE TU BILLETERA."
           containerStyle={{ marginBottom: 25 }}
-          textStyle={{ fontSize: 12, lineHeight: 18 }}
+          textStyle={{ fontSize: typography.size.sm, lineHeight: 18 }}
         />
       </ScrollView>
     </SafeAreaView>
