@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, Text, ScrollView, StatusBar, Pressable, Alert } from 'react-native';
+import { View, ScrollView, StatusBar, Pressable, Alert } from 'react-native';
+import Text from '../../../components/Text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Header from '../../../components/Header';
 import QRIcon from '../../../../assets/v2-raw/qr-code.svg';

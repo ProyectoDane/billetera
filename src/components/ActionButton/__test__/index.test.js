@@ -63,12 +63,13 @@ describe('Should render ActionButton', () => {
   });
 
   it('Should apply fullWidth style when fullWidth is true', () => {
-    const { getByText } = render(ActionButton, undefined, undefined, {
+    const { getByTestId } = render(ActionButton, undefined, undefined, {
       text: 'ANCHO COMPLETO',
       fullWidth: true,
+      testID: 'full-width-button',
     });
 
-    const button = getByText('ANCHO COMPLETO').parent.parent;
+    const button = getByTestId('full-width-button');
     const flatStyle = [].concat(button.props.style).flat().filter(Boolean);
     expect(flatStyle.some((s) => s.width === '100%')).toBe(true);
   });

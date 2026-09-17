@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, FlatList, Text, ActivityIndicator } from 'react-native';
+import { View, FlatList, ActivityIndicator } from 'react-native';
+import Text from '../../../../../components/Text';
 import { colors } from '../../../../../theme';
 
 import ItemWish from '../ItemWish';

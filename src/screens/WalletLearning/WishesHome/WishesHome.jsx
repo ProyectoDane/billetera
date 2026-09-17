@@ -1,6 +1,7 @@
 import React from 'react';
 import Layout from '../../../components/Layout';
-import { ScrollView, Text, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
+import Text from '../../../components/Text';
 import { styles as WalletStyles } from '../MyWallet/styles';
 import Card from '../../../components/Card/Card';
 import CardSection from '../../../components/Card/CardSection';

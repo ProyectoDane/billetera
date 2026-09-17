@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useRef, useMemo } from 'react';
-import { View, Text, StatusBar, Animated, Easing, Pressable } from 'react-native';
+import { View, StatusBar, Animated, Easing, Pressable } from 'react-native';
+import Text from '../../../components/Text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as CameraModule from 'expo-camera';
 import { useCameraPermissions } from 'expo-camera';

@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { View, Text, StatusBar, Animated, Easing, Pressable } from 'react-native';
+import { View, StatusBar, Animated, Easing, Pressable } from 'react-native';
+import Text from '../../../components/Text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Header from '../../../components/Header';
 import * as LocalAuthentication from 'expo-local-authentication';

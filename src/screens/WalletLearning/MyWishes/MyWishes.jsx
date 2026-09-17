@@ -6,7 +6,8 @@ import WishList from './components/WishList';
 
 import { SCREEN_NAME } from '../../../constants';
 import { styles } from './styles';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import Text from '../../../components/Text';
 
 const MyWishes = ({ navigation }) => {
   const onPressHandle = () => {

@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, Text, Modal, TouchableOpacity } from 'react-native';
+import { View, Modal, TouchableOpacity } from 'react-native';
+import Text from '../Text';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import SignInIcon from '../../../assets/v2-raw/fi-rs-sign-in-alt.svg';
 import UsdIcon from '../../../assets/v2-raw/Icons-usd.svg';

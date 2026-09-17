@@ -1,5 +1,6 @@
 import React from 'react';
-import { useWindowDimensions, View, Text } from 'react-native';
+import { useWindowDimensions, View } from 'react-native';
+import Text from '../../Text';
 
 import styles from './styles';
 

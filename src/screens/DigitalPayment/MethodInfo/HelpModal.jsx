@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, Text, Modal, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Modal, TouchableOpacity, StyleSheet } from 'react-native';
+import Text from '../../../components/Text';
 import QuickTipIcon from '../../../../assets/v2-raw/quick-tip.svg';
 import IconClose from '../../../components/IconClose/IconClose';
 import { colors, typography, spacing, radii } from '../../../theme';

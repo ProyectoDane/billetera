@@ -1,5 +1,6 @@
 import React, { useContext, useState } from 'react';
-import { View, Text, ScrollView, StatusBar, TouchableOpacity } from 'react-native';
+import { View, ScrollView, StatusBar, TouchableOpacity } from 'react-native';
+import Text from '../../../components/Text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Header from '../../../components/Header';
 import ActionButton from '../../../components/ActionButton';

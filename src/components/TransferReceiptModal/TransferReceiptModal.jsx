@@ -1,5 +1,6 @@
 import React from 'react';
-import { Modal, View, Text, Image } from 'react-native';
+import { Modal, View, Image } from 'react-native';
+import Text from '../Text';
 import ActionButton from '../ActionButton';
 import { formatNum } from '../../utils/functions/formatNum';
 import styles from './styles';

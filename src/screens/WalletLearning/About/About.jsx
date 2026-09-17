@@ -1,5 +1,6 @@
 import React from 'react';
-import { Image, Linking, Text, TouchableOpacity, useWindowDimensions, View } from 'react-native';
+import { Image, Linking, TouchableOpacity, useWindowDimensions, View } from 'react-native';
+import Text from '../../../components/Text';
 import { ScrollView } from 'react-native-gesture-handler';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors } from '../../../theme';

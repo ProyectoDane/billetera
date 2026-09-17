@@ -1,5 +1,6 @@
 import React from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import Text from '../Text';
 import { formatAmount as formatAmount } from '../../utils/functions/formatNum';
 import { colors, typography } from '../../theme';
 

@@ -1,5 +1,6 @@
 import React from 'react';
-import { Text, useWindowDimensions, View } from 'react-native';
+import { useWindowDimensions, View } from 'react-native';
+import Text from '../Text';
 import { FontAwesome5 } from '@expo/vector-icons';
 import { styles } from './styles';
 import { colors } from '../../theme';

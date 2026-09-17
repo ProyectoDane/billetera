@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
-import { View, Text, StatusBar } from 'react-native';
+import { View, StatusBar } from 'react-native';
+import Text from '../../../components/Text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Spinner from '../../../components/Spinner';
 import { deductAccountBalance } from '../../../dataAccess/PaymentSimulationSettings';

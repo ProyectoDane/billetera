@@ -1,5 +1,6 @@
 import React from 'react';
-import { Text, TouchableOpacity } from 'react-native';
+import { TouchableOpacity } from 'react-native';
+import Text from '../../../../components/Text';
 import { Ionicons } from '@expo/vector-icons';
 import { colors } from '../../../../theme';
 

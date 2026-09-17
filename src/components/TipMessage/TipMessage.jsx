@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, Text } from 'react-native';
+import { View } from 'react-native';
+import Text from '../Text';
 import QuickTipIcon from '../../../assets/v2-raw/quick-tip.svg';
 import styles from './styles';
 

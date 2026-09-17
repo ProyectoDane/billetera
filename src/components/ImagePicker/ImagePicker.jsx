@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, Alert, useWindowDimensions, Text } from 'react-native';
+import { View, Alert, useWindowDimensions } from 'react-native';
+import Text from '../Text';
 import * as ImagePickerExpo from 'expo-image-picker';
 
 import IconButton from '../IconButton';

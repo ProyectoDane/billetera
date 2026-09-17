@@ -1,5 +1,6 @@
 import React, { Fragment } from 'react';
-import { Text, View, TouchableOpacity } from 'react-native';
+import { View, TouchableOpacity } from 'react-native';
+import Text from '../../../components/Text';
 import { Ionicons } from '@expo/vector-icons';
 import { colors, typography } from '../../../theme';
 

@@ -1,5 +1,6 @@
 import React from 'react';
-import { StatusBar, Text, useWindowDimensions } from 'react-native';
+import { StatusBar, useWindowDimensions } from 'react-native';
+import Text from '../../../components/Text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import OnboardSlide from '../../../components/OnboardSlide';

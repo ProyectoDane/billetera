@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { useWindowDimensions, View, Text, ScrollView, FlatList, Pressable } from 'react-native';
+import { useWindowDimensions, View, ScrollView, FlatList, Pressable } from 'react-native';
+import Text from '../../../components/Text';
 import { LinearGradient } from 'expo-linear-gradient';
 import ActionButton from '../../../components/ActionButton';
 import Skeleton from '../../../components/Skeleton';
