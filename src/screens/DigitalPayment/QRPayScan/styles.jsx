@@ -1,11 +1,11 @@
 import { StyleSheet } from 'react-native';
-import { colors, typography } from '../../../theme';
+import { colors, typography, spacing, radii } from '../../../theme';
 
 export default StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.surface,
-    padding: 24,
+    padding: spacing.xxl,
     alignItems: 'center',
   },
   title: {
@@ -14,24 +14,24 @@ export default StyleSheet.create({
     fontWeight: typography.weight.bold,
     color: colors.brand,
     textAlign: 'center',
-    marginTop: 12,
-    marginBottom: 8,
+    marginTop: spacing.md,
+    marginBottom: spacing.sm,
   },
   subtitle: {
     fontFamily: typography.fontFamily,
     fontSize: typography.size.md,
     color: colors.textMuted,
-    marginBottom: 24,
+    marginBottom: spacing.xxl,
     textAlign: 'center',
   },
   cameraWrapper: {
     width: '100%',
     height: 380,
-    borderRadius: 16,
+    borderRadius: radii.lg,
     overflow: 'hidden',
     borderWidth: 2,
     borderColor: colors.brandSoft,
-    marginBottom: 24,
+    marginBottom: spacing.xxl,
     backgroundColor: colors.black,
   },
   camera: {
@@ -44,32 +44,32 @@ export default StyleSheet.create({
     left: '15%',
     right: '15%',
     bottom: '15%',
-    borderRadius: 16,
+    borderRadius: radii.lg,
     borderWidth: 3,
     borderColor: colors.success,
   },
   fallbackWrapper: {
     width: '100%',
     height: 380,
-    borderRadius: 16,
+    borderRadius: radii.lg,
     backgroundColor: colors.surfaceMuted,
     borderWidth: 2,
     borderColor: colors.brandSoft,
-    marginBottom: 24,
+    marginBottom: spacing.xxl,
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 24,
+    padding: spacing.xxl,
   },
   fallbackText: {
     fontFamily: typography.fontFamily,
     fontSize: typography.size.md,
     color: colors.textMuted,
     textAlign: 'center',
-    marginTop: 16,
-    marginBottom: 20,
+    marginTop: spacing.lg,
+    marginBottom: spacing.xl,
   },
   buttonWrapper: {
     width: '100%',
-    gap: 16,
+    gap: spacing.lg,
   },
 });

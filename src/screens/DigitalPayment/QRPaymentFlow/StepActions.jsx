@@ -4,7 +4,7 @@ import ActionButton from '../../../components/ActionButton';
 import ChevronRight from '../../../../assets/v2-raw/chevron-right.svg';
 import ChevronLeft from '../../../../assets/v2-raw/back-arrow.svg';
 import styles from './styles';
-import { typography } from '../../../theme';
+import { typography, spacing } from '../../../theme';
 
 /**
  * Presentational component for step action buttons
@@ -22,7 +22,7 @@ const StepActions = ({
   onBack,
   continueDisabled = false
 }) => {
-  const largeButtonStyle = { paddingVertical: 12, minHeight: 48 };
+  const largeButtonStyle = { paddingVertical: spacing.md, minHeight: 48 };
   const largeButtonTextStyle = { fontSize: typography.size.md, fontWeight: typography.weight.regular };
 
   if (isFirstStep) {

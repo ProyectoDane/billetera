@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, typography } from '../../theme';
+import { colors, typography, spacing, radii } from '../../theme';
 
 const styles = StyleSheet.create({
   container: {
@@ -10,7 +10,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.brand,
     paddingHorizontal: 22,
     paddingTop: 48,
-    paddingBottom: 20,
+    paddingBottom: spacing.xl,
     zIndex: 10,
   },
   headerContent: {
@@ -52,10 +52,10 @@ const styles = StyleSheet.create({
     fontWeight: typography.weight.bold,
     letterSpacing: 0,
     lineHeight: 19,
-    marginTop: 4,
+    marginTop: spacing.xs,
   },
   infoButton: {
-    padding: 8,
+    padding: spacing.sm,
   },
   darkBlueExtension: {
     position: 'absolute',
@@ -80,13 +80,13 @@ const styles = StyleSheet.create({
   modulesContainer: {
     paddingHorizontal: 22,
     paddingTop: 0,
-    paddingBottom: 20,
+    paddingBottom: spacing.xl,
     zIndex: 2,
   },
   moduleCard: {
     marginTop: 0,
     marginBottom: 26,
-    borderRadius: 24,
+    borderRadius: radii.xl,
     overflow: 'hidden',
     elevation: 4,
     shadowColor: colors.black,
@@ -119,13 +119,13 @@ const styles = StyleSheet.create({
     fontWeight: typography.weight.bold,
     letterSpacing: 0,
     lineHeight: 22.5,
-    marginBottom: 12,
+    marginBottom: spacing.md,
   },
   moduleButton: {
     backgroundColor: colors.success,
     borderRadius: 61.5,
     paddingVertical: 6,
-    paddingHorizontal: 24,
+    paddingHorizontal: spacing.xxl,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -151,7 +151,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   arrowIcon: {
-    marginLeft: 12,
+    marginLeft: spacing.md,
     width: 29.5,
     height: 29.5,
     justifyContent: 'center',

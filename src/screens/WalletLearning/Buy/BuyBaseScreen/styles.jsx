@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, shadows, typography } from '../../../../theme';
+import { colors, shadows, typography, spacing } from '../../../../theme';
 
 export const styles = StyleSheet.create({
   form: {
@@ -50,7 +50,7 @@ export const styles = StyleSheet.create({
   optBuy: {
     fontSize: typography.size.lg,
     textAlign: 'right',
-    paddingBottom: 20,
+    paddingBottom: spacing.xl,
   },
   itemOptBuy: {
     flex: 1,
@@ -76,7 +76,7 @@ export const styles = StyleSheet.create({
   error: {
     fontSize: typography.size.lg,
     fontWeight: typography.weight.bold,
-    padding: 20,
+    padding: spacing.xl,
     textAlign: 'center',
     color: colors.danger,
   },
@@ -86,7 +86,7 @@ export const styles = StyleSheet.create({
   },
   buttonsContainer: {
     flex: 1,
-    paddingTop: 20,
+    paddingTop: spacing.xl,
     flexDirection: 'row',
     justifyContent: 'space-around',
   },

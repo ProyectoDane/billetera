@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, typography } from '../../theme';
+import { colors, typography, spacing, radii } from '../../theme';
 
 const styles = StyleSheet.create({
   helpSection: {
@@ -11,11 +11,11 @@ const styles = StyleSheet.create({
     fontWeight: typography.weight.bold,
     color: colors.black,
     lineHeight: 18,
-    marginBottom: 8,
+    marginBottom: spacing.sm,
   },
   helpCard: {
     backgroundColor: colors.successSoft,
-    borderRadius: 16,
+    borderRadius: radii.lg,
     padding: 15,
   },
   helpContent: {

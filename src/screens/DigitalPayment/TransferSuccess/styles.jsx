@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, typography } from '../../../theme';
+import { colors, typography, spacing } from '../../../theme';
 
 export default StyleSheet.create({
   container: {
@@ -9,7 +9,7 @@ export default StyleSheet.create({
     paddingTop: 40,
   },
   iconContainer: {
-    marginBottom: 24,
+    marginBottom: spacing.xxl,
   },
   title: {
     fontSize: typography.size.h2,
@@ -23,18 +23,18 @@ export default StyleSheet.create({
     fontFamily: typography.fontFamily,
     color: colors.textMuted,
     textAlign: 'center',
-    marginTop: 8,
+    marginTop: spacing.sm,
   },
   amount: {
     fontSize: typography.size.display,
     fontFamily: typography.fontFamily,
     fontWeight: typography.weight.bold,
     color: colors.text,
-    marginTop: 16,
+    marginTop: spacing.lg,
   },
   buttonWrapper: {
     marginTop: 40,
     width: '100%',
-    gap: 12,
+    gap: spacing.md,
   },
 });

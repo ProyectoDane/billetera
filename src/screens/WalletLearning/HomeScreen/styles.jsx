@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, typography } from '../../../theme';
+import { colors, typography, spacing } from '../../../theme';
 
 
 const shadow2 = {
@@ -22,15 +22,15 @@ export const styles = StyleSheet.create({
     ...shadow2
   },
   headerTitle: {
-    paddingLeft: 20,
+    paddingLeft: spacing.xl,
     color: colors.brand,
     fontSize: typography.size.h2,
     fontWeight: typography.weight.bold,
     marginTop: '13%',
   },
   headerSubtitle: {
-    paddingLeft: 20,
-    paddingRight: 20,
+    paddingLeft: spacing.xl,
+    paddingRight: spacing.xl,
     height: 80,
     paddingTop: 5,
     marginBottom: -18,
@@ -47,7 +47,7 @@ export const styles = StyleSheet.create({
   },
   cardContainer: {
     // flex: 0.42,
-    // padding: 12,
+    // padding: spacing.md,
     // width: '100%',
   },
   buyBtn: {

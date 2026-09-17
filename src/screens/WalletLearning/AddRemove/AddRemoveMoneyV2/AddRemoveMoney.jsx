@@ -1,7 +1,7 @@
 import React, { useCallback, useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import { AddRemoveMoneyItem } from './AddRemoveMoneyItem';
-import { colors } from '../../../../theme';
+import { colors, spacing } from '../../../../theme';
 
 const AddRemoveMoney = ({ money, setActual, setTotal, isPayment = false, kind = 'bills' }) => {
   const moneyItems = isPayment ? money.filter((i) => i.quantity > 0) : money;
@@ -64,7 +64,7 @@ const AddRemoveMoney = ({ money, setActual, setTotal, isPayment = false, kind = 
           );
         })}
         {moneyItems.length === 0 ? (
-          <View style={{ marginTop: 20 }}>
+          <View style={{ marginTop: spacing.xl }}>
             <Text style={{ width: '100%', textAlign: 'center', color: colors.textSecondary }}>NO TENES {kindAsText}</Text>
           </View>
         ) : null}

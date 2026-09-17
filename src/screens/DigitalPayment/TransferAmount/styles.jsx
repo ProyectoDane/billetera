@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, typography } from '../../../theme';
+import { colors, typography, spacing, radii } from '../../../theme';
 
 export default StyleSheet.create({
   container: {
@@ -9,9 +9,9 @@ export default StyleSheet.create({
   },
   card: {
     backgroundColor: colors.surface,
-    borderRadius: 12,
-    padding: 20,
-    marginTop: 24,
+    borderRadius: radii.md,
+    padding: spacing.xl,
+    marginTop: spacing.xxl,
     shadowColor: colors.brand,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.08,
@@ -22,15 +22,15 @@ export default StyleSheet.create({
     fontSize: typography.size.sm,
     fontFamily: typography.fontFamily,
     color: colors.textMuted,
-    marginBottom: 8,
+    marginBottom: spacing.sm,
   },
   amountInputWrapper: {
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 2,
     borderColor: colors.border,
-    borderRadius: 8,
-    paddingHorizontal: 16,
+    borderRadius: radii.sm,
+    paddingHorizontal: spacing.lg,
   },
   amountPrefix: {
     fontSize: typography.size.h1,
@@ -44,17 +44,17 @@ export default StyleSheet.create({
     fontFamily: typography.fontFamily,
     fontWeight: typography.weight.bold,
     color: colors.text,
-    paddingVertical: 12,
-    paddingLeft: 8,
+    paddingVertical: spacing.md,
+    paddingLeft: spacing.sm,
   },
   errorText: {
     fontSize: typography.size.sm,
     fontFamily: typography.fontFamily,
     color: colors.danger,
-    marginTop: 8,
+    marginTop: spacing.sm,
   },
   buttonWrapper: {
-    marginTop: 32,
-    marginBottom: 24,
+    marginTop: spacing.xxxl,
+    marginBottom: spacing.xxl,
   },
 });

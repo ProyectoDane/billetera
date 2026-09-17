@@ -7,6 +7,7 @@ import { formatNum } from '../../../utils/functions/formatNum';
 import { computeInstallmentPlan } from '../../../utils/functions/transferInstallments';
 import { usePaymentSourceOptions } from './usePaymentSourceOptions';
 import styles, { cardMetrics, CARD_SPACING } from './styles';
+import { spacing } from '../../../theme';
 
 const INSTALLMENTS_LOADING_DELAY = 1000;
 
@@ -163,7 +164,7 @@ const PaymentSourceSelector = ({
             <>
               {[1, 2, 3].map((n) => (
                 <View key={n} style={styles.skeletonRow}>
-                  <Skeleton width={20} height={20} borderRadius={10} style={{ marginRight: 12 }} />
+                  <Skeleton width={20} height={20} borderRadius={10} style={{ marginRight: spacing.md }} />
                   <View style={{ flex: 1 }}>
                     <Skeleton width={'70%'} height={14} style={{ marginBottom: 6 }} />
                     <Skeleton width={'50%'} height={12} />

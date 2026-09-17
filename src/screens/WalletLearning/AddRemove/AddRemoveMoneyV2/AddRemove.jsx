@@ -16,7 +16,7 @@ import Amount from '../../../../components/Amount/Amount';
 import SvgCash from '../../MyWallet/SvgCash';
 import SvgBills from '../../MyWallet/SvgBills';
 import SvgWallet from '../../HomeScreen/SvgWallet';
-import { colors, shadows } from '../../../../theme';
+import { colors, shadows, spacing } from '../../../../theme';
 
 export default function AddRemove({
   navigation,
@@ -76,7 +76,7 @@ export default function AddRemove({
     [initialTotal],
   );
 
-  const svgicon = { width: 58, aspectRatio: 1 / 1, marginRight: 12 };
+  const svgicon = { width: 58, aspectRatio: 1 / 1, marginRight: spacing.md };
   const svgTabicon = { width: 30, aspectRatio: 1 / 1, marginRight: 0 };
   const flexrow = { flex: 1, flexDirection: 'row', alignItems: 'center' };
 

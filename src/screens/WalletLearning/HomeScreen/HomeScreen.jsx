@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { gradients, typography } from '../../../theme';
+import { gradients, typography, spacing } from '../../../theme';
 
 
 import { SCREEN_NAME } from '../../../constants';
@@ -92,7 +92,7 @@ const HomeScreen = ({ navigation }) => {
           <Card  style={{ paddingVertical: 5 }}>
             <CardSection testID="home-wallet-card" onPress={() => navigation.navigate(SCREEN_NAME.MY_WALLET)} style={{ marginBottom: 5 }}>
               <View style={flexRow}>
-                <SvgWallet style={{ height: 58, aspectRatio: 1 / 1, marginRight: 12 }} />
+                <SvgWallet style={{ height: 58, aspectRatio: 1 / 1, marginRight: spacing.md }} />
                 <CardText>Mi Billetera</CardText>
               </View>
               <Amount testID="home-wallet-amount">{totalMoneyWallet}</Amount>
@@ -116,7 +116,7 @@ const HomeScreen = ({ navigation }) => {
             <CardContent>
               <CardSection testID="home-savings-card" onPress={() => navigation.navigate(SCREEN_NAME.MY_SAVINGS)} style={{ marginBottom: 5 }}>
                 <View style={flexRow}>
-                  <SvgPiggyBank style={{ width: 58, aspectRatio: 1 / 1, marginRight: 12 }} />
+                  <SvgPiggyBank style={{ width: 58, aspectRatio: 1 / 1, marginRight: spacing.md }} />
                   <CardText>Mis Ahorros</CardText>
                 </View>
                 <Amount testID="home-savings-amount">{totalMoneySavings}</Amount>

@@ -7,7 +7,7 @@ import Header from '../../../components/Header';
 import ActionButton from '../../../components/ActionButton';
 import styles from './styles';
 import FaceIcon from '../../../../assets/v2-raw/fi-rs-smile.svg';
-import { colors, typography } from '../../../theme';
+import { colors, typography, spacing } from '../../../theme';
 const CM = CameraModule || {};
 const resolveComponent = (mod) => {
   if (!mod) return null;
@@ -296,7 +296,7 @@ const FaceEntry = ({ navigation }) => {
               <Text style={{ fontFamily: typography.fontFamily, fontSize: typography.size.sm, color: colors.textMuted, marginTop: 10, textAlign: 'center' }}>
                 La cámara no está disponible para vista previa en este runtime. Podés simular la detección o verificar permisos.
               </Text>
-              <View style={{ flexDirection: 'row', gap: 12, marginTop: 12 }}>
+              <View style={{ flexDirection: 'row', gap: spacing.md, marginTop: spacing.md }}>
                 <ActionButton variant="tertiary" text="Reintentar permisos" onPress={() => requestCameraPermission()} fullWidth={false} />
               </View>
             </View>

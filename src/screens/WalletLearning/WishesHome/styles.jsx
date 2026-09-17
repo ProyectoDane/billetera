@@ -1,12 +1,12 @@
 import { StyleSheet } from 'react-native';
-import { colors } from '../../../theme';
+import { colors, spacing } from '../../../theme';
 
 export const styles = StyleSheet.create({
   icon: {
     alignSelf: 'center',
     padding: 15,
     backgroundColor: colors.primarySoft,
-    marginRight: 20,
+    marginRight: spacing.xl,
     borderRadius: 50,
     aspectRatio: 1,
     overflow: 'visible'

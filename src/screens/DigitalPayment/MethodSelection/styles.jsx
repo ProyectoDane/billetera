@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, typography } from '../../../theme';
+import { colors, typography, spacing, radii } from '../../../theme';
 
 const styles = StyleSheet.create({
   container: {
@@ -21,12 +21,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     paddingHorizontal: 22,
-    gap: 16,
+    gap: spacing.lg,
     justifyContent: 'center',
   },
   methodCard: {
     backgroundColor: colors.surface,
-    borderRadius: 16,
+    borderRadius: radii.lg,
     width: 150,
     height: 169,
     justifyContent: 'center',
@@ -44,7 +44,7 @@ const styles = StyleSheet.create({
   },
   methodContent: {
     alignItems: 'center',
-    gap: 16,
+    gap: spacing.lg,
   },
   iconContainer: {
     width: 57,
@@ -53,11 +53,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   patternContainer: {
-    gap: 12,
+    gap: spacing.md,
   },
   patternRow: {
     flexDirection: 'row',
-    gap: 12,
+    gap: spacing.md,
   },
   patternDot: {
     width: 11,
@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
     fontWeight: typography.weight.medium,
     color: colors.brand,
     lineHeight: 24,
-    paddingHorizontal: 8,
+    paddingHorizontal: spacing.sm,
   },
 });
 

@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, typography } from '../../theme';
+import { colors, typography, spacing, radii } from '../../theme';
 
 const styles = StyleSheet.create({
   overlayAbsolute: {
@@ -41,9 +41,9 @@ const styles = StyleSheet.create({
   },
   stepItem: {
     backgroundColor: colors.brandSoft,
-    borderRadius: 8,
+    borderRadius: radii.sm,
     paddingVertical: 13,
-    paddingHorizontal: 16,
+    paddingHorizontal: spacing.lg,
   },
   stepContent: {
     flexDirection: 'row',
@@ -53,7 +53,7 @@ const styles = StyleSheet.create({
   stepIconText: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
+    gap: spacing.md,
   },
   stepTitle: {
     fontSize: typography.size.md,

@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors } from '../../../theme';
+import { colors, spacing } from '../../../theme';
 
 export const styles = StyleSheet.create({
   myWishesContainer: {
@@ -16,7 +16,7 @@ export const styles = StyleSheet.create({
     display: 'flex',
     flex: 1, alignSelf: 'center',
     padding: 30,
-    paddingTop: 20,
+    paddingTop: spacing.xl,
     marginTop: 10,
     borderTopEndRadius: 10,
     borderTopStartRadius: 10,

@@ -1,9 +1,9 @@
-import { colors, shadows } from '../theme';
+import { colors, shadows, spacing } from '../theme';
 
 export const bottomButtonContainer = {
   width: '100%',
-  paddingHorizontal: 20,
-  paddingTop: 20,
+  paddingHorizontal: spacing.xl,
+  paddingTop: spacing.xl,
   marginTop: 10,
   borderTopEndRadius: 10,
   borderTopStartRadius: 10,

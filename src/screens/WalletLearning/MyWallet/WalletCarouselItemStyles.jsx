@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { typography } from '../../../theme';
+import { typography, spacing } from '../../../theme';
 
 export const styles = StyleSheet.create({
   wrapperMoney: {
@@ -16,7 +16,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     width: '100%',
     justifyContent: 'center',
-    marginTop: 20,
+    marginTop: spacing.xl,
     marginLeft: '5%',
   },
   columnText: {

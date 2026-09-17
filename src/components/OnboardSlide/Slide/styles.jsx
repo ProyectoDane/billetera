@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, typography } from '../../../theme';
+import { colors, typography, spacing } from '../../../theme';
 
 const styles = StyleSheet.create({
   slide: {
@@ -32,11 +32,11 @@ const styles = StyleSheet.create({
   },
   viewText1: {
     alignItems: 'center',
-    marginBottom: 20,
+    marginBottom: spacing.xl,
   },
   viewText2: {
     alignItems: 'center',
-    marginTop: 20,
+    marginTop: spacing.xl,
   },
 });
 

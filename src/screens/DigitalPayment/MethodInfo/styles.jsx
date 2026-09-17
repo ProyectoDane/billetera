@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, typography } from '../../../theme';
+import { colors, typography, spacing } from '../../../theme';
 
 const styles = StyleSheet.create({
   container: {
@@ -8,7 +8,7 @@ const styles = StyleSheet.create({
   },
   contentContainer: {
     flexGrow: 1,
-    paddingBottom: 20,
+    paddingBottom: spacing.xl,
   },
   filtersContainer: {
     backgroundColor: colors.brand,
@@ -16,7 +16,7 @@ const styles = StyleSheet.create({
     paddingBottom: 15,
   },
   filtersContent: {
-    paddingHorizontal: 20,
+    paddingHorizontal: spacing.xl,
     paddingVertical: 0,
     gap: 10,
   },
@@ -131,7 +131,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.brand,
     borderRadius: 57.59,
     paddingVertical: 10,
-    paddingHorizontal: 20,
+    paddingHorizontal: spacing.xl,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,

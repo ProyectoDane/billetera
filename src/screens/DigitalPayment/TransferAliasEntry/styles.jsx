@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, typography } from '../../../theme';
+import { colors, typography, spacing, radii } from '../../../theme';
 
 export default StyleSheet.create({
   container: {
@@ -9,9 +9,9 @@ export default StyleSheet.create({
   },
   card: {
     backgroundColor: colors.surface,
-    borderRadius: 12,
-    padding: 20,
-    marginTop: 24,
+    borderRadius: radii.md,
+    padding: spacing.xl,
+    marginTop: spacing.xxl,
     shadowColor: colors.brand,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.08,
@@ -22,13 +22,13 @@ export default StyleSheet.create({
     fontSize: typography.size.sm,
     fontFamily: typography.fontFamily,
     color: colors.textMuted,
-    marginBottom: 8,
+    marginBottom: spacing.sm,
   },
   input: {
     borderWidth: 2,
     borderColor: colors.border,
-    borderRadius: 8,
-    paddingHorizontal: 16,
+    borderRadius: radii.sm,
+    paddingHorizontal: spacing.lg,
     paddingVertical: 14,
     fontSize: typography.size.lg,
     fontFamily: typography.fontFamily,
@@ -41,18 +41,18 @@ export default StyleSheet.create({
     fontSize: typography.size.sm,
     fontFamily: typography.fontFamily,
     color: colors.danger,
-    marginTop: 8,
+    marginTop: spacing.sm,
   },
   buttonWrapper: {
-    marginTop: 32,
-    marginBottom: 24,
+    marginTop: spacing.xxxl,
+    marginBottom: spacing.xxl,
   },
   spinnerWrapper: {
     marginTop: 40,
     alignItems: 'center',
   },
   processingText: {
-    marginTop: 16,
+    marginTop: spacing.lg,
     fontSize: typography.size.md,
     fontFamily: typography.fontFamily,
     color: colors.textMuted,

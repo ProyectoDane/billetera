@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, typography } from '../../theme';
+import { colors, typography, spacing } from '../../theme';
 
 export const styles = StyleSheet.create({
   button: {
@@ -8,7 +8,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     borderRadius: 50,
     paddingVertical: 5,
-    paddingHorizontal: 20,
+    paddingHorizontal: spacing.xl,
     minHeight: 34,
   },
 
@@ -117,11 +117,11 @@ export const styles = StyleSheet.create({
 
   // Iconos
   iconLeft: {
-    marginRight: 8,
+    marginRight: spacing.sm,
     flexShrink: 0,
   },
   iconRight: {
-    marginLeft: 8,
+    marginLeft: spacing.sm,
     flexShrink: 0,
   },
 

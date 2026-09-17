@@ -9,7 +9,7 @@ import TransferStep3SVG from '../../../../assets/v2-raw/transfer-step3.svg';
 import TransferStep4SVG from '../../../../assets/v2-raw/transfer-step4.svg';
 import styles from '../QRPaymentFlow/styles';
 import { SCREEN_NAME } from '../../../constants';
-import { colors } from '../../../theme';
+import { colors, spacing } from '../../../theme';
 
 /**
  * Transfer Payment Step Components
@@ -19,7 +19,7 @@ const TransferStep1 = () => (
     <Text style={styles.instructionText}>
       INGRESÁ EL ALIAS O ELEGI UNO DE TUS CONTACTOS.
     </Text>
-    <View style={[styles.illustrationContainer, { marginTop: 20 }]}>
+    <View style={[styles.illustrationContainer, { marginTop: spacing.xl }]}>
       <TransferStep1SVG />
     </View>
   </View>
@@ -28,7 +28,7 @@ const TransferStep1 = () => (
 const TransferStep2 = () => (
   <View style={styles.step}>
     <Text style={styles.instructionText}>REVISAR QUE LOS DATOS SEAN{'\n'}CORRECTOS.</Text>
-    <View style={[styles.illustrationContainer, { marginTop: 20 }]}>
+    <View style={[styles.illustrationContainer, { marginTop: spacing.xl }]}>
       <TransferStep2SVG />
     </View>
   </View>
@@ -37,7 +37,7 @@ const TransferStep2 = () => (
 const TransferStep3 = () => (
   <View style={styles.step}>
     <Text style={styles.instructionText}>ESCRIBI EL PRECIO QUE VAS A{'\n'}TRANSFERIR.</Text>
-    <View style={[styles.illustrationContainer, { marginTop: 20 }]}>
+    <View style={[styles.illustrationContainer, { marginTop: spacing.xl }]}>
       <TransferStep3SVG />
     </View>
   </View>
@@ -46,7 +46,7 @@ const TransferStep3 = () => (
 const TransferStep4 = () => (
   <View style={styles.step}>
     <Text style={styles.instructionText}>APRETÁ EL BOTÓN CONFIRMAR.</Text>
-    <View style={[styles.illustrationContainer, { marginTop: 20 }]}>
+    <View style={[styles.illustrationContainer, { marginTop: spacing.xl }]}>
       <TransferStep4SVG />
     </View>
   </View>

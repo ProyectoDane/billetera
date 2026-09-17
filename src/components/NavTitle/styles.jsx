@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import { spacing } from '../../theme';
 
 export const styles = StyleSheet.create({
   view: {
@@ -7,6 +8,6 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   },
   text: {
-    margin: 8,
+    margin: spacing.sm,
   },
 });

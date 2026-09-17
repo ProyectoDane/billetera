@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, typography } from '../../../theme';
+import { colors, typography, spacing, radii } from '../../../theme';
 
 const styles = StyleSheet.create({
   container: {
@@ -17,12 +17,12 @@ const styles = StyleSheet.create({
     letterSpacing: 0.5,
   },
   optionsContainer: {
-    gap: 16,
+    gap: spacing.lg,
     marginBottom: 25,
   },
   optionCard: {
     backgroundColor: colors.surface,
-    borderRadius: 12,
+    borderRadius: radii.md,
     overflow: 'hidden',
     shadowColor: colors.brand,
     shadowOffset: { width: 0, height: 4 },
@@ -36,9 +36,9 @@ const styles = StyleSheet.create({
   option: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 24,
-    paddingHorizontal: 20,
-    gap: 16,
+    paddingVertical: spacing.xxl,
+    paddingHorizontal: spacing.xl,
+    gap: spacing.lg,
   },
   optionTextWrapper: {
     flex: 1,
@@ -54,7 +54,7 @@ const styles = StyleSheet.create({
     fontSize: typography.size.sm,
     fontFamily: typography.fontFamily,
     color: colors.textMuted,
-    marginTop: 4,
+    marginTop: spacing.xs,
   },
 });
 

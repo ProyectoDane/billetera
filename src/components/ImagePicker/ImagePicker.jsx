@@ -5,7 +5,7 @@ import * as ImagePickerExpo from 'expo-image-picker';
 import IconButton from '../IconButton';
 
 import { labels } from '../../constants';
-import { colors } from '../../theme';
+import { colors, spacing } from '../../theme';
 import { styles } from './styles';
 
 const ImagePicker = ({ setImage }) => {
@@ -47,7 +47,7 @@ const ImagePicker = ({ setImage }) => {
   const size = useWindowDimensions().width > 360 ? 32 : 24;
 
   return (
-    <View style={{ marginTop: 20 }}>
+    <View style={{ marginTop: spacing.xl }}>
       <View style={{ alignSelf: 'center' }}><Text>CAMBIAR LA IMAGEN</Text></View>
       <View
         style={{

@@ -1,6 +1,6 @@
 import React from 'react';
 import { ScrollView, View } from 'react-native';
-import { colors } from '../../../theme';
+import { colors, spacing } from '../../../theme';
 
 import Layout from '../../../components/Layout';
 import { styles } from '../MyWallet/styles';
@@ -29,7 +29,7 @@ export default function MySavings() {
   const totalBills = totalize(bills);
   const totalCoins = totalize(coins);
   const flexrow = { flex: 1, flexDirection: 'row', alignItems: 'center' };
-  const svgicon = { width: 58, aspectRatio: 1 / 1, marginRight: 12 };
+  const svgicon = { width: 58, aspectRatio: 1 / 1, marginRight: spacing.md };
   return (
     <Layout>
       <ScrollView contentContainerStyle={styles.cardGroup}>

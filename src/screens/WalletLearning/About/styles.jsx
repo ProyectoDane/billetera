@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, shadows, typography } from '../../../theme';
+import { colors, shadows, typography, spacing } from '../../../theme';
 
 
 export const styles = StyleSheet.create({
@@ -10,8 +10,8 @@ export const styles = StyleSheet.create({
     marginHorizontal: 10,
     backgroundColor: colors.white,
     borderRadius: 15,
-    paddingVertical: 20,
-    marginBottom: 20,
+    paddingVertical: spacing.xl,
+    marginBottom: spacing.xl,
     paddingHorizontal: 15,
     marginVertical: 10,
     ...shadows.sm,
@@ -20,7 +20,7 @@ export const styles = StyleSheet.create({
   }, title: {
     marginTop: 0, marginBottom: 10
   }, version: {
-    marginTop: 20,
+    marginTop: spacing.xl,
     textAlign: 'center',
     color: colors.textMuted,
     fontSize: typography.size.sm,

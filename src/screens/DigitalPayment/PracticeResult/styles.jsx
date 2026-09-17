@@ -1,16 +1,16 @@
 import { StyleSheet } from 'react-native';
-import { colors, typography } from '../../../theme';
+import { colors, typography, spacing } from '../../../theme';
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.surface,
-    paddingHorizontal: 24,
+    paddingHorizontal: spacing.xxl,
     paddingTop: 40,
     alignItems: 'center',
   },
   iconContainer: {
-    marginBottom: 24,
+    marginBottom: spacing.xxl,
   },
   lockedIconWrapper: {
     width: 96,
@@ -26,7 +26,7 @@ const styles = StyleSheet.create({
     fontWeight: typography.weight.bold,
     color: colors.brand,
     textAlign: 'center',
-    marginBottom: 12,
+    marginBottom: spacing.md,
   },
   subtitle: {
     fontFamily: typography.fontFamily,
@@ -38,7 +38,7 @@ const styles = StyleSheet.create({
   },
   buttonWrapper: {
     width: '100%',
-    gap: 16,
+    gap: spacing.lg,
   },
 });
 

@@ -1,6 +1,6 @@
 import { View, StyleSheet, Text, TouchableOpacity } from 'react-native';
 import IconContainer from './IconContainer';
-import { colors, shadows, typography } from '../../../../../theme';
+import { colors, shadows, typography, radii } from '../../../../../theme';
 
 import { formatNum } from '../../../../../utils/functions/formatNum';
 
@@ -30,7 +30,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.white,
     marginHorizontal: 11,
     marginVertical: 17,
-    borderRadius: 12,
+    borderRadius: radii.md,
     ...shadows.sm,
   },
   iconAndProductContainer: {

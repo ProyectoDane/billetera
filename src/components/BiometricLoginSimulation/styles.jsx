@@ -1,10 +1,10 @@
 import { StyleSheet } from 'react-native';
-import { colors, typography } from '../../theme';
+import { colors, typography, spacing } from '../../theme';
 
 export default StyleSheet.create({
   container: {
     flex: 1,
-    padding: 24,
+    padding: spacing.xxl,
     backgroundColor: colors.surface,
   },
   contentContainer: {
@@ -18,8 +18,8 @@ export default StyleSheet.create({
     backgroundColor: colors.surfaceMuted,
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: 12,
-    marginBottom: 16,
+    marginTop: spacing.md,
+    marginBottom: spacing.lg,
     borderWidth: 2,
     borderColor: colors.brandSoft,
   },
@@ -28,12 +28,12 @@ export default StyleSheet.create({
     fontSize: typography.size.xl,
     fontWeight: typography.weight.bold,
     color: colors.brand,
-    marginBottom: 24,
+    marginBottom: spacing.xxl,
     textAlign: 'center',
   },
   formWrapper: {
     width: '100%',
-    marginBottom: 8,
+    marginBottom: spacing.sm,
   },
   inputGroup: {
     width: '100%',
@@ -52,7 +52,7 @@ export default StyleSheet.create({
     borderColor: colors.border,
     borderRadius: 10,
     paddingHorizontal: 14,
-    paddingVertical: 12,
+    paddingVertical: spacing.md,
     fontFamily: typography.fontFamily,
     fontSize: typography.size.md,
     color: colors.text,
@@ -84,7 +84,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     borderWidth: 2,
     borderColor: colors.brandSoft,
-    marginBottom: 16,
+    marginBottom: spacing.lg,
   },
   scanningCircle: {
     borderColor: colors.brand,
@@ -93,14 +93,14 @@ export default StyleSheet.create({
     fontFamily: typography.fontFamily,
     fontSize: typography.size.sm,
     color: colors.danger,
-    marginTop: 4,
-    marginBottom: 12,
+    marginTop: spacing.xs,
+    marginBottom: spacing.md,
     textAlign: 'center',
   },
   buttonWrapper: {
     width: '100%',
     alignItems: 'center',
-    gap: 12,
-    marginTop: 4,
+    gap: spacing.md,
+    marginTop: spacing.xs,
   },
 });

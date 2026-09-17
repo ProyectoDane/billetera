@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, Modal, TouchableOpacity, StyleSheet } from 'react-native';
 import QuickTipIcon from '../../../../assets/v2-raw/quick-tip.svg';
 import IconClose from '../../../components/IconClose/IconClose';
-import { colors, typography } from '../../../theme';
+import { colors, typography, spacing, radii } from '../../../theme';
 
 const HelpModal = ({ visible, onClose, methodTitle, helpContent }) => {
   return (
@@ -57,8 +57,8 @@ const styles = StyleSheet.create({
   modalContainer: {
     width: '100%',
     backgroundColor: colors.surface,
-    borderTopLeftRadius: 16,
-    borderTopRightRadius: 16,
+    borderTopLeftRadius: radii.lg,
+    borderTopRightRadius: radii.lg,
     overflow: 'hidden',
   },
   modalContent: {
@@ -86,7 +86,7 @@ const styles = StyleSheet.create({
   content: {
     flexDirection: 'row',
     gap: 15,
-    marginBottom: 20,
+    marginBottom: spacing.xl,
     alignItems: 'center',
   },
   iconCircle: {

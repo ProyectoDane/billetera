@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, typography } from '../../../theme';
+import { colors, typography, spacing, radii } from '../../../theme';
 
 const styles = StyleSheet.create({
   container: {
@@ -8,7 +8,7 @@ const styles = StyleSheet.create({
   },
   contentContainer: {
     flexGrow: 1,
-    paddingHorizontal: 20,
+    paddingHorizontal: spacing.xl,
     paddingTop: 40,
     paddingBottom: 30,
     alignItems: 'center',
@@ -20,7 +20,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.brandSoft,
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 20,
+    marginBottom: spacing.xl,
   },
   title: {
     fontFamily: typography.fontFamily,
@@ -41,7 +41,7 @@ const styles = StyleSheet.create({
   pinDot: {
     width: 48,
     height: 48,
-    borderRadius: 8,
+    borderRadius: radii.sm,
     borderWidth: 2,
     borderColor: colors.brand,
     backgroundColor: colors.surface,
@@ -67,8 +67,8 @@ const styles = StyleSheet.create({
     marginBottom: 25,
   },
   checkContainer: {
-    marginTop: 20,
-    marginBottom: 20,
+    marginTop: spacing.xl,
+    marginBottom: spacing.xl,
   },
   keyboard: {
     width: '100%',

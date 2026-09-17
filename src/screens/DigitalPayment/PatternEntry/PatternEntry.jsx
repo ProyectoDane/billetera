@@ -11,7 +11,7 @@ import LockIcon from '../../../../assets/v2-raw/fi-rs-lock.svg';
 import { PracticeContext } from '../Practice/PracticeContext';
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
-import { colors } from '../../../theme';
+import { colors, spacing } from '../../../theme';
 const gridSize = 3;
 const dotRadius = 24;
 const touchHitPadding = 6;
@@ -19,7 +19,7 @@ const initialTouchPadding = 12;
 const enforceAdjacency = true;
 const screenWidth = Dimensions.get('window').width;
 const gridSizePx = Math.min(screenWidth - 64, 240);
-const spacing = Math.max((gridSizePx - dotRadius * 2 * gridSize) / (gridSize - 1), 8);
+const dotGap = Math.max((gridSizePx - dotRadius * 2 * gridSize) / (gridSize - 1), 8);
 const MIN_PATTERN_LENGTH = 4;
 const MAX_ATTEMPTS = 3;
 
@@ -44,8 +44,8 @@ const PatternEntry = ({ navigation, route }) => {
     const row = Math.floor(i / gridSize);
     const col = i % gridSize;
     return {
-      x: col * (dotRadius * 2 + spacing) + dotRadius,
-      y: row * (dotRadius * 2 + spacing) + dotRadius,
+      x: col * (dotRadius * 2 + dotGap) + dotRadius,
+      y: row * (dotRadius * 2 + dotGap) + dotRadius,
     };
   });
   const containerRef = useRef(null);
@@ -102,8 +102,8 @@ const PatternEntry = ({ navigation, route }) => {
       for (let i = 0; i < gridSize * gridSize; i++) {
         const row = Math.floor(i / gridSize);
         const col = i % gridSize;
-        const cx = col * (dotDiameter + spacing) + dotRadius;
-        const cy = row * (dotDiameter + spacing) + dotRadius;
+        const cx = col * (dotDiameter + dotGap) + dotRadius;
+        const cy = row * (dotDiameter + dotGap) + dotRadius;
         const dx = locationX - cx;
         const dy = locationY - cy;
         const dist = Math.sqrt(dx * dx + dy * dy);
@@ -143,8 +143,8 @@ const PatternEntry = ({ navigation, route }) => {
       for (let i = 0; i < gridSize * gridSize; i++) {
         const row = Math.floor(i / gridSize);
         const col = i % gridSize;
-        const cx = col * (dotDiameter + spacing) + dotRadius;
-        const cy = row * (dotDiameter + spacing) + dotRadius;
+        const cx = col * (dotDiameter + dotGap) + dotRadius;
+        const cy = row * (dotDiameter + dotGap) + dotRadius;
         const dx = locationX - cx;
         const dy = locationY - cy;
         const dist = Math.sqrt(dx * dx + dy * dy);
@@ -316,7 +316,7 @@ const PatternEntry = ({ navigation, route }) => {
               width: gridSizePx,
               height: gridSizePx,
               alignSelf: 'center',
-              marginBottom: 32,
+              marginBottom: spacing.xxxl,
               position: 'relative',
               backgroundColor: colors.transparent,
             }}

@@ -1,11 +1,11 @@
 import { StyleSheet } from 'react-native';
-import { colors, typography } from '../../theme';
+import { colors, typography, spacing } from '../../theme';
 
 export const styles = StyleSheet.create({
   header: {
     backgroundColor: colors.brand,
     paddingHorizontal: 22,
-    paddingVertical: 20,
+    paddingVertical: spacing.xl,
   },
   headerContent: {
     flexDirection: 'row',

@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, shadows } from '../../../theme';
+import { colors, shadows, spacing } from '../../../theme';
 
 
 export const styles = StyleSheet.create({
@@ -7,7 +7,7 @@ export const styles = StyleSheet.create({
     // paddingTop: 50,
     justifyContent: 'center',
     alignItems: 'center',
-    marginHorizontal: 20,
+    marginHorizontal: spacing.xl,
   },
   emptyPhoto: {
     borderWidth: 1,

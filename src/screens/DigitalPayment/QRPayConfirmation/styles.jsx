@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, typography } from '../../../theme';
+import { colors, typography, spacing, radii } from '../../../theme';
 
 export default StyleSheet.create({
   container: {
@@ -9,9 +9,9 @@ export default StyleSheet.create({
   },
   card: {
     backgroundColor: colors.surface,
-    borderRadius: 12,
-    padding: 20,
-    marginTop: 24,
+    borderRadius: radii.md,
+    padding: spacing.xl,
+    marginTop: spacing.xxl,
     shadowColor: colors.brand,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.08,
@@ -22,8 +22,8 @@ export default StyleSheet.create({
     fontSize: typography.size.sm,
     fontFamily: typography.fontFamily,
     color: colors.textMuted,
-    marginTop: 16,
-    marginBottom: 4,
+    marginTop: spacing.lg,
+    marginBottom: spacing.xs,
   },
   rowValue: {
     fontSize: typography.size.lg,
@@ -40,11 +40,11 @@ export default StyleSheet.create({
   divider: {
     height: 1,
     backgroundColor: colors.divider,
-    marginTop: 20,
+    marginTop: spacing.xl,
   },
   buttonWrapper: {
-    marginTop: 32,
-    marginBottom: 24,
-    gap: 12,
+    marginTop: spacing.xxxl,
+    marginBottom: spacing.xxl,
+    gap: spacing.md,
   },
 });

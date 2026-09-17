@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, typography } from '../../../theme';
+import { colors, typography, spacing, radii } from '../../../theme';
 
 const styles = StyleSheet.create({
   screenContainer: {
@@ -10,12 +10,12 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     flex: 1,
-    paddingHorizontal: 16,
+    paddingHorizontal: spacing.lg,
     paddingBottom: 130, // Space for absolute positioned buttons
   },
   step: {
     backgroundColor: colors.successSoft,
-    borderRadius: 16,
+    borderRadius: radii.lg,
     paddingTop: 25,
     marginBottom: 15,
   },
@@ -24,14 +24,14 @@ const styles = StyleSheet.create({
     bottom: 15,
     left: 0,
     right: 0,
-    paddingHorizontal: 16,
-    paddingVertical: 16,
-    gap: 12,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.lg,
+    gap: spacing.md,
   },
   instructionText: {
     fontSize: typography.size.md,
     lineHeight: 24,
-    paddingHorizontal: 16,
+    paddingHorizontal: spacing.lg,
   },
   illustrationContainer: {
     alignSelf: 'center',

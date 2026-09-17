@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, typography } from '../../theme';
+import { colors, typography, spacing, radii } from '../../theme';
 
 export default StyleSheet.create({
   backdrop: {
@@ -7,13 +7,13 @@ export default StyleSheet.create({
     backgroundColor: colors.overlay,
     justifyContent: 'center',
     alignItems: 'center',
-    paddingHorizontal: 24,
+    paddingHorizontal: spacing.xxl,
   },
   receiptCard: {
     width: '100%',
     backgroundColor: colors.surface,
-    borderRadius: 16,
-    padding: 24,
+    borderRadius: radii.lg,
+    padding: spacing.xxl,
     overflow: 'hidden',
   },
   logo: {
@@ -21,7 +21,7 @@ export default StyleSheet.create({
     height: 40,
     resizeMode: 'contain',
     alignSelf: 'center',
-    marginBottom: 16,
+    marginBottom: spacing.lg,
   },
   title: {
     fontSize: typography.size.lg,
@@ -29,7 +29,7 @@ export default StyleSheet.create({
     fontWeight: typography.weight.bold,
     color: colors.brand,
     textAlign: 'center',
-    marginBottom: 16,
+    marginBottom: spacing.lg,
   },
   row: {
     marginBottom: 10,
@@ -49,11 +49,11 @@ export default StyleSheet.create({
   divider: {
     height: 1,
     backgroundColor: colors.divider,
-    marginVertical: 12,
+    marginVertical: spacing.md,
   },
   watermarkWrapper: {
-    marginTop: 16,
-    paddingTop: 12,
+    marginTop: spacing.lg,
+    paddingTop: spacing.md,
     borderTopWidth: 1,
     borderTopColor: colors.divider,
   },
@@ -66,6 +66,6 @@ export default StyleSheet.create({
     lineHeight: 16,
   },
   closeButtonWrapper: {
-    marginTop: 20,
+    marginTop: spacing.xl,
   },
 });

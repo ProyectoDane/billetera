@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, typography } from '../../theme';
+import { colors, typography, spacing } from '../../theme';
 
 
 export const styles = StyleSheet.create({
@@ -9,13 +9,13 @@ export const styles = StyleSheet.create({
   text: {
     color: colors.white,
     fontSize: typography.size.lg,
-    paddingBottom: 4,
-    paddingRight: 8,
+    paddingBottom: spacing.xs,
+    paddingRight: spacing.sm,
   },
   text2: {
     color: colors.white,
     fontSize: typography.size.sm,
-    paddingBottom: 20,
+    paddingBottom: spacing.xl,
     paddingRight: 6,
   },
 });

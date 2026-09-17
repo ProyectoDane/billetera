@@ -1,21 +1,21 @@
 import { StyleSheet } from 'react-native';
-import { colors, typography } from '../../theme';
+import { colors, typography, spacing, radii } from '../../theme';
 
 const styles = StyleSheet.create({
   container: {
-    paddingVertical: 20,
+    paddingVertical: spacing.xl,
   },
   title: {
     fontSize: typography.size.md,
     color: colors.text,
-    marginBottom: 20,
+    marginBottom: spacing.xl,
     letterSpacing: 0.5,
   },
   labelsContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: 8,
+    marginBottom: spacing.sm,
   },
   labelText: {
     fontSize: typography.size.md,
@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
   circle: {
     width: 32,
     height: 32,
-    borderRadius: 16,
+    borderRadius: radii.lg,
     borderWidth: 1,
     borderColor: colors.borderStrong,
     backgroundColor: colors.surface,
@@ -85,7 +85,7 @@ const styles = StyleSheet.create({
   innerDot: {
     width: 16,
     height: 16,
-    borderRadius: 8,
+    borderRadius: radii.sm,
     backgroundColor: colors.borderStrong,
   },
   innerDotActive: {

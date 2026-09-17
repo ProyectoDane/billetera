@@ -3,7 +3,7 @@ import { Keyboard, ScrollView, Text, View } from 'react-native';
 import { FormProvider, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useNavigation } from 'expo-router/react-navigation';
-import { colors, typography } from '../../../../theme';
+import { colors, typography, spacing } from '../../../../theme';
 
 import InputText from '../../../../components/InputText';
 import Layout from '../../../../components/Layout';
@@ -180,7 +180,7 @@ const BuyBaseScreen = ({
             <View
               style={{
                 marginBottom: 10,
-                paddingHorizontal: 20,
+                paddingHorizontal: spacing.xl,
               }}
             >
               <View style={{ flexDirection: 'row', marginTop: 10 }}>

@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, typography } from '../../../theme';
+import { colors, typography, spacing, radii } from '../../../theme';
 
 export const CARD_SPACING = 16;
 
@@ -17,9 +17,9 @@ export default StyleSheet.create({
   },
   amountSummary: {
     backgroundColor: colors.surface,
-    borderRadius: 12,
-    padding: 20,
-    marginTop: 24,
+    borderRadius: radii.md,
+    padding: spacing.xl,
+    marginTop: spacing.xxl,
     shadowColor: colors.brand,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.08,
@@ -36,23 +36,23 @@ export default StyleSheet.create({
     fontFamily: typography.fontFamily,
     fontWeight: typography.weight.bold,
     color: colors.text,
-    marginTop: 4,
+    marginTop: spacing.xs,
   },
   sectionTitle: {
     fontSize: typography.size.sm,
     fontFamily: typography.fontFamily,
     fontWeight: typography.weight.bold,
     color: colors.textMuted,
-    marginTop: 24,
-    marginBottom: 8,
+    marginTop: spacing.xxl,
+    marginBottom: spacing.sm,
     textTransform: 'uppercase',
   },
   carouselWrapper: {
-    marginTop: 8,
+    marginTop: spacing.sm,
   },
   carouselCard: {
-    borderRadius: 16,
-    padding: 20,
+    borderRadius: radii.lg,
+    padding: spacing.xl,
     marginRight: CARD_SPACING,
     justifyContent: 'space-between',
   },
@@ -67,7 +67,7 @@ export default StyleSheet.create({
     alignSelf: 'flex-start',
     backgroundColor: colors.surfaceTranslucent,
     borderRadius: 6,
-    paddingHorizontal: 8,
+    paddingHorizontal: spacing.sm,
     paddingVertical: 3,
     marginTop: 6,
   },
@@ -110,13 +110,13 @@ export default StyleSheet.create({
   dotsWrapper: {
     flexDirection: 'row',
     justifyContent: 'center',
-    marginTop: 12,
+    marginTop: spacing.md,
     gap: 6,
   },
   dot: {
     width: 8,
     height: 8,
-    borderRadius: 4,
+    borderRadius: radii.xs,
     backgroundColor: colors.borderStrong,
   },
   dotActive: {
@@ -125,7 +125,7 @@ export default StyleSheet.create({
   radioRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 12,
+    paddingVertical: spacing.md,
     borderBottomWidth: 1,
     borderBottomColor: colors.divider,
   },
@@ -137,7 +137,7 @@ export default StyleSheet.create({
     borderColor: colors.accent,
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: 12,
+    marginRight: spacing.md,
   },
   radioInner: {
     width: 10,
@@ -160,7 +160,7 @@ export default StyleSheet.create({
   skeletonRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 12,
+    paddingVertical: spacing.md,
     borderBottomWidth: 1,
     borderBottomColor: colors.divider,
   },
@@ -168,10 +168,10 @@ export default StyleSheet.create({
     fontSize: typography.size.sm,
     fontFamily: typography.fontFamily,
     color: colors.textSubtle,
-    marginTop: 16,
+    marginTop: spacing.lg,
   },
   buttonWrapper: {
-    marginTop: 32,
-    marginBottom: 24,
+    marginTop: spacing.xxxl,
+    marginBottom: spacing.xxl,
   },
 });

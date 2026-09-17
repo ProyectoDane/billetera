@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, shadows, typography } from '../../../theme';
+import { colors, shadows, typography, spacing } from '../../../theme';
 import { bottomButtonContainer } from '../../../constants/styles';
 
 export const styles = StyleSheet.create({
@@ -10,8 +10,8 @@ export const styles = StyleSheet.create({
     justifyContent: 'flex-start'
   },
   card: {
-    paddingTop: 20,
-    paddingBottom: 20,
+    paddingTop: spacing.xl,
+    paddingBottom: spacing.xl,
     paddingHorizontal: '5%',
     backgroundColor: colors.white,
     margin: 10,
@@ -27,7 +27,7 @@ export const styles = StyleSheet.create({
     textAlign: 'left',
     fontWeight: typography.weight.bold,
     fontSize: typography.size.xl,
-    paddingBottom: 20,
+    paddingBottom: spacing.xl,
 
   },
   bottomButtonContainer: {

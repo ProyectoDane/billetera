@@ -1,10 +1,10 @@
 import { StyleSheet } from 'react-native';
-import { colors, typography } from '../../../theme';
+import { colors, typography, spacing, radii } from '../../../theme';
 
 export default StyleSheet.create({
   container: {
     flex: 1,
-    padding: 24,
+    padding: spacing.xxl,
     backgroundColor: colors.surface,
     alignItems: 'center',
     justifyContent: 'flex-start',
@@ -14,8 +14,8 @@ export default StyleSheet.create({
     fontSize: typography.size.xl,
     fontWeight: typography.weight.bold,
     color: colors.brand,
-    marginTop: 12,
-    marginBottom: 8,
+    marginTop: spacing.md,
+    marginBottom: spacing.sm,
   },
   subtitle: {
     fontFamily: typography.fontFamily,
@@ -55,9 +55,9 @@ export default StyleSheet.create({
     width: '100%',
     height: 8,
     backgroundColor: colors.brandSoft,
-    borderRadius: 8,
+    borderRadius: radii.sm,
     overflow: 'hidden',
-    marginBottom: 12,
+    marginBottom: spacing.md,
   },
   progressBarFill: {
     height: '100%',
@@ -72,19 +72,19 @@ export default StyleSheet.create({
     fontFamily: typography.fontFamily,
     fontSize: typography.size.sm,
     color: colors.danger,
-    marginTop: 8,
+    marginTop: spacing.sm,
   },
   buttonWrapper: {
     width: '100%',
     flexDirection: 'row',
     justifyContent: 'space-between',
-    gap: 12,
-    paddingTop: 12,
+    gap: spacing.md,
+    paddingTop: spacing.md,
   },
   centeredButtonWrapper: {
     width: '100%',
     justifyContent: 'center',
     alignItems: 'center',
-    paddingTop: 12,
+    paddingTop: spacing.md,
   },
 });

@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, typography } from '../../../theme';
+import { colors, typography, spacing } from '../../../theme';
 
 export default StyleSheet.create({
   container: {
@@ -9,7 +9,7 @@ export default StyleSheet.create({
     paddingHorizontal: 40,
   },
   spinnerWrapper: {
-    marginBottom: 24,
+    marginBottom: spacing.xxl,
   },
   title: {
     fontSize: typography.size.xl,
@@ -23,6 +23,6 @@ export default StyleSheet.create({
     fontFamily: typography.fontFamily,
     color: colors.textMuted,
     textAlign: 'center',
-    marginTop: 8,
+    marginTop: spacing.sm,
   },
 });

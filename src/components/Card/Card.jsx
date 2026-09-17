@@ -2,7 +2,7 @@ import React, { useCallback, useMemo, useState } from 'react';
 import { StyleSheet, View, TouchableWithoutFeedback } from 'react-native';
 import AnimatedBox from './AnimatedBox';
 import styles from './styles';
-import { colors } from '../../theme';
+import { colors, spacing } from '../../theme';
 
 export const ToggleContext = React.createContext({ expanded: null, expandable: null });
 
@@ -20,7 +20,7 @@ const Card = ({ expandable = false, children, containerStyle, style }) => {
   );
 
   const cardWrapper = StyleSheet.flatten([
-    { padding: 12 },
+    { padding: spacing.md },
     expandable ? { flex: 1 } : { flex: 0.42 },
     containerStyle,
   ]);

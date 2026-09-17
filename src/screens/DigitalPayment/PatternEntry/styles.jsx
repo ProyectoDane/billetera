@@ -1,22 +1,22 @@
 import { StyleSheet } from 'react-native';
-import { colors, typography } from '../../../theme';
+import { colors, typography, spacing } from '../../../theme';
 
 export default StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.surface,
-    padding: 24,
+    padding: spacing.xxl,
     justifyContent: 'center',
   },
   iconContainer: {
     alignItems: 'center',
-    marginBottom: 24,
+    marginBottom: spacing.xxl,
   },
   title: {
     fontSize: typography.size.xxl,
     fontWeight: typography.weight.bold,
     textAlign: 'center',
-    marginBottom: 24,
+    marginBottom: spacing.xxl,
     color: colors.brand,
   },
   patternGrid: {
@@ -24,13 +24,13 @@ export default StyleSheet.create({
     flexWrap: 'wrap',
     width: 180,
     alignSelf: 'center',
-    marginBottom: 32,
+    marginBottom: spacing.xxxl,
   },
   // Note: lines and dots are now rendered with Svg, so these styles are no longer used here.
   buttonWrapper: {
     flexDirection: 'row',
     justifyContent: 'space-around',
-    marginTop: 16,
+    marginTop: spacing.lg,
   },
   errorText: {
     fontFamily: typography.fontFamily,
@@ -38,9 +38,9 @@ export default StyleSheet.create({
     fontWeight: typography.weight.regular,
     color: colors.dangerStrong,
     textAlign: 'center',
-    marginBottom: 8,
+    marginBottom: spacing.sm,
   },
   checkContainer: {
-    marginBottom: 20,
+    marginBottom: spacing.xl,
   },
 });
