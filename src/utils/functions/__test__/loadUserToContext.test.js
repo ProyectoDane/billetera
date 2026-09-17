@@ -1,7 +1,7 @@
-jest.mock('../../../dataAccess/User');
-
 import { getUser } from '../../../dataAccess/User';
 import { loadUserToContext, changeCurrentUserAndReload } from '../loadUserToContext';
+
+jest.mock('../../../dataAccess/User');
 
 afterEach(() => {
   jest.clearAllMocks();

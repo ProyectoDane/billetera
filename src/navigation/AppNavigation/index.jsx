@@ -126,182 +126,182 @@ const HomeNavigation = () => {
           cardStyleInterpolator: forFade,
         }}
       />
-        <HomeStack.Screen
-          name={SCREEN_NAME.PATTERN_ENTRY}
-          component={PatternEntry}
-          options={{
-              headerShown: false,
-              cardStyleInterpolator: forFade,
-          }}
-        />
-        <HomeStack.Screen
-          name={SCREEN_NAME.FINGERPRINT_ENTRY}
-          component={FingerprintEntry}
-          options={{
-              headerShown: false,
-              cardStyleInterpolator: forFade,
-          }}
-        />
-        <HomeStack.Screen
-          name={SCREEN_NAME.FACE_ENTRY}
-          component={FaceEntry}
-          options={{
-              headerShown: false,
-              cardStyleInterpolator: forFade,
-          }}
-        />
-        <HomeStack.Screen
-          name={SCREEN_NAME.PAYMENT_METHOD_SELECTION}
-          component={PaymentMethodSelection}
-          options={{
-              headerShown: false,
-              cardStyleInterpolator: forFade,
-          }}
-        />
-        <HomeStack.Screen
-          name={SCREEN_NAME.PRACTICE_NAVIGATION}
-          component={PracticeNavigation}
-          options={{
-              headerShown: false,
-              cardStyleInterpolator: forFade,
-          }}
-        />
-        <HomeStack.Screen
-          name={SCREEN_NAME.QR_PAYMENT_FLOW}
-          component={QRPaymentFlow}
-          options={{
-              headerShown: false,
-              cardStyleInterpolator: forFade,
-          }}
-        />
-        <HomeStack.Screen
-          name={SCREEN_NAME.TRANSFER_PAYMENT_FLOW}
-          component={TransferPaymentFlow}
-          options={{
-              headerShown: false,
-              cardStyleInterpolator: forFade,
-          }}
-        />
-        <HomeStack.Screen
-          name={SCREEN_NAME.QR_PAY_FLOW_SELECTION}
-          component={QRPayFlowSelection}
-          options={{
-              headerShown: false,
-              cardStyleInterpolator: forFade,
-          }}
-        />
-        <HomeStack.Screen
-          name={SCREEN_NAME.QR_PAY_SCAN}
-          component={QRPayScan}
-          options={{
-              headerShown: false,
-              cardStyleInterpolator: forFade,
-          }}
-        />
-        <HomeStack.Screen
-          name={SCREEN_NAME.QR_PAY_MERCHANT}
-          component={QRPayMerchant}
-          options={{
-              headerShown: false,
-              cardStyleInterpolator: forFade,
-          }}
-        />
-        <HomeStack.Screen
-          name={SCREEN_NAME.QR_PAY_PAYMENT_SOURCE}
-          component={QRPayPaymentSource}
-          options={{
-              headerShown: false,
-              cardStyleInterpolator: forFade,
-          }}
-        />
-        <HomeStack.Screen
-          name={SCREEN_NAME.QR_PAY_PROCESSING}
-          component={QRPayProcessing}
-          options={{
-              headerShown: false,
-              cardStyleInterpolator: forFade,
-          }}
-        />
-        <HomeStack.Screen
-          name={SCREEN_NAME.QR_PAY_CONFIRMATION}
-          component={QRPayConfirmation}
-          options={{
-              headerShown: false,
-              cardStyleInterpolator: forFade,
-          }}
-        />
-        <HomeStack.Screen
-          name={SCREEN_NAME.QR_PAY_SUCCESS}
-          component={QRPaySuccess}
-          options={{
-              headerShown: false,
-              cardStyleInterpolator: forFade,
-          }}
-        />
-        <HomeStack.Screen
-          name={SCREEN_NAME.TRANSFER_ALIAS_ENTRY}
-          component={TransferAliasEntry}
-          options={{
-              headerShown: false,
-              cardStyleInterpolator: forFade,
-          }}
-        />
-        <HomeStack.Screen
-          name={SCREEN_NAME.TRANSFER_RECIPIENT}
-          component={TransferRecipient}
-          options={{
-              headerShown: false,
-              cardStyleInterpolator: forFade,
-          }}
-        />
-        <HomeStack.Screen
-          name={SCREEN_NAME.TRANSFER_AMOUNT}
-          component={TransferAmount}
-          options={{
-              headerShown: false,
-              cardStyleInterpolator: forFade,
-          }}
-        />
-        <HomeStack.Screen
-          name={SCREEN_NAME.TRANSFER_PAYMENT_SOURCE}
-          component={TransferPaymentSource}
-          options={{
-              headerShown: false,
-              cardStyleInterpolator: forFade,
-          }}
-        />
-        <HomeStack.Screen
-          name={SCREEN_NAME.TRANSFER_CONFIRMATION}
-          component={TransferConfirmation}
-          options={{
-              headerShown: false,
-              cardStyleInterpolator: forFade,
-          }}
-        />
-        <HomeStack.Screen
-          name={SCREEN_NAME.TRANSFER_PROCESSING}
-          component={TransferProcessing}
-          options={{
-              headerShown: false,
-              cardStyleInterpolator: forFade,
-          }}
-        />
-        <HomeStack.Screen
-          name={SCREEN_NAME.TRANSFER_SUCCESS}
-          component={TransferSuccess}
-          options={{
-              headerShown: false,
-              cardStyleInterpolator: forFade,
-          }}
-        />
-        <HomeStack.Screen
-          name={SCREEN_NAME.PAYMENT_SIMULATION_SETTINGS}
-          component={PaymentSimulationSettings}
-          options={{
-              headerShown: false,
-              cardStyleInterpolator: forFade,
-          }}
-        />
+      <HomeStack.Screen
+        name={SCREEN_NAME.PATTERN_ENTRY}
+        component={PatternEntry}
+        options={{
+          headerShown: false,
+          cardStyleInterpolator: forFade,
+        }}
+      />
+      <HomeStack.Screen
+        name={SCREEN_NAME.FINGERPRINT_ENTRY}
+        component={FingerprintEntry}
+        options={{
+          headerShown: false,
+          cardStyleInterpolator: forFade,
+        }}
+      />
+      <HomeStack.Screen
+        name={SCREEN_NAME.FACE_ENTRY}
+        component={FaceEntry}
+        options={{
+          headerShown: false,
+          cardStyleInterpolator: forFade,
+        }}
+      />
+      <HomeStack.Screen
+        name={SCREEN_NAME.PAYMENT_METHOD_SELECTION}
+        component={PaymentMethodSelection}
+        options={{
+          headerShown: false,
+          cardStyleInterpolator: forFade,
+        }}
+      />
+      <HomeStack.Screen
+        name={SCREEN_NAME.PRACTICE_NAVIGATION}
+        component={PracticeNavigation}
+        options={{
+          headerShown: false,
+          cardStyleInterpolator: forFade,
+        }}
+      />
+      <HomeStack.Screen
+        name={SCREEN_NAME.QR_PAYMENT_FLOW}
+        component={QRPaymentFlow}
+        options={{
+          headerShown: false,
+          cardStyleInterpolator: forFade,
+        }}
+      />
+      <HomeStack.Screen
+        name={SCREEN_NAME.TRANSFER_PAYMENT_FLOW}
+        component={TransferPaymentFlow}
+        options={{
+          headerShown: false,
+          cardStyleInterpolator: forFade,
+        }}
+      />
+      <HomeStack.Screen
+        name={SCREEN_NAME.QR_PAY_FLOW_SELECTION}
+        component={QRPayFlowSelection}
+        options={{
+          headerShown: false,
+          cardStyleInterpolator: forFade,
+        }}
+      />
+      <HomeStack.Screen
+        name={SCREEN_NAME.QR_PAY_SCAN}
+        component={QRPayScan}
+        options={{
+          headerShown: false,
+          cardStyleInterpolator: forFade,
+        }}
+      />
+      <HomeStack.Screen
+        name={SCREEN_NAME.QR_PAY_MERCHANT}
+        component={QRPayMerchant}
+        options={{
+          headerShown: false,
+          cardStyleInterpolator: forFade,
+        }}
+      />
+      <HomeStack.Screen
+        name={SCREEN_NAME.QR_PAY_PAYMENT_SOURCE}
+        component={QRPayPaymentSource}
+        options={{
+          headerShown: false,
+          cardStyleInterpolator: forFade,
+        }}
+      />
+      <HomeStack.Screen
+        name={SCREEN_NAME.QR_PAY_PROCESSING}
+        component={QRPayProcessing}
+        options={{
+          headerShown: false,
+          cardStyleInterpolator: forFade,
+        }}
+      />
+      <HomeStack.Screen
+        name={SCREEN_NAME.QR_PAY_CONFIRMATION}
+        component={QRPayConfirmation}
+        options={{
+          headerShown: false,
+          cardStyleInterpolator: forFade,
+        }}
+      />
+      <HomeStack.Screen
+        name={SCREEN_NAME.QR_PAY_SUCCESS}
+        component={QRPaySuccess}
+        options={{
+          headerShown: false,
+          cardStyleInterpolator: forFade,
+        }}
+      />
+      <HomeStack.Screen
+        name={SCREEN_NAME.TRANSFER_ALIAS_ENTRY}
+        component={TransferAliasEntry}
+        options={{
+          headerShown: false,
+          cardStyleInterpolator: forFade,
+        }}
+      />
+      <HomeStack.Screen
+        name={SCREEN_NAME.TRANSFER_RECIPIENT}
+        component={TransferRecipient}
+        options={{
+          headerShown: false,
+          cardStyleInterpolator: forFade,
+        }}
+      />
+      <HomeStack.Screen
+        name={SCREEN_NAME.TRANSFER_AMOUNT}
+        component={TransferAmount}
+        options={{
+          headerShown: false,
+          cardStyleInterpolator: forFade,
+        }}
+      />
+      <HomeStack.Screen
+        name={SCREEN_NAME.TRANSFER_PAYMENT_SOURCE}
+        component={TransferPaymentSource}
+        options={{
+          headerShown: false,
+          cardStyleInterpolator: forFade,
+        }}
+      />
+      <HomeStack.Screen
+        name={SCREEN_NAME.TRANSFER_CONFIRMATION}
+        component={TransferConfirmation}
+        options={{
+          headerShown: false,
+          cardStyleInterpolator: forFade,
+        }}
+      />
+      <HomeStack.Screen
+        name={SCREEN_NAME.TRANSFER_PROCESSING}
+        component={TransferProcessing}
+        options={{
+          headerShown: false,
+          cardStyleInterpolator: forFade,
+        }}
+      />
+      <HomeStack.Screen
+        name={SCREEN_NAME.TRANSFER_SUCCESS}
+        component={TransferSuccess}
+        options={{
+          headerShown: false,
+          cardStyleInterpolator: forFade,
+        }}
+      />
+      <HomeStack.Screen
+        name={SCREEN_NAME.PAYMENT_SIMULATION_SETTINGS}
+        component={PaymentSimulationSettings}
+        options={{
+          headerShown: false,
+          cardStyleInterpolator: forFade,
+        }}
+      />
       <HomeStack.Screen
         name={SCREEN_NAME.WALLET_LEARNING_HOME}
         component={HomeScreen}
