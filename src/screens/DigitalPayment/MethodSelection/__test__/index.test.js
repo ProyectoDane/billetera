@@ -2,7 +2,7 @@ import { render, fireEvent, waitFor } from '../../../../utils/test-utils';
 
 import MethodSelection from '../index';
 import * as LocalAuthentication from 'expo-local-authentication';
-import { toastNotification } from '../../../../utils/functions/toastNotifcation';
+import { alertNotification } from '../../../../utils/functions/alertNotification';
 
 jest.mock('react-native-safe-area-context', () => {
   const actual = jest.requireActual('react-native-safe-area-context');
@@ -12,8 +12,8 @@ jest.mock('react-native-safe-area-context', () => {
   };
 });
 
-jest.mock('../../../../utils/functions/toastNotifcation', () => ({
-  toastNotification: jest.fn(),
+jest.mock('../../../../utils/functions/alertNotification', () => ({
+  alertNotification: jest.fn(),
 }));
 
 describe('MethodSelection screen', () => {
@@ -90,7 +90,7 @@ describe('MethodSelection screen', () => {
       fireEvent.press(getByText('HUELLA'));
 
       await waitFor(() =>
-        expect(toastNotification).toHaveBeenCalledWith(
+        expect(alertNotification).toHaveBeenCalledWith(
           'Necesitas un dispositivo con lector de huella digital para poder acceder',
           'warning',
         ),
@@ -128,7 +128,7 @@ describe('MethodSelection screen', () => {
       fireEvent.press(getByText('ROSTRO'));
 
       await waitFor(() =>
-        expect(toastNotification).toHaveBeenCalledWith(
+        expect(alertNotification).toHaveBeenCalledWith(
           'Necesitas un dispositivo con reconocimiento facial para poder acceder',
           'warning',
         ),

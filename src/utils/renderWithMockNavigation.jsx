@@ -13,7 +13,7 @@ import { ManualPaymentContext } from '../screens/WalletLearning/AddRemove/Manual
 
 // Default value used to satisfy screens/components that read from
 // the money contexts without every test needing to build the full shape.
-export const defaultAddRemoveContextValue = {
+export const defaultMoneyContextValue = {
   actualBillsSavings: [],
   setActualBillsSavings: jest.fn(),
   actualCoinsSavings: [],
@@ -111,8 +111,8 @@ export const renderWithMockNavigation = (
 
   const addRemoveContextValue =
     state === false || state === null
-      ? defaultAddRemoveContextValue
-      : { ...defaultAddRemoveContextValue, ...state };
+      ? defaultMoneyContextValue
+      : { ...defaultMoneyContextValue, ...state };
 
   const manualPaymentContextValue = {
     ...defaultManualPaymentContextValue,

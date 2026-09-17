@@ -10,7 +10,7 @@ import Card from '../../../components/Card/Card';
 import Amount from '../../../components/Amount/Amount';
 import CardText from '../../../components/Card/CardText';
 import CardCollapse from '../../../components/Card/CardCollapse';
-import WalletCarrousel from '../MyWallet/WalletCarrousel';
+import WalletCarousel from '../MyWallet/WalletCarousel';
 import SvgCash from '../MyWallet/SvgCash';
 import { useSavingsMoney } from '../../../context/MoneyContext';
 
@@ -54,7 +54,7 @@ export default function MySavings() {
             </CardSection>
             <CardCollapse>
               <View style={{ backgroundColor: '#fff' }}>
-                <WalletCarrousel moneyType="billetes" dataCarrousel={bills} />
+                <WalletCarousel moneyType="billetes" dataCarousel={bills} />
               </View>
             </CardCollapse>
           </Card>
@@ -70,7 +70,7 @@ export default function MySavings() {
             </CardSection>
             <CardCollapse>
               <View style={{ backgroundColor: '#fff' }}>
-                <WalletCarrousel moneyType="monedas" dataCarrousel={coins} />
+                <WalletCarousel moneyType="monedas" dataCarousel={coins} />
               </View>
             </CardCollapse>
           </Card>

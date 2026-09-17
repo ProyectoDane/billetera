@@ -12,7 +12,7 @@ import SingleButton from '../../../../components/SingleButton';
 import { styles } from './styles';
 import { colors, SCREEN_NAME } from '../../../../constants';
 import { formatAmount, formatNum } from '../../../../utils/functions/formatNum';
-import { toastNotification } from '../../../../utils/functions/toastNotifcation';
+import { alertNotification } from '../../../../utils/functions/alertNotification';
 import pagarCon from '../../../../utils/functions/calculaComoPagar';
 import ItemMoney from '../../AddRemove/components/ItemMoney';
 import { bottomButtonContainer } from '../../../../constants/styles';
@@ -149,9 +149,9 @@ const BuyBaseScreen = ({
       navigation.navigate(SCREEN_NAME.HOME);
 
       if (vuelto) {
-        toastNotification(`ACORDATE DE CARGAR TU VUELTO DE ${vuelto} EN LA BILLETERA !`, 'info');
+        alertNotification(`ACORDATE DE CARGAR TU VUELTO DE ${vuelto} EN LA BILLETERA !`, 'info');
       } else {
-        toastNotification('LA COMPRA SE REALIZÓ CORRECTAMENTE!', 'success');
+        alertNotification('LA COMPRA SE REALIZÓ CORRECTAMENTE!', 'success');
       }
 
       await tomarDinero();

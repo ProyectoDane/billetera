@@ -1,11 +1,11 @@
 import { render, fireEvent, waitFor } from '../../../../../utils/test-utils';
-import { toastNotification } from '../../../../../utils/functions/toastNotifcation';
+import { alertNotification } from '../../../../../utils/functions/alertNotification';
 import * as utils from '../../utils';
 
 import SavingsManualPayment from '../SavingsManualPayment';
 
-jest.mock('../../../../../utils/functions/toastNotifcation', () => ({
-  toastNotification: jest.fn(),
+jest.mock('../../../../../utils/functions/alertNotification', () => ({
+  alertNotification: jest.fn(),
 }));
 
 const currentUser = { id: 42 };
@@ -57,7 +57,7 @@ describe('SavingsManualPayment screen', () => {
     ));
     await waitFor(() => expect(baseAddRemoveOverrides.waitRefresh).toHaveBeenCalled());
     await waitFor(() =>
-      expect(toastNotification).toHaveBeenCalledWith(
+      expect(alertNotification).toHaveBeenCalledWith(
         'SE REALIZO EL PAGO CORRECTAMENTE!',
         'success',
       )
@@ -74,7 +74,7 @@ describe('SavingsManualPayment screen', () => {
     fireEvent.press(getByText('CONFIRMAR'));
 
     await waitFor(() =>
-      expect(toastNotification).toHaveBeenCalledWith(
+      expect(alertNotification).toHaveBeenCalledWith(
         expect.stringContaining('ACORDATE DE CARGAR TU VUELTO'),
         'info',
       ),

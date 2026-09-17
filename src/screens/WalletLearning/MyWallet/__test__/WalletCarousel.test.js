@@ -2,19 +2,19 @@ import { render, fireEvent } from '@testing-library/react-native';
 import { TouchableOpacity } from 'react-native';
 
 import { formatAmount } from '../../../../utils/functions/formatNum';
-import WalletCarrousel from '../WalletCarrousel';
+import WalletCarousel from '../WalletCarousel';
 
-describe('WalletCarrousel', () => {
+describe('WalletCarousel', () => {
   it('should render the empty state message when there is no data', () => {
-    const { getByText } = render(<WalletCarrousel moneyType="billetes" dataCarrousel={[]} />);
+    const { getByText } = render(<WalletCarousel moneyType="billetes" dataCarousel={[]} />);
 
     expect(getByText('AÚN NO SE HAN AGREGADO BILLETES')).toBeTruthy();
   });
 
   it('should render a single item without navigation arrows when there is only one', () => {
-    const dataCarrousel = [{ image: 'bill1', amount: 100, quantity: 2 }];
+    const dataCarousel = [{ image: 'bill1', amount: 100, quantity: 2 }];
     const { getByText, UNSAFE_queryAllByType } = render(
-      <WalletCarrousel moneyType="billetes" dataCarrousel={dataCarrousel} />,
+      <WalletCarousel moneyType="billetes" dataCarousel={dataCarousel} />,
     );
 
     expect(getByText(formatAmount(200, 200 < 1000))).toBeTruthy();
@@ -22,13 +22,13 @@ describe('WalletCarrousel', () => {
   });
 
   it('should cycle forward through items and wrap around to the first one', () => {
-    const dataCarrousel = [
+    const dataCarousel = [
       { image: 'bill1', amount: 100, quantity: 1 },
       { image: 'bill2', amount: 200, quantity: 1 },
       { image: 'bill3', amount: 300, quantity: 1 },
     ];
     const { getByText, getAllByText, UNSAFE_getAllByType } = render(
-      <WalletCarrousel moneyType="billetes" dataCarrousel={dataCarrousel} />,
+      <WalletCarousel moneyType="billetes" dataCarousel={dataCarousel} />,
     );
 
     expect(getByText('1')).toBeTruthy();

@@ -1,7 +1,7 @@
 import React from 'react';
 import { innerSaveAddRemoveSavings } from '../utils';
 import { calculateChanges } from '../../../../utils/functions/calculateChanges';
-import { toastNotification } from '../../../../utils/functions/toastNotifcation';
+import { alertNotification } from '../../../../utils/functions/alertNotification';
 import { SCREEN_NAME } from '../../../../constants';
 
 import AddRemove from './AddRemove';
@@ -17,7 +17,7 @@ export default function AddRemoveSavings({ navigation }) {
   const handleSave = async () => {
     await innerSaveAddRemoveSavings(currentUser.id, initialCoins, actualCoins, initialBills, actualBills);
     await waitRefresh();
-    toastNotification('SE ACTUALIZO EL DINERO CORRECTAMENTE!', 'success');
+    alertNotification('SE ACTUALIZO EL DINERO CORRECTAMENTE!', 'success');
     navigation.navigate(SCREEN_NAME.HOME);
   };
 

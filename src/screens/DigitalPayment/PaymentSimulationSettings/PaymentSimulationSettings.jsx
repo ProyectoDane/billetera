@@ -8,7 +8,7 @@ import {
   getPaymentSettings,
   savePaymentSettings,
 } from '../../../dataAccess/PaymentSimulationSettings';
-import { toastNotification } from '../../../utils/functions/toastNotifcation';
+import { alertNotification } from '../../../utils/functions/alertNotification';
 import styles from './styles';
 import { useUser } from '../../../context/MoneyContext';
 
@@ -93,7 +93,7 @@ const PaymentSimulationSettings = ({ navigation }) => {
     const validationErrors = validateSettings(settings);
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
-      toastNotification('Revisá los campos marcados en rojo antes de guardar.', 'danger');
+      alertNotification('Revisá los campos marcados en rojo antes de guardar.', 'danger');
       return;
     }
     const normalizedBalance =
@@ -101,7 +101,7 @@ const PaymentSimulationSettings = ({ navigation }) => {
         ? DEFAULT_PAYMENT_SETTINGS.accountBalance
         : Number(String(settings.accountBalance).replace(',', '.'));
     await savePaymentSettings(userId, { ...settings, accountBalance: normalizedBalance });
-    toastNotification('Configuración de simulación guardada.', 'success');
+    alertNotification('Configuración de simulación guardada.', 'success');
     navigation.goBack();
   };
 

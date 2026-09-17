@@ -13,7 +13,7 @@ import { WishSchema } from '../../../validations/FormSchemas';
 import { insertWish, updateWish } from '../../../dataAccess/Wish';
 import { Wish } from '../../../models/Wish';
 import { colors, NAVIGATION_TITLE } from '../../../constants';
-import { toastNotification } from '../../../utils/functions/toastNotifcation';
+import { alertNotification } from '../../../utils/functions/alertNotification';
 import { useCarousel } from '../../../components/IconCarousel/hooks/useCarousel';
 import { whishesList } from '../../../mockData/deseos';
 import { useKeyboard } from '../../../utils/hooks/useKeyboard';
@@ -52,7 +52,7 @@ const NuevoDeseo = ({ navigation, route }) => {
       await insertWish(new Wish(name, value, item.icon));
       reset();
       setIsLoading(false);
-      toastNotification('✓ EL DESEO SE CREÓ CORRECTAMENTE!', null, 'success');
+      alertNotification('✓ EL DESEO SE CREÓ CORRECTAMENTE!', null, 'success');
       navigation.navigate(NAVIGATION_TITLE.WISHES);
     } catch (error) {
       console.log(error);
@@ -69,7 +69,7 @@ const NuevoDeseo = ({ navigation, route }) => {
       await updateWish({ id, icon, name, value });
       reset();
       setIsLoading(false);
-      toastNotification('✓ EL DESEO SE EDITÓ CORRECTAMENTE!', null, 'success');
+      alertNotification('✓ EL DESEO SE EDITÓ CORRECTAMENTE!', null, 'success');
       navigation.navigate(NAVIGATION_TITLE.WISHES);
     } catch (error) {
       console.log(error);

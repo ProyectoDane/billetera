@@ -51,7 +51,7 @@ const waitForAny = async (ids, timeout = 4000) => {
       try {
         await waitFor(el(id)).toBeVisible().withTimeout(perId);
         return id;
-      } catch (e) {
+      } catch (_e) {
         // keep trying the next candidate
       }
     }

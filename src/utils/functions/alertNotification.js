@@ -11,6 +11,6 @@ const TITLES = {
   info: null,
 };
 
-export const toastNotification = (message, type) => {
+export const alertNotification = (message, type) => {
   Alert.alert(TITLES[type] ?? null, message, [{ text: 'OK' }]);
 };

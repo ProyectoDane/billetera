@@ -8,7 +8,7 @@ import FingerprintIcon from '../../../../assets/v2-raw/huella-digital.svg';
 import FaceIcon from '../../../../assets/v2-raw/fi-rs-smile.svg';
 import Header from '../../../components/Header';
 import TipMessage from '../../../components/TipMessage';
-import { toastNotification } from '../../../utils/functions/toastNotifcation';
+import { alertNotification } from '../../../utils/functions/alertNotification';
 import styles from './styles';
 import { SCREEN_NAME } from '../../../constants';
 
@@ -23,7 +23,7 @@ const MethodSelection = ({ navigation, route }) => {
       const hasHardware = await LocalAuthentication.hasHardwareAsync();
       const isEnrolled = await LocalAuthentication.isEnrolledAsync();
       if (!hasHardware || !isEnrolled) {
-        toastNotification(
+        alertNotification(
           'Necesitas un dispositivo con lector de huella digital para poder acceder',
           'warning'
         );
@@ -31,7 +31,7 @@ const MethodSelection = ({ navigation, route }) => {
       }
       navigation.navigate(SCREEN_NAME.FINGERPRINT_LOGIN);
     } catch (_err) {
-      toastNotification(
+      alertNotification(
         'Necesitas un dispositivo con lector de huella digital para poder acceder',
         'warning'
       );
@@ -47,7 +47,7 @@ const MethodSelection = ({ navigation, route }) => {
         LocalAuthentication.AuthenticationType.FACIAL_RECOGNITION
       );
       if (!hasHardware || !isEnrolled || !hasFacialRecognition) {
-        toastNotification(
+        alertNotification(
           'Necesitas un dispositivo con reconocimiento facial para poder acceder',
           'warning'
         );
@@ -55,7 +55,7 @@ const MethodSelection = ({ navigation, route }) => {
       }
       navigation.navigate(SCREEN_NAME.FACE_ID_LOGIN);
     } catch (_err) {
-      toastNotification(
+      alertNotification(
         'Necesitas un dispositivo con reconocimiento facial para poder acceder',
         'warning'
       );
@@ -65,7 +65,7 @@ const MethodSelection = ({ navigation, route }) => {
   const handleMethodSelect = (method) => {
     if (practiceMode) {
       if (COMING_SOON_METHODS.includes(method)) {
-        toastNotification('Este método estará disponible próximamente.', 'info');
+        alertNotification('Este método estará disponible próximamente.', 'info');
         return;
       }
       if (method === 'fingerprint') {

@@ -10,7 +10,7 @@ import CardSection from '../../../components/Card/CardSection';
 import { FontAwesome5 } from '@expo/vector-icons';
 import CardText from '../../../components/Card/CardText';
 import { styles as WalletStyles } from '../MyWallet/styles';
-import { styles as WhisestStyles } from '../WishesHome/styles';
+import { styles as wishesStyles } from '../WishesHome/styles';
 const pkg = require('../../../../app.json');
 
 const flexrow = { flex: 1, flexDirection: 'row', alignItems: 'center' };
@@ -23,7 +23,7 @@ const Information = ({ navigation }) => {
             <CardSection
               onPress={() => navigation.navigate(SCREEN_NAME.ABOUT)}>
               <View style={flexrow}>
-                <View style={WhisestStyles.icon}>
+                <View style={wishesStyles.icon}>
                   <FontAwesome5
                     name={'info-circle'}
                     size={24}
@@ -40,7 +40,7 @@ const Information = ({ navigation }) => {
             <CardSection
               onPress={() => navigation.navigate(SCREEN_NAME.SURVEY)}>
               <View style={flexrow}>
-                <View style={WhisestStyles.icon}>
+                <View style={wishesStyles.icon}>
                   <FontAwesome5
                     name={'edit'}
                     size={24}
@@ -57,7 +57,7 @@ const Information = ({ navigation }) => {
             <CardSection
               onPress={() => navigation.navigate(SCREEN_NAME.ONBOARDING_NAV)}>
               <View style={flexrow}>
-                <View style={WhisestStyles.icon}>
+                <View style={wishesStyles.icon}>
                   <FontAwesome5
                     name={'magic'}
                     size={24}

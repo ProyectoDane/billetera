@@ -1,7 +1,7 @@
 import React, { useContext } from 'react';
 import { SCREEN_NAME } from '../../../../constants';
 import { formatNum } from '../../../../utils/functions/formatNum';
-import { toastNotification } from '../../../../utils/functions/toastNotifcation';
+import { alertNotification } from '../../../../utils/functions/alertNotification';
 import { ManualPaymentContext } from '../ManualPaymentContext';
 import { innerSaveManualPaymentSavings } from '../utils';
 import ManualPayment from '../ManualPaymentV2/ManualPayment';
@@ -18,9 +18,9 @@ export default function SavingsManualPayment({ navigation }) {
     await innerSaveManualPaymentSavings(currentUser.id, initialCoins, actualCoins, initialBills, actualBills);
     await waitRefresh();
     if (totalPaymentSavings === 0) {
-      toastNotification('SE REALIZO EL PAGO CORRECTAMENTE!', 'success');
+      alertNotification('SE REALIZO EL PAGO CORRECTAMENTE!', 'success');
     } else {
-      toastNotification(
+      alertNotification(
         `ACORDATE DE CARGAR TU VUELTO DE ${formatNum(Math.abs(totalPaymentSavings))} EN TUS AHORROS !`,
         'info',
       );
