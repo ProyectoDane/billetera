@@ -5,7 +5,6 @@ import { fireEvent, render } from 'test-utils';
 import Card from '../Card';
 import CardActions from '../CardActions';
 import CardCollapse from '../CardCollapse';
-import CardContainer from '../CardContainer';
 import CardContent from '../CardContent';
 import CardSection from '../CardSection';
 import CardText from '../CardText';
@@ -46,16 +45,6 @@ describe('Should render CardActions', () => {
     });
 
     expect(getByText('acciones')).toBeTruthy();
-  });
-});
-
-describe('Should render CardContainer', () => {
-  it('Should render its children', () => {
-    const { getByText } = render(CardContainer, undefined, undefined, {
-      children: <Text>contenedor</Text>,
-    });
-
-    expect(getByText('contenedor')).toBeTruthy();
   });
 });
 

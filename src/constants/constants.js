@@ -1,6 +1,5 @@
 // Screens
 export const SCREEN_NAME = {
-  LOADING: 'LoadingScreen',
   HOME: 'Home',
   LEARNING_HOME: 'Home',
   DIGITAL_PAYMENT: 'DigitalPayment',
@@ -23,8 +22,6 @@ export const SCREEN_NAME = {
   ABOUT: 'About',
   SURVEY: 'Survey',
   INFORMATION: 'Information',
-  HOW_TO_USE_APP: 'HowToUseApp',
-  SIGN_LANGUAGE: 'SignLanguage',
   WISHES_FULLFILLED: 'WishesFulfilled',
   SAVINGS_BUY: 'SavingsBuy',
   WALLET_BUY: 'WalletBuy',
@@ -92,8 +89,6 @@ export const NAVIGATION_TITLE = {
   ABOUT: 'SOBRE NOSOTROS',
   INFO: 'INFORMACION',
   SURVEY: 'ENCUESTA',
-  HOW_TO_USE_APP: '¿COMO USAR LA APLICACION?',
-  SIGN_LANGUAGE: 'LENGUAJE DE SEÑAS',
   LOGOS: 'LOGOS',
   SAVINGS_BUY: 'COMPRAR CON MIS AHORROS',
   WALLET_BUY: 'COMPRAR CON MI BILLETERA',
