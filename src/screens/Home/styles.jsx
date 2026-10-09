@@ -81,7 +81,7 @@ const styles = StyleSheet.create({
     zIndex: 1,
   },
   modulesContainer: {
-    flex: 1,
+    flex: 0.5,
     paddingHorizontal: spacing.xxl,
     paddingTop: 0,
     paddingBottom: spacing.xl,
@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
     shadowRadius: 6,
     flex: 1,
     minHeight: 240,
-    maxHeight: 316,
+    // maxHeight: 316,
   },
   moduleBackground: {
     flex: 1,
@@ -117,8 +117,8 @@ const styles = StyleSheet.create({
   },
   moduleContent: {
     paddingHorizontal: 27,
-    paddingTop: spacing.xl,
-    paddingBottom: 0,
+    paddingTop: spacing.md,
+    paddingBottom: spacing.xl,
   },
   moduleTitle: {
     color: colors.text,
@@ -137,8 +137,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    alignSelf: 'flex-start',
-    height: 42.3,
+    alignSelf: 'flex-end',
+    // height: 42.3,
     minWidth: 170,
     elevation: 2,
     shadowColor: colors.black,
