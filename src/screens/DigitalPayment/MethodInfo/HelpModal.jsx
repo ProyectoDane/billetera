@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, Modal, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Modal, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import Text from '../../../components/Text';
 import QuickTipIcon from '../../../../assets/v2-raw/quick-tip.svg';
 import IconClose from '../../../components/IconClose/IconClose';
@@ -11,40 +12,48 @@ const HelpModal = ({ visible, onClose, methodTitle, helpContent }) => {
       visible={visible}
       transparent={true}
       animationType="slide"
+      statusBarTranslucent
+      navigationBarTranslucent
       onRequestClose={onClose}
     >
-      <View style={styles.overlay}>
-        <View style={styles.modalContainer}>
-          <View style={styles.modalContent}>
-            {/* Header */}
-            <View style={styles.header}>
-              <Text style={styles.headerTitle}>AYUDA</Text>
-              <TouchableOpacity onPress={onClose} activeOpacity={0.7}>
-                <View style={styles.closeButton}>
-                  <IconClose width={24} height={24} />
-                </View>
-              </TouchableOpacity>
-            </View>
-
-            {/* Content */}
-            <View style={styles.content}>
-              <View style={styles.iconCircle}>
-                <QuickTipIcon width={29.83} height={27.53} />
+      <SafeAreaProvider>
+        <SafeAreaView style={styles.overlay} edges={['top']}>
+          <SafeAreaView
+            style={styles.modalContainer}
+            edges={['bottom', 'left', 'right']}
+            testID="help-modal-sheet"
+          >
+            <ScrollView style={styles.scroll} contentContainerStyle={styles.modalContent}>
+              {/* Header */}
+              <View style={styles.header}>
+                <Text style={styles.headerTitle}>AYUDA</Text>
+                <TouchableOpacity onPress={onClose} activeOpacity={0.7}>
+                  <View style={styles.closeButton}>
+                    <IconClose width={24} height={24} />
+                  </View>
+                </TouchableOpacity>
               </View>
-              <Text style={styles.helpText}>{helpContent}</Text>
-            </View>
 
-            {/* Button */}
-            <TouchableOpacity
-              style={styles.button}
-              onPress={onClose}
-              activeOpacity={0.7}
-            >
-              <Text style={styles.buttonText}>ENTENDIDO</Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-      </View>
+              {/* Content */}
+              <View style={styles.content}>
+                <View style={styles.iconCircle}>
+                  <QuickTipIcon width={29.83} height={27.53} />
+                </View>
+                <Text style={styles.helpText}>{helpContent}</Text>
+              </View>
+
+              {/* Button */}
+              <TouchableOpacity
+                style={styles.button}
+                onPress={onClose}
+                activeOpacity={0.7}
+              >
+                <Text style={styles.buttonText}>ENTENDIDO</Text>
+              </TouchableOpacity>
+            </ScrollView>
+          </SafeAreaView>
+        </SafeAreaView>
+      </SafeAreaProvider>
     </Modal>
   );
 };
@@ -61,6 +70,10 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: radii.lg,
     borderTopRightRadius: radii.lg,
     overflow: 'hidden',
+    maxHeight: '100%',
+  },
+  scroll: {
+    flexGrow: 0,
   },
   modalContent: {
     padding: spacing.xxl,

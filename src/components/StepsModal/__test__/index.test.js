@@ -1,6 +1,13 @@
 import { fireEvent, render } from 'test-utils';
+import { StyleSheet } from 'react-native';
+import { SafeAreaInsetsContext, setMockModalInsets } from 'react-native-safe-area-context';
+import { spacing } from '../../../theme';
 
 import StepsModal from '..';
+
+jest.mock('react-native-safe-area-context', () =>
+  require('../../../utils/mockModalSafeArea').default(),
+);
 
 const steps = [
   { id: 'step-1', icon: 'sign-in', title: 'INICIAR SESIÓN' },
@@ -9,6 +16,23 @@ const steps = [
 ];
 
 describe('Should render StepsModal', () => {
+  afterEach(() => setMockModalInsets({}));
+
+  it.each([0, 48])('uses a %ipt modal inset, not the enclosing screen inset', (bottom) => {
+    setMockModalInsets({ bottom, left: 12, right: 8 });
+    const Modal = (props) => (
+      <SafeAreaInsetsContext.Provider value={{ top: 24, bottom: 96, left: 0, right: 0 }}>
+        <StepsModal {...props} />
+      </SafeAreaInsetsContext.Provider>
+    );
+    const { getByTestId } = render(Modal, undefined, undefined, { visible: true, steps });
+    const sheet = StyleSheet.flatten(getByTestId('steps-modal-sheet').props.style);
+
+    expect(sheet.paddingBottom).toBe(bottom);
+    expect(sheet.paddingLeft).toBe(spacing.xxl + 12);
+    expect(sheet.paddingRight).toBe(spacing.xxl + 8);
+  });
+
   it('Should not render its content when visible is false', () => {
     const { queryByText } = render(StepsModal, undefined, undefined, {
       visible: false,

@@ -1,7 +1,7 @@
 import React from 'react';
-import { View, Modal, TouchableOpacity } from 'react-native';
+import { View, Modal, ScrollView, TouchableOpacity } from 'react-native';
 import Text from '../Text';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import SignInIcon from '../../../assets/v2-raw/fi-rs-sign-in-alt.svg';
 import UsdIcon from '../../../assets/v2-raw/Icons-usd.svg';
 import ChevronRight from '../../../assets/v2-raw/chevron-right-blue.svg';
@@ -24,8 +24,6 @@ const StepsModal = ({
   steps = [],
   description = ''
 }) => {
-  const insets = useSafeAreaInsets();
-
   const handleStepPress = (stepId) => {
     if (onStepPress) {
       onStepPress(stepId);
@@ -49,45 +47,57 @@ const StepsModal = ({
         visible={visible}
         transparent={true}
         animationType="slide"
+        statusBarTranslucent
+        navigationBarTranslucent
         onRequestClose={onClose}
       >
-        <TouchableOpacity
-          style={styles.overlay}
-          activeOpacity={1}
-          onPress={onClose}
-        >
-          <View style={[styles.modalContainer, { paddingBottom: insets.bottom }]}>
-            <TouchableOpacity activeOpacity={1}>
-              <View style={styles.modalContent}>
-                {/* Descripción */}
-                {description && (
-                  <Text style={styles.description}>{description}</Text>
-                )}
+        <SafeAreaProvider>
+          <SafeAreaView style={styles.safeArea} edges={['top']}>
+            <TouchableOpacity
+              style={styles.overlay}
+              activeOpacity={1}
+              onPress={onClose}
+            >
+              <SafeAreaView
+                style={styles.modalContainer}
+                edges={['bottom', 'left', 'right']}
+                testID="steps-modal-sheet"
+              >
+                <ScrollView style={styles.scroll}>
+                  <TouchableOpacity activeOpacity={1}>
+                    <View style={styles.modalContent}>
+                      {/* Descripción */}
+                      {description && (
+                        <Text style={styles.description}>{description}</Text>
+                      )}
 
-                {/* Lista de pasos */}
-                <View style={styles.stepsContainer}>
-                  {steps.map((step, index) => (
-                    <TouchableOpacity
-                      key={step.id || index}
-                      testID={`steps-modal-step-${step.id}`}
-                      style={styles.stepItem}
-                      onPress={() => handleStepPress(step.id)}
-                      activeOpacity={0.7}
-                    >
-                      <View style={styles.stepContent}>
-                        <View style={styles.stepIconText}>
-                          {getIcon(step.icon)}
-                          <Text style={styles.stepTitle}>{step.title}</Text>
-                        </View>
-                        <ChevronRight width={24} height={24} />
+                      {/* Lista de pasos */}
+                      <View style={styles.stepsContainer}>
+                        {steps.map((step, index) => (
+                          <TouchableOpacity
+                            key={step.id || index}
+                            testID={`steps-modal-step-${step.id}`}
+                            style={styles.stepItem}
+                            onPress={() => handleStepPress(step.id)}
+                            activeOpacity={0.7}
+                          >
+                            <View style={styles.stepContent}>
+                              <View style={styles.stepIconText}>
+                                {getIcon(step.icon)}
+                                <Text style={styles.stepTitle}>{step.title}</Text>
+                              </View>
+                              <ChevronRight width={24} height={24} />
+                            </View>
+                          </TouchableOpacity>
+                        ))}
                       </View>
-                    </TouchableOpacity>
-                  ))}
-                </View>
-              </View>
+                    </View>
+                  </TouchableOpacity>
+                </ScrollView>
+              </SafeAreaView>
             </TouchableOpacity>
-          </View>
-        </TouchableOpacity>
+          </SafeAreaView>
+        </SafeAreaProvider>
       </Modal>
     </>
   );

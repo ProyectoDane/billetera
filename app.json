@@ -2,7 +2,7 @@
   "expo": {
     "name": "Como Pago",
     "slug": "dane_billetera_JS",
-    "version": "3.0.1",
+    "version": "3.0.2",
     "orientation": "portrait",
     "icon": "./assets/favicon.png",
     "assetBundlePatterns": [
@@ -27,7 +27,7 @@
     },
     "android": {
       "package": "com.dane",
-      "versionCode": 6,
+      "versionCode": 7,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#FFFFFF"

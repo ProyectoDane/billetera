@@ -1,16 +1,36 @@
 import { render, fireEvent } from '../../../../utils/test-utils';
+import { StyleSheet } from 'react-native';
+import { SafeAreaInsetsContext, setMockModalInsets } from 'react-native-safe-area-context';
 
 import MethodInfo from '../index';
 
-jest.mock('react-native-safe-area-context', () => {
-  const actual = jest.requireActual('react-native-safe-area-context');
-  return {
-    ...actual,
-    useSafeAreaInsets: () => ({ top: 0, right: 0, bottom: 0, left: 0 }),
-  };
-});
+jest.mock('react-native-safe-area-context', () =>
+  require('../../../../utils/mockModalSafeArea').default(),
+);
 
 describe('MethodInfo screen', () => {
+  afterEach(() => setMockModalInsets({}));
+
+  it.each([0, 48])('keeps help above a %ipt modal navigation bar, independently of screen insets', (bottom) => {
+    setMockModalInsets({ bottom, left: 12, right: 8 });
+    const Screen = (props) => (
+      <SafeAreaInsetsContext.Provider value={{ top: 24, bottom: 96, left: 0, right: 0 }}>
+        <MethodInfo {...props} />
+      </SafeAreaInsetsContext.Provider>
+    );
+    const { getByText, getByTestId, queryByText } = render(Screen, undefined, { selectedMethod: 'face' });
+
+    fireEvent.press(getByText('AYUDA'));
+
+    const sheet = StyleSheet.flatten(getByTestId('help-modal-sheet').props.style);
+    expect(sheet.paddingBottom).toBe(bottom);
+    expect(sheet.paddingLeft).toBe(12);
+    expect(sheet.paddingRight).toBe(8);
+
+    fireEvent.press(getByText('ENTENDIDO'));
+    expect(queryByText('ENTENDIDO')).toBeNull();
+  });
+
   it('should default to pin method when no params are provided', () => {
     const { getByText } = render(MethodInfo);
 

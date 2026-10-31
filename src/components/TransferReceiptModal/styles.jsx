@@ -8,13 +8,20 @@ export default StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: spacing.xxl,
+    paddingVertical: spacing.xxl,
   },
   receiptCard: {
     width: '100%',
     backgroundColor: colors.surface,
     borderRadius: radii.lg,
-    padding: spacing.xxl,
     overflow: 'hidden',
+    maxHeight: '100%',
+  },
+  scroll: {
+    flexGrow: 0,
+  },
+  receiptContent: {
+    padding: spacing.xxl,
   },
   logo: {
     width: 120,

@@ -15,6 +15,12 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'flex-end',
   },
+  safeArea: {
+    flex: 1,
+  },
+  scroll: {
+    flexGrow: 0,
+  },
   modalContainer: {
     backgroundColor: colors.surface,
     borderTopLeftRadius: radii.xl,
