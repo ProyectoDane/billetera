@@ -10,13 +10,11 @@ const mockPermission = (permission, request = jest.fn().mockResolvedValue(permis
 
 describe('FaceEntry screen', () => {
   beforeEach(() => {
-    jest.useFakeTimers();
     mockPermission({ granted: true });
   });
 
   afterEach(() => {
     jest.clearAllMocks();
-    jest.useRealTimers();
   });
 
   it('renders the title and both actions', () => {
@@ -35,17 +33,14 @@ describe('FaceEntry screen', () => {
     expect(navigation.goBack).toHaveBeenCalled();
   });
 
-  it('simulates a scan on ACCEDER and leaves once authenticated', () => {
+  it('simulates a scan on ACCEDER and leaves once authenticated', async () => {
     const { getByText, navigation } = render(FaceEntry);
 
     fireEvent.press(getByText('ACCEDER'));
     expect(getByText('Escaneando...')).toBeTruthy();
 
-    act(() => jest.advanceTimersByTime(700));
-    expect(getByText('Autenticado')).toBeTruthy();
-
-    act(() => jest.advanceTimersByTime(700));
-    expect(navigation.goBack).toHaveBeenCalled();
+    await waitFor(() => expect(getByText('Autenticado')).toBeTruthy());
+    await waitFor(() => expect(navigation.goBack).toHaveBeenCalled());
   });
 
   it('shows the live camera when permission is granted', () => {
@@ -100,21 +95,19 @@ describe('FaceEntry screen', () => {
     const pressable = UNSAFE_root.find((node) => !!node.props.onPressIn);
 
     act(() => pressable.props.onPressIn());
-    act(() => jest.advanceTimersByTime(700));
 
-    expect(getByText('Autenticado')).toBeTruthy();
-    act(() => jest.advanceTimersByTime(700));
+    await waitFor(() => expect(getByText('Autenticado')).toBeTruthy());
     await waitFor(() => expect(navigation.goBack).toHaveBeenCalled());
   });
 
-  it('cancels the hold when released early', () => {
+  it('cancels the hold when released early', async () => {
     const { UNSAFE_root, queryByText } = render(FaceEntry);
     const pressable = UNSAFE_root.find((node) => !!node.props.onPressIn);
 
     act(() => pressable.props.onPressIn());
-    act(() => jest.advanceTimersByTime(300));
+    await new Promise((resolve) => setTimeout(resolve, 300));
     act(() => pressable.props.onPressOut());
-    act(() => jest.advanceTimersByTime(700));
+    await new Promise((resolve) => setTimeout(resolve, 700));
 
     expect(queryByText('Autenticado')).toBeNull();
   });
