@@ -34,13 +34,13 @@ describe('PaymentSimulationSettings screen', () => {
   it('should load settings for the current user id on mount', async () => {
     await setup({ currentUser: { id: 42 } });
 
-    expect(PaymentSettingsDataAccess.getPaymentSettings).toBeCalledWith(42);
+    expect(PaymentSettingsDataAccess.getPaymentSettings).toHaveBeenCalledWith(42);
   });
 
   it('should default to userId=1 when there is no currentUser id', async () => {
     await setup({ currentUser: {} });
 
-    expect(PaymentSettingsDataAccess.getPaymentSettings).toBeCalledWith(1);
+    expect(PaymentSettingsDataAccess.getPaymentSettings).toHaveBeenCalledWith(1);
   });
 
   it('should render the loaded merchant name in the input', async () => {
@@ -66,7 +66,7 @@ describe('PaymentSimulationSettings screen', () => {
 
     fireEvent.press(getByText('‹'));
 
-    expect(navigation.goBack).toBeCalled();
+    expect(navigation.goBack).toHaveBeenCalled();
   });
 
   describe('Validation', () => {
@@ -80,7 +80,7 @@ describe('PaymentSimulationSettings screen', () => {
       fireEvent.press(getByText('GUARDAR'));
 
       expect(queryByText(/Ingresá un monto numérico válido/)).toBeTruthy();
-      expect(PaymentSettingsDataAccess.savePaymentSettings).not.toBeCalled();
+      expect(PaymentSettingsDataAccess.savePaymentSettings).not.toHaveBeenCalled();
     });
 
     it('should show an error when originAccountNumber does not have 22 digits', async () => {
@@ -91,7 +91,7 @@ describe('PaymentSimulationSettings screen', () => {
       fireEvent.press(getByText('GUARDAR'));
 
       expect(getByText(/Debe tener 22 dígitos numéricos/)).toBeTruthy();
-      expect(PaymentSettingsDataAccess.savePaymentSettings).not.toBeCalled();
+      expect(PaymentSettingsDataAccess.savePaymentSettings).not.toHaveBeenCalled();
     });
 
     it('should show an error when merchantCUIT has an invalid format', async () => {
@@ -102,7 +102,7 @@ describe('PaymentSimulationSettings screen', () => {
       fireEvent.press(getByText('GUARDAR'));
 
       expect(getByText(/Formato inválido/)).toBeTruthy();
-      expect(PaymentSettingsDataAccess.savePaymentSettings).not.toBeCalled();
+      expect(PaymentSettingsDataAccess.savePaymentSettings).not.toHaveBeenCalled();
     });
 
     it('should show a toast/alert asking to review invalid fields', async () => {
@@ -112,7 +112,7 @@ describe('PaymentSimulationSettings screen', () => {
       fireEvent.changeText(balanceInput, '1.2.3');
       fireEvent.press(getByText('GUARDAR'));
 
-      expect(Alert.alert).toBeCalledWith(
+      expect(Alert.alert).toHaveBeenCalledWith(
         'PELIGRO',
         'Revisá los campos marcados en rojo antes de guardar.',
         expect.any(Array),
@@ -128,12 +128,12 @@ describe('PaymentSimulationSettings screen', () => {
       fireEvent.changeText(merchantNameInput, 'Nuevo comercio');
       fireEvent.press(getByText('GUARDAR'));
 
-      await waitFor(() => expect(PaymentSettingsDataAccess.savePaymentSettings).toBeCalled());
-      expect(PaymentSettingsDataAccess.savePaymentSettings).toBeCalledWith(
+      await waitFor(() => expect(PaymentSettingsDataAccess.savePaymentSettings).toHaveBeenCalled());
+      expect(PaymentSettingsDataAccess.savePaymentSettings).toHaveBeenCalledWith(
         1,
         expect.objectContaining({ merchantName: 'Nuevo comercio' }),
       );
-      expect(navigation.goBack).toBeCalled();
+      expect(navigation.goBack).toHaveBeenCalled();
     });
 
     it('should normalize an empty accountBalance to the default value on save', async () => {
@@ -143,8 +143,8 @@ describe('PaymentSimulationSettings screen', () => {
       fireEvent.changeText(balanceInput, '');
       fireEvent.press(getByText('GUARDAR'));
 
-      await waitFor(() => expect(PaymentSettingsDataAccess.savePaymentSettings).toBeCalled());
-      expect(PaymentSettingsDataAccess.savePaymentSettings).toBeCalledWith(
+      await waitFor(() => expect(PaymentSettingsDataAccess.savePaymentSettings).toHaveBeenCalled());
+      expect(PaymentSettingsDataAccess.savePaymentSettings).toHaveBeenCalledWith(
         1,
         expect.objectContaining({ accountBalance: DEFAULT_PAYMENT_SETTINGS.accountBalance }),
       );

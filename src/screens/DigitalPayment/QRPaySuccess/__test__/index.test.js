@@ -76,7 +76,7 @@ describe('QRPaySuccess screen', () => {
 
     fireEvent.press(getByText('HACER OTRO PAGO'));
 
-    expect(navigation.navigate).toBeCalledWith('QRPayFlowSelection');
+    expect(navigation.navigate).toHaveBeenCalledWith('QRPayFlowSelection');
   });
 
   it('should return to the top of the stack when tapping "VOLVER AL INICIO"', () => {
@@ -84,6 +84,6 @@ describe('QRPaySuccess screen', () => {
 
     fireEvent.press(getByText('VOLVER AL INICIO'));
 
-    expect(navigation.popToTop).toBeCalled();
+    expect(navigation.popToTop).toHaveBeenCalled();
   });
 });

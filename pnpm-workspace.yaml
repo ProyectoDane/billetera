@@ -1,6 +1,7 @@
 nodeLinker: hoisted
 
 allowBuilds:
+  '@parcel/watcher': false
   detox: true
   dtrace-provider: true
   unrs-resolver: true

@@ -28,3 +28,4 @@ Sin este secret, el job `preview` se salta solo (no rompe el CI, solo no publica
 ### Qué hace exactamente
 
 Usa la action oficial `expo/expo-github-action` (setup del CLI de EAS) + `expo/expo-github-action/preview` (publica el update con `eas update --auto` y comenta el resultado en la PR). No hay script propio que mantener.
+

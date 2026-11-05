@@ -79,7 +79,7 @@ describe('Profile screen', () => {
 
     fireEvent.press(getByText('CAMBIAR DE USUARIO'));
 
-    expect(navigation.navigate).toBeCalledWith('SwitchUser');
+    expect(navigation.navigate).toHaveBeenCalledWith('SwitchUser');
   });
 
   it('should update the photo and notify the context when a gallery image is picked', async () => {

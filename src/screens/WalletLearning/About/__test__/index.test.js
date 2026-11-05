@@ -51,7 +51,7 @@ describe('Should render About screen', () => {
     const licenseLink = getByText(labels.aboutScreen.licenseLink);
     fireEvent.press(licenseLink);
 
-    expect(Linking.openURL).toBeCalledWith(labels.aboutScreen.licenseLink);
+    expect(Linking.openURL).toHaveBeenCalledWith(labels.aboutScreen.licenseLink);
   });
 
   it('Should open a member linkedin link when pressed', () => {
@@ -60,7 +60,7 @@ describe('Should render About screen', () => {
     const member = getByText(/Leandro Favre/);
     fireEvent.press(member);
 
-    expect(Linking.openURL).toBeCalledWith(
+    expect(Linking.openURL).toHaveBeenCalledWith(
       'https://www.linkedin.com/in/leandro-f-7a06a8171/',
     );
   });

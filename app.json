@@ -68,8 +68,7 @@
       "expo-web-browser",
       "expo-asset",
       "expo-image",
-      "expo-status-bar",
-      "expo-router"
+      "expo-status-bar"
     ],
     "extra": {
       "eas": {

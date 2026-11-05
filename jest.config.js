@@ -1,5 +1,6 @@
 module.exports = {
   preset: 'jest-expo',
+  resolver: require.resolve('react-native-reanimated/jest/resolver'),
   transform: {
     '\\.(js|jsx)$': 'babel-jest',
   },

@@ -44,8 +44,8 @@ describe('Should render SwitchUser screen', () => {
 
     fireEvent.press(getByText('JUAN'));
 
-    expect(setCurrentUser).toBeCalledWith(mockUsers[0]);
-    expect(navigation.navigate).toBeCalledWith(SCREEN_NAME.HOME);
+    expect(setCurrentUser).toHaveBeenCalledWith(mockUsers[0]);
+    expect(navigation.navigate).toHaveBeenCalledWith(SCREEN_NAME.HOME);
   });
 
   it('Should navigate to Profile when the selected user has no name', async () => {
@@ -53,6 +53,6 @@ describe('Should render SwitchUser screen', () => {
 
     fireEvent.press(getByText('USUARIO 2'));
 
-    await waitFor(() => expect(navigation.navigate).toBeCalledWith(SCREEN_NAME.PROFILE));
+    await waitFor(() => expect(navigation.navigate).toHaveBeenCalledWith(SCREEN_NAME.PROFILE));
   });
 });

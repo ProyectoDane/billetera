@@ -50,7 +50,7 @@ describe('Should render TransferRecipient screen', () => {
 
     fireEvent.press(getByText('SIGUIENTE'));
 
-    expect(navigation.navigate).toBeCalledWith('TransferAmount', {
+    expect(navigation.navigate).toHaveBeenCalledWith('TransferAmount', {
       recipientCBU: routeParams.recipientCBU,
       recipientName: routeParams.recipientName,
       recipientCUIT: routeParams.recipientCUIT,
@@ -64,7 +64,7 @@ describe('Should render TransferRecipient screen', () => {
 
     fireEvent.press(getByText('‹'));
 
-    expect(navigation.goBack).toBeCalled();
+    expect(navigation.goBack).toHaveBeenCalled();
   });
 
   it('Should render without crashing when there are no route params', () => {

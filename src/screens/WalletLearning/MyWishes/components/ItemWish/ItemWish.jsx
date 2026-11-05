@@ -1,7 +1,7 @@
 import React from 'react';
 import { Alert, TouchableOpacity, View } from 'react-native';
 import Text from '../../../../../components/Text';
-import { CommonActions, useNavigation } from 'expo-router/react-navigation';
+import { CommonActions, useNavigation } from '@react-navigation/native';
 import { FontAwesome5 } from '@expo/vector-icons';
 import * as Progress from 'react-native-progress/';
 import { colors } from '../../../../../theme';

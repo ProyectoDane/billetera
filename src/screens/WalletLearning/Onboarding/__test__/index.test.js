@@ -52,8 +52,8 @@ describe('Should render Onboarding screen', () => {
 
     fireEvent.press(getByText('EMPECEMOS'));
 
-    await waitFor(() => expect(UserDataAccess.updateTourDone).toBeCalledWith(7));
-    expect(navigation.navigate).toBeCalledWith(SCREEN_NAME.WALLET_LEARNING_HOME);
+    await waitFor(() => expect(UserDataAccess.updateTourDone).toHaveBeenCalledWith(7));
+    expect(navigation.navigate).toHaveBeenCalledWith(SCREEN_NAME.WALLET_LEARNING_HOME);
   });
 
   it('Should navigate to Survey when IR A ENCUESTA is pressed on last slide', () => {
@@ -64,7 +64,7 @@ describe('Should render Onboarding screen', () => {
 
     fireEvent.press(getByText('IR A ENCUESTA'));
 
-    expect(navigation.navigate).toBeCalledWith(SCREEN_NAME.SURVEY, { fromTour: true });
+    expect(navigation.navigate).toHaveBeenCalledWith(SCREEN_NAME.SURVEY, { fromTour: true });
   });
 });
 

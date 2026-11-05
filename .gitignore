@@ -1,6 +1,8 @@
 node_modules/
 .expo/
 npm-debug.*
+# The root project uses pnpm; EAS prefers npm if this lockfile is present.
+/package-lock.json
 *.jks
 *.p8
 *.p12

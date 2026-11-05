@@ -88,7 +88,7 @@ describe('TransferConfirmation screen', () => {
 
     fireEvent.press(getByTestId('transfer-confirm-button'));
 
-    expect(navigation.replace).toBeCalledWith('TransferProcessing', params);
+    expect(navigation.replace).toHaveBeenCalledWith('TransferProcessing', params);
   });
 
   it('handles missing route params gracefully, defaulting amount to 0', () => {

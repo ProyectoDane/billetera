@@ -42,7 +42,7 @@ describe('QRPayScan screen', () => {
     const camera = UNSAFE_getByProps({ facing: 'back' });
     fireEvent(camera, 'onBarcodeScanned', { data: 'anything' });
 
-    expect(navigation.navigate).toBeCalledWith('QRPayMerchant', {
+    expect(navigation.navigate).toHaveBeenCalledWith('QRPayMerchant', {
       flowType: 'fixed',
     });
   });
@@ -56,7 +56,7 @@ describe('QRPayScan screen', () => {
     fireEvent(camera, 'onBarcodeScanned', { data: 'second' });
 
     expect(navigation.navigate).toHaveBeenCalledTimes(1);
-    expect(navigation.navigate).toBeCalledWith('QRPayMerchant', {
+    expect(navigation.navigate).toHaveBeenCalledWith('QRPayMerchant', {
       flowType: 'manual',
     });
   });
@@ -66,7 +66,7 @@ describe('QRPayScan screen', () => {
 
     fireEvent.press(getByText('SIMULAR ESCANEO'));
 
-    expect(navigation.navigate).toBeCalledWith('QRPayMerchant', {
+    expect(navigation.navigate).toHaveBeenCalledWith('QRPayMerchant', {
       flowType: 'fixed',
     });
   });
@@ -76,7 +76,7 @@ describe('QRPayScan screen', () => {
 
     fireEvent.press(getByText('‹'));
 
-    expect(navigation.goBack).toBeCalled();
+    expect(navigation.goBack).toHaveBeenCalled();
   });
 
   it('should show the undetermined permission fallback and allow requesting access', () => {
@@ -125,7 +125,7 @@ describe('QRPayScan screen', () => {
 
     fireEvent.press(getByText('SIMULAR ESCANEO'));
 
-    expect(navigation.navigate).toBeCalledWith('QRPayMerchant', {
+    expect(navigation.navigate).toHaveBeenCalledWith('QRPayMerchant', {
       flowType: 'manual',
     });
   });

@@ -31,7 +31,7 @@ describe('Should render Home screen', () => {
 
     fireEvent.press(getAllByText('COMENZAR')[0]);
 
-    expect(navigation.navigate).toBeCalledWith(SCREEN_NAME.DIGITAL_PAYMENT);
+    expect(navigation.navigate).toHaveBeenCalledWith(SCREEN_NAME.DIGITAL_PAYMENT);
   });
 
   it('Should navigate to WalletLearningHome when the money learning module button is pressed', () => {
@@ -39,7 +39,7 @@ describe('Should render Home screen', () => {
 
     fireEvent.press(getAllByText('COMENZAR')[1]);
 
-    expect(navigation.navigate).toBeCalledWith(SCREEN_NAME.WALLET_LEARNING_HOME);
+    expect(navigation.navigate).toHaveBeenCalledWith(SCREEN_NAME.WALLET_LEARNING_HOME);
   });
 
   it('Should navigate to InformationNav/About when the info button is pressed', () => {
@@ -48,7 +48,7 @@ describe('Should render Home screen', () => {
     const infoIcon = UNSAFE_getByProps({ name: 'information-circle-outline' });
     fireEvent.press(infoIcon.parent);
 
-    expect(navigation.navigate).toBeCalledWith(SCREEN_NAME.INFORMATION_NAV, {
+    expect(navigation.navigate).toHaveBeenCalledWith(SCREEN_NAME.INFORMATION_NAV, {
       screen: SCREEN_NAME.ABOUT,
     });
   });
@@ -60,6 +60,6 @@ describe('Should render Home screen', () => {
     // the first touchable with activeOpacity 0.7 is the profile image button
     fireEvent.press(touchables[0]);
 
-    expect(navigation.navigate).toBeCalledWith(SCREEN_NAME.PROFILE);
+    expect(navigation.navigate).toHaveBeenCalledWith(SCREEN_NAME.PROFILE);
   });
 });

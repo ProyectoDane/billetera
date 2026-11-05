@@ -114,7 +114,7 @@ describe('PaymentSourceSelector screen', () => {
 
     fireEvent.press(getByText('SIGUIENTE'));
 
-    expect(onContinue).toBeCalledWith(
+    expect(onContinue).toHaveBeenCalledWith(
       expect.objectContaining({
         paymentMethod: expect.objectContaining({ id: 'account' }),
         installments: 1,
@@ -134,7 +134,7 @@ describe('PaymentSourceSelector screen', () => {
 
     fireEvent.press(getByText('SIGUIENTE'));
 
-    expect(onContinue).not.toBeCalled();
+    expect(onContinue).not.toHaveBeenCalled();
   });
 
   describe('Financed options (loan/card)', () => {
@@ -188,7 +188,7 @@ describe('PaymentSourceSelector screen', () => {
 
       fireEvent.press(getByText('SIGUIENTE'));
 
-      expect(onContinue).toBeCalledWith(
+      expect(onContinue).toHaveBeenCalledWith(
         expect.objectContaining({
           paymentMethod: expect.objectContaining({ id: 'visa', productType: 'card' }),
           installments: 1,

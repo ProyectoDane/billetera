@@ -14,7 +14,7 @@ const withReplaceMock = () => ({ replace: jest.fn() });
 // between fake timers and RTL's async cleanup in this environment), so real
 // timers + a generous waitFor timeout are used instead.
 const waitForProcessingToFinish = (navigation) =>
-  waitFor(() => expect(navigation.replace).toBeCalled(), { timeout: 6000 });
+  waitFor(() => expect(navigation.replace).toHaveBeenCalled(), { timeout: 6000 });
 
 describe('Should render TransferProcessing screen', () => {
   beforeEach(() => {
@@ -49,8 +49,8 @@ describe('Should render TransferProcessing screen', () => {
 
     await waitForProcessingToFinish(navigation);
 
-    expect(navigation.replace).toBeCalledWith('TransferSuccess', params);
-    expect(PaymentSimulationSettings.deductAccountBalance).not.toBeCalled();
+    expect(navigation.replace).toHaveBeenCalledWith('TransferSuccess', params);
+    expect(PaymentSimulationSettings.deductAccountBalance).not.toHaveBeenCalled();
   }, 10000);
 
   it('Should deduct account balance when paymentMethod is "account" before navigating', async () => {
@@ -69,8 +69,8 @@ describe('Should render TransferProcessing screen', () => {
 
     await waitForProcessingToFinish(navigation);
 
-    expect(PaymentSimulationSettings.deductAccountBalance).toBeCalledWith(42, 700);
-    expect(navigation.replace).toBeCalledWith('TransferSuccess', params);
+    expect(PaymentSimulationSettings.deductAccountBalance).toHaveBeenCalledWith(42, 700);
+    expect(navigation.replace).toHaveBeenCalledWith('TransferSuccess', params);
   }, 10000);
 
   it('Should use amount when totalAmount is not provided for "account" payment method', async () => {
@@ -82,7 +82,7 @@ describe('Should render TransferProcessing screen', () => {
 
     await waitForProcessingToFinish(navigation);
 
-    expect(PaymentSimulationSettings.deductAccountBalance).toBeCalledWith(1, 300);
+    expect(PaymentSimulationSettings.deductAccountBalance).toHaveBeenCalledWith(1, 300);
   }, 10000);
 
   it('Should default userId to 1 when there is no currentUser', async () => {
@@ -100,7 +100,7 @@ describe('Should render TransferProcessing screen', () => {
 
     await waitForProcessingToFinish(navigation);
 
-    expect(PaymentSimulationSettings.deductAccountBalance).toBeCalledWith(1, 300);
+    expect(PaymentSimulationSettings.deductAccountBalance).toHaveBeenCalledWith(1, 300);
   }, 10000);
 
   it('Should clear the timeout on unmount to avoid navigating after the component is gone', () => {
@@ -115,7 +115,7 @@ describe('Should render TransferProcessing screen', () => {
 
     unmount();
 
-    expect(clearTimeoutSpy).toBeCalled();
+    expect(clearTimeoutSpy).toHaveBeenCalled();
     clearTimeoutSpy.mockRestore();
   });
 });

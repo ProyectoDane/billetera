@@ -32,7 +32,7 @@ describe('PaymentMethodSelection screen', () => {
 
     fireEvent.press(getByText('‹'));
 
-    expect(navigation.goBack).toBeCalled();
+    expect(navigation.goBack).toHaveBeenCalled();
   });
 
   describe('Non-practice mode (practiceMode is falsy or absent)', () => {
@@ -41,7 +41,7 @@ describe('PaymentMethodSelection screen', () => {
 
       fireEvent.press(getByText('CÓDIGO QR'));
 
-      expect(navigation.navigate).toBeCalledWith('QRPaymentFlow');
+      expect(navigation.navigate).toHaveBeenCalledWith('QRPaymentFlow');
     });
 
     it('should navigate to "TransferPaymentFlow" when pressing "TRANSFERENCIA"', () => {
@@ -49,7 +49,7 @@ describe('PaymentMethodSelection screen', () => {
 
       fireEvent.press(getByText('TRANSFERENCIA'));
 
-      expect(navigation.navigate).toBeCalledWith('TransferPaymentFlow');
+      expect(navigation.navigate).toHaveBeenCalledWith('TransferPaymentFlow');
     });
   });
 
@@ -59,7 +59,7 @@ describe('PaymentMethodSelection screen', () => {
 
       fireEvent.press(getByText('CÓDIGO QR'));
 
-      expect(navigation.navigate).toBeCalledWith('QRPayFlowSelection');
+      expect(navigation.navigate).toHaveBeenCalledWith('QRPayFlowSelection');
     });
 
     it('should navigate to "TransferAliasEntry" when pressing "TRANSFERENCIA"', () => {
@@ -67,7 +67,7 @@ describe('PaymentMethodSelection screen', () => {
 
       fireEvent.press(getByText('TRANSFERENCIA'));
 
-      expect(navigation.navigate).toBeCalledWith('TransferAliasEntry');
+      expect(navigation.navigate).toHaveBeenCalledWith('TransferAliasEntry');
     });
   });
 });

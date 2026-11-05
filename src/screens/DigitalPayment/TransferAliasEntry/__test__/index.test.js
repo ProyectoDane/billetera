@@ -43,7 +43,7 @@ describe('TransferAliasEntry screen', () => {
     ).toBeTruthy();
 
     fireEvent.press(getByText('SIGUIENTE'));
-    expect(PaymentSimulationSettings.getPaymentSettings).not.toBeCalled();
+    expect(PaymentSimulationSettings.getPaymentSettings).not.toHaveBeenCalled();
   });
 
   it('shows the error and does not proceed when SIGUIENTE is pressed with an empty/invalid value', () => {
@@ -54,7 +54,7 @@ describe('TransferAliasEntry screen', () => {
     expect(
       queryByText('INGRESÁ UN CBU VÁLIDO (22 DÍGITOS) O UN ALIAS VÁLIDO (6 A 20 CARACTERES)'),
     ).toBeTruthy();
-    expect(PaymentSimulationSettings.getPaymentSettings).not.toBeCalled();
+    expect(PaymentSimulationSettings.getPaymentSettings).not.toHaveBeenCalled();
   });
 
   it('shows the processing spinner and navigates with alias data after continuing with a valid alias', async () => {
@@ -71,11 +71,11 @@ describe('TransferAliasEntry screen', () => {
     await waitFor(() => expect(getByText('Buscando datos del destinatario...')).toBeTruthy());
     expect(queryByText('INGRESÁ EL CBU O ALIAS DE LA CUENTA DESTINO')).toBeNull();
 
-    await waitFor(() => expect(PaymentSimulationSettings.getPaymentSettings).toBeCalledWith(7));
+    await waitFor(() => expect(PaymentSimulationSettings.getPaymentSettings).toHaveBeenCalledWith(7));
 
     await waitFor(
       () =>
-        expect(navigation.navigate).toBeCalledWith('TransferRecipient', {
+        expect(navigation.navigate).toHaveBeenCalledWith('TransferRecipient', {
           cbuOrAlias: 'mi.alias.cbu',
           recipientCBU: PaymentSimulationSettings.DEFAULT_PAYMENT_SETTINGS.merchantAccountNumber,
           recipientName: PaymentSimulationSettings.DEFAULT_PAYMENT_SETTINGS.merchantName,
@@ -97,11 +97,11 @@ describe('TransferAliasEntry screen', () => {
 
     fireEvent.press(getByText('SIGUIENTE'));
 
-    await waitFor(() => expect(PaymentSimulationSettings.getPaymentSettings).toBeCalled());
+    await waitFor(() => expect(PaymentSimulationSettings.getPaymentSettings).toHaveBeenCalled());
 
     await waitFor(
       () =>
-        expect(navigation.navigate).toBeCalledWith(
+        expect(navigation.navigate).toHaveBeenCalledWith(
           'TransferRecipient',
           expect.objectContaining({ cbuOrAlias: cbu, recipientCBU: cbu }),
         ),
@@ -117,7 +117,7 @@ describe('TransferAliasEntry screen', () => {
 
     fireEvent.press(getByText('SIGUIENTE'));
 
-    await waitFor(() => expect(PaymentSimulationSettings.getPaymentSettings).toBeCalledWith(1));
+    await waitFor(() => expect(PaymentSimulationSettings.getPaymentSettings).toHaveBeenCalledWith(1));
   });
 
   it('calls navigation.goBack when the back button is pressed', () => {
@@ -125,7 +125,7 @@ describe('TransferAliasEntry screen', () => {
 
     fireEvent.press(getByText('‹'));
 
-    expect(navigation.goBack).toBeCalled();
+    expect(navigation.goBack).toHaveBeenCalled();
   });
 
   it('opens the options menu and navigates to PaymentSimulationSettings when selected', () => {
@@ -133,7 +133,7 @@ describe('TransferAliasEntry screen', () => {
 
     fireEvent.press(getByLabelText('Opciones de la simulación'));
 
-    expect(Alert.alert).toBeCalledWith(
+    expect(Alert.alert).toHaveBeenCalledWith(
       'Opciones de la simulación',
       undefined,
       expect.any(Array),
@@ -143,6 +143,6 @@ describe('TransferAliasEntry screen', () => {
     const configureButton = buttons.find((b) => b.text === 'Configurar simulación');
     configureButton.onPress();
 
-    expect(navigation.navigate).toBeCalledWith('PaymentSimulationSettings');
+    expect(navigation.navigate).toHaveBeenCalledWith('PaymentSimulationSettings');
   });
 });

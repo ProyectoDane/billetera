@@ -1,6 +1,6 @@
 import React from 'react';
 import { render as rtlRender } from '@testing-library/react-native';
-import { NavigationContext } from 'expo-router/react-navigation';
+import { NavigationContext } from '@react-navigation/native';
 
 import { navigation as mockNavigation } from '../../../../utils/mockNavigation/mocks/navigation';
 
@@ -12,16 +12,16 @@ jest.mock('react-native-safe-area-context', () => {
   };
 });
 
-// `expo-router/build/react-navigation/stack`'s Card view has an environment
+// The native stack navigator has an environment
 // bug in this Jest setup (crashes on a `color` package interop mismatch,
 // unrelated to this app's code) whenever it actually renders. We only care
 // about verifying that `PracticeNavigation` wires `PracticeProvider` around
 // the stack and mounts the configured `initialRouteName` screen, so we
 // replace the real stack navigator with a minimal fake that renders just the
 // initial screen, sidestepping the broken Card rendering entirely.
-jest.mock('expo-router/build/react-navigation/stack', () => {
+jest.mock('@react-navigation/native-stack', () => {
   const ReactActual = require('react');
-  const createStackNavigator = () => {
+  const createNativeStackNavigator = () => {
     const Navigator = ({ children, initialRouteName }) => {
       const screens = ReactActual.Children.toArray(children);
       const initialScreen =
@@ -42,7 +42,7 @@ jest.mock('expo-router/build/react-navigation/stack', () => {
     const Screen = () => null;
     return { Navigator, Screen };
   };
-  return { createStackNavigator };
+  return { ...jest.requireActual('@react-navigation/native-stack'), createNativeStackNavigator };
 });
 
 // eslint-disable-next-line import/first

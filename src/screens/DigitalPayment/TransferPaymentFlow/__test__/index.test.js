@@ -34,7 +34,7 @@ describe('TransferPaymentFlow screen', () => {
 
     fireEvent.press(getByText('‹'));
 
-    expect(navigation.goBack).toBeCalled();
+    expect(navigation.goBack).toHaveBeenCalled();
   });
 
   it('advances through all the steps and shows the back button once past the first step', () => {
@@ -61,7 +61,7 @@ describe('TransferPaymentFlow screen', () => {
     fireEvent.press(getByText('CONTINUAR'));
     fireEvent.press(getByText('FINALIZAR'));
 
-    expect(navigation.navigate).toBeCalledWith('DigitalPayment');
+    expect(navigation.navigate).toHaveBeenCalledWith('DigitalPayment');
   });
 
   it('goes back to the previous step when VOLVER AL PASO ANTERIOR is pressed, without calling navigation.goBack', () => {

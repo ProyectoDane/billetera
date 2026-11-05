@@ -94,7 +94,7 @@ describe('TransferPaymentSource screen', () => {
 
     fireEvent.press(getByTestId('mock-continue-button'));
 
-    expect(navigation.navigate).toBeCalledWith('TransferConfirmation', {
+    expect(navigation.navigate).toHaveBeenCalledWith('TransferConfirmation', {
       recipientCBU: baseParams.recipientCBU,
       recipientName: baseParams.recipientName,
       recipientCUIT: baseParams.recipientCUIT,
@@ -114,7 +114,7 @@ describe('TransferPaymentSource screen', () => {
 
     fireEvent.press(getByText('‹'));
 
-    expect(navigation.goBack).toBeCalled();
+    expect(navigation.goBack).toHaveBeenCalled();
   });
 
   it('handles missing route params gracefully, falling back to the default accountBalance', () => {

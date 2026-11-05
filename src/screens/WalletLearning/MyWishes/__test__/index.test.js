@@ -4,6 +4,11 @@ import { Alert } from 'react-native';
 import MyWishes from '../index';
 import * as WishDataAccess from '../../../../dataAccess/Wish';
 
+jest.mock('@react-navigation/native', () => ({
+  ...jest.requireActual('@react-navigation/native'),
+  useIsFocused: () => true,
+}));
+
 const mockWishes = [
   { id: 1, name: 'BICICLETA', value: 3000, icon: 'bicycle', done: 0, userId: 1 },
   { id: 2, name: 'JUGUETE', value: 1000, icon: 'car', done: 0, userId: 1 },
@@ -39,7 +44,7 @@ describe('Should render MyWishes screen', () => {
       const button = getByText('AGREGAR DESEO');
 
       fireEvent.press(button);
-      expect(navigation.navigate).toBeCalledWith('NewWish');
+      expect(navigation.navigate).toHaveBeenCalledWith('NewWish');
     });
     it('Should render every wish from the list', async () => {
       const { getByText } = await setup();
@@ -56,7 +61,7 @@ describe('Should render MyWishes screen', () => {
       const editBtn = getAllByText('EDITAR')[0];
       fireEvent.press(editBtn);
 
-      expect(navigation.navigate).toBeCalledWith('NewWish', {
+      expect(navigation.navigate).toHaveBeenCalledWith('NewWish', {
         name: 'BICICLETA',
         value: '3000',
         icon: 'bicycle',
@@ -70,7 +75,7 @@ describe('Should render MyWishes screen', () => {
       const deleteBtn = getAllByText('ELIMINAR')[0];
       fireEvent.press(deleteBtn);
 
-      expect(Alert.alert).toBeCalledWith(
+      expect(Alert.alert).toHaveBeenCalledWith(
         '',
         'QUERES ELIMINAR EL DESEO?',
         expect.any(Array),
@@ -82,7 +87,7 @@ describe('Should render MyWishes screen', () => {
       const achieveBtn = getAllByText('CUMPLIR')[0];
       fireEvent.press(achieveBtn);
 
-      expect(Alert.alert).toBeCalledWith(
+      expect(Alert.alert).toHaveBeenCalledWith(
         '¡FELICIDADES!',
         'ACORDATE DE MODIFICAR EL SALDO DE "MIS AHORROS"',
         expect.any(Array),
@@ -100,8 +105,8 @@ describe('Should render MyWishes screen', () => {
 
       await continuarButton.onPress();
 
-      expect(WishDataAccess.fulfillWish).toBeCalledWith(1);
-      expect(navigation.dispatch).toBeCalled();
+      expect(WishDataAccess.fulfillWish).toHaveBeenCalledWith(1);
+      expect(navigation.dispatch).toHaveBeenCalled();
     });
 
     it('Should delete the wish and refresh the list when SI is confirmed', async () => {
@@ -115,7 +120,7 @@ describe('Should render MyWishes screen', () => {
 
       await siButton.onPress();
 
-      expect(WishDataAccess.deleteWish).toBeCalledWith(1);
+      expect(WishDataAccess.deleteWish).toHaveBeenCalledWith(1);
     });
   });
 });

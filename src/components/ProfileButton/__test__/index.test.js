@@ -7,8 +7,8 @@ import { colors } from '../../../theme';
 const mockedNavigation = jest.fn();
 const mockedUseRoute = jest.fn(() => ({ name: 'CALCULADORA' }));
 
-jest.mock('expo-router/react-navigation', () => {
-  const actual = jest.requireActual('expo-router/react-navigation');
+jest.mock('@react-navigation/native', () => {
+  const actual = jest.requireActual('@react-navigation/native');
   return {
     ...actual,
     useRoute: () => mockedUseRoute(),

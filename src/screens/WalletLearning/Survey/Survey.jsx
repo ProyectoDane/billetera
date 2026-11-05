@@ -2,7 +2,7 @@ import React, { useRef, useState, useEffect } from 'react';
 import { View, ActivityIndicator, useWindowDimensions } from 'react-native';
 import { WebView } from 'react-native-webview';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useIsFocused } from 'expo-router/react-navigation';
+import { useIsFocused } from '@react-navigation/native';
 import { colors } from '../../../theme';
 
 import Text from '../../../components/TextUppercase';

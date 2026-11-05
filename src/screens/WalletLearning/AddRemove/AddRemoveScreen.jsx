@@ -54,6 +54,10 @@ const AddRemoveScreen = ({ navigation, route }) => {
     });
   }, [navigation, dirty, isLoading, snapshot.total, draftTotal]);
 
+  useEffect(() => {
+    navigation.setOptions({ gestureEnabled: !dirty || isLoading });
+  }, [navigation, dirty, isLoading]);
+
   const handleSave = async () => {
     setIsLoading(true);
     const changes = diffHoldings([...snapshot.bills, ...snapshot.coins], [...draft.bills, ...draft.coins]);

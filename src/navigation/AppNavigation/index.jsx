@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet } from 'react-native';
-import { createStackNavigator } from 'expo-router/build/react-navigation/stack';
-import { NavigationContainer } from 'expo-router/react-navigation';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { NavigationContainer } from '@react-navigation/native';
 import { colors } from '../../theme';
 
 import Home from '../../screens/Home';
@@ -71,27 +71,21 @@ const navStyles = StyleSheet.create({
   },
 });
 
-const HomeStack = createStackNavigator();
-const MyWishesStack = createStackNavigator();
-const InformationStack = createStackNavigator();
+const HomeStack = createNativeStackNavigator();
+const MyWishesStack = createNativeStackNavigator();
+const InformationStack = createNativeStackNavigator();
 
 const HomeNavigation = () => {
-  const forFade = ({ current }) => ({
-    cardStyle: {
-      opacity: current.progress,
-    },
-  });
   return (
     <HomeStack.Navigator
       initialRouteName={SCREEN_NAME.HOME}
-      detachInactiveScreens={false}
-      screenOptions={({ route }) => ({
+      screenOptions={({ route, navigation }) => ({
         ...appNavigationScreenOptions,
         headerLeft: ({ canGoBack, onPress }) => {
           if (route.name === SCREEN_NAME.HOME) return <ProfileButton sizeIcon={18} colorIcon={colors.textSecondary} />;
           else if (canGoBack) {
             return (
-              <Pressable onPress={onPress} style={navStyles.backButton}>
+              <Pressable onPress={() => navigation.goBack()} style={navStyles.backButton}>
                 <SvgChevron style={navStyles.backIcon} />
               </Pressable>
             );
@@ -103,7 +97,7 @@ const HomeNavigation = () => {
         component={Home}
         options={{
           headerShown: false,
-          cardStyleInterpolator: forFade,
+          animation: 'fade',
         }}
       />
       <HomeStack.Screen
@@ -111,7 +105,7 @@ const HomeNavigation = () => {
         component={ModeSelection}
         options={{
           headerShown: false,
-          cardStyleInterpolator: forFade,
+          animation: 'fade',
         }}
       />
       <HomeStack.Screen
@@ -119,7 +113,7 @@ const HomeNavigation = () => {
         component={MethodSelection}
         options={{
           headerShown: false,
-          cardStyleInterpolator: forFade,
+          animation: 'fade',
         }}
       />
       <HomeStack.Screen
@@ -127,7 +121,7 @@ const HomeNavigation = () => {
         component={MethodInfo}
         options={{
           headerShown: false,
-          cardStyleInterpolator: forFade,
+          animation: 'fade',
         }}
       />
       <HomeStack.Screen
@@ -135,7 +129,7 @@ const HomeNavigation = () => {
         component={PinEntry}
         options={{
           headerShown: false,
-          cardStyleInterpolator: forFade,
+          animation: 'fade',
         }}
       />
       <HomeStack.Screen
@@ -143,7 +137,8 @@ const HomeNavigation = () => {
         component={PatternEntry}
         options={{
           headerShown: false,
-          cardStyleInterpolator: forFade,
+          gestureEnabled: false,
+          animation: 'fade',
         }}
       />
       <HomeStack.Screen
@@ -151,7 +146,7 @@ const HomeNavigation = () => {
         component={FingerprintEntry}
         options={{
           headerShown: false,
-          cardStyleInterpolator: forFade,
+          animation: 'fade',
         }}
       />
       <HomeStack.Screen
@@ -159,7 +154,7 @@ const HomeNavigation = () => {
         component={FaceEntry}
         options={{
           headerShown: false,
-          cardStyleInterpolator: forFade,
+          animation: 'fade',
         }}
       />
       <HomeStack.Screen
@@ -167,7 +162,7 @@ const HomeNavigation = () => {
         component={PaymentMethodSelection}
         options={{
           headerShown: false,
-          cardStyleInterpolator: forFade,
+          animation: 'fade',
         }}
       />
       <HomeStack.Screen
@@ -175,7 +170,7 @@ const HomeNavigation = () => {
         component={PracticeNavigation}
         options={{
           headerShown: false,
-          cardStyleInterpolator: forFade,
+          animation: 'fade',
         }}
       />
       <HomeStack.Screen
@@ -183,7 +178,7 @@ const HomeNavigation = () => {
         component={QRPaymentFlow}
         options={{
           headerShown: false,
-          cardStyleInterpolator: forFade,
+          animation: 'fade',
         }}
       />
       <HomeStack.Screen
@@ -191,7 +186,7 @@ const HomeNavigation = () => {
         component={TransferPaymentFlow}
         options={{
           headerShown: false,
-          cardStyleInterpolator: forFade,
+          animation: 'fade',
         }}
       />
       <HomeStack.Screen
@@ -199,7 +194,7 @@ const HomeNavigation = () => {
         component={QRPayFlowSelection}
         options={{
           headerShown: false,
-          cardStyleInterpolator: forFade,
+          animation: 'fade',
         }}
       />
       <HomeStack.Screen
@@ -207,7 +202,7 @@ const HomeNavigation = () => {
         component={QRPayScan}
         options={{
           headerShown: false,
-          cardStyleInterpolator: forFade,
+          animation: 'fade',
         }}
       />
       <HomeStack.Screen
@@ -215,7 +210,7 @@ const HomeNavigation = () => {
         component={QRPayMerchant}
         options={{
           headerShown: false,
-          cardStyleInterpolator: forFade,
+          animation: 'fade',
         }}
       />
       <HomeStack.Screen
@@ -223,7 +218,7 @@ const HomeNavigation = () => {
         component={QRPayPaymentSource}
         options={{
           headerShown: false,
-          cardStyleInterpolator: forFade,
+          animation: 'fade',
         }}
       />
       <HomeStack.Screen
@@ -231,7 +226,7 @@ const HomeNavigation = () => {
         component={QRPayProcessing}
         options={{
           headerShown: false,
-          cardStyleInterpolator: forFade,
+          animation: 'fade',
         }}
       />
       <HomeStack.Screen
@@ -239,7 +234,7 @@ const HomeNavigation = () => {
         component={QRPayConfirmation}
         options={{
           headerShown: false,
-          cardStyleInterpolator: forFade,
+          animation: 'fade',
         }}
       />
       <HomeStack.Screen
@@ -247,7 +242,7 @@ const HomeNavigation = () => {
         component={QRPaySuccess}
         options={{
           headerShown: false,
-          cardStyleInterpolator: forFade,
+          animation: 'fade',
         }}
       />
       <HomeStack.Screen
@@ -255,7 +250,7 @@ const HomeNavigation = () => {
         component={TransferAliasEntry}
         options={{
           headerShown: false,
-          cardStyleInterpolator: forFade,
+          animation: 'fade',
         }}
       />
       <HomeStack.Screen
@@ -263,7 +258,7 @@ const HomeNavigation = () => {
         component={TransferRecipient}
         options={{
           headerShown: false,
-          cardStyleInterpolator: forFade,
+          animation: 'fade',
         }}
       />
       <HomeStack.Screen
@@ -271,7 +266,7 @@ const HomeNavigation = () => {
         component={TransferAmount}
         options={{
           headerShown: false,
-          cardStyleInterpolator: forFade,
+          animation: 'fade',
         }}
       />
       <HomeStack.Screen
@@ -279,7 +274,7 @@ const HomeNavigation = () => {
         component={TransferPaymentSource}
         options={{
           headerShown: false,
-          cardStyleInterpolator: forFade,
+          animation: 'fade',
         }}
       />
       <HomeStack.Screen
@@ -287,7 +282,7 @@ const HomeNavigation = () => {
         component={TransferConfirmation}
         options={{
           headerShown: false,
-          cardStyleInterpolator: forFade,
+          animation: 'fade',
         }}
       />
       <HomeStack.Screen
@@ -295,7 +290,7 @@ const HomeNavigation = () => {
         component={TransferProcessing}
         options={{
           headerShown: false,
-          cardStyleInterpolator: forFade,
+          animation: 'fade',
         }}
       />
       <HomeStack.Screen
@@ -303,7 +298,7 @@ const HomeNavigation = () => {
         component={TransferSuccess}
         options={{
           headerShown: false,
-          cardStyleInterpolator: forFade,
+          animation: 'fade',
         }}
       />
       <HomeStack.Screen
@@ -311,7 +306,7 @@ const HomeNavigation = () => {
         component={PaymentSimulationSettings}
         options={{
           headerShown: false,
-          cardStyleInterpolator: forFade,
+          animation: 'fade',
         }}
       />
       <HomeStack.Screen
@@ -319,7 +314,7 @@ const HomeNavigation = () => {
         component={HomeScreen}
         options={{
           headerTitle: 'APRENDÉ A USAR TU DINERO',
-          cardStyleInterpolator: forFade,
+          animation: 'fade',
         }}
       />
       <HomeStack.Screen

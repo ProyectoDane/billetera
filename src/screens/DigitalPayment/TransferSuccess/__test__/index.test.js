@@ -52,7 +52,7 @@ describe('Should render TransferSuccess screen', () => {
 
     fireEvent.press(getByText('HACER OTRA TRANSFERENCIA'));
 
-    expect(navigation.navigate).toBeCalledWith('TransferAliasEntry');
+    expect(navigation.navigate).toHaveBeenCalledWith('TransferAliasEntry');
   });
 
   it('Should call navigation.popToTop when pressing "VOLVER AL INICIO"', () => {
@@ -60,7 +60,7 @@ describe('Should render TransferSuccess screen', () => {
 
     fireEvent.press(getByText('VOLVER AL INICIO'));
 
-    expect(navigation.popToTop).toBeCalled();
+    expect(navigation.popToTop).toHaveBeenCalled();
   });
 
   it('Should not render the receipt modal content until "COMPARTIR COMPROBANTE" is pressed', () => {

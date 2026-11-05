@@ -1,5 +1,14 @@
 import 'setimmediate';
 import { Alert } from 'react-native';
+import 'react-native-gesture-handler/jestSetup';
+
+// RNGH v3 throws when a GestureDetector is rendered outside GestureHandlerRootView;
+// tests render screens without the app root, so neutralize that check.
+jest.mock('react-native-gesture-handler/lib/module/v3/detectors/useEnsureGestureHandlerRootView', () => ({
+  __esModule: true,
+  useEnsureGestureHandlerRootView: jest.fn(),
+  default: jest.fn(),
+}));
 
 jest.mock('react-native-worklets', () =>
   require('react-native-worklets/lib/module/mock'),

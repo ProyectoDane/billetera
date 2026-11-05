@@ -36,7 +36,7 @@ describe('TransferAmount screen', () => {
     fireEvent.press(getByText('SIGUIENTE'));
 
     expect(getByText('INGRESÁ UN MONTO VÁLIDO')).toBeTruthy();
-    expect(navigation.navigate).not.toBeCalled();
+    expect(navigation.navigate).not.toHaveBeenCalled();
   });
 
   it('strips non-numeric characters from the entered amount', () => {
@@ -51,7 +51,7 @@ describe('TransferAmount screen', () => {
 
     fireEvent.press(getByText('SIGUIENTE'));
 
-    expect(navigation.navigate).toBeCalledWith(
+    expect(navigation.navigate).toHaveBeenCalledWith(
       'TransferPaymentSource',
       expect.objectContaining({ amount: 123 }),
     );
@@ -69,7 +69,7 @@ describe('TransferAmount screen', () => {
 
     fireEvent.press(getByText('SIGUIENTE'));
 
-    expect(navigation.navigate).toBeCalledWith('TransferPaymentSource', {
+    expect(navigation.navigate).toHaveBeenCalledWith('TransferPaymentSource', {
       recipientCBU: baseParams.recipientCBU,
       recipientName: baseParams.recipientName,
       recipientCUIT: baseParams.recipientCUIT,
@@ -84,7 +84,7 @@ describe('TransferAmount screen', () => {
 
     fireEvent.press(getByText('‹'));
 
-    expect(navigation.goBack).toBeCalled();
+    expect(navigation.goBack).toHaveBeenCalled();
   });
 
   it('handles missing route params gracefully', () => {

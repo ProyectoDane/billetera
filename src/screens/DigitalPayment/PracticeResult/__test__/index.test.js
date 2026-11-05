@@ -71,7 +71,7 @@ describe('PracticeResult screen', () => {
 
       fireEvent.press(getByText('INTENTAR OTRA VEZ'));
 
-      expect(navigation.replace).toBeCalledWith('PinEntry', { mode: 'verify' });
+      expect(navigation.replace).toHaveBeenCalledWith('PinEntry', { mode: 'verify' });
     });
 
     it('should replace with the PatternEntry screen in verify mode on retry when method is pattern', () => {
@@ -79,7 +79,7 @@ describe('PracticeResult screen', () => {
 
       fireEvent.press(getByText('INTENTAR OTRA VEZ'));
 
-      expect(navigation.replace).toBeCalledWith('PatternEntry', { mode: 'verify' });
+      expect(navigation.replace).toHaveBeenCalledWith('PatternEntry', { mode: 'verify' });
     });
 
     it('should replace with the FingerprintLogin screen without params on retry for biometric methods', () => {
@@ -87,7 +87,7 @@ describe('PracticeResult screen', () => {
 
       fireEvent.press(getByText('INTENTAR OTRA VEZ'));
 
-      expect(navigation.replace).toBeCalledWith('FingerprintLogin', undefined);
+      expect(navigation.replace).toHaveBeenCalledWith('FingerprintLogin', undefined);
     });
 
     it('should replace with the FaceIdLogin screen without params on retry for face method', () => {
@@ -95,7 +95,7 @@ describe('PracticeResult screen', () => {
 
       fireEvent.press(getByText('INTENTAR OTRA VEZ'));
 
-      expect(navigation.replace).toBeCalledWith('FaceIdLogin', undefined);
+      expect(navigation.replace).toHaveBeenCalledWith('FaceIdLogin', undefined);
     });
 
     it('should replace with the entry screen in define mode on "CAMBIAR"', () => {
@@ -103,7 +103,7 @@ describe('PracticeResult screen', () => {
 
       fireEvent.press(getByText('CAMBIAR EL PIN'));
 
-      expect(navigation.replace).toBeCalledWith('PinEntry', { mode: 'define' });
+      expect(navigation.replace).toHaveBeenCalledWith('PinEntry', { mode: 'define' });
     });
 
     it('should popToTop on "SALIR"', () => {
@@ -111,7 +111,7 @@ describe('PracticeResult screen', () => {
 
       fireEvent.press(getByText('SALIR'));
 
-      expect(navigation.popToTop).toBeCalled();
+      expect(navigation.popToTop).toHaveBeenCalled();
     });
   });
 });

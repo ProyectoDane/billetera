@@ -1,5 +1,5 @@
 import React from 'react';
-import { createStackNavigator } from 'expo-router/build/react-navigation/stack';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import { SCREEN_NAME } from '../../../constants';
 import { PracticeProvider } from './PracticeContext';
@@ -10,13 +10,7 @@ import FingerprintLogin from '../FingerprintLogin';
 import FaceIdLogin from '../FaceIdLogin';
 import PracticeResult from '../PracticeResult';
 
-const PracticeStack = createStackNavigator();
-
-const forFade = ({ current }) => ({
-  cardStyle: {
-    opacity: current.progress,
-  },
-});
+const PracticeStack = createNativeStackNavigator();
 
 /**
  * Stack anidado para el flujo "Quiero practicar" (Ingresar a la app).
@@ -31,7 +25,7 @@ const PracticeNavigation = () => (
       initialRouteName={SCREEN_NAME.METHOD_SELECTION}
       screenOptions={{
         headerShown: false,
-        cardStyleInterpolator: forFade,
+        animation: 'fade',
       }}
     >
       <PracticeStack.Screen
@@ -40,7 +34,7 @@ const PracticeNavigation = () => (
         initialParams={{ practiceMode: true }}
       />
       <PracticeStack.Screen name={SCREEN_NAME.PIN_ENTRY} component={PinEntry} />
-      <PracticeStack.Screen name={SCREEN_NAME.PATTERN_ENTRY} component={PatternEntry} />
+      <PracticeStack.Screen name={SCREEN_NAME.PATTERN_ENTRY} component={PatternEntry} options={{ gestureEnabled: false }} />
       <PracticeStack.Screen name={SCREEN_NAME.FINGERPRINT_LOGIN} component={FingerprintLogin} />
       <PracticeStack.Screen name={SCREEN_NAME.FACE_ID_LOGIN} component={FaceIdLogin} />
       <PracticeStack.Screen name={SCREEN_NAME.PRACTICE_RESULT} component={PracticeResult} />

@@ -23,7 +23,7 @@ describe('Should render Information screen', () => {
 
     fireEvent.press(getByText('SOBRE NOSOTROS'));
 
-    expect(navigation.navigate).toBeCalledWith(SCREEN_NAME.ABOUT);
+    expect(navigation.navigate).toHaveBeenCalledWith(SCREEN_NAME.ABOUT);
   });
 
   it('Should navigate to Survey screen', () => {
@@ -31,7 +31,7 @@ describe('Should render Information screen', () => {
 
     fireEvent.press(getByText('ENCUESTA'));
 
-    expect(navigation.navigate).toBeCalledWith(SCREEN_NAME.SURVEY);
+    expect(navigation.navigate).toHaveBeenCalledWith(SCREEN_NAME.SURVEY);
   });
 
   it('Should navigate to Onboarding screen', () => {
@@ -39,6 +39,6 @@ describe('Should render Information screen', () => {
 
     fireEvent.press(getByText('TOUR'));
 
-    expect(navigation.navigate).toBeCalledWith(SCREEN_NAME.ONBOARDING_NAV);
+    expect(navigation.navigate).toHaveBeenCalledWith(SCREEN_NAME.ONBOARDING_NAV);
   });
 });

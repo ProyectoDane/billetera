@@ -55,7 +55,7 @@ describe('QRPaymentFlow screen', () => {
     fireEvent.press(getByText('CONTINUAR')); // step 3
     fireEvent.press(getByText('FINALIZAR'));
 
-    expect(navigation.navigate).toBeCalledWith('DigitalPayment');
+    expect(navigation.navigate).toHaveBeenCalledWith('DigitalPayment');
   });
 
   it('should go back a step when pressing VOLVER AL PASO ANTERIOR', () => {
@@ -75,6 +75,6 @@ describe('QRPaymentFlow screen', () => {
 
     fireEvent.press(getByText('‹'));
 
-    expect(navigation.goBack).toBeCalled();
+    expect(navigation.goBack).toHaveBeenCalled();
   });
 });

@@ -17,7 +17,7 @@ describe('Should render WishesHome screen', () => {
 
     fireEvent.press(getByText('MIS DESEOS'));
 
-    expect(navigation.navigate).toBeCalledWith(NAVIGATION_TITLE.WISHES);
+    expect(navigation.navigate).toHaveBeenCalledWith(NAVIGATION_TITLE.WISHES);
   });
 
   it('Should navigate to the fulfilled wishes screen', () => {
@@ -25,6 +25,6 @@ describe('Should render WishesHome screen', () => {
 
     fireEvent.press(getByText('MIS DESEOS CUMPLIDOS'));
 
-    expect(navigation.navigate).toBeCalledWith(NAVIGATION_TITLE.WISHES_FULLFILLED);
+    expect(navigation.navigate).toHaveBeenCalledWith(NAVIGATION_TITLE.WISHES_FULLFILLED);
   });
 });

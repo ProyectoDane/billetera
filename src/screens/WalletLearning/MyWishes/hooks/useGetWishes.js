@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useIsFocused } from 'expo-router/react-navigation';
+import { useIsFocused } from '@react-navigation/native';
 
 import { getAllWish } from '../../../../dataAccess/Wish';
 import { useUser } from '../../../../context/MoneyContext';

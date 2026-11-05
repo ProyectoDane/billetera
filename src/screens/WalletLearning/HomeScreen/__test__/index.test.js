@@ -33,7 +33,7 @@ describe('Should render HomeScreen', () => {
 
       fireEvent.press(button);
 
-      expect(navigation.navigate).toBeCalledWith('MyWallet');
+      expect(navigation.navigate).toHaveBeenCalledWith('MyWallet');
     });
     it('Should navigate to MySavings', () => {
       const { getByText, navigation } = setup();
@@ -42,7 +42,7 @@ describe('Should render HomeScreen', () => {
 
       fireEvent.press(button);
 
-      expect(navigation.navigate).toBeCalledWith('MySavings');
+      expect(navigation.navigate).toHaveBeenCalledWith('MySavings');
     });
 
     it('Should navigate to AddRemove for the wallet', () => {
@@ -50,7 +50,7 @@ describe('Should render HomeScreen', () => {
 
       fireEvent.press(getByTestId('home-wallet-add-remove-button'));
 
-      expect(navigation.navigate).toBeCalledWith('AddRemove');
+      expect(navigation.navigate).toHaveBeenCalledWith('AddRemove');
     });
 
     it('Should navigate to WalletBuy', () => {
@@ -58,7 +58,7 @@ describe('Should render HomeScreen', () => {
 
       fireEvent.press(getByTestId('home-wallet-buy-button'));
 
-      expect(navigation.navigate).toBeCalledWith('WalletBuy');
+      expect(navigation.navigate).toHaveBeenCalledWith('WalletBuy');
     });
 
     it('Should navigate to AddRemoveSavings', () => {
@@ -66,7 +66,7 @@ describe('Should render HomeScreen', () => {
 
       fireEvent.press(getByTestId('home-savings-add-remove-button'));
 
-      expect(navigation.navigate).toBeCalledWith('AddRemoveSavings');
+      expect(navigation.navigate).toHaveBeenCalledWith('AddRemoveSavings');
     });
 
     it('Should navigate to SavingsBuy', () => {
@@ -74,7 +74,7 @@ describe('Should render HomeScreen', () => {
 
       fireEvent.press(getByTestId('home-savings-buy-button'));
 
-      expect(navigation.navigate).toBeCalledWith('SavingsBuy');
+      expect(navigation.navigate).toHaveBeenCalledWith('SavingsBuy');
     });
 
     it('Should navigate to WishesNav', () => {
@@ -82,7 +82,7 @@ describe('Should render HomeScreen', () => {
 
       fireEvent.press(getByTestId('home-wishes-card'));
 
-      expect(navigation.navigate).toBeCalledWith('WishesNav');
+      expect(navigation.navigate).toHaveBeenCalledWith('WishesNav');
     });
 
     it('Should navigate to CalculatorNav', () => {
@@ -90,7 +90,7 @@ describe('Should render HomeScreen', () => {
 
       fireEvent.press(getByTestId('home-calculator-card'));
 
-      expect(navigation.navigate).toBeCalledWith('CalculatorNav');
+      expect(navigation.navigate).toHaveBeenCalledWith('CalculatorNav');
     });
 
     it('Should navigate to InformationNav', () => {
@@ -98,7 +98,7 @@ describe('Should render HomeScreen', () => {
 
       fireEvent.press(getByTestId('home-information-card'));
 
-      expect(navigation.navigate).toBeCalledWith('InformationNav');
+      expect(navigation.navigate).toHaveBeenCalledWith('InformationNav');
     });
   });
 
