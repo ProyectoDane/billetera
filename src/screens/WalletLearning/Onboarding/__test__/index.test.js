@@ -53,7 +53,14 @@ describe('Should render Onboarding screen', () => {
     fireEvent.press(getByText('EMPECEMOS'));
 
     await waitFor(() => expect(UserDataAccess.updateTourDone).toHaveBeenCalledWith(7));
-    expect(navigation.navigate).toHaveBeenCalledWith(SCREEN_NAME.WALLET_LEARNING_HOME);
+    expect(navigation.dispatch).toHaveBeenCalledWith(
+      expect.objectContaining({
+        type: 'RESET',
+        payload: expect.objectContaining({
+          routes: [{ name: SCREEN_NAME.HOME }, { name: SCREEN_NAME.WALLET_LEARNING_HOME }],
+        }),
+      }),
+    );
   });
 
   it('Should navigate to Survey when IR A ENCUESTA is pressed on last slide', () => {

@@ -56,7 +56,7 @@ const NuevoDeseo = ({ navigation, route }) => {
       reset();
       setIsLoading(false);
       alertNotification('✓ EL DESEO SE CREÓ CORRECTAMENTE!', null, 'success');
-      navigation.navigate(NAVIGATION_TITLE.WISHES);
+      navigation.popTo(NAVIGATION_TITLE.WISHES);
     } catch (error) {
       console.log(error);
       setIsLoading(false);
@@ -73,7 +73,7 @@ const NuevoDeseo = ({ navigation, route }) => {
       reset();
       setIsLoading(false);
       alertNotification('✓ EL DESEO SE EDITÓ CORRECTAMENTE!', null, 'success');
-      navigation.navigate(NAVIGATION_TITLE.WISHES);
+      navigation.popTo(NAVIGATION_TITLE.WISHES);
     } catch (error) {
       console.log(error);
       setIsLoading(false);

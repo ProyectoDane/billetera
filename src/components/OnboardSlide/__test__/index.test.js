@@ -53,7 +53,7 @@ describe('Should render OnboardSlide', () => {
     );
   });
 
-  it('Should call updateTourDone and navigate to WalletLearningHome when EMPECEMOS is pressed on the last slide', async () => {
+  it('Should call updateTourDone and reset stack to Home > WalletLearningHome when EMPECEMOS is pressed on the last slide', async () => {
     const { getByText, navigation } = setup(
       { slides: [slides[0]] },
       { currentUser: { id: 42 } },
@@ -65,6 +65,14 @@ describe('Should render OnboardSlide', () => {
     await Promise.resolve();
 
     expect(updateTourDone).toHaveBeenCalledWith(42);
-    expect(navigation.navigate).toHaveBeenCalledWith(SCREEN_NAME.WALLET_LEARNING_HOME);
+    expect(navigation.dispatch).toHaveBeenCalledWith(
+      expect.objectContaining({
+        type: 'RESET',
+        payload: expect.objectContaining({
+          index: 1,
+          routes: [{ name: SCREEN_NAME.HOME }, { name: SCREEN_NAME.WALLET_LEARNING_HOME }],
+        }),
+      }),
+    );
   });
 });

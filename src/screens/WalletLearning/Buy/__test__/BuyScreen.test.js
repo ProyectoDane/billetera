@@ -72,7 +72,7 @@ describe('BuyScreen', () => {
     );
     expect(setPurchase).toHaveBeenCalledWith(true);
     expect(waitRefresh).toHaveBeenCalled();
-    expect(utils.navigation.navigate).toHaveBeenCalledWith(SCREEN_NAME.HOME);
+    expect(utils.navigation.popTo).toHaveBeenCalledWith(SCREEN_NAME.WALLET_LEARNING_HOME);
   });
 
   it('hands the amount to the manual payment screen on ELEGIR YO', async () => {

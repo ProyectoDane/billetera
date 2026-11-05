@@ -86,7 +86,7 @@ const BuyScreen = ({ navigation, route }) => {
       await holdingsAccess[kind].applyChanges(currentUserId, { removed });
       setPurchase(true);
       await waitRefresh();
-      navigation.navigate(SCREEN_NAME.HOME);
+      navigation.popTo(SCREEN_NAME.WALLET_LEARNING_HOME);
       if (suggestion.change) {
         alertNotification(`ACORDATE DE CARGAR TU VUELTO DE ${suggestion.change} EN LA BILLETERA !`, 'info');
       } else {

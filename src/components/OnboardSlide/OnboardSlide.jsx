@@ -1,5 +1,6 @@
 import React, { useState, useRef, useCallback } from 'react';
 import { FlatList, View } from 'react-native';
+import { CommonActions } from '@react-navigation/native';
 
 import Indicators from './Indicators';
 import Slide from './Slide';
@@ -20,7 +21,12 @@ const OnboardSlide = ({ slides = [], onDone, navigation }) => {
 
   const goApp = async () => {
     await updateTourDone(currentUser.id);
-    navigation.navigate(SCREEN_NAME.WALLET_LEARNING_HOME);
+    navigation.dispatch(
+      CommonActions.reset({
+        index: 1,
+        routes: [{ name: SCREEN_NAME.HOME }, { name: SCREEN_NAME.WALLET_LEARNING_HOME }],
+      }),
+    );
   };
 
   const onViewableItemsChanged = useCallback((item) => {

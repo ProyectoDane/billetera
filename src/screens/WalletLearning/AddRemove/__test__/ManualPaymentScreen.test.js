@@ -58,7 +58,7 @@ describe('ManualPaymentScreen', () => {
     );
     expect(waitRefresh).toHaveBeenCalled();
     expect(alertNotification).toHaveBeenCalledWith('SE REALIZO EL PAGO CORRECTAMENTE!', 'success');
-    expect(navigationMock.navigate).toHaveBeenCalledWith(SCREEN_NAME.HOME);
+    expect(navigationMock.popTo).toHaveBeenCalledWith(SCREEN_NAME.WALLET_LEARNING_HOME);
   });
 
   it('shows the change when the user overpays and reminds them to load it', async () => {

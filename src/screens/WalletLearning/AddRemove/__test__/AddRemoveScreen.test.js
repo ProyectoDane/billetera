@@ -71,7 +71,7 @@ describe('AddRemoveScreen', () => {
       }),
     );
     expect(waitRefresh).toHaveBeenCalled();
-    expect(navigationMock.navigate).toHaveBeenCalledWith(SCREEN_NAME.HOME);
+    expect(navigationMock.popTo).toHaveBeenCalledWith(SCREEN_NAME.WALLET_LEARNING_HOME);
   });
 
   it('asks before leaving with unsaved changes and discards on confirmation', () => {

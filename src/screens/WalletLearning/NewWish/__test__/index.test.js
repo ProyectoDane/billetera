@@ -76,7 +76,7 @@ describe('Should render NewWish screen', () => {
       fireEvent.changeText(inputValue, '1000');
       await waitFor(() => fireEvent.press(button));
 
-      expect(navigation.navigate).toHaveBeenCalledWith('DESEOS');
+      expect(navigation.popTo).toHaveBeenCalledWith('DESEOS');
     });
 
     it('Should stay on the screen and stop loading when insertWish fails', async () => {
@@ -93,7 +93,7 @@ describe('Should render NewWish screen', () => {
       await waitFor(() => fireEvent.press(button));
 
       await waitFor(() => expect(insertWishSpy).toHaveBeenCalled());
-      expect(navigation.navigate).not.toHaveBeenCalledWith('DESEOS');
+      expect(navigation.popTo).not.toHaveBeenCalledWith('DESEOS');
 
       insertWishSpy.mockRestore();
       consoleSpy.mockRestore();
@@ -122,7 +122,7 @@ describe('Should render NewWish screen', () => {
         value: 3000,
       }));
       expect(getWishByIdSpy).not.toHaveBeenCalled();
-      expect(navigation.navigate).toHaveBeenCalledWith('DESEOS');
+      expect(navigation.popTo).toHaveBeenCalledWith('DESEOS');
 
       getWishByIdSpy.mockRestore();
       updateWishSpy.mockRestore();
@@ -138,7 +138,7 @@ describe('Should render NewWish screen', () => {
       await waitFor(() => fireEvent.press(button));
 
       await waitFor(() => expect(updateWishSpy).toHaveBeenCalled());
-      expect(navigation.navigate).not.toHaveBeenCalledWith('DESEOS');
+      expect(navigation.popTo).not.toHaveBeenCalledWith('DESEOS');
 
       getWishByIdSpy.mockRestore();
       updateWishSpy.mockRestore();

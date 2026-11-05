@@ -60,7 +60,7 @@ const ManualPaymentScreen = ({ navigation, route }) => {
     } else {
       alertNotification(`ACORDATE DE CARGAR TU VUELTO DE ${formatNum(-remaining)} EN LA BILLETERA !`, 'info');
     }
-    navigation.navigate(SCREEN_NAME.HOME);
+    navigation.popTo(SCREEN_NAME.WALLET_LEARNING_HOME);
   };
 
   return (

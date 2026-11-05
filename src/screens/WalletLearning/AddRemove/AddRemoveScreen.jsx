@@ -64,7 +64,7 @@ const AddRemoveScreen = ({ navigation, route }) => {
     await holdingsAccess[kind].applyChanges(currentUser.id, changes);
     await waitRefresh();
     alertNotification('SE ACTUALIZO EL DINERO CORRECTAMENTE!', 'success');
-    navigation.navigate(SCREEN_NAME.HOME);
+    navigation.popTo(SCREEN_NAME.WALLET_LEARNING_HOME);
   };
 
   const Icon = kind === HOLDINGS.WALLET ? SvgWallet : SvgPiggyBank;
