@@ -22,10 +22,6 @@ const ItemWish = ({ name, value, wishId, testID, icon, done, onChange }) => {
   // const remainingMoney = totalMoneySavings - Number(value);
 
   const navigation = useNavigation();
-  const jumpToWishesFullfilled = CommonActions.navigate({
-    name: NAVIGATION_TITLE.WISHES_FULLFILLED,
-    params: {},
-  });
 
   const handleEdit = () =>
     navigation.navigate(SCREEN_NAME.NEW_WISH, {
@@ -47,7 +43,7 @@ const ItemWish = ({ name, value, wishId, testID, icon, done, onChange }) => {
         onPress: async () => {
           await fulfillWish(wishId);
           onChange();
-          navigation.dispatch(jumpToWishesFullfilled);
+          navigation.dispatch(CommonActions.navigate(NAVIGATION_TITLE.WISHES_FULLFILLED, {}));
           alertNotification('✓ DESEO CUMPLIDO!', null, 'success');
         },
       }
